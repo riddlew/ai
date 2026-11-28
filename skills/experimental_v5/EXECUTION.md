@@ -68,7 +68,9 @@
 - [x] R2 — Fix residual contradictory automatic update/fixed-retry instructions and separate explicit pair-mode selection from automatic inline execution.
 - [x] R3 — Preserve source-document ingestion, provenance, deep debugging/review, mentoring, delegation and scope-map safety.
 - [x] R4 — Add structural regression tests and a reproducible v4/v5 behavioral evaluation protocol.
-- [ ] R5 — Observe new PR-head CI results for the restoration commits and address failures.
+- [x] R5 — Verified restoration CI run [46160476047](https://github.com/riddlew/ai/actions/runs/46160476047): Ubuntu and macOS succeeded at commit 400260d; final tracker-only commit CI pending.
 - [ ] R6 — Run controlled, repeatable real Claude v4/v5 scenarios and measure correctness and token costs; no agent runner or billed usage evidence is available in this work environment.
 
 **Important:** R4's structural tests cannot prove parity in actual Claude behavior. The PR must remain open pending human acceptance and, ideally, real-model benchmark execution. Original claims about readiness refer to the original v5 scope, not measured high-risk behavioral equivalence.
+
+**Reliability restoration CI evidence:** Both operating-system jobs passed on 400260d, including new v5 reliability contract tests, inherited contract checks and the v4 document fixture. Fresh-agent behavioral parity and API token savings remain unmeasured.
