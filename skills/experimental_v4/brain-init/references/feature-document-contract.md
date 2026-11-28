@@ -2,7 +2,7 @@
 
 ## Optional document hierarchy
 
-`.brain/features/<feature>/01-brief/`, `02-specifications/`, `03-components/`, `04-implementation-plans/`, and `05-tasks/` are OPTIONAL. Direct implementation from an explicit request or brainstorming is valid. No empty placeholders, required stage transitions or document approval gates.
+`.brain/features/<feature>/01-brief/`, `02-specifications/`, `03-components/`, `04-implementation-plans/`, and `05-tasks/` are OPTIONAL. Direct implementation from an explicit request or brainstorming is valid. No empty placeholders, required stage transitions or document approval gates. The next explicitly selected skill consumes established decisions without a separate approval status or reapproval interaction; only unresolved consequential questions require consultation.
 
 New feature files use YAML frontmatter with `id`, `kind`, `parents: []`, `requirements: []` and `depends_on: []`. `status` and `parent_hashes` are legacy optional metadata: do not generate or require them; ignore historical approval values/fingerprints. A plan or task may be independent with no governing parents when no higher-level documents exist. Stable IDs: BRF, SPEC, CMP, PLAN, TASK and local REQ-###, E#. Preserve IDs on edits.
 
