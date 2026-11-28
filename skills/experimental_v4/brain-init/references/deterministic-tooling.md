@@ -1,6 +1,6 @@
-# Deterministic Brain v5 tooling
+# Deterministic Brain v4 tooling
 
-Use `sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-tool"` for deterministic operations; Python, Node and POSIX shell fallback are available. V5 tools scaffold **optional** documents without `status` or `parent_hashes` metadata, and validate IDs, actual references, amendment supersession and cycles, without approval gates. Existing v4 `status`/hashes are accepted as archival only.
+Use `sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-tool"` for deterministic operations; Python, Node and POSIX shell fallback are available. V4 tools scaffold **optional** documents without `status` or `parent_hashes` metadata, and validate IDs, actual references, amendment supersession and cycles, without approval gates. Existing v4 `status`/hashes are accepted as archival only.
 
 - `init --brain ...`: install version-marked Brain policy, index and guides.
 - `doc new --brain ... --feature ... --kind brief|specification|component|plan|task --slug ... [--parent ID]`: optional stage, no parent prerequisite.

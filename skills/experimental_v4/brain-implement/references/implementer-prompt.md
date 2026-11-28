@@ -1,4 +1,4 @@
-# Optional subagent implementer brief (v5)
+# Optional subagent implementer brief (v4)
 
 Use **only after the user explicitly opts into subagents**. Provide a bounded real task, authorized files, authoritative decision/requirement references, relevant current source, baseline revision and negative constraints. Avoid pasting full specs where stable source references suffice.
 

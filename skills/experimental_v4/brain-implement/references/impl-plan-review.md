@@ -1,4 +1,4 @@
-# Optional execution readiness review (v5)
+# Optional execution readiness review (v4)
 
 Only for complex scope or when the user requests a planning review; never a precondition for code editing. Read the actual request, existing applicable docs and amendments, code, Git state, tests and relevant blockers. Identify a feasible sequence of coherent behaviors, preserved user edits, concrete verification needs and new consequential questions.
 

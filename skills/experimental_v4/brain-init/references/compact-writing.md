@@ -1,4 +1,4 @@
-# Compact Brain writing (v5)
+# Compact Brain writing (v4)
 
 Preserve all material meaning with the least useful prose. Keep exact contract fields, negative constraints, distinctive decisions, source identity/version/section, relevant actor/date and verified evidence. Prefer a stable reference to copying an entire requirement, plan or source. Use concise lists/tables when useful, not a fixed size limit.
 

@@ -1,4 +1,4 @@
-# Optional subagent execution (v5)
+# Optional subagent execution (v4)
 
 This reference applies **only with explicit user opt-in to subagents**; default inline is sufficient for every Brain skill. Before delegation, inspect Git/worktree state and current requirements, preserve user edits and select narrowly bounded tasks with dependencies. Give each agent authorized files/ownership, code and test references, applicable decisions and verification requirements.
 
