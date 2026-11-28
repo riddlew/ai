@@ -1,4 +1,4 @@
-# Manual compaction procedure (v5)
+# Manual compaction procedure (v4)
 
 Only on explicit request. Identify the selected documents and their authoritative requirements, architecture, exact source references, decisions, amendments and execution evidence. Preserve each meaningful unique fact, qualifier, negation, requirement/example ID, actor/date where material, source/version and provenance.
 

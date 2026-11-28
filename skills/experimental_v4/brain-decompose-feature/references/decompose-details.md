@@ -1,4 +1,4 @@
-# Optional functional decomposition (v5)
+# Optional functional decomposition (v4)
 
 Use when separate functional responsibilities materially improve an otherwise complicated feature. Never force an intermediate level. Read currently established requirements, examples, owners, callers, tests and architectural contracts. Preserve existing responsibilities unless the user selects a meaningful change.
 

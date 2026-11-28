@@ -1,4 +1,4 @@
-# Optional plan example (v5)
+# Optional plan example (v4)
 
 ```markdown
 ---

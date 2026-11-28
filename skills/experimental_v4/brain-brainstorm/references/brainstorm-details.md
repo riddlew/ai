@@ -1,4 +1,4 @@
-# Brainstorming details (v5)
+# Brainstorming details (v4)
 
 **Preserve interactive, evidence-based brainstorming.** Brainstorming is not a specification-writing or code-editing authorization.
 
