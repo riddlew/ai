@@ -1,5 +1,7 @@
 # Brainstorming details (v4)
 
+> For complicated or high-risk work in this area, also load `../../brain-init/references/high-risk-engineering.md` as a **situational** checklist. It preserves technical safeguards, not old approval or automatic synchronization steps.
+
 **Preserve interactive, evidence-based brainstorming.** Brainstorming is not a specification-writing or code-editing authorization.
 
 ## Discovery and decision table

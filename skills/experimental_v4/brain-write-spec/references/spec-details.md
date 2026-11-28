@@ -1,5 +1,7 @@
 # Optional specification details (v4)
 
+> For complicated or high-risk work in this area, also load `../../brain-init/references/high-risk-engineering.md` as a **situational** checklist. It preserves technical safeguards, not old approval or automatic synchronization steps.
+
 Use when a durable behavioral contract helps implementation, verification or session continuity; direct `brain-implement` is valid without it. Read established user decisions, authoritative technical sources, relevant current behavior, callers and tests. Separate required observable results from existing implementation facts and optional technical choices.
 
 Define compact, stable `REQ-001`, `REQ-002`, etc., and concrete `E1`, `E2` examples for normal, edge, failure, compatibility and unchanged behavior. Each example identifies given state/input, action and expected observable output. Specify exclusions and meaningful verification, not unnecessary code architecture. Preserve stable IDs in edits.

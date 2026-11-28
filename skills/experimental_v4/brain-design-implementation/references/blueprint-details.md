@@ -1,5 +1,7 @@
 # Optional implementation plan details (v4)
 
+> For complicated or high-risk work in this area, also load `../../brain-init/references/high-risk-engineering.md` as a **situational** checklist. It preserves technical safeguards, not old approval or automatic synchronization steps.
+
 A plan is useful for multi-component, risky or multi-session changes, but **never required** before `brain-implement`. Inspect actual implementation, callers, tests, Git SHA, established behavior, applicable ADRs and source contracts.
 
 Plan the smallest viable change: existing owners first, relevant methods/interfaces, data/control flow, failure paths, compatibility, concurrency/persistence/security where relevant, negative constraints and focused verification. Distinguish *binding user-established structure* from illustrative helpers/pseudocode. Avoid speculative abstractions or architecture. Ask the user only about unresolved consequential design choices.

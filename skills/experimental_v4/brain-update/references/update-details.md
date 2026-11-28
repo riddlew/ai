@@ -1,5 +1,7 @@
 # Manual Brain update — detailed cases (v4)
 
+> For complicated or high-risk work in this area, also load `../../brain-init/references/high-risk-engineering.md` as a **situational** checklist. It preserves technical safeguards, not old approval or automatic synchronization steps.
+
 **Only explicitly invoked by the user.** Own root project knowledge, `adrs/`, `sources/`, `knowledge/` and indexes. Do not edit other producer-owned feature, plan, execution, handoff, diagnosis, planning or review documents. Never access `.brain/.notes/` by default.
 
 ## Evidence and branch safety

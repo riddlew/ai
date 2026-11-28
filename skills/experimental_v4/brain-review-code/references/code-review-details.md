@@ -1,5 +1,7 @@
 # Scoped code review procedure (v4)
 
+> For complicated or high-risk work in this area, also load `../../brain-init/references/high-risk-engineering.md` as a **situational** checklist. It preserves technical safeguards, not old approval or automatic synchronization steps.
+
 Default inline; subagents only on explicit opt-in. Determine true target branch/merge base, head and actual staged, unstaged and relevant untracked changes. Read authoritative requirements/ADRs/amendments where present, relevant source, callers and tests. Requirements may be established by the current user request without a formal specification or approved task.
 
 Assess correctness, requirement fit and repository fit against observable evidence. Inspect meaningful normal, edge, failure and compatibility behavior proportionate to risk. An undemonstrated risk is a question or limitation, not a verified bug. Preserve exact changed locations, severity, impact and test evidence. Never label tests passed without running or seeing trustworthy execution results.
