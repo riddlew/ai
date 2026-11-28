@@ -1,4 +1,4 @@
-# Optional executable tasks (v5)
+# Optional executable tasks (v4)
 
 Only create task documents when dependency coordination, parallelization or cross-session resumability materially justifies them. Direct implementation from a clear user request or brainstorming needs no tasks, spec or implementation plan.
 

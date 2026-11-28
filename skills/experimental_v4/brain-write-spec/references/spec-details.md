@@ -1,4 +1,4 @@
-# Optional specification details (v5)
+# Optional specification details (v4)
 
 Use when a durable behavioral contract helps implementation, verification or session continuity; direct `brain-implement` is valid without it. Read established user decisions, authoritative technical sources, relevant current behavior, callers and tests. Separate required observable results from existing implementation facts and optional technical choices.
 

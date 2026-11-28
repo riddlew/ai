@@ -1,4 +1,4 @@
-# Manual Brain update — detailed cases (v5)
+# Manual Brain update — detailed cases (v4)
 
 **Only explicitly invoked by the user.** Own root project knowledge, `adrs/`, `sources/`, `knowledge/` and indexes. Do not edit other producer-owned feature, plan, execution, handoff, diagnosis, planning or review documents. Never access `.brain/.notes/` by default.
 
