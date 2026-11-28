@@ -51,13 +51,13 @@ If the repair would change product or error semantics, state or connection owner
    For a cause directly proven in §2, this reproduction is enough before the fix; if that fix fails, it is attempt 1.
 3. Make the smallest coherent change the diagnosed cause supports. Fix the bad value at its source, not where the error surfaces. If the user asks for a cast or conversion at the failing line, say it is a symptom patch, name the source, and apply it only after they confirm.
 4. Rerun the reproduction, plus adjacent tests and static checks; add a focused regression test when practical, or say why not. Inspect the diff for unrelated edits, duplicated ownership, accidental API changes, and needless abstractions.
-5. Apply the three-failed-fixes rule. Count fix attempts per symptom; investigating between attempts does not reset the count. A fix fails when verification fails or it reveals a new problem elsewhere. After three failures, stop. Report the pattern (suggesting a design problem, not a missing patch) and consult the user under `CLAUDE.local.md` before a fourth attempt.
+5. Track attempts and what each failure taught you. If further attempts stop producing new evidence, change the diagnostic method or report the precise blocker. Do not impose a fixed retry count or repeatedly propose equivalent patches. Consult the user only when a consequential decision, new information or authorization is required.
 
 If verification fails, return to investigation instead of adding speculative patches.
 
 Report what passed, failed, or could not be reproduced, distinguishing pre-existing failures where evidence permits.
 
-After a verified fix, record the cause and fix in the conversation report (§5). Then invoke `brain-update` with a one-line summary of what changed.
+After a verified fix, record the cause, fix, and evidence in the conversation report (§5). Never automatically invoke `brain-update`; the user may run it separately to synchronize durable project knowledge.
 
 ## 5. Report
 
@@ -90,7 +90,7 @@ Confirmed, best-supported, or unknown, with justification.
 ## Proposed Correction
 Minimal justified repair, not an approval to redesign.
 
-## Decisions Requiring Approval
+## Consequential Decisions Requiring User Input
 Unresolved material alternatives and questions, if any.
 
 ## Fix and Regression Evidence

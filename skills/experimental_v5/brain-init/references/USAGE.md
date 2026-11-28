@@ -60,7 +60,7 @@ At the end of Opus brainstorming, optionally save `handoff.md` with objective, a
 I will implement cancellation; review my design and code.
 ```
 
-AI-led: Claude edits explicitly authorized code. Developer-led: user edits code suggested by Claude. Learning Mode: user owns code, Claude mentors and reviews. No routine approval after each chunk.
+Choose AI-led, Developer-led or Learning Mode explicitly once per pairing conversation; do not assume AI-led if unspecified. This is separate from automatic inline execution. AI-led: Claude edits explicitly authorized code. Developer-led: user edits code suggested by Claude. Learning Mode: user owns code, Claude mentors and reviews. No routine approval after each chunk.
 
 ## Explicit knowledge management
 

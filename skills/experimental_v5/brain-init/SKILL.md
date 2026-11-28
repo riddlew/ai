@@ -11,7 +11,7 @@ Create or reconnect **one** project Brain (`00_index.md` required), install the 
 
 1. **Locate and authorize.** Resolve a user-specified valid Brain, saved `Project brain:`, current worktree `.brain/`, then linked worktree main checkout. A saved but invalid location is a blocker, not permission to create another Brain.
 
-**Write access.** Follow `CLAUDE.local.md` §Worktrees and brain writes. If a required write is denied or outside the session's authorized boundaries, stop and report it; never route around the restriction or copy the Brain elsewhere.
+**Write access.** Follow the installed v5 `CLAUDE.local.md` Brain context and worktree/write-authorization rules. If a required write is denied or outside the session's authorized boundaries, stop and report it; never route around the restriction or copy the Brain elsewhere.
 
 
 2. **Policy and guides.** Read `${CLAUDE_SKILL_DIR}/references/CLAUDE.local.md`. Install the missing `CLAUDE.local.md` without overwriting customized instructions; merge only verified non-conflicting sections when authorized. Install the bundled `USAGE.md` and `README.md` **inside the selected Brain** (not the repository's README); preserve differing user copies. Register guide rows without changing `Last synced`. For actual commands, see `${CLAUDE_SKILL_DIR}/references/deterministic-tooling.md`; preview before `--apply`, specify an authorized root and optionally `--save-location`.

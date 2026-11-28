@@ -5,8 +5,8 @@ description: Work alongside the developer with optional specs/plans using AI-led
 
 # Pair programming
 
-Accept ad-hoc questions, code review, design guidance, debugging or feature implementation without specifications, plans, tasks or execution records. Honor present governing decisions and current code. Select pair mode only if not already established for the conversation:
-- **AI-led (default):** Claude implements user-authorized code, explains important choices and verifies changes.
+Accept ad-hoc questions, code review, design guidance, debugging or feature implementation without specifications, plans, tasks or execution records. Honor present governing decisions and current code. Pair mode is independent of execution mode. **If no pair mode is established in the conversation, ask once which mode the user wants and wait.** Carry an existing choice forward; do not infer AI-led from an ambiguous pairing request. Inline execution still requires no question. The three pair modes are:
+- **AI-led:** Claude implements user-authorized code, explains important choices and verifies changes.
 - **Developer-led:** Claude proposes code and explains reasoning; developer edits application code; Claude reviews actual changes.
 - **Learning Mode:** Developer designs, writes and debugs the code. Claude challenges assumptions, gives progressive hints and code on explicit request, and reviews real changes; Claude never edits application code.
 

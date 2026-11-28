@@ -6,7 +6,7 @@ Brain v5 is opt-in and independent of `experimental_v4`. The selected project's 
 
 **Default:** `/brain-brainstorm` (when needed) → `/brain-implement`. A direct `/brain-implement` also works. Specs, plans, tasks, `execution.md`, and `handoff.md` are optional and **never prerequisites**. The user may invoke `/brain-update` once before implementation and once after, but no skill automatically invokes it. No document approval states or mandatory per-increment approval.
 
-Inline execution is default; subagents are opt-in. Preserve AI-led, developer-led and Learning Mode pair programming. Use risk-based verification and stop at requested scope. Only the user decides consequential unresolved behavior and architecture.
+Inline execution is default; subagents are opt-in. Pair programming still asks once for AI-led, developer-led or Learning Mode if the user has not chosen; this is separate from execution-mode selection. Use risk-based verification and stop at requested scope. Only the user decides consequential unresolved behavior and architecture.
 
 ## Model recommendations
 
