@@ -4,11 +4,6 @@ on:
     paths:
       - "skills/experimental_v4/**"
       - ".github/workflows/brain-v4-simplification.yml"
-  push:
-    branches: [feat/experimental-v5-simplified-brain]
-    paths:
-      - "skills/experimental_v4/**"
-      - ".github/workflows/brain-v4-simplification.yml"
   workflow_dispatch:
 permissions:
   contents: read
