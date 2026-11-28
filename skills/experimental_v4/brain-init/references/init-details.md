@@ -83,4 +83,4 @@ Take these steps in order.
 5a. **Install the workflow guides (§0a).** Copy the bundled `USAGE.md` and `README.md` into the brain and register them in `00_index.md`. The guides are not part of the root project-knowledge read.
 6. **Report** what you created and the canonical feature-document conventions, then list the open questions and unverified assumptions.
 
-**V5 adaptation:** The installed policy declares the selected workflow version. All feature stages are optional, there are no approval gates, `brain-update` never runs automatically, and inline execution is the default. Never silently migrate v4 project metadata.
+**V4 adaptation:** The installed policy declares the selected workflow version. All feature stages are optional, there are no approval gates, `brain-update` never runs automatically, and inline execution is the default. Never silently migrate v4 project metadata.

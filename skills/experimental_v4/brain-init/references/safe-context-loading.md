@@ -1,4 +1,4 @@
-# Targeted and safe context loading (v5)
+# Targeted and safe context loading (v4)
 
 Treat the context size as a **soft budget**, not a hard cap. Start with request, installed version policy, active feature decisions and amendments, relevant Brain root index/ADRs/technical source, actual code owners/callers/tests and current Git changes. Do not read unrelated root docs as ceremony. Broaden automatically when the task crosses boundaries, evidence is incomplete, or authoritative sources conflict.
 

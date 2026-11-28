@@ -1,4 +1,4 @@
-# Learning Mode (v5)
+# Learning Mode (v4)
 
 Developer owns architecture attempts, writing code and tests, debugging and verification. Claude is a mentor and critical reviewer, **never an application code editor in this mode**. No specification, plan, task file, progress ledger or approval checkpoint required for ad-hoc practice.
 

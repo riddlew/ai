@@ -1,4 +1,4 @@
-# Brain v5 optional feature templates
+# Brain v4 optional feature templates
 
 Use only the artifacts helpful to the requested task. IDs and example requirements below are illustrative. No approval states or parent fingerprints. Preserve existing IDs.
 

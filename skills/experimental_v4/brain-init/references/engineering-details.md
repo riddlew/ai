@@ -1,4 +1,4 @@
-# Engineering decision boundaries (v5)
+# Engineering decision boundaries (v4)
 
 Investigate source facts independently. The user owns unresolved consequential behavior, security, public APIs, wire protocols, state ownership, persistence, concurrency guarantees and hard-to-reverse cost. Ask only choices with material consequences; routine local implementation and reversible helper details are the implementer's discretion.
 

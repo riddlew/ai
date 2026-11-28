@@ -1,4 +1,4 @@
-# Next routing (v5)
+# Next routing (v4)
 
 Use `/brain-implement` for a clear authorized change, even without a previous brainstorm, spec, plan, task or update. Use `/brain-brainstorm` for unresolved consequential requirements. Recommend `/brain-write-spec`, `/brain-design-implementation`, decomposition, or tasks only when complexity or later resumption materially benefits.
 

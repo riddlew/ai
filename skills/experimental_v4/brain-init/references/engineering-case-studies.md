@@ -1,4 +1,4 @@
-# Optional engineering case studies — Brain v5
+# Optional engineering case studies — Brain v4
 
 These are **task examples**, not mandatory workflow stages or documents. Load only a case relevant to the actual request. Technical contracts and user decisions come from the real repository and authoritative source, not these illustrative details.
 

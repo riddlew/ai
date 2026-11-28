@@ -1,4 +1,4 @@
-# Pair-programming details (v5)
+# Pair-programming details (v4)
 
 Pair programming supports informal code review/debugging and larger features with or without documentation. Select AI-led (default), developer-led or Learning Mode when not already chosen. Inline is automatic; subagents are explicitly opt-in and cannot violate code authorship rules.
 
