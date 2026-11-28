@@ -1,4 +1,4 @@
-# Optional review report storage (v5)
+# Optional review report storage (v4)
 
 Reviews normally report findings in the conversation; store `.brain/reviews/<type>/<NN>-<slug>/review.md` only when the user requests persistence or substantial cross-session value justifies one. Use `brain-tool doc new --kind review --report-type architecture|code|merge-request|security` for safe scaffolding.
 

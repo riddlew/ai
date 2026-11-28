@@ -1,4 +1,4 @@
-# Multi-session planning reference (v5)
+# Multi-session planning reference (v4)
 
 Use only when work spans independently meaningful research/decision prerequisites across sessions. A single clear feature can be brainstormed and implemented without this skill. Keep a short planning index and only the tickets useful for continuity. Tickets may be research, user decisions, prototypes or prerequisites; do not create implementation bureaucracy.
 

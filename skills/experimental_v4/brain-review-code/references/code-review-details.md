@@ -1,4 +1,4 @@
-# Scoped code review procedure (v5)
+# Scoped code review procedure (v4)
 
 Default inline; subagents only on explicit opt-in. Determine true target branch/merge base, head and actual staged, unstaged and relevant untracked changes. Read authoritative requirements/ADRs/amendments where present, relevant source, callers and tests. Requirements may be established by the current user request without a formal specification or approved task.
 

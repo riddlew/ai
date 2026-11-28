@@ -1,4 +1,4 @@
-# Security review details (v5)
+# Security review details (v4)
 
 Trace the complete relevant trust boundary, identities/roles, inputs, persistence, authorization enforcement, validation and output sinks through actual code, configuration and tests. Consider realistic injection, unsafe deserialization, authentication/authorization gaps, exposure of secrets and sensitive data, replay/concurrency, and unsafe defaults only when relevant. Try to disprove suspected vulnerabilities before reporting them.
 
@@ -13,4 +13,4 @@ Provide precise evidence, exploit conditions, impact and proportionate mitigatio
 5. **Report accurately:** distinguish confirmed vulnerability, credible risk under explicit assumptions and insufficient evidence. For each supported finding give exact path/line, trust boundary, exploit conditions, severity/impact, minimal mitigation and a verification/negative test. Identify verified controls and residual risks; do not declare the system categorically secure.
 6. **Mitigate proportionately:** preserve existing security ownership and avoid unnecessary layers; require user consultation for consequential authentication, authorization, persisted data or product behavior decisions. Never access live secrets or perform disruptive/exploit testing without authorization.
 
-This remains an optional specialized read-only review, not a mandatory v5 approval gate or blanket review on every implementation. Store a report only when useful or explicitly requested; never automatically invoke brain-update.
+This remains an optional specialized read-only review, not a mandatory v4 approval gate or blanket review on every implementation. Store a report only when useful or explicitly requested; never automatically invoke brain-update.
