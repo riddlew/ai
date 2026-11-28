@@ -6,7 +6,7 @@ Brain workflow version: experimental_v5
 - User establishes consequential behavioral and architecture decisions. Investigate discoverable facts first; consult when consequential behavior, ownership, API, protocol, persistence, concurrency, security, compatibility or irreversible cost is unresolved.
 - An explicit request to implement authorizes code changes within established scope; brainstorming, planning, explaining or reviewing alone does not authorize code edits.
 - Follow designated authoritative source contracts, applicable ADRs, user decisions, requirements, and explicit amendments. Code describes implementation facts; it never silently overrides requirements. Keep one authoritative owner per decision.
-- Routine reversible implementation details require no questions or approval. Plans, specifications and tasks are optional and have no approval gates.
+- Routine reversible implementation details require no questions or approval. Plans, specifications and tasks are optional and have no approval gates. Moving from brainstorming to the next explicitly invoked skill accepts the settled direction as that skill's input; it does not require a document-status approval or settle unanswered consequential choices.
 - Default to inline execution. Dispatch subagents ONLY when explicitly requested. Carry any explicitly selected execution mode across skills without re-asking.
 - Preserve user edits, branch/worktree permissions, no unauthorized commits or merges, and scoped writes.
 

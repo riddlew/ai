@@ -14,4 +14,4 @@ Resolve `.brain/00_index.md`, main branch and last verified sync. Inspect commit
 
 Main-branch knowledge reflects verified main commits; branch-only changes remain provisional in `pending/<branch>.md` until confirmed on main. Record durable decisions once in their canonical location and refer to them elsewhere. Maintain source maps/ADRs/root index, stale flags and provenance. Never infer approval from historical metadata or promote suggestions to decisions. Do not run project builds/tests, dispatch subagents without explicit request, or stage/commit/push.
 
-Report verified changes and source gaps concisely. Read `references/update-details.md` only for complex merges, indexed document ingestion or history recovery.
+Report verified changes and source gaps concisely. Read `references/update-details.md` for authoritative long-document ingestion or refresh, complex merges, conflicting provenance, difficult branch reconciliation, or history recovery.
