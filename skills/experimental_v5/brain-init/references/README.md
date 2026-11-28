@@ -28,4 +28,6 @@ A fresh Sonnet session can resume from concise authoritative decisions and an op
 
 Review actual source before relying on older Brain knowledge. Preserve `.brain/.notes/` privacy. One authoritative source per decision; handoffs and execution records reference it. Explicit focused amendments supersede only named anchors; conflicting amendments are errors.
 
+For optional detailed engineering examples, see [engineering-case-studies.md](engineering-case-studies.md). These examples are not part of normal skill context loading.
+
 See [USAGE.md](USAGE.md), [feature-document-contract.md](feature-document-contract.md), and [deterministic-tooling.md](deterministic-tooling.md).
