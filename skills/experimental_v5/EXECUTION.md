@@ -3,7 +3,7 @@
 **Branch:** `feat/experimental-v5-simplified-brain`
 **Base:** `9c373e362c4876a136cd2eb686e6b1ac7696d2c5`
 **PR:** https://github.com/riddlew/ai/pull/25
-**State:** Implementation and review complete; PR awaiting human review
+**State:** Reliability restoration committed; fresh-agent behavioral comparison remains unverified, PR awaiting human review
 **Rules:** Check a task only when its implementation is committed and evidenced. Never infer CI pass or benchmark savings.
 
 - [x] T1 — Commit v5 plan/tracker on isolated branch and open PR. (Initial commit; PR created after commit)
@@ -61,3 +61,14 @@
 - **Behavioral agent simulation was not run.** Static and deterministic contract tests, source review and cross-runtime execution passed; actual interactive Claude behavior still merits a pilot.
 - **Inherited v4-specific assertions:** 56 of 116 old contract tests are explicitly skipped because they demand approval gates/status, old prompts or other v4-only contracts. These are preserved but no longer considered v5 acceptance tests; the 16 purpose-built v5 tests verify the replacement workflow and tooling behavior.
 - **Human evaluation** remains necessary before merging. This PR must not be merged automatically.
+
+## Follow-up reliability restoration (requested after initial review)
+
+- [x] R1 — Restore concrete complex/high-risk engineering guidance in optional reference files while keeping v5 skill entrypoints concise.
+- [x] R2 — Fix residual contradictory automatic update/fixed-retry instructions and separate explicit pair-mode selection from automatic inline execution.
+- [x] R3 — Preserve source-document ingestion, provenance, deep debugging/review, mentoring, delegation and scope-map safety.
+- [x] R4 — Add structural regression tests and a reproducible v4/v5 behavioral evaluation protocol.
+- [ ] R5 — Observe new PR-head CI results for the restoration commits and address failures.
+- [ ] R6 — Run controlled, repeatable real Claude v4/v5 scenarios and measure correctness and token costs; no agent runner or billed usage evidence is available in this work environment.
+
+**Important:** R4's structural tests cannot prove parity in actual Claude behavior. The PR must remain open pending human acceptance and, ideally, real-model benchmark execution. Original claims about readiness refer to the original v5 scope, not measured high-risk behavioral equivalence.
