@@ -134,8 +134,8 @@ class SafeContextContract(unittest.TestCase):
         self.assertIn("read more", policy.lower())
         self.assertIn("active feature", implement.lower())
         self.assertIn("read", implement.lower())
-        self.assertIn("Read relevant project-knowledge root files", update)
-        self.assertIn("Do not use selective context as an exclusion rule", update)
+        self.assertIn("Read every project-knowledge root file", update)
+        self.assertIn("not to skip root knowledge", update)
         self.assertIn("optional", guidance)
         self.assertIn("original sources", guidance.lower())
 

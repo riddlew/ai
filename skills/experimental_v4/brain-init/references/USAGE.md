@@ -683,7 +683,7 @@ A safe order is:
 5. Remove obsolete duplication and unnecessary wrappers.
 6. Run full regression and architecture/code reviews.
 
-Each increment has a meaningful diff and verification evidence; no routine approval between increments.
+Each increment has a meaningful diff and verification evidence; collaborative mode waits for code-review acceptance between increments.
 
 **Skills:** `brain-review-architecture` → `brain-brainstorm` → `brain-write-spec` → `brain-design-implementation` → `brain-implement` → `brain-review-code`.
 
@@ -1065,7 +1065,7 @@ You might instead request `Label.render()` or a builder API. Claude should evalu
 Implement the approved basic label-rendering blueprint in
 collaborative mode. Write targeted specification-derived tests first.
 After each small, working increment, present the diff and test results
-and continue through verified increments without routine approval pauses. Preserve any manual edits.
+and use collaborative code-review checkpoints on verified increments. Preserve any manual edits.
 ```
 
 Possible increments:
@@ -1562,7 +1562,7 @@ the last reviewed increment and current Git state. Stop if affected
 governing decisions conflict or remain unresolved.
 
 Continue in coherent increments; inspect actual diffs and test results
-without routine per-increment approval pauses.
+with collaborative/guided code-review checkpoints between verified increments.
 ```
 
 **If only architecture changed:** skip Steps 2–4 when requirements and functional ownership remain valid; begin at Step 5, then Step 6 only if tasks are affected, followed by Step 7. **If only an illustrative helper or other local implementation detail changed:** stay in `brain-implement` without revisiting the spec or blueprint. A consequential change established in conversation should be recorded in its owning document when applicable, without reapproval.
@@ -1611,7 +1611,7 @@ After repeated failed fixes, confusing workflow directions or redundant context 
 | Identify the next workflow stage or increment | `/brain-next <feature>` (read-only default) | Decide whether to invoke its one evidence-backed recommendation. |
 | Improve recurring workflow problems | Optional `/brain-retro <feature>` (manual, read-only) | Review evidence and explicitly approve any later changes. |
 | Small, settled feature | `brain-implement` | Review the focused change and verification. |
-| Design-sensitive hands-on implementation | `/brain-pair-program <feature>` after the agreed design | Choose AI-led, developer-led or Learning Mode; verify dependency-safe increments without routine approval pauses. |
+| Design-sensitive hands-on implementation | `/brain-pair-program <feature>` after the agreed design | Choose AI-led, developer-led or Learning Mode; verify and review dependency-safe increments with the user before moving on. |
 | Informal coding, review or debugging without a plan | `/brain-pair-program` with a selected mode | Work from actual code and goals; no invented spec, task ID or progress file. |
 | Understand AI-written code or an entire feature branch | `/brain-explain-changes [file, symbol, topic or branch]` | Ask questions and steer the read-only walkthrough before approving code separately. |
 | Isolated protocol bug | `brain-diagnose` → focused fix → optional `brain-review-code` | Review the diagnosis and correction. |
