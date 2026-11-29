@@ -4,6 +4,10 @@ An opinionated set of **23 Claude Code skills** for collaborative software devel
 
 The skills are **tools to use when needed**, not a mandatory pipeline. Small changes should stay small; complex or multi-session work can use more structure.
 
+## Current workflow policy
+
+**Default:** `brain-brainstorm` when consequential decisions remain unsettled, then an explicitly requested `brain-implement`. Specifications, components, implementation plans and task documents are optional quality aids, not prerequisites. When used, preserve their complete Markdown structure, requirement/example traceability, source evidence and validation. Historical document `status` and `parent_hashes` are inert; user decisions remain authoritative. No approval-only `brain-update` calls or routine per-increment acceptance pauses. Inline execution defaults, while pairing authorship must be selected separately. The detailed examples below remain available on demand; old approval checkpoint wording describes substantive decisions rather than document status gates.
+
 ## Hierarchical feature documentation (current architecture)
 
 For new feature work the canonical document structure is `.brain/features/<feature-slug>/01-brief/`, `02-specifications/`, `03-components/`, `04-implementation-plans/`, and `05-tasks/`, with mutable execution state in `execution.md`. The hierarchy is optional when work is trivial or already fully settled; never create placeholder documents. `brain-decompose-feature` maps behavior to functional components. `brain-write-tasks` replaces the former ticket-writing skill and produces executable actions from approved implementation plans. There is no legacy feature-document layout support. The normative contract, templates, and worked example ship at `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md`, `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-templates.md`, and `${CLAUDE_SKILL_DIR}/../brain-init/references/start-machine-example.md`.
