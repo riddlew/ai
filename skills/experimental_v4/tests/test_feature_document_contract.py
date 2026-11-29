@@ -236,6 +236,16 @@ class FeatureDocumentContract(unittest.TestCase):
             "depends_on: []", "depends_on: []\namends: [PLAN-002]\nsupersedes: [PLAN-002#dispatch-strategy]"))
         self.assertEqual([], validator.validate_feature(self.feature))
 
+    def test_supersession_heading_must_match_exact_anchor(self):
+        self.write("PLAN-002", "implementation-plan",
+                   body="## Dispatch Strategy Extension")
+        amended = self.write("PLAN-003", "implementation-plan")
+        amended.write_text(amended.read_text().replace(
+            "depends_on: []",
+            "depends_on: []\namends: [PLAN-002]\nsupersedes: [PLAN-002#dispatch-strategy]"))
+        self.assertIn("superseded anchor not found",
+                      "\n".join(validator.validate_feature(self.feature)))
+
     def test_supersession_requires_a_real_anchor(self):
         self.write("PLAN-002", "implementation-plan",
                    body="- dispatch-strategy: synchronous")

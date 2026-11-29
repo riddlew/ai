@@ -273,6 +273,12 @@ class DeterministicCliContract(unittest.TestCase):
                     "SPEC-001#REQ-002","SPEC-001#REQ-001"))
                 self.assertIn("VALID feature documents", invoke(
                     runtime, "validate", "--brain", brain).stdout)
+                unsupported.write_text(unsupported.read_text().replace(
+                    "parents: [PLAN-001]", "parents: []"))
+                result = invoke(runtime, "validate", "--brain", brain, ok=False)
+                self.assertNotEqual(0, result.returncode)
+                self.assertIn("requirements need at least one governing parent",
+                              result.stdout + result.stderr)
 
     def test_validation_rejects_structural_defects_in_every_runtime(self):
         changes = {

@@ -123,6 +123,7 @@ function validate(o){
    if(d.level===1&&(m.parents||[]).length)errors.push(d.file+': brief cannot have parents');
    for(let id of m.parents||[]){let p=ids.get(id);if(!p)errors.push(d.file+': unknown parent '+id);else if(p.level>=d.level)errors.push(d.file+': parent not earlier '+id)}
    for(let id of m.depends_on||[]){let p=ids.get(id);if(!p||p.level!==d.level||id===m.id)errors.push(d.file+': invalid dependency '+id)}
+   if(d.level>=3&&(m.requirements||[]).length&&!(m.parents||[]).length)errors.push(d.file+': requirements need at least one governing parent');
    for(let r of m.requirements||[]){let x=r.match(/^(SPEC-\d{3})#(REQ-\d{3})$/);if(!x||!reqs.get(x[1])?.has(x[2]))errors.push(d.file+': unknown requirement '+r);
      if(d.level>=3&&(m.parents||[]).length&&x){let supported=(m.parents||[]).some(id=>{let p=ids.get(id);return p&&(p.kind==='specification'&&id===x[1]|| (p.meta.requirements||[]).includes(r))});if(!supported)errors.push(d.file+': requirement '+r+' is not supported by a parent')}
     }

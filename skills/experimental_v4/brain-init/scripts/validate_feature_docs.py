@@ -173,9 +173,15 @@ def validate_feature(feature: Path, check_coverage: bool = False) -> list[str]:
             if original is None:
                 continue
             anchor = match.group(2)
-            if not (re.search(r"(?m)^\s*[-*]?\s*" + re.escape(anchor) + r"\b", original["body"])
-                    or re.search(r"(?m)^#{1,6}\s+.*\b" + re.escape(anchor.replace("-", " ")) + r"\b",
-                                 original["body"], re.I)):
+            known_anchors: set[str] = set()
+            for line in original["body"].splitlines():
+                bullet = re.match(r"^\s*[-*]\s+([A-Za-z][A-Za-z0-9_-]*):", line)
+                heading = re.match(r"^#{1,6}\s+(.+)$", line)
+                if bullet:
+                    known_anchors.add(bullet.group(1))
+                if heading:
+                    known_anchors.add(re.sub(r"\s+", "-", heading.group(1).strip().lower()))
+            if anchor not in known_anchors:
                 errors.append(f"{path}: superseded anchor not found {ref}")
         for req in meta["requirements"]:
             if doc["level"] >= 3 and meta["parents"] and req not in parent_requirements:
