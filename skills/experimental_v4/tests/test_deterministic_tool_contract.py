@@ -233,6 +233,47 @@ class DeterministicCliContract(unittest.TestCase):
                 self.assertIn("VALID feature documents", result.stdout)
 
 
+    def test_supersession_headings_and_parent_requirement_parity(self):
+        for runtime in ("python", "node", "sh"):
+            with self.subTest(runtime=runtime), tempfile.TemporaryDirectory() as temp:
+                repo = Path(temp)
+                subprocess.run(["git", "init", "-q", str(repo)], check=True)
+                subprocess.run(["git", "-C", str(repo), "-c", "user.name=CI",
+                                "-c", "user.email=ci@example.com", "commit",
+                                "--allow-empty", "-qm", "base"], check=True)
+                brain = repo / ".brain"
+                init = ("init", "--repo", repo, "--brain", brain, "--tracking", "tracked",
+                        "--apply", "--authorized-root", repo)
+                invoke(runtime, *init)
+                feature = brain / "features/example"
+                def write(folder, name, doc_id, kind, parents, reqs, body, extra=""):
+                    dest = feature / folder
+                    dest.mkdir(parents=True, exist_ok=True)
+                    path = dest / f"{name}.md"
+                    path.write_text("---\\nid: "+doc_id+"\\nkind: "+kind+
+                        "\\nparents: ["+", ".join(parents)+"]\\nrequirements: ["+
+                        ", ".join(reqs)+"]\\ndepends_on: []\\n"+extra+
+                        "---\\n"+body+"\\n")
+                    return path
+                write("02-specifications","spec","SPEC-001","specification",[],[],
+                      "## Requirements\\n- REQ-001: Valid behavior\\n- REQ-002: Other behavior")
+                write("04-implementation-plans","original","PLAN-001","implementation-plan",
+                      ["SPEC-001"],["SPEC-001#REQ-001"],"## Dispatch Strategy\\nDefined")
+                write("04-implementation-plans","amend","PLAN-002","implementation-plan",
+                      ["SPEC-001"],["SPEC-001#REQ-001"],"## Replacement",
+                      "amends: [PLAN-001]\\nsupersedes: [PLAN-001#dispatch-strategy]\\n")
+                self.assertIn("VALID feature documents", invoke(
+                    runtime, "validate", "--brain", brain).stdout)
+                unsupported = write("05-tasks","task","TASK-001","task",
+                    ["PLAN-001"],["SPEC-001#REQ-002"],"## Action")
+                result = invoke(runtime, "validate", "--brain", brain, ok=False)
+                self.assertNotEqual(0, result.returncode)
+                self.assertIn("not supported by a parent", result.stdout+result.stderr)
+                unsupported.write_text(unsupported.read_text().replace(
+                    "SPEC-001#REQ-002","SPEC-001#REQ-001"))
+                self.assertIn("VALID feature documents", invoke(
+                    runtime, "validate", "--brain", brain).stdout)
+
     def test_validation_rejects_structural_defects_in_every_runtime(self):
         changes = {
             "duplicate id": lambda root: shutil.copy2(

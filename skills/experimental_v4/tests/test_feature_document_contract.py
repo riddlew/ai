@@ -227,6 +227,15 @@ class FeatureDocumentContract(unittest.TestCase):
         self.assertIn("conflicting supersession",
                       "\n".join(validator.validate_feature(self.feature)))
 
+    def test_amendment_can_supersede_markdown_heading(self):
+        original = self.write("PLAN-002", "implementation-plan",
+                              body="# Architecture\n\n## Dispatch Strategy\n\nKeep owner in Session.")
+        amended = self.write("PLAN-003", "implementation-plan",
+                             body="# New dispatch rule")
+        amended.write_text(amended.read_text().replace(
+            "depends_on: []", "depends_on: []\namends: [PLAN-002]\nsupersedes: [PLAN-002#dispatch-strategy]"))
+        self.assertEqual([], validator.validate_feature(self.feature))
+
     def test_supersession_requires_a_real_anchor(self):
         self.write("PLAN-002", "implementation-plan",
                    body="- dispatch-strategy: synchronous")

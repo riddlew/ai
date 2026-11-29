@@ -23,7 +23,19 @@ END{
   if(level[i]==1&&parents[i]!="")err(filename[i]": brief cannot have parents")
   n=entries(parents[i],a);for(j=1;j<=n;j++){p=lookup[feature[i] SUBSEP a[j]];if(!p)err(filename[i]": unknown parent "a[j]);else if(level[p]>=level[i])err(filename[i]": parent must be earlier "a[j])}
   n=entries(deps[i],a);for(j=1;j<=n;j++){p=lookup[feature[i] SUBSEP a[j]];if(!p||level[p]!=level[i]||id[i]==a[j])err(filename[i]": invalid dependency "a[j])}
-  n=entries(reqs[i],a);for(j=1;j<=n;j++){split(a[j],r,"#");if(!((feature[i] SUBSEP r[1] SUBSEP r[2]) in declared))err(filename[i]": unknown requirement "a[j])}
+  n=entries(reqs[i],a);for(j=1;j<=n;j++){
+   ref=a[j];split(ref,r,"#");if(!((feature[i] SUBSEP r[1] SUBSEP r[2]) in declared))err(filename[i]": unknown requirement "ref)
+   if(level[i]>=3&&parents[i]!=""){
+     supported=0;m=entries(parents[i],pids)
+     for(z=1;z<=m;z++){parent=lookup[feature[i] SUBSEP pids[z]];if(!parent)continue
+       if(level[parent]==2&&pids[z]==r[1])supported=1
+       mm=entries(reqs[parent],parentreq)
+       for(q=1;q<=mm;q++)if(parentreq[q]==ref)supported=1
+     }
+     if(!supported)err(filename[i]": requirement "ref" is not supported by a parent")
+   }
+  }
+  if(level[i]>=3&&reqs[i]!=""&&parents[i]=="")err(filename[i]": requirements need at least one governing parent")
   if((amends[i]=="")!=(supersedes[i]==""))err(filename[i]": amendments require amends and supersedes")
   n=entries(amends[i],a);for(j=1;j<=n;j++){p=lookup[feature[i] SUBSEP a[j]];if(!p||level[p]!=level[i]||id[i]==a[j])err(filename[i]": invalid amendment target "a[j])}
   n=entries(supersedes[i],a);for(j=1;j<=n;j++){

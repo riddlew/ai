@@ -123,7 +123,9 @@ function validate(o){
    if(d.level===1&&(m.parents||[]).length)errors.push(d.file+': brief cannot have parents');
    for(let id of m.parents||[]){let p=ids.get(id);if(!p)errors.push(d.file+': unknown parent '+id);else if(p.level>=d.level)errors.push(d.file+': parent not earlier '+id)}
    for(let id of m.depends_on||[]){let p=ids.get(id);if(!p||p.level!==d.level||id===m.id)errors.push(d.file+': invalid dependency '+id)}
-   for(let r of m.requirements||[]){let x=r.match(/^(SPEC-\d{3})#(REQ-\d{3})$/);if(!x||!reqs.get(x[1])?.has(x[2]))errors.push(d.file+': unknown requirement '+r)}
+   for(let r of m.requirements||[]){let x=r.match(/^(SPEC-\d{3})#(REQ-\d{3})$/);if(!x||!reqs.get(x[1])?.has(x[2]))errors.push(d.file+': unknown requirement '+r);
+     if(d.level>=3&&(m.parents||[]).length&&x){let supported=(m.parents||[]).some(id=>{let p=ids.get(id);return p&&(p.kind==='specification'&&id===x[1]|| (p.meta.requirements||[]).includes(r))});if(!supported)errors.push(d.file+': requirement '+r+' is not supported by a parent')}
+    }
    if(Boolean(m.amends?.length)!==Boolean(m.supersedes?.length))errors.push(d.file+': amendments require amends and supersedes');
    for(let id of m.amends||[]){let p=ids.get(id);if(!p||p.level!==d.level||id===m.id)errors.push(d.file+': invalid amendment target '+id)}
    for(let ref of m.supersedes||[]){let z=ref.match(/^((?:BRF|SPEC|CMP|PLAN|TASK)-\d{3})#([A-Za-z][A-Za-z0-9_-]*)$/);if(!z||!(m.amends||[]).includes(z[1]))errors.push(d.file+': invalid supersession '+ref);else{let p=ids.get(z[1]);if(p&&!p.body.split('\n').some(line=>{let bullet=line.match(/^\s*[-*]\s+([A-Za-z][A-Za-z0-9_-]*):/);let h=line.match(/^#{1,6}\s+(.+)$/);return bullet?.[1]===z[2]||h?.[1].trim().toLowerCase().replace(/\s+/g,'-')===z[2].toLowerCase()}))errors.push(d.file+': superseded anchor not found '+ref)}if(claims.has(ref))errors.push(d.file+': conflicting supersession '+ref);else claims.set(ref,m.id)}
