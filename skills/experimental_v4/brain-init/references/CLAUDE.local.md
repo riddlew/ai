@@ -56,11 +56,11 @@ Inline reviews assess the relevant checks in this session; do not label them ind
 
 ## Implementation and reviews
 
+For a standalone architecture review, standalone `brain-review-architecture` saves a baseline by default when a writable Brain exists; specialist-only reviews save only when requested. Report files are not feature approval stages.
+
 Prefer the smallest verified change within established ownership. Inspect current source, callers, tests, Git and relevant authoritative references. Plans/specifications/decomposition/tasks are optional quality aids, not implementation prerequisites; a complex or high-risk task still requires deep risk-proportionate verification. `brain-implement` proceeds in coherent verified increments without automatic per-increment approval pauses, and stops at the requested scope. Consult the user for consequential unresolved behavior or architecture, not for administrative document status transitions.
 
 `brain-pair-program` has a **separate authorship choice**: AI-led, developer-led or Learning Mode. Ask **once** when the pair mode is unspecified, and preserve it until explicitly changed. Default inline execution is not consent to AI-led code editing. Developer-led and Learning Mode do not authorize Claude to edit application code. Reviews and reports are performed or saved when requested or proportionate to risk, not as obligatory gates; no other skill invokes `brain-update` automatically.
-
-## Development guides
 
 ## Development guides
 
