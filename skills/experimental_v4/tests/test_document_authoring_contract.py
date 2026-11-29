@@ -83,7 +83,7 @@ class DocumentAuthoringContract(unittest.TestCase):
                         "merge request", "YAML"):
             self.assertIn(subject.lower(), usage.lower())
         self.assertIn("Inline is the automatic default", usage)
-        self.assertIn("no routine approval", usage.lower())
+        self.assertIn("without document approval statuses", usage.lower())
 
     def test_manual_sync_keeps_high_risk_source_guidance(self):
         update = read("brain-update/SKILL.md")
