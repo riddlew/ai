@@ -12,18 +12,20 @@ A user may request a narrow existing-document reconciliation; if established and
 
 Briefly give the rationale, no administrative checklist. Default inline.
 
-## Original v4 engineering procedure (without administrative gates)
+## Evidence-based routing
 
-These situational technical steps supplement the current workflow; they do not restore document approval states, automatic `brain-update`, mandatory plans, routine user checkpoints or execution-mode questions. Current instructions govern conflicts.
+1. Resolve the user-specified feature or task, active branch, existing Brain decisions, and current Git/code evidence. Use `execution.md` only if it exists and is relevant; it is not a mandatory status ledger.
+2. Identify the next *substantive* blocker, not the next document in a fixed pipeline. If observable behavior or ownership remains unsettled, recommend `brain-brainstorm`. If a clear authorized change is ready to build, recommend `brain-implement` directly.
+3. Suggest `brain-write-spec` when explicit expected outcomes, failure semantics or traceable requirements would materially help. Suggest `brain-design-implementation` when significant multi-component architecture, technical contracts or implementation constraints warrant a durable design. `brain-decompose-feature` and `brain-write-tasks` are optional for genuine complexity.
+4. Suggest `brain-diagnose` for an unexplained failing behavior; choose `brain-review-code`, `brain-review-security` or `brain-review-architecture` when the user wants those assessments and evidence supports the scope.
+5. Do not classify an existing feature document as unusable merely because it has historical v4 `status` or `parent_hashes`. Interpret established decisions and explicit focused amendments; conflicting authorities need consultation, not a timestamp-based choice.
+6. For a narrow existing-document edit already settled by the user, the appropriate owner may make that change directly without a round of approvals. Material changes should preserve stable identifiers and use scoped supersession when necessary.
+7. Recommend one next useful action with its concrete basis, or state that no action is needed. Do not auto-invoke any skill, update root knowledge, write code, perform reconciliation, create placeholders or commit.
 
-Use `/brain-next` to determine what to do next after brainstorming, documentation, implementation or review. `$ARGUMENTS` may identify a feature, an existing task/increment, or an explicit `--reconcile` request. **Default mode is read-only: recommend a next action, do not perform it.** This skill owns no project artifacts and creates no global progress file.
+## Safe routing examples
 
-## Default path and optional complexity
-
-Prefer `brain-brainstorm` (if unresolved) → `brain-write-spec` → `brain-design-implementation` → `brain-implement` (or **`brain-pair-program` when the user chose hands-on pairing**). A spec can contain simple functional boundaries; a binding plan can contain ordered verifiable increments. Trivial settled work may implement directly.
-
-
-## Workflow
-
-
-## Explicit documentation reconciliation
+- User has settled cancelation behavior and asks to build: `brain-implement` immediately, whether a spec exists or not.
+- User asks to design retry behavior but has not decided ownership/idempotency: `brain-brainstorm` with the consequential dependency.
+- User has a verified multi-component requirement and wants an implementation blueprint: `brain-design-implementation` as an optional selected artifact.
+- User has finished implementation and wants project knowledge refreshed: suggest explicit `brain-update`; do not run it.
+- User is blocked by a repeatable test failure: `brain-diagnose` before another speculative patch.

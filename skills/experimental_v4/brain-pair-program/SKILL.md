@@ -14,16 +14,23 @@ Inline execution is default; subagents only if explicitly requested. No routine 
 
 Do not automatically invoke `brain-update`. Read `references/learning-mode.md` only when Learning Mode is selected; `references/pair-program-details.md` for specialized collaboration cases. Finish at the user's requested scope with concise verification.
 
-## Original v4 engineering procedure (without administrative gates)
+## Authoritative mode and actual code boundaries
 
-These situational technical steps supplement the current workflow; they do not restore document approval states, automatic `brain-update`, mandatory plans, routine user checkpoints or execution-mode questions. Current instructions govern conflicts.
+Pair mode and execution mode are independent. If AI-led, Developer-led or Learning Mode has not been established, ask once and wait for the user's choice; retain it across the conversation unless the user switches explicitly. Inline execution is automatic; subagents require explicit opt-in. No choice authorizes edits beyond the user's actual request.
 
-## 1. Establish modes, authority and scope
+Read current code, callers, tests and applicable design/requirements. No spec, blueprint, task ID or execution file is required for ad-hoc pairing, questions or debugging. Preserve governing constraints, repository conventions and the user's edits. A review or discussion request is read-only even in AI-led mode.
 
+## Work in coherent, dependency-aware increments
 
-## 2. Pair in coherent, verifiable increments
+1. Outline the relevant files, current owners, dependencies and the immediate behavior slice. Establish contracts and compile/runtime prerequisites before consumers; adapt to the actual codebase rather than rigid layer ordering.
+2. **AI-led:** implement only authorized code. Inspect the actual diff, verify relevant tests (test-first when useful), explain design tradeoffs and report outcomes. Continue with the next coherent slice without asking for a routine approval; pause for genuinely unresolved consequential decisions.
+3. **Developer-led:** propose focused, copyable code or design guidance and precise target files, but do not edit code, tests or migrations. Wait for the developer to make changes, then inspect their actual source and diff rather than assuming the example was copied.
+4. **Learning Mode:** the developer designs, writes and debugs. Describe the objective and constraints without automatically revealing an entire solution. Challenge questionable assumptions using current evidence, offer progressive hints on request, and provide direct code/answers when explicitly requested without editing application files.
+5. Verify actual behavior during work. Relevant negative and boundary cases, incomplete dependencies, missing migrations and current caller contracts matter more than a ritualized review prompt. A passing test is not evidence of user acceptance or comprehensive safety.
+6. Invite review or correction naturally. Switch pair modes only with explicit consent, and never retroactively relabel who authored earlier changes.
 
-1. For implementation, outline actual files, dependencies, call flow and key design choices; invite correction before code, without a full dump. For review-only questions, start with the user's code, not a mandatory plan.
-2. Sequence by **real dependencies**: establish contracts before consumers (e.g. model/exceptions → repository → service → controller), adapting to the codebase. **Never present a completed increment referencing missing classes, methods or migrations.** Include compilation prerequisites in the same slice; no rigid layer order.
-3. Choose an **adaptive, logically cohesive** slice (method, class or related methods). Explain purpose, reasoning and meaningful tradeoffs, **not every line** unless asked. Avoid speculative abstractions.
-4. **AI-led:** Edit only the current authorized slice, inspect its **actual diff**, perform proportionate focused verification (test-first red/green when feasible), show changes and observed outcomes. **Stop** for review.
+## Debugging, continuity and finish
+
+- For failures, distinguish expected from observed behavior, gather logs/tests/traces, test competing causes and avoid repeated equivalent edits. Identify whether an issue crosses ownership, persistence or concurrency boundaries.
+- For cross-session work, optionally record real review base, mode, current objective, changed files, verified tests and blockers in one `execution.md`; avoid a second progress ledger. A handoff points to authoritative decisions rather than duplicating them.
+- Do not automatically invoke `brain-update`, add documentation stages, delegate work or stage/commit. Stop at the user's requested scope with actual verification and limitations. Read `references/learning-mode.md` when selected; `references/pair-program-details.md` for advanced collaboration.
