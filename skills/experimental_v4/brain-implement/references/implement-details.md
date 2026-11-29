@@ -75,7 +75,7 @@ Before editing production code:
    For a worktree, `HEAD` includes **committed** local work, including unpushed commits, but **not** uncommitted edits or untracked files. Before creating a worktree identify any such work needed by the feature and agree how to preserve/access it; never silently proceed without those changes. Verify the destination and branch name are unused, then create from current HEAD with `git worktree add <repo root>/.claude/worktrees/<feature-slug> -b <feature-slug> HEAD`. Ensure `.claude/worktrees/` is listed once in `info/exclude` under `git rev-parse --git-common-dir`. Work inside it. It shares the project brain (`CLAUDE.local.md` §Worktrees and brain writes), so do not copy brain documents into it. Never merge or remove the worktree automatically. Report path and branch at the end.
 
 **Execution mode switch.**
-- **Subagent-driven:** follow `${CLAUDE_SKILL_DIR}/references/subagent-driven.md` for each task. The main session coordinates and does not edit code. In collaborative/guided mode, it must return control for user review **after each task**, not dispatch the next one immediately.
+- **Subagent-driven:** follow `${CLAUDE_SKILL_DIR}/references/subagent-driven.md` for each task. The main session coordinates and does not edit code. It must respect user-selected authorship and delegation boundaries; routine per-task user approvals are not required. Stop for unresolved consequential decisions.
 - **Inline:** implement each task yourself per §4–§5. There is no task reviewer.
 
 If a consequential choice is unresolved, consult before acting on it and continue independent authorized work meanwhile.

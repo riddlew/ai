@@ -110,7 +110,7 @@ Do these in order, after the file is written.
    - Example IDs are unique;
    - the Verification Strategy names a test boundary for every Example.
 2. **Builder review.** Follow `${CLAUDE_SKILL_DIR}/../brain-review-code/references/builder-review.md`, with `spec` as `{artifact_kind}`. `{sources}` is "none: the spec must stand alone".
-3. **Pile-3 questions.** Ask them now, after the file is written. Wait for the reply, then apply the answers to the file. Unanswered ones go under Open Decisions. These questions are bounded to the gaps a builder hit. They are not a new requirements interview.
+3. **Resolve genuine gaps.** Ask only if a consequential behavior choice is unresolved after source investigation and reviewing the written examples. Record unanswered questions explicitly under Open Decisions; do not require another approval or routine follow-up interview.
 4. **Structural revision.** A later user revision that makes the spec gain or lose behaviors gets one more review. Applying the step-3 answers never does, even when they add Examples.
 
 ## 6. Finish
