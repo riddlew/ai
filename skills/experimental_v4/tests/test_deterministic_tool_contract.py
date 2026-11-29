@@ -250,18 +250,18 @@ class DeterministicCliContract(unittest.TestCase):
                     dest = feature / folder
                     dest.mkdir(parents=True, exist_ok=True)
                     path = dest / f"{name}.md"
-                    path.write_text("---\\nid: "+doc_id+"\\nkind: "+kind+
-                        "\\nparents: ["+", ".join(parents)+"]\\nrequirements: ["+
-                        ", ".join(reqs)+"]\\ndepends_on: []\\n"+extra+
-                        "---\\n"+body+"\\n")
+                    path.write_text("---\nid: "+doc_id+"\nkind: "+kind+
+                        "\nparents: ["+", ".join(parents)+"]\nrequirements: ["+
+                        ", ".join(reqs)+"]\ndepends_on: []\n"+extra+
+                        "---\n"+body+"\n")
                     return path
                 write("02-specifications","spec","SPEC-001","specification",[],[],
-                      "## Requirements\\n- REQ-001: Valid behavior\\n- REQ-002: Other behavior")
+                      "## Requirements\n- REQ-001: Valid behavior\n- REQ-002: Other behavior")
                 write("04-implementation-plans","original","PLAN-001","implementation-plan",
-                      ["SPEC-001"],["SPEC-001#REQ-001"],"## Dispatch Strategy\\nDefined")
+                      ["SPEC-001"],["SPEC-001#REQ-001"],"## Dispatch Strategy\nDefined")
                 write("04-implementation-plans","amend","PLAN-002","implementation-plan",
                       ["SPEC-001"],["SPEC-001#REQ-001"],"## Replacement",
-                      "amends: [PLAN-001]\\nsupersedes: [PLAN-001#dispatch-strategy]\\n")
+                      "amends: [PLAN-001]\nsupersedes: [PLAN-001#dispatch-strategy]\n")
                 self.assertIn("VALID feature documents", invoke(
                     runtime, "validate", "--brain", brain).stdout)
                 unsupported = write("05-tasks","task","TASK-001","task",
