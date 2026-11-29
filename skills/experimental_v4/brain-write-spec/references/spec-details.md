@@ -102,8 +102,8 @@ Do these in order, after the file is written.
    - terms match `.brain/glossary.md`;
    - Example IDs are unique;
    - the Verification Strategy names a test boundary for every Example.
-2. **Builder review.** Follow `${CLAUDE_SKILL_DIR}/../brain-review-code/references/builder-review.md`, with `spec` as `{artifact_kind}`. `{sources}` is "none: the spec must stand alone".
-3. **Resolve actual gaps.** If builder review finds a consequential choice that sources and established decisions cannot answer, ask the user for that choice and apply the answer to the file. Otherwise continue without a new interview or administrative approval; unanswered consequential questions remain under Open Decisions.
+2. **Implementer-readiness review.** Verify the specification could be implemented and tested without invented behavior. For substantial/high-risk work or an explicitly requested independent review, follow `${CLAUDE_SKILL_DIR}/../brain-review-code/references/builder-review.md`, with `spec` as `{artifact_kind}` and `{sources}` as "none: the spec must stand alone". Inline self-review is the default; do not automatically dispatch a fresh agent.
+3. **Resolve actual gaps.** If the readiness review finds a consequential choice that sources and established decisions cannot answer, ask the user for that choice and apply the answer to the file. Otherwise continue without a new interview or administrative approval; unanswered consequential questions remain under Open Decisions.
 4. **Structural revision.** A later user revision that makes the spec gain or lose behaviors gets one more review. Applying the step-3 answers never does, even when they add Examples.
 5. **Only then** go to §6. Do not automatically invoke `brain-update`; open decisions remain explicit and do not become guessed requirements.
 
@@ -111,7 +111,7 @@ Do these in order, after the file is written.
 
 Write the complete spec file into `02-specifications/`; leave the index, `state.md`, and other root files to manually invoked `brain-update`. Run available structural validation and inspect the Markdown content; do not treat a generated scaffold as a finished spec.
 
-Report the created or updated path, whether open decisions block implementation, and the `Builder review:` line.
+Report the created or updated path, whether material open decisions block implementation, and the verification or review actually performed. Do not claim an independent builder review unless one occurred.
 
 ## Boundaries
 

@@ -32,7 +32,7 @@ Do not turn a task into a new architecture decision or introduce changes beyond 
 
 ## 3. Draft and review the task set
 
-Create draft task definitions with ID, title, plan parent IDs, requirements, dependencies, precise action, expected behavior, acceptance criteria, and verification. Construct a **coverage table** mapping each approved plan increment, applicable requirement, and example to one or more tasks. Report missing failure cases; add accepted criteria when a requirement resolves them, otherwise record the unresolved user choice.
+Create draft task definitions with ID, title, plan parent IDs, requirements, dependencies, precise action, expected behavior, acceptance criteria, and verification. Construct a **coverage table** mapping each established plan increment, applicable requirement, and example to one or more tasks. Report missing failure cases; add accepted criteria when a requirement resolves them, otherwise record the unresolved user choice.
 
 Self-check: stable unique IDs, valid plan parents, accurate requirement/example refs, no duplicate ownership or scope creep, genuine acyclic dependencies, and no invented decisions for unresolved design. Run the shared structural validator when available. Run the builder review from `${CLAUDE_SKILL_DIR}/../brain-review-code/references/builder-review.md` with `artifact_kind: task set` and governing plans/specifications as sources. If no reviewer is available, label a weaker self-review.
 
