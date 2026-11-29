@@ -13,7 +13,7 @@ Create **functional components** only when a feature benefits from explicit resp
 2. Partition functionality into the smallest coherent responsibility groups. Preserve existing ownership unless the user established a change; identify interfaces and cross-component coverage without prescribing unapproved implementation architecture.
 3. When useful, scaffold drafts under `.brain/features/<feature-slug>/03-components/` with `brain-tool doc new --kind component`; supply actual governing parents, requirement references, dependencies and evidence. Skip this level when unnecessary.
 4. Verify participating specification requirement coverage and missing/overlapping ownership. Validate structural references and actual component content; consult for unresolved consequential ownership changes, not for document approval.
-5. Report the written component paths/IDs, coverage, exclusions and optional next design or implementation step. Do not invoke `brain-update` automatically.
+5. Write each component's complete Markdown content and validate its IDs and requirement coverage, then report the written component paths/IDs, exclusions and optional next design or implementation step. Do not invoke `brain-update` automatically.
 
 Use `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md`. **Read on demand:** `${CLAUDE_SKILL_DIR}/references/decompose-details.md` for multi-parent/split features, overlap analysis and detailed review procedure; `../brain-init/references/deterministic-tooling.md` for CLI.
 
