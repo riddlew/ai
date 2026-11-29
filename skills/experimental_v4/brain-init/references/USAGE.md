@@ -75,10 +75,10 @@ Use `/brain-pair-program order-cancellation` in place of `/brain-implement` afte
 **Illustrative Spring Boot dialogue:**
 
 - **Claude:** "The existing entity and repository are present. The cancellation service will require two domain exceptions that don't exist yet. First increment: create those exceptions and verify compilation. This avoids using missing classes. Approve this structure?"
-- **Developer-led user:** "Yes, I'll implement the exceptions." Claude provides focused source snippets, explains the purpose, and **does not edit application code or tests**. When the user says "done," Claude inspects the actual files and diff, checks evidence, and waits for approval.
+- **Developer-led user:** "Yes, I'll implement the exceptions." Claude provides focused source snippets, explains the purpose, and **does not edit application code or tests**. When the user says "done," Claude inspects the actual files and diff, checks evidence, and discusses revisions if requested.
 - **AI-led user:** "Go ahead." Claude writes **only** the authorized exception increment, shows the actual diff and test results, then waits for review.
 - **User:** "Should cancellation handle processing orders?" Claude checks the approved behavior and whether the change affects a binding decision; if so, it routes to the owning spec/design skill rather than silently altering the implementation.
-- **After approval:** Move to the service and its tests, then its HTTP consumer and integration coverage. The exact order follows actual repository dependencies, not a universal layer recipe.
+- **After verification:** Move to the service and its tests, then its HTTP consumer and integration coverage. The exact order follows actual repository dependencies, not a universal layer recipe.
 
 All three modes write verification, rulings and checkpoints to the **same** `.brain/features/<feature>/execution.md` that `brain-implement` uses. Developer-led and Learning Mode edits remain user-owned; switching modes requires an explicit choice. Do not present an unfinished, unbuildable piece as approved, or skip the next checkpoint.
 
@@ -668,7 +668,7 @@ You may object:
 
 > I don't want the dispatcher receiving the entire `ServerSession`. That exposes connection internals to the business layer. Give it a narrower interface for sending responses.
 
-Claude should revise the API and evaluate dependency direction before you approve the blueprint. The point is to catch these design issues **before** implementing the refactor.
+Claude should revise the API and evaluate dependency direction before the design is used. The point is to catch these design issues **before** implementing the refactor.
 
 ## Step 5: `/brain-implement` — Refactor in verified slices
 
@@ -1022,7 +1022,7 @@ An example golden output for a simple label:
 
 This is an **illustrative test vector** until checked against the approved renderer behavior and target printer requirements. Tests should compare expected command output, not merely check that rendering returns a nonempty string.
 
-### C. Approve a code-level blueprint
+### C. Review an optional code-level blueprint
 
 **Skill:** `brain-design-implementation`  
 **Model (main session):** **Opus** (`brain-design-implementation`).
@@ -1065,7 +1065,7 @@ You might instead request `Label.render()` or a builder API. Claude should evalu
 Implement the approved basic label-rendering blueprint in
 collaborative mode. Write targeted specification-derived tests first.
 After each small, working increment, present the diff and test results
-and wait for my approval before proceeding. Preserve any manual edits.
+and continue through verified increments without routine approval pauses. Preserve any manual edits.
 ```
 
 Possible increments:
@@ -1370,7 +1370,7 @@ Don't reopen established decisions without concrete new evidence.
 | `.brain/planning/` | Optional multi-session investigations and unresolved dependencies |
 | `.brain/specs/` | Approved, testable feature requirements |
 | `.brain/tickets/` | Implementation deliverables, when tickets are useful |
-| `.brain/impl_plans/` | Approved code-level blueprint and execution checkpoints |
+| `.brain/features/<feature>/04-implementation-plans/` | Established code-level plans; mutable execution lives separately |
 | `.brain/adrs/` | Durable architectural decisions and their rationale |
 | Original technical sources | Exact ZPL commands, supported device behavior, platform contracts, and other authoritative details |
 
@@ -1387,7 +1387,7 @@ Complete **an end-to-end TCP label-printing path** before pursuing broad printer
 
 Defer USB, discovery, detailed printer status, advanced layout, and more transports until the core API has been exercised and validated.
 
-**Guiding principle:** Let the project brainstorm establish the architectural foundation, then iterate feature by feature through specification, approved blueprint, collaborative implementation, and independent review. Bring in `brain-plan` only when the path to a decision genuinely requires coordinated investigation.
+**Guiding principle:** Let the project brainstorm establish the architectural foundation, then iterate feature by feature through optional specification/design, verified implementation, and risk-proportionate review. Bring in `brain-plan` only when the path to a decision genuinely requires coordinated investigation.
 
 ---
 
@@ -1482,7 +1482,7 @@ expected CLI results into the specification, preserving stable IDs.
 Do not use approval statuses, reapproval prompts or parent hashes.
 
 Identify which components, implementation plans, and tasks depend on
-this specification. Do not edit their documents or approval states.
+this specification. Do not edit their documents or invent new decision states.
 Do not implement code.
 ```
 
@@ -1531,7 +1531,7 @@ Historical parent fingerprints are inert; review actual governing behavior and u
 
 **Model (main session):** **Sonnet** (`brain-write-tasks`).
 
-If `05-tasks/` was used and its work items are affected, update their acceptance criteria, examples, dependencies or coverage **after** their governing plans are approved. Reuse existing task IDs; do not reset verified implementation progress. Skip this step when there are no tasks or their approved scope is unaffected.
+If `05-tasks/` was used and its work items are affected, update their acceptance criteria, examples, dependencies or coverage **after** their governing plans reflect the established design. Reuse existing task IDs; do not reset verified implementation progress. Skip this step when there are no tasks or their approved scope is unaffected.
 
 ```text
 /brain-write-tasks
@@ -1556,7 +1556,7 @@ A revised spec, plan or task is **not** independently production-edit authorizat
 Resume implementation of the YAML CLI's approved unknown-field
 warning behavior. I explicitly authorize the revised implementation.
 
-Read the revised approved spec, applicable component/design/task
+Read the revised governing spec, applicable component/design/task
 documents, and execution.md. Reconcile existing code and tests with
 the last reviewed increment and current Git state. Stop if affected
 governing decisions conflict or remain unresolved.
@@ -1611,7 +1611,7 @@ After repeated failed fixes, confusing workflow directions or redundant context 
 | Identify the next workflow stage or increment | `/brain-next <feature>` (read-only default) | Decide whether to invoke its one evidence-backed recommendation. |
 | Improve recurring workflow problems | Optional `/brain-retro <feature>` (manual, read-only) | Review evidence and explicitly approve any later changes. |
 | Small, settled feature | `brain-implement` | Review the focused change and verification. |
-| Design-sensitive hands-on implementation | `/brain-pair-program <feature>` after the agreed design | Choose AI-led, developer-led or Learning Mode; approve each dependency-safe increment. |
+| Design-sensitive hands-on implementation | `/brain-pair-program <feature>` after the agreed design | Choose AI-led, developer-led or Learning Mode; verify dependency-safe increments without routine approval pauses. |
 | Informal coding, review or debugging without a plan | `/brain-pair-program` with a selected mode | Work from actual code and goals; no invented spec, task ID or progress file. |
 | Understand AI-written code or an entire feature branch | `/brain-explain-changes [file, symbol, topic or branch]` | Ask questions and steer the read-only walkthrough before approving code separately. |
 | Isolated protocol bug | `brain-diagnose` → focused fix → optional `brain-review-code` | Review the diagnosis and correction. |
@@ -1628,6 +1628,6 @@ When you already know how you want the code organized, tell Claude **before** bl
 
 The most useful repeated pattern for design-sensitive work is:
 
-**User-directed design → approved specification and blueprint → small testable increments → independent final review.**
+**User-directed design → optional complete specification/blueprint → small verified increments → risk-proportionate final review.**
 
 For binary protocols, maintain an authoritative conformance suite with **literal golden byte vectors**. It gives implementers and reviewers an objective definition of correctness, independent of style or architectural preferences.

@@ -200,7 +200,7 @@ Example: Add a `--json` option to an existing export command.
 
 1. Run `/brain-implement` directly from the request; a specification, task set, and a separate blueprint are optional for this small settled change.
 2. Claude makes the smallest coherent change and runs targeted verification.
-3. In default **collaborative** mode, review the actual diff and tests; request edits or approve the increment. You do **not** need to commit to continue. The final check is `brain-implement`'s own diff inspection; full `brain-review-code` runs when consequential or requested.
+3. Review the actual diff and tests; request edits when needed, but do not require a routine increment approval. You do **not** need to commit to continue. The final check is `brain-implement`'s own diff inspection; full `brain-review-code` runs when consequential or requested.
 4. To understand the code before approving it, run `/brain-explain-changes` with a question, file, symbol, or branch. It explains actual behavior, interactions and recorded/inferred design rationale in manageable pieces, without modifying code or advancing the implementation checkpoint.
 4. Update relevant existing documentation if user-facing behavior changed. `brain-update` records the verified knowledge.
 
@@ -211,11 +211,11 @@ Example: Add a share-link capability for notes.
 1. Use `/brain-brainstorm` to resolve permission semantics, revocation, expiration, and major design preferences. When appropriate, it saves an approved brief under `01-brief/`.
 2. Use `/brain-write-spec` to record stable requirements, invariants, examples, and governing constraints in `02-specifications/`.
 3. Use `/brain-decompose-feature` when distinct functional responsibilities require explicit coverage and boundaries. Approve the resulting `03-components/` set.
-4. Use `/brain-design-implementation` to inspect real source code and agree on affected files, ownership, interfaces, and verification. Approve binding technical design in `04-implementation-plans/`.
-5. Use `/brain-write-tasks` when executable increments improve reliability or multi-session coordination. The approved `05-tasks/` definitions reference their plans, requirements, and dependencies.
-6. Use `/brain-implement` to execute authorized tasks, verify behavior, and review coherent increments. Track actual progress and approvals in `execution.md`, never by rewriting the approved implementation plans.
+4. Use `/brain-design-implementation` to inspect real source code and agree on affected files, ownership, interfaces, and verification. Write the established binding technical design in `04-implementation-plans/` with no approval status transition.
+5. Use `/brain-write-tasks` when executable increments improve reliability or multi-session coordination. The governing `05-tasks/` definitions reference their plans, requirements, and dependencies.
+6. Use `/brain-implement` to execute authorized tasks, verify behavior, and review coherent increments. Track actual progress and verification in an optional `execution.md`, never by rewriting the approved implementation plans.
 
-**Default path:** optional `brain-brainstorm` → `brain-write-spec` → `brain-design-implementation` → `brain-implement` **or `brain-pair-program`**. Simple functional boundaries can live in the specification, and ordered verifiable increments in the design. Use `brain-decompose-feature` only for meaningful separate requirement ownership/coverage, and `brain-write-tasks` for complex dependencies, delegation or multi-session handoff. Existing affected component/task documents still need their owners' review and approval. For complex unresolved decisions, `brain-plan` may coordinate investigations under `.brain/planning/`.
+**Default path:** optional `brain-brainstorm` → optional `brain-write-spec` → optional `brain-design-implementation` → `brain-implement` **or `brain-pair-program`**. Simple functional boundaries can live in the specification, and ordered verifiable increments in the design. Use `brain-decompose-feature` only for meaningful separate requirement ownership/coverage, and `brain-write-tasks` for complex dependencies, delegation or multi-session handoff. Existing affected component/task documents still need their owners' review and approval. For complex unresolved decisions, `brain-plan` may coordinate investigations under `.brain/planning/`.
 
 ### Large, multi-session planning effort
 
@@ -253,8 +253,8 @@ Brain implementation has separate collaboration preferences and execution mode. 
 
 | Collaboration mode | Review checkpoint | Typical use |
 |---|---|---|
-| **Collaborative (default)** | Agree on important code structure in `/brain-design-implementation`, then review each small verified increment; inline execution when selected. | You want to shape actual classes, interfaces, and source changes. |
-| **Guided** | Approve a blueprint and review larger coherent increments. | You care about architecture but not every method detail. |
+| **Collaborative (optional)** | Discuss code structure and review useful verified increments, without routine mandatory approvals; inline is default. | You want to shape actual classes, interfaces, and source changes. |
+| **Guided** | Review a blueprint if useful and discuss larger coherent increments. | You care about architecture but not every method detail. |
 | **Autonomous** | No routine increment pauses; final review and consequential-decision consultation still apply. | Stable, approved design and a well-scoped implementation. |
 
 **Execution mode selection:** Inline defaults automatically; subagents require explicit user opt-in. Inline reviews occur in the main session, including builder/final/code reviews. Subagents require explicit opt-in, even for large diffs; nested reviews inherit the selected mode. This is independent of optional discussion cadence and explicit AI-led/developer-led/Learning Mode pairing authorship. Switching collaboration modes requires your direction, not an inferred preference. A full blueprint is optional for a trivial direct fix, but unresolved consequential design decisions remain blockers.
@@ -274,7 +274,7 @@ A substantial feature keeps stable design and mutable execution evidence in **di
 └── execution.md
 ```
 
-`brain-design-implementation` approves technical plans; `brain-write-tasks` creates tasks; `brain-implement` reads those definitions and records progress, review base, branch/worktree, verification results, deviations, and user checkpoints only in `execution.md`. On resume it verifies actual source code, Git state, and tests instead of trusting old checkmarks. Binding plan changes require reapproval before affected work proceeds. **`brain-next` reads this per-feature state plus approved documents and repository evidence; `state.md` is only for feature discovery. No additional global progress file is needed.**
+`brain-design-implementation` writes established technical plans; `brain-write-tasks` creates tasks; `brain-implement` reads those definitions and records progress, review base, branch/worktree, verification results, deviations, and optional progress checkpoints only in `execution.md`. On resume it verifies actual source code, Git state, and tests instead of trusting old checkmarks. Binding plan changes require reapproval before affected work proceeds. **`brain-next` reads this per-feature state plus approved documents and repository evidence; `state.md` is only for feature discovery. No additional global progress file is needed.**
 
 ## Verification
 
