@@ -89,6 +89,6 @@ Deliver the review in the conversation. Write a durable report only when the use
 
 Follow `${CLAUDE_SKILL_DIR}/../brain-review-code/references/report-storage.md` when saving: each report goes in `.brain/reviews/security/<NN>-<short-slug>/review.md`, never directly in the parent folder. Recheck relevant prior findings for repeat reviews. Redact sensitive values; include sources, scope limits, and the assessment date when claims are version-dependent. The report records evidence at the time of inspection; later fixes belong in the implementation plan (`.brain/impl_plans/`) or a new review.
 
-When you save a durable report, it is the only review-owned file you write unless supporting artifacts were explicitly requested. Then invoke `brain-update` with a one-line summary of what changed.
+When you save a durable report, it is the only review-owned file you write unless supporting artifacts were explicitly requested. Never automatically invoke `brain-update`; the user can explicitly request knowledge sync if useful.
 
 Report the saved path when a file is created.

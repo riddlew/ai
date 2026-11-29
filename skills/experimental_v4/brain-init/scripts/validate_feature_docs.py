@@ -173,8 +173,8 @@ def validate_feature(feature: Path, check_coverage: bool = False) -> list[str]:
             if original is None:
                 continue
             anchor = match.group(2)
-            if not (re.search(r"(?m)^\\s*[-*]?\\s*" + re.escape(anchor) + r"\\b", original["body"])
-                    or re.search(r"(?m)^#{1,6}\\s+.*\\b" + re.escape(anchor.replace("-", " ")) + r"\\b",
+            if not (re.search(r"(?m)^\s*[-*]?\s*" + re.escape(anchor) + r"\b", original["body"])
+                    or re.search(r"(?m)^#{1,6}\s+.*\b" + re.escape(anchor.replace("-", " ")) + r"\\b",
                                  original["body"], re.I)):
                 errors.append(f"{path}: superseded anchor not found {ref}")
         for req in meta["requirements"]:
