@@ -379,7 +379,7 @@ The review should assess:
 
 Claude proposes a focused correction, you review it, and the tests run again. For substantial work, `brain-implement` may invoke `brain-review-code` as part of its final review; avoid duplicating the same assessment unnecessarily.
 
-Finally, `brain-update` records durable verified knowledge according to the project's branch and ownership rules.
+When explicitly invoked by the user, `brain-update` can record durable verified knowledge according to the project's branch and ownership rules.
 
 **Completion condition:** Established requirements are covered, blocking findings are resolved and actual verification is recorded.
 
@@ -521,7 +521,7 @@ Code review and Brain synchronization are conditional; they are not required for
 
 For an isolated one-line defect with a strong regression test, proportional self-review may suffice. If multiple message types have inconsistent byte ordering, expand the scope deliberately and consider `brain-review-code`.
 
-**Skills:** `brain-diagnose` → focused implementation/fix → optional `brain-review-code` → `brain-update` if durable knowledge needs recording. Do not require brainstorming or a blueprint for a well-understood isolated repair.
+**Skills:** `brain-diagnose` → focused implementation/fix → optional `brain-review-code`; the user can separately invoke `brain-update` if durable knowledge needs recording. Do not require brainstorming or a blueprint for a well-understood isolated repair.
 
 ---
 
@@ -1309,7 +1309,7 @@ Claude should distinguish **blocking bugs**, **unverified risks**, and **optiona
 
 ## Final session — Package, document, and release
 
-**Skills:** `brain-implement`, `brain-update`  
+**Skills:** `brain-implement`; separately user-invoked `brain-update` when durable knowledge synchronization is useful  
 **Models (main session):** **Sonnet** (`brain-implement`); **Sonnet** (`brain-update`).
 
 ```text
@@ -1335,7 +1335,7 @@ zplcli print label.yaml --tcp 192.168.1.50:9100
 
 These are proposed distribution and command names, not real package-installation instructions until the project adopts and publishes them.
 
-Run `brain-update` to record verified current architecture, API behavior, supported transports, implementation status, and durable decisions. Preserve source references where detailed ZPL or platform behavior comes from authoritative documentation.
+If durable project knowledge needs synchronization, explicitly invoke `brain-update` to record verified current architecture, API behavior, supported transports, implementation status, and durable decisions. Preserve source references where detailed ZPL or platform behavior comes from authoritative documentation.
 
 **Release criteria:** Approved specifications are covered, automated checks pass, blocking review findings are resolved, packaging works from a clean environment, and remaining limitations are explicit.
 
@@ -1567,7 +1567,7 @@ with collaborative/guided code-review checkpoints between verified increments.
 
 **If only architecture changed:** skip Steps 2–4 when requirements and functional ownership remain valid; begin at Step 5, then Step 6 only if tasks are affected, followed by Step 7. **If only an illustrative helper or other local implementation detail changed:** stay in `brain-implement` without revisiting the spec or blueprint. A consequential change established in conversation should be recorded in its owning document when applicable, without reapproval.
 
-`brain-update` may synchronize shared root knowledge, ADRs and indexes after a producing skill records the revision. It does **not** own or reapprove feature specs, components, plans or tasks. A material change to a governing document may affect descendants; reconcile only affected behavior and preserve unrelated work without approval hashes. Use `brain-update` only when the user explicitly invokes it for durable root knowledge.
+A separately **user-invoked** `brain-update` may synchronize shared root knowledge, ADRs and indexes after a producing skill records the revision. It does **not** own or reapprove feature specs, components, plans or tasks. A material change to a governing document may affect descendants; reconcile only affected behavior and preserve unrelated work without approval hashes. Use `brain-update` only when the user explicitly invokes it for durable root knowledge.
 
 ---
 

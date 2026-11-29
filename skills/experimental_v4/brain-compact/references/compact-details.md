@@ -7,7 +7,7 @@ The shared policy, `compact-writing.md` and feature-document contract govern. Mi
 1. Select a single file by default, or one feature-sized batch for explicit wide scope. Never access `.brain/.notes/`.
 2. Identify owner, status, current text, traceability, authoritative parents and potential affected children. Preserve original content for a before/after comparison; preview only.
 3. Show a readable diff plus a preservation checklist: actor, date, work ID, exact choice/waiver, reason when given, consequential exceptions, source/version, accepted scope, statuses, approval, commands and observed outcomes, review base, blockers and **distinct** historical events. Do not eliminate information solely because two tests look alike.
-4. Obtain explicit approval of that diff. If proposed wording changes the spec or approved binding meaning, stop for the producing skill's substantive revision process instead.
+4. Obtain explicit approval of that diff. If proposed wording changes the specification or established binding meaning, stop for the producing skill's substantive revision process and consequential user decisions.
 5. Invoke only the producing skill to apply the reviewed, documentation-only changes. For an unavailable Skill tool, provide the exact `/owner` command and the approved excerpt/diff, and stop. Do not edit on an owner's behalf.
 6. Verify stable IDs, source references and unchanged normative meaning. Historical approval statuses and parent hashes are inert; editorial edits do not invalidate descendants. Material changes require user decisions where consequential.
 7. Report applied versus merely proposed changes, real checks and remaining dependencies; do not report invented token savings or validation.
