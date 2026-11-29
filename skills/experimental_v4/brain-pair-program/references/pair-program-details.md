@@ -40,11 +40,11 @@ A test-first red stage is normal **during** an increment; finish with a buildabl
 
 **Start:** `Next: add the two exceptions that the cancellation service will use. They're domain exceptions, not HTTP handlers. Verify compilation and the related failure-path tests.`
 
-**Developer-led:** Give file path and relevant code, then explain decisions without walking through trivial lines. Ask user to implement. When they say "done", inspect real files and the actual diff; don't assume the snippet was copied. Verify the observed behavior and show actual verification and discuss corrections when requested. Do not require a routine decision checkpoint.
+**Developer-led:** Give file path and relevant code, then explain decisions without walking through trivial lines. Ask user to implement. When they say "done", inspect real files and the actual diff; don't assume the snippet was copied. Verify the observed behavior and show actual verification, ask for review or revisions, and **wait** before moving to the next increment.
 
-**AI-led:** Explain the same increment, edit only that increment, show actual diff and executed checks, then present meaningful results and invite corrections without a required per-increment pause. A response of "continue" approves only that checkpoint.
+**AI-led:** Explain the same increment, edit only that increment, show actual diff and executed checks, then ask for approval, corrections or alternatives and **wait** before the next increment. A response of "continue" accepts only the presented code increment.
 
-**Feedback:** Prefer small local corrections to unrelated refactors. If a suggested change contradicts the governing spec, ADR or binding plan, explain the impact and return to owning producer for renewed approval; do not silently update approvals or `parent_hashes`. No new code on affected scope until approved.
+**Feedback:** Prefer small local corrections to unrelated refactors. If a suggested change contradicts the governing spec, ADR or binding plan, explain the impact and return to the relevant owner for a focused revision and consult the user on unresolved consequential decisions; no parent-hash reapproval. Pause affected scope until those decisions are settled.
 
 ## Reuse existing execution history
 
@@ -60,11 +60,11 @@ Execution mode: inline
 - INC-2: user established a material decision on <date>; next dependency: HTTP adapter
 ```
 
-If switching modes, log actor, date and scope; don't retroactively relabel earlier source authors. If switching between `brain-implement` and `brain-pair-program`, inspect the **same** pending checkpoint and real changes before resuming. Never reset review base or mark unapproved work done. Use the shared `brain-tool doc new --kind execution` / `record` operations when authorized; don't bypass workspace restrictions. After owner changes, use `brain-update` for durable knowledge, **not** to reapprove feature docs.
+If switching modes, log actor, date and scope; don't retroactively relabel earlier source authors. If switching between `brain-implement` and `brain-pair-program`, inspect the **same** pending checkpoint and real changes before resuming. Never reset review base or mark unapproved work done. Use the shared `brain-tool doc new --kind execution` / `record` operations when authorized; don't bypass workspace restrictions. After owner changes, use `brain-update` **only on explicit user invocation** for durable knowledge; never to reapprove feature docs.
 
 ## Verification and handoff
 
 - For AI-led, tests may follow test-first red/green; do not fabricate a red result where a test already passes.
 - For developer-led, source review and tests may reveal deviations; discuss the user's actual implementation rather than overwrite it.
-- Verification alone is not user acceptance. Show the evidence and wait after every incremental change regardless of mode.
+- Verification alone is not user code-review acceptance. Show the real evidence and wait after every incremental change in each pair mode; never impose feature-document approval metadata.
 - For final review, follow proportionate `brain-review-code` rules and the confirmed inline/subagent selection. Committing requires separate explicit authorization.

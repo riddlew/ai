@@ -46,7 +46,7 @@ The root files describe the main branch, and `Last synced` is always a commit on
 
 On the main branch:
 
-1. Read the index, affected project-knowledge root files, and their relevant dependencies. Broaden the read when scope, authority, change history or cross-cutting dependencies are unclear. Selective context is an accelerator, not permission to omit governing facts. Exclude bundled `USAGE.md` and `README.md` workflow guides unless their sections are useful.
+1. Read **every project-knowledge root file and index** unless already read accurately in this session. This is a deliberate full-root synchronization consistency pass; selective context may guide additional feature/source investigation but must not exclude root knowledge. Broaden to relevant dependent documents and original sources where necessary.
 2. Gather what changed since `Last synced`:
    - committed work: enumerate **all** paths and renames with `git log --stat <sha>..HEAD` and `git diff --name-status <sha> HEAD`, then inspect the actual diffs and surrounding source for every change that could affect project knowledge. Do not rely on commit messages or path names alone; avoid dumping unrelated large/generated diffs into context without inspecting their effects;
    - uncommitted work: inspect `git status --short`, relevant staged changes (`git diff --cached`), unstaged changes (`git diff`), and relevant untracked files (`git ls-files --others --exclude-standard`). `git status` alone is not evidence of behavior;

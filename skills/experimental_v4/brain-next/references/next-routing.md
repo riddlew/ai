@@ -32,7 +32,7 @@ Neither optional skill is a routine gate. An **existing** component or task whos
 3. **Changed/missing component coverage:** require `brain-decompose-feature` for **existing affected components**; otherwise suggest it only as optional when separate ownership/traceability has real value.
 4. **Binding design unresolved or materially outdated:** `brain-design-implementation`. Do not infer a new architectural choice from a timestamp or hash; consult only on a consequential unresolved change.
 5. **Tasks used and affected:** require `brain-write-tasks` when existing governing tasks need reconciliation; for new complex dependencies or delegation recommend it only as optional. Small settled work can use plan-level increments.
-6. **Current increment in progress, tests failing or review pending:** recommend resuming/reviewing **that increment**, or `brain-diagnose` for an unresolved failure. Do not erase real blockers or verified user changes, but no routine increment approval is required.
+6. **Current increment in progress, tests failing or review pending:** recommend resuming/reviewing **that increment**, or `brain-diagnose` for an unresolved failure. Do not erase real blockers, verified user changes, or a **pending collaborative/guided implementation code-review checkpoint**. Such checkpoints block moving to the next increment until the user accepts or requests revisions; document approval metadata does not.
 7. **Ready work:** after verifying established governing decisions, actual Git/test state and `depends_on`, recommend `/brain-implement <real-unblocked-id>` (or `/brain-pair-program <real-unblocked-id>` when that implementation workflow was explicitly chosen). If `INC-4.5` is recorded, unblocked and prioritized, it can come before `INC-5`. Never invent either ID or order solely by numbers. If several independent increments are ready and no priority is established, disclose the tie and ask.
 8. **After verified completion:** recommend risk-proportionate `brain-review-code`, explicit `brain-update` only when the user wants durable knowledge synchronized, or no further action. If repeated failed fixes, redundant investigation or confusing instructions are evidenced, optionally suggest `/brain-retro <feature>` with a concrete reason, **never invoke it**. Ordinary review findings alone are insufficient.
 
@@ -48,7 +48,7 @@ Neither optional skill is a routine gate. An **existing** component or task whos
 | Established plan change affects task definitions/dependencies | `/brain-write-tasks <feature>` |
 | An **existing recorded** INC-4.5 is unblocked, governing decisions current, user has not yet requested implementation | `/brain-implement INC-4.5` (recommendation only) |
 | INC-4.5 has verified code but an unresolved consequential decision | Resolve that decision before INC-5 |
-| INC-4.5 verified, INC-5 recorded and next unblocked | `/brain-implement INC-5` |
+| INC-4.5 verified and user-reviewed when collaborative/guided, INC-5 recorded and next unblocked | `/brain-implement INC-5` |
 | INC-4.5 is **not actually defined** | Don't invent it; refer to real tasks or recommend the relevant plan/task-owning skill |
 
 ## Optional document reconciliation mode
