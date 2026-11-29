@@ -2,7 +2,7 @@
 
 ## Applying the simplified Brain workflow
 
-These complete, optional engineering scenarios retain their technical procedures, exact source references and Markdown examples. **Documentation stages are optional**, but when selected they must write fully populated documents. Advancing to the next stage accepts established user decisions without document approval statuses or parent-hash reapproval. `brain-update` is explicitly user-invoked, never a routine producer handoff. Inline execution defaults; subagents require opt-in; AI-led/developer-led/Learning Mode pairing requires a separate explicit choice. Historical examples that mention approving an increment illustrate discussion of decisions, **not** a mandatory per-increment pause.
+These complete, optional engineering scenarios retain their technical procedures, exact source references and Markdown examples. **Documentation stages are optional**, but when selected they must write fully populated documents. Advancing to the next stage accepts established user decisions without document approval statuses or parent-hash reapproval. `brain-update` is explicitly user-invoked, never a routine producer handoff. Inline execution defaults; subagents require opt-in; AI-led/developer-led/Learning Mode pairing requires a separate explicit choice. Examples requiring code-increment approval are genuine collaborative/guided review checkpoints; they are **not document approval states**. Autonomous implementation skips routine code-review pauses only by explicit opt-in.
 
 
 **Compact writing:** New/revised `.brain` documents use concise factual entries without dropping required evidence. To shorten **existing** documents safely, call `/brain-compact <file-or-feature> --preview-only`; the skill shows proposed diffs and owner/approval impacts before any application. It never silently rewrites approved feature documents.
@@ -1052,7 +1052,7 @@ def render_zpl(label: Label) -> bytes:
     """Serialize a validated label into ZPL bytes."""
 ```
 
-You might instead request `Label.render()` or a builder API. Claude should evaluate the alternatives and **revise the blueprint before coding**. The approved design belongs in the feature's `.brain/impl_plans/` document.
+You might instead request `Label.render()` or a builder API. Claude should evaluate the alternatives and **revise the blueprint before coding**. The established design belongs in the feature's `.brain/features/<feature>/04-implementation-plans/` document when one is used.
 
 ### D. Implement collaboratively
 
@@ -1368,8 +1368,8 @@ Don't reopen established decisions without concrete new evidence.
 |---|---|
 | `.brain/` root knowledge | Project purpose, current architecture, APIs, terminology, decisions, feature state |
 | `.brain/planning/` | Optional multi-session investigations and unresolved dependencies |
-| `.brain/specs/` | Approved, testable feature requirements |
-| `.brain/tickets/` | Implementation deliverables, when tickets are useful |
+| `.brain/features/<feature>/02-specifications/` | Testable feature requirements when specifications are used |
+| `.brain/features/<feature>/05-tasks/` | Executable feature tasks when useful |
 | `.brain/features/<feature>/04-implementation-plans/` | Established code-level plans; mutable execution lives separately |
 | `.brain/adrs/` | Durable architectural decisions and their rationale |
 | Original technical sources | Exact ZPL commands, supported device behavior, platform contracts, and other authoritative details |
@@ -1401,8 +1401,8 @@ Defer USB, discovery, detailed printer status, advanced layout, and more transpo
 /brain-next yaml-cli --reconcile unknown fields should warn instead of error
 
 Use the confirmed decision. Reconcile only affected specs, components,
-plans and tasks through their respective owning skills, pausing for my
-approval when needed. Do not implement code.
+plans and tasks through their respective owning skills, consulting me only
+on consequential unresolved choices. Do not implement code.
 ```
 
 **After a normal discussion, without brainstorming:**
@@ -1567,7 +1567,7 @@ with collaborative/guided code-review checkpoints between verified increments.
 
 **If only architecture changed:** skip Steps 2–4 when requirements and functional ownership remain valid; begin at Step 5, then Step 6 only if tasks are affected, followed by Step 7. **If only an illustrative helper or other local implementation detail changed:** stay in `brain-implement` without revisiting the spec or blueprint. A consequential change established in conversation should be recorded in its owning document when applicable, without reapproval.
 
-`brain-update` may synchronize shared root knowledge, ADRs and indexes after a producing skill records the revision. It does **not** own or reapprove feature specs, components, plans or tasks. A material change to a governing document may affect descendants; reconcile only affected behavior and preserve unrelated work without approval hashes.
+`brain-update` may synchronize shared root knowledge, ADRs and indexes after a producing skill records the revision. It does **not** own or reapprove feature specs, components, plans or tasks. A material change to a governing document may affect descendants; reconcile only affected behavior and preserve unrelated work without approval hashes. Use `brain-update` only when the user explicitly invokes it for durable root knowledge.
 
 ---
 

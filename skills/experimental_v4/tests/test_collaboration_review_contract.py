@@ -78,7 +78,7 @@ class CollaborationReviewContract(unittest.TestCase):
         self.assertIn("pending collaborative/guided code review", next_skill)
         self.assertIn("pending collaborative/guided implementation code-review checkpoint", routing)
         self.assertIn("document approval metadata does not", routing)
-        self.assertIn("actual Git/test evidence", routing)
+        self.assertIn("Git, code, diffs, tests", routing)
         self.assertIn("read-only", next_skill.lower())
 
     def test_manual_sync_keeps_full_root_consistency(self):
