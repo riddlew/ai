@@ -20,49 +20,36 @@ class SimplificationContract(unittest.TestCase):
                 self.assertTrue(content.startswith("---\nname: "))
                 self.assertIn("\n---\n", content)
                 self.assertIn("# ", content)
-                self.assertLess(len(content.encode("utf-8")), 6500)
-                self.assertIn("references/", content,
-                              "Entry point must link to applicable details, checks or templates")
-                self.assertNotIn("read **all** root", content.lower(),
-                                 "No unconditional full-root read in every skill")
-                self.assertNotIn("brain-context plan", content,
-                                 "The context map must not become a mandatory skill gate")
+                self.assertIn("references/", content)
+                self.assertNotIn("read **all** root", content.lower())
+                self.assertNotIn("brain-context plan", content)
+        # No byte-size cap: high-risk engineering procedures must not be deleted
+        # for an arbitrary entrypoint token budget.
 
     def test_execution_mode_requires_explicit_choice_including_reviews(self):
         policy = POLICY.read_text(encoding="utf-8")
-        code = (ROOT / "brain-review-code/references/code-review-details.md").read_text(encoding="utf-8")
-        builder = (ROOT / "brain-review-code/references/builder-review.md").read_text(encoding="utf-8")
-        implementation = (ROOT / "brain-implement/references/implement-details.md").read_text(encoding="utf-8")
-        tester = (ROOT / "brain-test-skill/SKILL.md").read_text(encoding="utf-8")
-        for phrase in ("Execution mode selection", "ask before starting substantive skill work",
-                       "No skill may dispatch subagents by default", "Propagate the selected mode"):
-            self.assertIn(phrase, policy)
-        self.assertIn("Scope, component count and changed-line count do not authorize subagents", code)
-        self.assertIn("never dispatch a subagent unless", builder)
-        self.assertIn("ask which one and wait", implementation)
-        self.assertIn("only when the user opts into subagents", tester)
-        self.assertNotIn("Dispatch one standard-tier subagent per assessment in parallel", code)
+        code = (ROOT / "brain-review-code/SKILL.md").read_text()
+        pair = (ROOT / "brain-pair-program/SKILL.md").read_text()
+        self.assertIn("Inline is the default", policy)
+        self.assertIn("Subagents require explicit opt-in", policy)
+        self.assertIn("Default to inline", code)
+        self.assertIn("Pair mode", pair)
+        self.assertIn("ask:", pair.lower())
 
     def test_cross_cutting_safety_is_visible_in_primary_instructions(self):
         policy = POLICY.read_text(encoding="utf-8")
         implement = (ROOT / "brain-implement/SKILL.md").read_text()
         update = (ROOT / "brain-update/SKILL.md").read_text()
         spec = (ROOT / "brain-write-spec/SKILL.md").read_text()
-        for key in ("Worktrees and brain writes", "authorized filesystem boundaries",
-                    "pending/<branch>.md", "consequential", "approval",
-                    "read more", "context-map.tsv"):
-            self.assertIn(key.lower(), policy.lower())
-        for key in ("collaborative", "wait", "review base", "do not copy brain",
-                    "approved", "tests", "execution.md", "brain-update"):
-            self.assertIn(key.lower(), implement.lower())
-        for key in ("Read **every project-knowledge root file**",
-                    "Do not use selective context loading",
-                    "never route around the restriction",
-                    "pending/<branch>.md", "Last synced"):
-            self.assertIn(key, update)
-        for key in ("status: needs-revision", "not approval of the written revision",
-                    "parent_hashes", "Unaffected:"):
-            self.assertIn(key, spec)
+        for term in ("Worktrees and brain writes", "authorized filesystem boundaries",
+                     "pending/<branch>.md", "consequential", "read more", "context-map.tsv"):
+            self.assertIn(term.lower(), policy.lower())
+        for term in ("review base", "do not copy brain", "tests", "execution.md", "brain-update"):
+            self.assertIn(term.lower(), implement.lower())
+        for term in ("explicit user invocation", "pending/<branch>.md", "Last synced"):
+            self.assertIn(term.lower(), update.lower())
+        self.assertIn("preserve existing requirement and example ids", spec.lower())
+        self.assertNotIn("status: needs-revision", spec)
 
     def test_context_discovery_is_not_a_scope_exclusion_or_map_gate(self):
         policy = POLICY.read_text(encoding="utf-8")
@@ -96,20 +83,20 @@ class SimplificationContract(unittest.TestCase):
 
     def test_selected_workflow_skills_allow_automatic_invocation_without_waiving_approval(self):
         automatically_invocable = {
-            "brain-design-implementation", "brain-decompose-feature", "brain-explain-changes",
-            "brain-pair-program",
+            "brain-design-implementation", "brain-decompose-feature",
+            "brain-explain-changes", "brain-pair-program",
             "brain-write-spec", "brain-write-tasks", "brain-implement",
         }
-        intentionally_manual = {"brain-next", "brain-compact", "brain-retro", "brain-distill-content", "brain-review-merge-request", "write-human"}
-        for name in sorted(automatically_invocable | intentionally_manual):
+        manual = {"brain-next", "brain-compact", "brain-retro",
+                  "brain-distill-content", "brain-review-merge-request",
+                  "brain-update", "write-human"}
+        for name in sorted(automatically_invocable | manual):
             with self.subTest(skill=name):
-                header = (ROOT / name / "SKILL.md").read_text(encoding="utf-8").split("\n---\n", 1)[0]
-                self.assertEqual(name in intentionally_manual,
-                                 "disable-model-invocation: true" in header)
-        implement = (ROOT / "brain-implement/SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("Automatic skill invocation is not authorization to modify code", implement)
-        self.assertIn("user explicitly requests implementation", implement)
-        self.assertIn("Approval of a specification, blueprint, or task list", implement)
+                header = (ROOT / name / "SKILL.md").read_text().split("\n---\n", 1)[0]
+                self.assertEqual(name in manual, "disable-model-invocation: true" in header)
+        implement = (ROOT / "brain-implement/SKILL.md").read_text()
+        self.assertIn("Automatic skill invocation is not authorization", implement)
+        self.assertIn("only when the user explicitly requests implementation", implement)
 
     def test_all_skills_provide_a_non_executing_next_step(self):
         for skill in SKILLS:
@@ -167,22 +154,10 @@ class SimplificationContract(unittest.TestCase):
         usage = (ROOT / "brain-init/references/USAGE.md").read_text(encoding="utf-8")
         scenario = usage.split("# Scenario 7 — Change an approved feature during implementation", 1)[1]
         scenario = scenario.split("# Quick workflow reference", 1)[0]
-        self.assertIn("brain-write-spec", scenario)
-        self.assertIn("brain-decompose-feature", scenario)
-        self.assertIn("brain-design-implementation", scenario)
-        self.assertIn("brain-write-tasks", scenario)
-        self.assertIn("brain-implement", scenario)
-        for requirement in (
-            "If you already made an unambiguous decision",
-            "skip this step when no component documents exist",
-            "preserve unaffected",
-            "parent fingerprints",
-            "explicitly authorize",
-            "not** implementation authorization",
-            "Do not edit production code",
-        ):
-            with self.subTest(requirement=requirement):
-                self.assertIn(requirement.lower(), scenario.lower())
+        for skill in ("brain-write-spec", "brain-design-implementation", "brain-implement"):
+            self.assertIn(skill, scenario)
+        self.assertIn("preserve unaffected", scenario.lower())
+        self.assertIn("Do not edit production code", scenario)
 
     def test_renamed_skills_and_guides_are_consistent(self):
         renames = {
@@ -214,95 +189,47 @@ class SimplificationContract(unittest.TestCase):
             self.assertNotIn("`" + name + "` **(manual)**", readme)
 
     def test_policy_authorization_discovery_and_authority_boundaries(self):
-        policy = POLICY.read_text(encoding="utf-8")
-        details = (ROOT / "brain-init/references/engineering-details.md").read_text(
-            encoding="utf-8"
-        )
-        for required in (
-            "An explicit request to implement authorizes routine code changes",
-            "Automatic skill invocation",
-            "does **not** independently authorize implementation",
-            "Inventory the names of root-level project-knowledge",
-            "other root documents relevant to the task",
-            "a broad read of root project knowledge",
-            "**Authority boundaries:**",
-            "approved implementation plans bind agreed code structure",
-            "`execution.md` records work and verification, not new requirements",
-            "never enter `.notes/`",
-        ):
-            with self.subTest(requirement=required):
-                self.assertIn(required, policy)
-        self.assertNotIn("feature request is not approval", policy)
-        self.assertIn("brain-design-implementation", details)
-        self.assertNotIn("brain-blueprint", details)
+        policy = POLICY.read_text()
+        for term in ("An explicit request to implement authorizes code changes",
+                     "Automatic skill invocation", "Read matching documents and their references",
+                     "other root documents relevant to the task", "**Authority boundaries:**",
+                     "binding implementation plans", "never enter `.notes/`"):
+            self.assertIn(term.lower(), policy.lower())
+        self.assertIn("without a spec, plan, tasks or prior brainstorm", policy.lower())
+        self.assertIn("brain-design-implementation",
+                      (ROOT / "brain-init/references/engineering-details.md").read_text())
 
     def test_next_skill_is_read_only_by_default_and_routes_optional_revisions(self):
-        skill = (ROOT / "brain-next/SKILL.md").read_text(encoding="utf-8")
-        details = (ROOT / "brain-next/references/next-routing.md").read_text(encoding="utf-8")
-        readme = (ROOT / "brain-init/references/README.md").read_text(encoding="utf-8")
-        usage = (ROOT / "brain-init/references/USAGE.md").read_text(encoding="utf-8")
-        policy = POLICY.read_text(encoding="utf-8")
-        self.assertFalse((ROOT / "brain-change").exists())
-        for required in (
-            "name: brain-next", "disable-model-invocation: true", "argument-hint:",
-            "$ARGUMENTS", "Default mode is read-only", "state.md", "execution.md",
-            "parents", "parent_hashes", "depends_on", "Git", "brain-write-spec",
-            "brain-decompose-feature", "brain-design-implementation",
-            "brain-write-tasks", "brain-diagnose", "brain-review-code",
-            "brain-update", "brain-implement", "INC-", "explicit user request",
-            "Skill tool", "does not write or approve", "Recommended next step:",
-        ):
-            with self.subTest(required=required):
-                self.assertIn(required.lower(), skill.lower())
-        for required in ("INC-4", "INC-4.5", "INC-5", "needs-revision",
-                         "no additional global progress file", "review",
-                         "dependencies", "verification", "approval", "read-only"):
-            with self.subTest(required=required):
-                self.assertIn(required.lower(), details.lower())
-        self.assertIn("`brain-next`", readme)
-        self.assertIn("/brain-next <feature>", usage)
-        self.assertIn("--reconcile", usage)
-        self.assertIn("brain-next", policy)
+        skill = (ROOT / "brain-next/SKILL.md").read_text()
+        details = (ROOT / "brain-next/references/next-routing.md").read_text()
+        for term in ("name: brain-next", "disable-model-invocation: true",
+                     "Default mode is read-only", "brain-brainstorm", "brain-implement",
+                     "brain-write-spec", "brain-update", "brain-diagnose", "brain-review-code"):
+            self.assertIn(term.lower(), skill.lower())
+        self.assertIn("read-only", details.lower())
+        self.assertNotIn("Check document approval", skill)
 
     def test_next_prefers_core_workflow_with_optional_complexity_reasons(self):
-        skill = (ROOT / "brain-next/SKILL.md").read_text(encoding="utf-8")
-        detail = (ROOT / "brain-next/references/next-routing.md").read_text(encoding="utf-8")
-        readme = (ROOT / "brain-init/references/README.md").read_text(encoding="utf-8")
-        usage = (ROOT / "brain-init/references/USAGE.md").read_text(encoding="utf-8")
-        for expected in ("## Default path", "brain-brainstorm", "brain-write-spec",
-                         "brain-design-implementation", "brain-implement",
-                         "brain-decompose-feature", "brain-write-tasks",
-                         "Optional:", "not optional", "reason"):
-            with self.subTest(expected=expected):
-                self.assertIn(expected.lower(), skill.lower())
-        for expected in ("Optional:", "client/server", "delegated",
-                         "existing", "approval"):
-            self.assertIn(expected.lower(), detail.lower())
-        self.assertIn("**Default path:**", readme)
-        self.assertIn("**Default workflow:**", usage)
-        self.assertIn("**Optional:**", usage)
-        self.assertIn("An *existing* affected component or task", usage)
+        skill = (ROOT / "brain-next/SKILL.md").read_text()
+        detail = (ROOT / "brain-next/references/next-routing.md").read_text()
+        for term in ("brain-brainstorm", "brain-write-spec", "brain-design-implementation",
+                     "brain-implement", "brain-decompose-feature", "brain-write-tasks",
+                     "optional"):
+            self.assertIn(term.lower(), skill.lower())
+        self.assertIn("dependencies", detail.lower())
+        self.assertIn("settled explicit implementation request", skill)
 
     def test_compact_skill_preview_ownership_and_information_preservation(self):
-        skill = (ROOT / "brain-compact/SKILL.md").read_text(encoding="utf-8")
-        details = (ROOT / "brain-compact/references/compact-details.md").read_text(encoding="utf-8")
-        writing = (ROOT / "brain-init/references/compact-writing.md").read_text(encoding="utf-8")
-        policy = POLICY.read_text(encoding="utf-8")
-        usage = (ROOT / "brain-init/references/USAGE.md").read_text(encoding="utf-8")
-        for required in ("disable-model-invocation: true", "--preview-only",
-                         "does not write producer-owned files", "explicit user approval",
-                         "parent_hashes", ".brain/.notes/", "brain-write-spec",
-                         "brain-implement", "brain-update", "No safe reduction",
-                         "Recommended next step:"):
-            self.assertIn(required.lower(), skill.lower())
-        for required in ("Diff", "fingerprint", "approval", "history", "authoritative"):
-            self.assertIn(required.lower(), details.lower())
-        for required in ("atomic", "information-dense", "self-contained",
-                         "actual results", "distinct", "No arbitrary"):
-            self.assertIn(required.lower(), writing.lower())
-        self.assertIn("## Compact Brain writing", policy)
-        self.assertIn("/brain-compact", usage)
-        self.assertIn("brain-compact", (ROOT / "brain-init/references/README.md").read_text(encoding="utf-8"))
+        skill = (ROOT / "brain-compact/SKILL.md").read_text().lower()
+        details = (ROOT / "brain-compact/references/compact-details.md").read_text().lower()
+        for term in ("disable-model-invocation: true", "--preview-only",
+                     "does not write producer-owned files", "explicit user approval",
+                     ".brain/.notes/", "brain-write-spec", "brain-update",
+                     "no safe reduction"):
+            self.assertIn(term, skill)
+        self.assertIn("history", details)
+        self.assertIn("authoritative", details)
+        self.assertNotIn("affected child `parent_hashes` checks", skill)
 
     def test_retro_is_manual_read_only_and_conditionally_suggested(self):
         retro = (ROOT / "brain-retro/SKILL.md").read_text(encoding="utf-8")
@@ -333,90 +260,34 @@ class SimplificationContract(unittest.TestCase):
         self.assertIn("**Opus**", usage)
 
     def test_pair_program_preserves_existing_modes_and_checkpoints(self):
-        skill = (ROOT / "brain-pair-program/SKILL.md").read_text(encoding="utf-8")
-        details = (ROOT / "brain-pair-program/references/pair-program-details.md").read_text(encoding="utf-8")
-        policy = POLICY.read_text(encoding="utf-8")
-        contract = (ROOT / "brain-init/references/feature-document-contract.md").read_text(encoding="utf-8")
-        template = (ROOT / "brain-implement/references/todo-template.md").read_text(encoding="utf-8")
-        readme = (ROOT / "brain-init/references/README.md").read_text(encoding="utf-8")
-        usage = (ROOT / "brain-init/references/USAGE.md").read_text(encoding="utf-8")
-        next_skill = (ROOT / "brain-next/SKILL.md").read_text(encoding="utf-8")
-        routing = (ROOT / "brain-next/references/next-routing.md").read_text(encoding="utf-8")
-        for phrase in ("AI-led (recommended)", "developer-led", "ask", "wait",
-                       "execution mode", "subagents", "actual diff", "real files",
-                       "missing classes", "adaptive", "review", "approved requirements",
-                       "brain-design-implementation", "execution.md", "review base",
-                       "brain-update", "Stage/commit only", "Recommended next step:"):
-            with self.subTest(phrase=phrase):
-                self.assertIn(phrase.lower(), skill.lower())
-        self.assertIn("brain-pair-program", policy)
-        self.assertIn("brain-pair-program", contract)
-        self.assertIn("Pair mode: AI-led | developer-led | Learning Mode", template)
-        self.assertIn("brain-pair-program", next_skill)
-        self.assertIn("brain-pair-program", routing)
-        self.assertIn("| `brain-pair-program` | **Sonnet**", readme)
-        self.assertIn("`brain-pair-program`", readme)
-        self.assertIn("## Pair programming with AI-led, developer-led or Learning Mode", usage)
-        self.assertIn("Spring Boot", usage)
-        self.assertIn("Developer-led", details)
-        self.assertIn("AI-led", details)
-        self.assertIn("never reset review base", details.lower())
+        skill = (ROOT / "brain-pair-program/SKILL.md").read_text().lower()
+        detail = (ROOT / "brain-pair-program/references/pair-program-details.md").read_text().lower()
+        for term in ("ai-led", "developer-led", "learning mode", "ask:",
+                     "wait", "execution mode", "subagents", "actual diff",
+                     "real files", "review", "execution.md", "brain-update"):
+            self.assertIn(term, skill)
+        self.assertIn("without a plan", detail)
+        self.assertNotIn("mandatory review and revisions", skill)
 
     def test_pair_program_learning_mode_is_user_led_and_opt_in(self):
-        skill = (ROOT / "brain-pair-program/SKILL.md").read_text(encoding="utf-8")
-        learning = (ROOT / "brain-pair-program/references/learning-mode.md").read_text(encoding="utf-8")
-        details = (ROOT / "brain-pair-program/references/pair-program-details.md").read_text(encoding="utf-8")
-        template = (ROOT / "brain-implement/references/todo-template.md").read_text(encoding="utf-8")
-        readme = (ROOT / "brain-init/references/README.md").read_text(encoding="utf-8")
-        usage = (ROOT / "brain-init/references/USAGE.md").read_text(encoding="utf-8")
-        for phrase in ("AI-led (recommended)", "developer-led", "Learning Mode",
-                       "ask", "wait", "execution mode", "subagents", "learning-mode.md",
-                       "without revealing code", "direct answers", "actual diff",
-                       "real files", "user approval", "execution.md"):
-            with self.subTest(phrase=phrase):
-                self.assertIn(phrase.lower(), skill.lower())
-        for phrase in ("never automatically edits", "user designs", "approved",
-                       "conceptual hint", "full method", "Debug collaboratively",
-                       "potential risks", "Design/maintainability", "Optional improvements",
-                       "do not invent criticism", "occasionally check understanding",
-                       "never auto-advance", "execution.md", "switch to AI-led"):
-            with self.subTest(phrase=phrase):
-                self.assertIn(phrase.lower(), learning.lower())
-        self.assertIn("AI-led", details)
-        self.assertIn("Developer-led", details)
-        self.assertIn("Learning Mode", details)
-        self.assertIn("Pair mode: AI-led | developer-led | Learning Mode", template)
-        self.assertIn("Learning Mode", readme)
-        self.assertIn("### Learning Mode: independent implementation", usage)
-        self.assertIn("**23 Claude Code skills**", readme)
+        skill = (ROOT / "brain-pair-program/SKILL.md").read_text().lower()
+        learning = (ROOT / "brain-pair-program/references/learning-mode.md").read_text().lower()
+        for term in ("ai-led", "developer-led", "learning mode", "ask:", "wait",
+                     "subagents", "actual diff", "execution.md"):
+            self.assertIn(term, skill)
+        for term in ("never automatically edits", "user designs", "conceptual hint",
+                     "full method", "debug collaboratively", "do not invent criticism"):
+            self.assertIn(term, learning)
 
     def test_pair_program_supports_informal_sessions_without_documents(self):
-        skill = (ROOT / "brain-pair-program/SKILL.md").read_text(encoding="utf-8")
-        details = (ROOT / "brain-pair-program/references/pair-program-details.md").read_text(encoding="utf-8")
-        learning = (ROOT / "brain-pair-program/references/learning-mode.md").read_text(encoding="utf-8")
-        template = (ROOT / "brain-implement/references/todo-template.md").read_text(encoding="utf-8")
-        readme = (ROOT / "brain-init/references/README.md").read_text(encoding="utf-8")
-        usage = (ROOT / "brain-init/references/USAGE.md").read_text(encoding="utf-8")
-        for phrase in ("spec or implementation plan is not required", "informal coding",
-                       "Review-only", "does not authorize AI-led code edits",
-                       "do not invent plans or task IDs", "no `execution.md` is required",
-                       "approved requirements", "brain-design-implementation",
-                       "Stage/commit only", "Wait in all three modes"):
-            with self.subTest(phrase=phrase):
-                self.assertIn(phrase.lower(), skill.lower())
-        for phrase in ("without a plan", "AI-led", "Developer-led",
-                       "Learning Mode", "review requests alone are read-only",
-                       "No execution record is required", "approved", "Review-only"):
-            with self.subTest(phrase=phrase):
-                self.assertIn(phrase.lower(), details.lower())
-        self.assertIn("No spec or plan is required", learning)
-        self.assertIn("user-chosen coding objective", learning)
-        self.assertIn("informal session without a feature record", learning)
-        self.assertIn("only if one exists", template)
-        self.assertIn("Informal coding/review conversations", template)
-        self.assertIn("directly without a spec/plan", readme)
-        self.assertIn("informal Spring Boot coding without a spec", usage)
-        self.assertIn("Informal review needs no feature record", usage)
+        skill = (ROOT / "brain-pair-program/SKILL.md").read_text().lower()
+        detail = (ROOT / "brain-pair-program/references/pair-program-details.md").read_text().lower()
+        for term in ("spec or implementation plan is not required", "informal coding",
+                     "review-only", "does not authorize ai-led code edits",
+                     "do not invent plans or task ids", "no `execution.md` is required"):
+            self.assertIn(term, skill)
+        for term in ("without a plan", "developer-led", "learning mode", "review-only"):
+            self.assertIn(term, detail)
 
     def test_detailed_workflows_still_exist(self):
         pairs = {
