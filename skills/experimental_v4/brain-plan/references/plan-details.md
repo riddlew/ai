@@ -104,7 +104,7 @@ After resolving a ticket:
 3. Add a short linked summary under **Resolved Tickets** in `INDEX.md`.
 4. Reevaluate downstream dependencies and open areas.
 
-Then invoke `brain-update` with a one-line summary of what changed.
+Do not automatically invoke `brain-update`; planning files are owned by `brain-plan` and durable root-knowledge updates are a separate explicit user request.
 
 ## Continue an existing plan
 
