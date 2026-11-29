@@ -18,5 +18,8 @@ Reduce redundant prose in **existing** `.brain` Markdown without altering meanin
 
 ## Workflow
 
-
-Do not combine distinct historical events or replace necessary self-contained requirements with vague links. No safe reduction → report that, without rewriting.
+1. Resolve the explicitly selected files, ownership and user-authorized write scope. Inspect applicable source links and authoritative decisions before proposing any compression.
+2. Identify duplicated background, repeated explanations and redundant narrative. Preserve exact requirement IDs, decision rationale, public contracts, exceptions, unresolved questions, source citations and verification evidence. Do not coalesce distinct historical events.
+3. Produce a preview or unified diff identifying what is removed or linked instead, approximate savings and semantic ambiguity. Do not apply merely because the preview is shorter; ask for explicit authorization to apply the proposed changes.
+4. After approval of that specific edit, change only the selected files and inspect the resulting diff, references and document validator where applicable. Compaction is editorial; new behavior, revised security guarantees or changed technical authority require their owning workflows and consequential user decisions.
+5. If the source cannot safely be shortened without losing technical detail, state that and make no changes. Never trigger knowledge synchronization automatically.

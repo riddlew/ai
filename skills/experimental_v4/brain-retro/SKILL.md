@@ -14,4 +14,8 @@ These situational technical steps supplement the current workflow; they do not r
 
 ## Workflow
 
-2. **Collect actual evidence.** Use relevant user-provided observations, currently available conversation context, a feature's `execution.md`, completed review findings, Git/diffs, and available test or tool outcomes. Read governing instructions only when needed to understand a plausible cause. **Never assume old chat transcripts, hidden agent logs, token counts, or tool timings are accessible.** Distinguish observed facts, user reports, inferences and missing evidence. Ask for a missing log or example only if it would materially change the conclusion.
+1. Establish the particular workflow friction from the user request: excess document interactions, repeated context loading, review loops, unclear decisions or failed implementation attempts. Define what was expected and what was actually observed.
+2. Collect actual evidence from available session context, relevant `execution.md`, review findings, Git diffs, test outcomes and user-provided examples. Do not imply access to missing past chats, hidden agent logs, billing or unrecorded tool activity. Mark assumptions and unmeasured costs explicitly.
+3. Separate root causes: obsolete approval machinery, avoidable repeated work, missing authoritative facts, unclear ownership, or genuine technical complexity. Do not misclassify an essential security check as mere bureaucracy.
+4. Recommend at most three targeted, maintainable changes, each supported by concrete evidence, expected benefit, cost or tradeoff, and a feasible check that could show improvement.
+5. Keep this diagnostic and read-only. Do not create tasks, reconfigure skills, modify code or documents, dispatch subagents, or invoke `brain-update` without explicit separate authorization. If evidence supports no process change, say so.
