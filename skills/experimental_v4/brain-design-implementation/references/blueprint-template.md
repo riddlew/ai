@@ -1,21 +1,18 @@
 # Implementation plan template
 
-Follow the shared feature-document contract. `brain-design-implementation` owns the plan; `brain-implement` keeps execution evidence **outside** it in the feature's `execution.md`. Do not mix design approval and mutable execution status.
+Follow the shared feature-document contract. `brain-design-implementation` owns the plan; `brain-implement` keeps execution evidence **outside** it in the feature's `execution.md`. Do not mix established binding design with mutable execution status.
 
 ```markdown
 ---
 id: PLAN-001
 kind: implementation-plan
-status: draft
 parents: [CMP-001]
 requirements: [SPEC-001#REQ-001]
 depends_on: []
-parent_hashes: []
 ---
 # <Component / functional area> — Implementation Plan
 
 Design inspected at: <full HEAD SHA>
-Approval: pending
 
 ## Intended change and unchanged boundaries
 - Change:
@@ -26,7 +23,7 @@ Approval: pending
 |---|---|---|---|
 
 ## Binding design constraints
-- <approved requirement or design choice; cite decision, ADR, or user approval>
+- <established requirement or design choice; cite the actual user decision, ADR or source>
 
 ## Proposed structure, interfaces and call flow
 <Important interfaces, state transitions, error paths, and interactions. Label examples Binding or Illustrative.>
@@ -44,6 +41,4 @@ Approval: pending
 - <question and affected scope, or None>
 ```
 
-Fill `parent_hashes` with current fingerprints of approved parent components (or whichever earlier levels actually govern the plan), using the shared contract's helper. Do not approve the plan with empty parent hashes when `parents` is nonempty.
-
-After explicit user approval set `status: approved` and record `Approval: user confirmed <date/context>`. If binding details change, set `needs-revision` until reaffirmed. Plan files contain **no** `Review base`, execution checklist, worktree, verification result, or mutable task progress.
+Keep stable IDs and actual governing parents. Write the complete design, check requirements and source interfaces, and consult only on unresolved consequential choices. Historical approval statuses and parent fingerprints are not maintained; for a material mid-implementation change, use a focused amendment when warranted. Plan files contain **no** `Review base`, mutable execution checklist, worktree, test-result ledger or task progress.
