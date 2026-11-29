@@ -13,3 +13,17 @@ Accept ad-hoc questions, code review, design guidance, debugging or feature impl
 Inline execution is default; subagents only if explicitly requested. No routine approval after each chunk; natural questions/reviews are welcome. Preserve mode authorship boundaries, code ownership, decisions, tests, and user edits. Important unestablished design changes require user decisions, not doc approvals. Use compact optional execution/handoff state only for multi-session continuity. For meaningful mid-implementation plan changes, use narrow amendments rather than cascading revisions.
 
 Do not automatically invoke `brain-update`. Read `references/learning-mode.md` only when Learning Mode is selected; `references/pair-program-details.md` for specialized collaboration cases. Finish at the user's requested scope with concise verification.
+
+## Original v4 engineering procedure (without administrative gates)
+
+These situational technical steps supplement the current workflow; they do not restore document approval states, automatic `brain-update`, mandatory plans, routine user checkpoints or execution-mode questions. Current instructions govern conflicts.
+
+## 1. Establish modes, authority and scope
+
+
+## 2. Pair in coherent, verifiable increments
+
+1. For implementation, outline actual files, dependencies, call flow and key design choices; invite correction before code, without a full dump. For review-only questions, start with the user's code, not a mandatory plan.
+2. Sequence by **real dependencies**: establish contracts before consumers (e.g. model/exceptions → repository → service → controller), adapting to the codebase. **Never present a completed increment referencing missing classes, methods or migrations.** Include compilation prerequisites in the same slice; no rigid layer order.
+3. Choose an **adaptive, logically cohesive** slice (method, class or related methods). Explain purpose, reasoning and meaningful tradeoffs, **not every line** unless asked. Avoid speculative abstractions.
+4. **AI-led:** Edit only the current authorized slice, inspect its **actual diff**, perform proportionate focused verification (test-first red/green when feasible), show changes and observed outcomes. **Stop** for review.
