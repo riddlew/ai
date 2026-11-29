@@ -56,7 +56,7 @@ Inline reviews assess the relevant checks in this session; do not label them ind
 
 ## Implementation and reviews
 
-For a standalone architecture review, standalone `brain-review-architecture` saves a baseline by default when a writable Brain exists; specialist-only reviews save only when requested. Report files are not feature approval stages.
+For a standalone architecture review, `brain-review-architecture` saves a baseline by default when a writable Brain exists; specialist-only reviews save only when requested. Report files are not feature approval stages.
 
 Prefer the smallest verified change within established ownership. Inspect current source, callers, tests, Git and relevant authoritative references. Plans/specifications/decomposition/tasks are optional quality aids, not implementation prerequisites; a complex or high-risk task still requires deep risk-proportionate verification. `brain-implement` proceeds in coherent verified increments without automatic per-increment approval pauses, and stops at the requested scope. Consult the user for consequential unresolved behavior or architecture, not for administrative document status transitions.
 

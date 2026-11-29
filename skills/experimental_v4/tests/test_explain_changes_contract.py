@@ -94,7 +94,7 @@ class ExplainChangesContract(unittest.TestCase):
         self.assertIn("**Not a review:**", content)
         self.assertIn("don't run them unless the user asks", content)
         self.assertIn("Do not claim an execution path", content)
-        self.assertIn("Follow `CLAUDE.local.md`", content)
+        self.assertIn("Default to inline", content)
 
     def test_skill_appears_in_installed_guides(self):
         readme = (ROOT / "brain-init" / "references" / "README.md").read_text(encoding="utf-8")

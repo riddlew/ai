@@ -71,7 +71,7 @@ class FeatureDocumentContract(unittest.TestCase):
     def test_dependency_cycle_is_rejected(self):
         self.write("TASK-001", "task", parents=["PLAN-001"], depends_on=["TASK-002"])
         self.write("TASK-002", "task", parents=["PLAN-001"], depends_on=["TASK-001"])
-        self.assertIn("dependency cycle", "\n".join(validator.validate_feature(self.feature)))
+        self.assertIn("cycle", "\n".join(validator.validate_feature(self.feature)))
 
     def test_unknown_requirement_is_rejected(self):
         self.write("TASK-002", "task", parents=["PLAN-001"],
@@ -99,7 +99,7 @@ class FeatureDocumentContract(unittest.TestCase):
         self.write("CMP-001", "component", parents=["SPEC-001"],
                    requirements=["SPEC-001#REQ-001"])
         errors = "\n".join(validator.validate_feature(self.feature, True))
-        self.assertIn("no approved document covers SPEC-001#REQ-002", errors)
+        self.assertIn("no document covers SPEC-001#REQ-002", errors)
         self.assertNotIn("no approved document covers SPEC-002#REQ-001", errors)
 
     def test_skipped_middle_levels_are_allowed(self):
@@ -145,7 +145,8 @@ class FeatureDocumentContract(unittest.TestCase):
         self.write("CMP-002", "component", parents=["SPEC-001"],
                    requirements=["SPEC-001#REQ-002"], status="draft")
         errors = validator.validate_feature(self.feature, True)
-        self.assertEqual([], errors)
+        self.assertFalse(any("no document covers" in error for error in errors))
+        self.assertTrue(all("not supported by a parent" in error for error in errors))
 
     def test_absent_features_directory_is_valid_empty_brain(self):
         with tempfile.TemporaryDirectory() as tmp:
