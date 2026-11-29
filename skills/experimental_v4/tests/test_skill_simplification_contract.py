@@ -152,7 +152,7 @@ class SimplificationContract(unittest.TestCase):
 
     def test_usage_covers_mid_implementation_revisions(self):
         usage = (ROOT / "brain-init/references/USAGE.md").read_text(encoding="utf-8")
-        scenario = usage.split("# Scenario 7 — Change an approved feature during implementation", 1)[1]
+        scenario = usage.split("# Scenario 7 — Change established behavior during implementation", 1)[1]
         scenario = scenario.split("# Quick workflow reference", 1)[0]
         for skill in ("brain-write-spec", "brain-design-implementation", "brain-implement"):
             self.assertIn(skill, scenario)
