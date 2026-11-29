@@ -96,7 +96,7 @@ class SimplificationContract(unittest.TestCase):
                 self.assertEqual(name in manual, "disable-model-invocation: true" in header)
         implement = (ROOT / "brain-implement/SKILL.md").read_text()
         self.assertIn("Automatic skill invocation is not authorization", implement)
-        self.assertIn("only when the user explicitly requests implementation", implement)
+        self.assertIn("only on an explicit implementation request", implement)
 
     def test_all_skills_provide_a_non_executing_next_step(self):
         for skill in SKILLS:

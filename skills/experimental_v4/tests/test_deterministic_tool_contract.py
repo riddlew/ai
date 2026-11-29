@@ -292,6 +292,9 @@ class DeterministicCliContract(unittest.TestCase):
             with self.subTest(runtime=runtime), tempfile.TemporaryDirectory() as temp:
                 repo = Path(temp)
                 subprocess.run(["git", "init", "-q", str(repo)], check=True)
+                subprocess.run(["git", "-C", str(repo), "-c", "user.name=CI",
+                                "-c", "user.email=ci@example.com", "commit",
+                                "--allow-empty", "-qm", "base"], check=True)
                 brain = repo / ".brain"
                 opts = ("--apply", "--authorized-root", repo)
                 invoke(runtime, "init", "--repo", repo, "--brain", brain,
