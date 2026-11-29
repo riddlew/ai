@@ -31,3 +31,5 @@ Review actual source before relying on older Brain knowledge. Preserve `.brain/.
 For optional detailed engineering examples, see [engineering-case-studies.md](engineering-case-studies.md). These examples are not part of normal skill context loading.
 
 See [USAGE.md](USAGE.md), [feature-document-contract.md](feature-document-contract.md), and [deterministic-tooling.md](deterministic-tooling.md).
+
+[ADVANCED-WORKFLOWS.md](ADVANCED-WORKFLOWS.md) includes substantial engineering scenarios from the previous workflow, adapted to the simplified approval-free process. They are not automatically loaded on every skill invocation.

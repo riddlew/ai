@@ -75,3 +75,5 @@ Brainstorm label output, CLI/YAML configuration, printer errors and exact ZPL co
 Default inline; subagents explicitly opt-in. Preserve existing user edits and worktree scope. Never inspect `.brain/.notes/` by default, invent passing tests, repeat identical failed debugging attempts, or perform unrelated work after completion.
 
 For high-risk examples covering binary protocols, ZPL, persistence/concurrency and security without approval-state gates, see [engineering-case-studies.md](engineering-case-studies.md). These are optional reading, not mandatory stages.
+
+For complete multi-step examples involving protocols, refactoring, ZPL, debugging, pull-request reviews and design amendments, see [ADVANCED-WORKFLOWS.md](ADVANCED-WORKFLOWS.md). These examples are optional reading and retain technical depth without approval-state administration.
