@@ -52,7 +52,7 @@ Each data row has four fields: Brain-relative path, mode (global/scoped), select
 
 Map **every** root project-knowledge Markdown file and every ADR, source map, technical knowledge, planning, diagnosis and review Markdown file. Feature documents and pending files are loaded through the active feature and branch and need no map rows. Unknown or newly created documents, changed fingerprints, malformed/duplicate rows, absent maps or unknown task scope force full loading. A mapping is a reviewed assertion of which modules each document governs, not a guess. Use global when uncertain.
 
-Do not refresh changed hashes merely to re-enable selective mode. Recheck content, scope, neighboring owners and links after meaningful changes. brain-update owns this map and **still reads all root project-knowledge files** during synchronization. Existing authoritativeness, approval and provenance rules are unchanged.
+Do not refresh changed hashes merely to re-enable selective mode. Recheck content, scope, neighboring owners and links after meaningful changes. brain-update owns this map; when explicitly invoked, it reads affected root knowledge and dependencies. Authority and provenance rules remain, but document approval states are inert.
 
 ## Context expansion and fail-safe behavior
 
@@ -61,6 +61,6 @@ Do not refresh changed hashes merely to re-enable selective mode. Recheck conten
 3. Read additional applicable ADRs, specs, knowledge, original sources, instructions, code and tests discovered during the work. The plan is a minimum set, **never an exclusion rule**.
 4. When new owner/caller/test/module paths appear, rerun the plan using all of them. If mappings cannot prove coverage, read broadly.
 5. After compaction or a governing content revision, rerun and reload lost context.
-6. Address conflicting requirements and stale approvals through existing workflow gates, not assumptions.
+6. Address conflicting requirements with authoritative evidence and consequential user decisions, not approval gates.
 
 The initial map is intentionally all-global. Token savings begin only when a reviewer scopes particular long documents responsibly. No deterministic path map can prove semantic completeness; measure actual tokens and run missed-constraint checks before claiming effectiveness. Do not change approval gates or the ownership of root project knowledge.

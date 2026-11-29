@@ -1,6 +1,6 @@
 # Preview-first compaction procedure
 
-The shared policy, `compact-writing.md` and feature-document contract govern. Minimize words **only if information and authority remain equivalent**. Preserve distinct approval and verification **history** as well as current state.
+The shared policy, `compact-writing.md` and feature-document contract govern. Minimize words **only if information and authority remain equivalent**. Preserve distinct consequential decisions and verification **history** as well as current state.
 
 ## Procedure
 
@@ -9,7 +9,7 @@ The shared policy, `compact-writing.md` and feature-document contract govern. Mi
 3. Show a readable diff plus a preservation checklist: actor, date, work ID, exact choice/waiver, reason when given, consequential exceptions, source/version, accepted scope, statuses, approval, commands and observed outcomes, review base, blockers and **distinct** historical events. Do not eliminate information solely because two tests look alike.
 4. Obtain explicit approval of that diff. If proposed wording changes the spec or approved binding meaning, stop for the producing skill's substantive revision process instead.
 5. Invoke only the producing skill to apply the reviewed, documentation-only changes. For an unavailable Skill tool, provide the exact `/owner` command and the approved excerpt/diff, and stop. Do not edit on an owner's behalf.
-6. Verify the resulting file, parent hashes and impacted child fingerprints with owners. **Formatting-only** changes to an approved parent still change its Git-blob fingerprint and can block approved children. Ask the child owner to review; do not silently update `parent_hashes` or approvals. Validation passes only after required reconciliations.
+6. Verify stable IDs, source references and unchanged normative meaning. Historical approval statuses and parent hashes are inert; editorial edits do not invalidate descendants. Material changes require user decisions where consequential.
 7. Report applied versus merely proposed changes, real checks and remaining dependencies; do not report invented token savings or validation.
 
 ## Example: execution ruling

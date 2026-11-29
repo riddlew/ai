@@ -21,7 +21,7 @@ Per task, in order:
 
    Record each ruling under `## Rulings` as `Ruling: <decision> — <why> — <cost if wrong>`. Parked and deferred findings do not block done.
 6. **Proof before done.** Apply SKILL.md §5 step 6: (a) rerun the task's targeted tests or meaningful alternative verification when tests are inapplicable, and read the evidence; (b) verify each Example or criterion against observed output where feasible, not coverage-table claims alone; (c) use the task review plus `git diff --stat <base>`, `git diff --cached --stat`, and untracked-file checks to inspect scope; (d) record commands, results, and limits in the impl plan. Leave the task open if essential behavior is unverified. §7 step 1 decides whether the full suite runs.
-7. **Collaboration checkpoint.** Apply SKILL.md §5's User review and optional commit: in collaborative or guided mode, show the verified task diff, tests, and design deviations **and wait for user approval before dispatching the next task**. Mark `verified, awaiting user review` until approval. In autonomous mode, continue after proof with no routine user pause. If the user explicitly requests a commit, check HEAD moved and inspect `git status --short` for remaining task edits; don't silently stage or commit user changes. If the user continues uncommitted, preserve the baseline evidence for cumulative review.
+7. **Verification and continuation.** Inspect actual code, tests, diff and material deviations. Continue without a routine per-task approval gate; stop for unresolved consequential decisions or requested checkpoints. Stage and commit only with explicit authorization.
 
 ## Final review
 
