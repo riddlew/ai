@@ -1,23 +1,3 @@
-# Multi-session planning reference (v4)
-
-Use only when work spans independently meaningful research/decision prerequisites across sessions. A single clear feature can be brainstormed and implemented without this skill. Keep a short planning index and only the tickets useful for continuity. Tickets may be research, user decisions, prototypes or prerequisites; do not create implementation bureaucracy.
-
-Investigate facts yourself, respect actual dependencies, and consult only unresolved consequential choices. Record evidence, outcome, uncertainty and the next unblocked question. A ticket may have a working state to track progress, but this is NOT document approval metadata. Do not require a separate approval message or automatic `brain-update`.
-
-Planning itself does not authorize product code changes. Use optional concise handoff when switching models or sessions. Respect existing authoritative decisions and source provenance.
-
-## Multi-session uncertainty and investigation discipline
-
-Only use durable planning tickets for genuinely dependent research/design work. Start with the decision that gates implementation and identify factual prerequisites, their owners and evidence sources. Separate investigations answerable from repository/tests/original manuals from consequential user decisions. A research ticket should capture a specific question, current evidence, a bounded diagnostic/research action, observed result, remaining uncertainty and which dependent decision it unblocks. Avoid plans consisting of generic phases without testable findings.
-
-When investigation exposes a conflict, record exact competing source/decision references and its impact; do not prefer latest modification time. For high-risk protocols, schemas, concurrency and security, seek original authoritative semantics, negative cases and migration/rollback constraints. Reuse existing decisions and share only compact continuity notes. Tickets track research progress rather than document approvals, and do not authorize code edits or automatic brain-update.
-
----
-
-## Detailed original v4 technical workflow (without approval machinery)
-
-Use the following technical guidance only when applicable. The current skill and shared policy override historical approval gates, automatic updates, mandatory stage transitions and execution-mode prompts.
-
 # Detailed workflow — brain-plan
 
 **Open only for conditional branches described by SKILL.md.** The original full procedure is preserved below; current primary skill and policy govern where both discuss the same rule.
@@ -25,8 +5,12 @@ Use the following technical guidance only when applicable. The current skill and
 
 # Plan Feature
 
+**Mechanical planning files:** When multi-session planning is justified, use `sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-tool" doc new --kind planning-index` and `--kind planning-ticket` to create exactly the needed files and ticket numbering. You still decide questions, dependencies, evidence, and approval. See `${CLAUDE_SKILL_DIR}/../brain-init/references/deterministic-tooling.md` for the command contract, preview/authorization safeguards, and runtime fallbacks.
+
+
 **Project context (current rule):** Follow `CLAUDE.local.md` §Project brain loading; read core decisions, applicable feature plans, related technical documents and authoritative sources. Search by behavior and source paths, follow links and broaden when uncertain. The old mandatory context-map/full-root instruction is superseded.
 
+Track planning state for substantial or uncertain efforts across sessions. This skill owns planning scope, planning tickets and their dependencies, and cross-session continuation. It delegates interactive decisions to `brain-brainstorm` and executable implementation decomposition to `brain-write-tasks` after approved functional and technical design. Planning tickets remain bounded investigations or decisions, not implementation tasks. Follow `CLAUDE.local.md` for decision authority.
 
 ## Boundaries
 
@@ -49,6 +33,33 @@ Otherwise create `.brain/planning/<feature-stub>/` with a concise, stable stub:
 ```
 
 ## INDEX.md
+
+```markdown
+# <Planning effort>
+
+## Objective
+
+The final outcome.
+
+## Notes and Constraints
+
+Confirmed preferences, approved architectural decisions, relevant facts,
+and explicitly marked assumptions or caveats.
+
+## Resolved Tickets
+
+Short linked summaries of resolved planning tickets.
+
+## Open Areas
+
+In-scope areas not yet precise enough to become tickets.
+
+## Out of Scope
+
+Work explicitly outside the objective.
+```
+
+Keep `INDEX.md` concise; detailed evidence, alternatives, and resolutions belong in tickets. Never label an unverified assumption as an approved constraint. Anything beyond the objective belongs in **Out of Scope**, not **Open Areas**.
 
 ## Planning tickets
 
@@ -79,16 +90,21 @@ depends-on: []
 
 ## Resolve tickets
 
+Default to **one non-research ticket per session** to keep decisions focused. Resolve more in a session only when the user explicitly asks and dependencies permit. Independent research tickets may run in parallel when appropriate; do not use parallel work to settle dependent user decisions or prototype approvals.
 
+- **Research:** investigate with repository files, tests, documentation, tools, and external evidence. Record findings, confidence, and planning implications. Research can eliminate options but cannot decide the user's priorities or approve a boundary.
+- **Consult:** invoke `brain-brainstorm` with only this ticket's decision space: the question and why it matters, applicable constraints and decisions, resolved dependencies and evidence, and an explicit boundary excluding other tickets. If a new consequential choice surfaces, resolve it within this ticket when it belongs to the same decision, or record a dependent `consult` ticket. The ticket is resolved only when the user explicitly approves the outcome.
 - **Prototype:** produce only the minimum artifact needed to answer the question, present it for evaluation, and record the feedback and decision. It stays unresolved until evaluation is complete.
 - **Task:** perform only the prerequisite work and record its result and implications.
 
 After resolving a ticket:
 
+1. Record the outcome in the ticket (for `consult`: the approved decision, alternatives, and rationale).
 2. Mark it `resolved`.
 3. Add a short linked summary under **Resolved Tickets** in `INDEX.md`.
 4. Reevaluate downstream dependencies and open areas.
 
+Then invoke `brain-update` with a one-line summary of what changed.
 
 ## Continue an existing plan
 
@@ -105,7 +121,8 @@ Treat the planning directory as authoritative; do not reconstruct decisions from
 
 Move an open area into tickets once it can be stated as a meaningful ticket, and remove its open-area note. When a decision makes future work unnecessary, exclude or remove that work.
 
+For a ticket outside the objective: mark it `excluded`, record it under **Out of Scope**, update dependent tickets, and do not count it as an approved resolution.
 
 ## Hand off to the hierarchical feature workflow
 
-Review unresolved tickets and Open Areas before handoff; resolve every consequential decision that blocks an unambiguous requirement. Record a feature brief through `brain-brainstorm` when appropriate, then invoke `brain-write-spec` for established behavior, `brain-decompose-feature` for meaningful functional boundaries, `brain-design-implementation` for code-aware implementation plans, and `brain-write-tasks` for executable tasks when task decomposition adds value. A simple settled change may skip unnecessary levels. Planning tickets in `.brain/planning/` remain investigation/decision records, never executable tasks. Do not authorize implementation merely because planning concluded.
+Review unresolved tickets and Open Areas before handoff; resolve every consequential decision that blocks an unambiguous requirement. Record a feature brief through `brain-brainstorm` when appropriate, then invoke `brain-write-spec` for approved behavior, `brain-decompose-feature` for meaningful functional boundaries, `brain-design-implementation` for code-aware implementation plans, and `brain-write-tasks` for executable tasks when task decomposition adds value. A simple settled change may skip unnecessary levels. Planning tickets in `.brain/planning/` remain investigation/decision records, never executable tasks. Do not authorize implementation merely because planning concluded.

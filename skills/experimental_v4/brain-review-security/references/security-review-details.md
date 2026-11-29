@@ -1,28 +1,3 @@
-# Security review details (v4)
-
-> For complicated or high-risk work in this area, also load `../../brain-init/references/high-risk-engineering.md` as a **situational** checklist. It preserves technical safeguards, not old approval or automatic synchronization steps.
-
-Trace the complete relevant trust boundary, identities/roles, inputs, persistence, authorization enforcement, validation and output sinks through actual code, configuration and tests. Consider realistic injection, unsafe deserialization, authentication/authorization gaps, exposure of secrets and sensitive data, replay/concurrency, and unsafe defaults only when relevant. Try to disprove suspected vulnerabilities before reporting them.
-
-Provide precise evidence, exploit conditions, impact and proportionate mitigation, and identify untested assumptions/residual risks. Never access production secrets or perform destructive testing without authorization. User decisions are required for consequential security-boundary changes, but there is no document-approval ceremony. Save a report only when useful/requested and never automatically invoke `brain-update`.
-
-## Comprehensive security-review protocol (when the scope is high risk)
-
-1. **Bound the system and assets:** identify actual actor privileges (including unauthenticated/other-tenant actors), sensitive assets, entry points, enforcement locations and relevant deployment/configuration. Follow the *complete relevant* trust boundary across callers, middleware, database and outbound sinks, even when code crosses the requested component.
-2. **Trace data and authority:** untrusted input to validation and execution sinks; identity/session to authentication and resource-level authorization; state and tenant ownership across services; secrets injection/use/rotation/logging; external API and model/tool/connector transmission; serialization and persistence. Inspect actual tests and config. Never copy raw credentials, sensitive payloads or production secrets into reports.
-3. **Hypothesize realistic abuse:** for each candidate give actor/prerequisites, controllable input or privilege, reachable path, absent or bypassable control, impact and expected defense. Consider injection, unsafe deserialization, access-control gaps, privilege escalation, leakage, replay, race conditions, insecure defaults and denial of service only where the code permits the scenario.
-4. **Attempt disproof:** trace guards at all relevant layers; inspect supported platform/library versions and authoritative semantics where the claim depends on them; use safe local targeted tests or fixtures when authorized. A hypothetical flaw without a reachable chain is not a confirmed vulnerability.
-5. **Report accurately:** distinguish confirmed vulnerability, credible risk under explicit assumptions and insufficient evidence. For each supported finding give exact path/line, trust boundary, exploit conditions, severity/impact, minimal mitigation and a verification/negative test. Identify verified controls and residual risks; do not declare the system categorically secure.
-6. **Mitigate proportionately:** preserve existing security ownership and avoid unnecessary layers; require user consultation for consequential authentication, authorization, persisted data or product behavior decisions. Never access live secrets or perform disruptive/exploit testing without authorization.
-
-This remains an optional specialized read-only review, not a mandatory v4 approval gate or blanket review on every implementation. Store a report only when useful or explicitly requested; never automatically invoke brain-update.
-
----
-
-## Detailed original v4 technical workflow (without approval machinery)
-
-Use the following technical guidance only when applicable. The current skill and shared policy override historical approval gates, automatic updates, mandatory stage transitions and execution-mode prompts.
-
 # Detailed workflow — brain-review-security
 
 Open only for the conditional modes identified in the current primary skill. This preserves the pre-simplification procedure; the current primary skill and shared policy have precedence on revised ordinary steps.
@@ -106,6 +81,7 @@ Format findings per `${CLAUDE_SKILL_DIR}/../brain-review-code/references/finding
 - **Evidence and failure scenario:** include the actor, prerequisites, and reachability; distinguish observation from inference.
 - Added fields: **Asset and trust boundary** (what is protected and where the failure occurs) and **Verification** (safe checks that would confirm the concern and validate a fix).
 
+List assumptions and missing evidence separately, not as findings. Also include **Review Scope and Assumptions**, **Missing Evidence**, and **Residual Risk** as applicable. Mention verified controls only when they qualify a finding or explain a rejected hypothesis. If an approval is outstanding, end with **Decisions Requiring Approval**: the decision, alternatives, recommendation, and what remains blocked.
 
 ## Output
 
@@ -113,5 +89,6 @@ Deliver the review in the conversation. Write a durable report only when the use
 
 Follow `${CLAUDE_SKILL_DIR}/../brain-review-code/references/report-storage.md` when saving: each report goes in `.brain/reviews/security/<NN>-<short-slug>/review.md`, never directly in the parent folder. Recheck relevant prior findings for repeat reviews. Redact sensitive values; include sources, scope limits, and the assessment date when claims are version-dependent. The report records evidence at the time of inspection; later fixes belong in the implementation plan (`.brain/impl_plans/`) or a new review.
 
+When you save a durable report, it is the only review-owned file you write unless supporting artifacts were explicitly requested. Then invoke `brain-update` with a one-line summary of what changed.
 
 Report the saved path when a file is created.

@@ -1,37 +1,7 @@
-# Scoped code review procedure (v4)
+# Detailed workflow — brain-review-code
 
-> For complicated or high-risk work in this area, also load `../../brain-init/references/high-risk-engineering.md` as a **situational** checklist. It preserves technical safeguards, not old approval or automatic synchronization steps.
+Open only for the conditional modes identified in the current primary skill. This preserves the pre-simplification procedure; the current primary skill and shared policy have precedence on revised ordinary steps.
 
-Default inline; subagents only on explicit opt-in. Determine true target branch/merge base, head and actual staged, unstaged and relevant untracked changes. Read authoritative requirements/ADRs/amendments where present, relevant source, callers and tests. Requirements may be established by the current user request without a formal specification or approved task.
-
-Assess correctness, requirement fit and repository fit against observable evidence. Inspect meaningful normal, edge, failure and compatibility behavior proportionate to risk. An undemonstrated risk is a question or limitation, not a verified bug. Preserve exact changed locations, severity, impact and test evidence. Never label tests passed without running or seeing trustworthy execution results.
-
-Routine implementation does not automatically invoke this skill as a gate. No approval statuses, per-increment checkpoints or automatic `brain-update`. Save a durable report only when requested or materially useful. Do not edit production code in review-only mode.
-
-## Detailed evidence-driven code review (complex/high-risk)
-
-### Resolve the true change set
-Prefer an explicit user-provided base; otherwise use a previously recorded true review base, verified PR/MR target, or clear repository evidence. Do **not** assume @{upstream} means target: it often tracks the same feature branch. For committed changes inspect the merge-base-to-HEAD diff and intervening commits. When scope includes staged, unstaged and untracked files, inspect their **contents** separately (not only filenames). Distinguish preexisting user modifications; never omit changes merely because a path was previously dirty. If the base is genuinely ambiguous and materially changes the review, ask rather than invent one.
-
-### Establish the requirement basis
-Use the most authoritative applicable spec/amendment/ADR/source contract or explicit user decisions/request. A plan describes intent, not implemented evidence. If no reliable behavioral requirement exists, report the limit and do not invent one. Read affected callers, interfaces, tests, configuration and neighboring code to assess actual impact. Coverage of a narrow diff is not necessarily coverage of the relevant call chain.
-
-### Assess three distinct dimensions
-**Correctness:** trace normal, empty/null/duplicate/oversized and malformed input; failure recovery and cleanup; partial transactions and rollback; concurrency races/ordering; lifecycle; data integrity; migration/serialization compatibility; callers and contracts. For every candidate defect, trace a reachable code path and actively seek counterevidence (guards, invariants, tests); discard disproven claims.
-
-**Requirement fit:** map every applicable specification example, acceptance criterion or clearly established requested behavior to implementation and tests. Record met, unmet, or unverifiable with code/test evidence; mark missing tests honestly. Unrelated improvements are not requirement defects. Missing or conflicting authoritative decisions are uncertainty, not licenses to invent requirements.
-
-**Repository fit:** identify material violations of established ownership boundaries, dependency direction, existing patterns and unnecessary complexity that create demonstrable maintenance risk. Do not turn personal style preferences or speculative abstractions into findings.
-
-Each finding needs exact file/line, trigger/conditions, impact, evidence, confidence and minimal corrective direction. Distinguish confirmed bug, credible risk requiring validation, and unknown. Recheck every finding against current code, merge duplicates only when same root cause and impact, rank by severity and separate facts from assumptions. For high-risk work explicitly state unreviewed trust boundaries, unexercised versions, unrun tests and residual risk. Do not declare a system secure or all requirements met based on partial review.
-
-Default inline; do not claim independent assessors were used unless explicitly dispatched. Reports are conversational unless a durable report was requested/useful. Do not modify code in review-only mode, initiate approval metadata, or call brain-update automatically.
-
----
-
-## Detailed engineering procedure (retained from the original v4)
-
-The procedures below supply concrete evidence, failure, edge-case and implementation guidance. They do not restore approval statuses, mandatory documents, repeated `brain-update` calls, per-increment approval pauses or execution-mode prompts. Established decisions and the current project policy take precedence.
 
 # Code Review
 
@@ -69,7 +39,10 @@ When the requested scope covers uncommitted work, inspect staged, unstaged, and 
 
 Use the first that applies:
 
+1. specification or approved ticket supplied by the user;
 2. governing specification or ticket recorded by the invoking workflow;
+3. an unambiguous relevant approved specification under `.brain/features/<feature-slug>/02-specifications/` (plus applicable approved task acceptance criteria under `05-tasks/`);
+4. requirements explicitly established in the current task or approved discussion.
 
 Do not invent a specification or choose among conflicting ones. Ask only when ambiguity prevents a faithful review. If no reliable basis exists, skip Requirement fit and say why.
 
@@ -77,7 +50,9 @@ Also read applicable repository guidance, tooling configuration, `.brain/glossar
 
 ## 3. Choose the execution mode
 
+- **Confirm mode first:** Follow `CLAUDE.local.md` §Execution mode selection; if no mode is confirmed, ask and wait. **Scope, component count and changed-line count do not authorize subagents.** Recommend inline but never select it silently.
 - **Inline:** When selected, complete all three assessments in this session, even for large changes. Do not revise earlier conclusions to match later ones. Report that assessments did not run in separate contexts.
+- **Delegated (explicit opt-in):** Only if the user selected subagents, dispatch one standard-tier subagent per assessment with isolated packets (below). If tools are unavailable, ask before switching to inline.
 
 Every packet contains the resolved base, the commit range and any working-tree files, and the changed files. Separate contexts reduce shared assumptions; they do not guarantee correctness. Step 5 applies in both modes.
 
@@ -101,12 +76,14 @@ Do not report style, maintainability, or specification mismatches here.
 
 ### Requirement fit
 
+**Packet:** the change set, the governing requirements and approved decisions, and the code implementing the required behavior.
 
 Trace each applicable requirement and specification Example to the implementation. Report:
 
 - missing or incomplete required behavior;
 - behavior contradicting the specification;
 - material observable behavior or contract changes the specification does not authorize;
+- changes to an explicitly approved responsibility or architectural boundary.
 
 Undocumented local implementation details are not unsupported behavior. Category: `Requirement`. Give no maintainability advice here.
 
@@ -132,6 +109,7 @@ Evaluate as heuristics, subordinate to documented rules:
 - **Abstraction discipline:** new managers, services, interfaces, dependencies, or indirection without a current requirement; misleading inheritance.
 - **Change scope:** unrelated refactors or displaced responsibilities.
 
+Report an issue only when it conflicts with a documented rule (cite its location) or has a concrete current maintenance consequence (label it an advisory heuristic). Exclude unchanged pre-existing issues unless the change worsens them. For a structural correction, first check whether a simpler fix within the existing architecture works, and mark structural changes as requiring approval. Category: the heuristic name or `Repository rule`.
 
 ## 5. Consolidate and validate
 
@@ -176,3 +154,5 @@ Repository fit: <N> findings
 Do not derive an overall pass/fail verdict. If a correction requires a consequential choice, name the decision to take back to the user.
 
 ## 7. Optional durable report
+
+Deliver findings in the conversation by default. When the user requests a saved review or the invoking workflow explicitly needs a durable record, follow `${CLAUDE_SKILL_DIR}/references/report-storage.md` and write `.brain/reviews/code/<NN>-<short-slug>/review.md`. Include the base and reviewed revision, change-set scope, three assessments and coverage table, verification limits, and findings. For a repeat review, reconcile relevant prior saved findings against the current code before concluding. Do not edit reviewed code or previous review reports. The new report is the only review-owned file written unless supporting artifacts were explicitly requested; invoke `brain-update` to index it. Report the saved path, or explain why it could not be saved.

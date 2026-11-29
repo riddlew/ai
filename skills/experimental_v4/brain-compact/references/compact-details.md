@@ -1,28 +1,15 @@
-# Manual compaction procedure (v4)
-
-Only on explicit request. Identify the selected documents and their authoritative requirements, architecture, exact source references, decisions, amendments and execution evidence. Preserve each meaningful unique fact, qualifier, negation, requirement/example ID, actor/date where material, source/version and provenance.
-
-1. Read target documents and necessary authoritative references; exclude private `.brain/.notes/`.
-2. Propose a concise rewrite and preview unified diffs, highlighting removed redundancy and any ambiguous wording. Do not use an arbitrary token/character quota.
-3. Apply **only when explicitly instructed to apply the preview**; do not insist on a separate approval ceremony or another skill solely to apply editorial changes.
-4. Confirm that the diff preserves normative behavior, source citations, supersession, constraints and important chronology. Do not silently alter substantive requirements or merge independent verification events.
-5. Respect write scopes, ownership and project version. No parent-hash refresh, descendant reapproval or automatic `brain-update`.
-
-For major substantive edits rather than compaction, consult the user and use the relevant document owner or a focused amendment.
-
----
-
-## Detailed original v4 technical workflow (without approval machinery)
-
-Use the following technical guidance only when applicable. The current skill and shared policy override historical approval gates, automatic updates, mandatory stage transitions and execution-mode prompts.
-
 # Preview-first compaction procedure
 
+The shared policy, `compact-writing.md` and feature-document contract govern. Minimize words **only if information and authority remain equivalent**. Preserve distinct approval and verification **history** as well as current state.
 
 ## Procedure
 
 1. Select a single file by default, or one feature-sized batch for explicit wide scope. Never access `.brain/.notes/`.
 2. Identify owner, status, current text, traceability, authoritative parents and potential affected children. Preserve original content for a before/after comparison; preview only.
+3. Show a readable diff plus a preservation checklist: actor, date, work ID, exact choice/waiver, reason when given, consequential exceptions, source/version, accepted scope, statuses, approval, commands and observed outcomes, review base, blockers and **distinct** historical events. Do not eliminate information solely because two tests look alike.
+4. Obtain explicit approval of that diff. If proposed wording changes the spec or approved binding meaning, stop for the producing skill's substantive revision process instead.
+5. Invoke only the producing skill to apply the reviewed, documentation-only changes. For an unavailable Skill tool, provide the exact `/owner` command and the approved excerpt/diff, and stop. Do not edit on an owner's behalf.
+6. Verify the resulting file, parent hashes and impacted child fingerprints with owners. **Formatting-only** changes to an approved parent still change its Git-blob fingerprint and can block approved children. Ask the child owner to review; do not silently update `parent_hashes` or approvals. Validation passes only after required reconciliations.
 7. Report applied versus merely proposed changes, real checks and remaining dependencies; do not report invented token savings or validation.
 
 ## Example: execution ruling
@@ -33,6 +20,7 @@ Use the following technical guidance only when applicable. The current skill and
 **Preview:**
 `- **2026-11-20 · user · INC-7:** Decision: "ignore" stale PLAN-001 runner notes (\`compose down\`, old helpers, moved line refs); no design-plan refresh requested. Basis: this record's second 2026-11-20 refresh + current \`run.sh\` (not PLAN-001 line refs).`
 
+This retains decision, actor, date, scope, rejected stale notes, no plan refresh, and current implementation basis. **If PLAN-001 contains binding technical constraints**, don't declare them irrelevant: route that conflict to `brain-design-implementation` for approval.
 
 ## Producer routing
 
@@ -44,4 +32,7 @@ Use the following technical guidance only when applicable. The current skill and
 | `04-implementation-plans/` | `brain-design-implementation` |
 | `05-tasks/` | `brain-write-tasks` |
 | `features/<feature>/execution.md` | `brain-implement`, documentation-only |
+| Root docs, `adrs/`, `sources/`, `knowledge/` | `brain-update` |
 | `planning/` and reviews/diagnoses | Their respective producing skill |
+
+A denied Brain write or absent owner invocation is a **blocker**, not permission to use a shell workaround. Preserve approved semantics, editor authority, and user checkpoints.

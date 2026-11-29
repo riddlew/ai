@@ -1,17 +1,3 @@
-# Optional subagent implementer brief (v4)
-
-Use **only after the user explicitly opts into subagents**. Provide a bounded real task, authorized files, authoritative decision/requirement references, relevant current source, baseline revision and negative constraints. Avoid pasting full specs where stable source references suffice.
-
-The agent may edit only explicitly authorized application/test files within the assigned scope. Respect existing user changes and current project policy. Implement the smallest coherent behavior, run relevant tests and report exact results/diff and uncertainty. Do not invent requirements, modify approval/status metadata, invoke `brain-update`, commit or silently redesign material architecture.
-
-Return: changed files, test results, scope deviations and blockers. The coordinator verifies actual output before reporting completion.
-
----
-
-## Detailed original v4 technical workflow (without approval machinery)
-
-Use the following technical guidance only when applicable. The current skill and shared policy override historical approval gates, automatic updates, mandatory stage transitions and execution-mode prompts.
-
 # Implementer prompt
 
 Fill the slots and dispatch on the standard tier.
@@ -42,13 +28,16 @@ Code locations:
 
 {constraints}
 
+## Approved implementation plan (relevant excerpts only)
 
 {blueprint_constraints}
 
+Clearly distinguish binding approved structure from illustrative method sketches. If the design is invalidated by inspected source, report `NEEDS_CONTEXT` rather than inventing a replacement.
 
 ## Rules
 
 - Work test-first when a reliable test surface exists. For each behavior, write the test, run it, and confirm it fails for the intended reason before changing code. Otherwise use the strongest practical alternative verification and disclose the limitation; do not invent red-green evidence.
+- Make the smallest change within approved architectural and implementation-plan ownership. Preserve binding design patterns, interfaces, and negative constraints; illustrative helpers may be refined with an explanation.
 - Do not commit, stage, or switch branches.
 - Never delete, revert, stash, or overwrite files or changes this task did not make. If a finding asks for that, push back.
 - Do not dispatch subagents.
@@ -61,6 +50,7 @@ The first line is exactly one of `DONE`, `DONE_WITH_CONCERNS`, `NEEDS_CONTEXT`, 
 
 1. The test commands run and relevant output (red and green), or the alternative verification used and why tests were inapplicable.
 2. The files changed.
+3. Any deviations from the approved implementation plan (or explicitly `none`), and any concerns.
 
 ## Fix round
 

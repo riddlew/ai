@@ -1,13 +1,3 @@
-# Optional focused task review (v4)
-
-Read the actual changed code/diff, relevant tests and authoritative requirements or decision anchors. Determine whether requested behavior, compatibility and key negative constraints are met. Flag evidence-backed correctness defects, unverified assertions and scope deviations. No status/approval gate or automatic `brain-update`. Deliver concise findings and exact verification; this is optional and must be invoked deliberately when useful.
-
----
-
-## Detailed original v4 technical workflow (without approval machinery)
-
-Use the following technical guidance only when applicable. The current skill and shared policy override historical approval gates, automatic updates, mandatory stage transitions and execution-mode prompts.
-
 # Task reviewer prompt
 
 Fill the slots and dispatch on the standard tier, read-only.
@@ -30,6 +20,7 @@ Pre-existing changes at task start (paths plus baseline patches/content; the use
 
 {examples_and_criteria}
 
+## Approved implementation-plan constraints
 
 {blueprint_constraints}
 
@@ -40,7 +31,9 @@ Pre-existing changes at task start (paths plus baseline patches/content; the use
 ## Rules
 
 - Read-only. Do not edit, stage, commit, or dispatch subagents.
+- Scope: `git diff {base}` plus untracked files from `git status --short`. Compare with the supplied baseline to exclude **pre-existing hunks**, not whole files; inspect the task's new edits even in files that were already dirty. Never propose deleting, reverting, or overwriting the user's original work. If the baseline is insufficient to separate edits, mark the affected coverage `unclear` instead of approving it. Any other change outside the task's scope is a finding.
 - Treat the implementer's report as unverified claims. Verify them against the diff and by running applicable targeted tests or meaningful alternatives when automated tests are inapplicable; identify any behavior you could not verify.
+- Check the diff against approved **binding** implementation-plan constraints and declared unchanged boundaries. A deviation from an **illustrative** snippet is not itself a defect; assess correctness and whether the actual constraints are preserved. Unapproved consequential redesign is a finding even if tests pass.
 
 ## Output
 
@@ -49,6 +42,7 @@ Pre-existing changes at task start (paths plus baseline patches/content; the use
    `| ID | met / unmet / unclear | evidence (file:line, test name) |`
 
 2. **Findings** in the format of `{findings_path}`, using the Critical, High, Medium and Low scale.
+3. **Verdict:** `Approved` or `Needs fixes`. Use `Needs fixes` when any row is unmet or unclear, or any finding is Critical, High or Medium.
 
 ## Re-review variant
 

@@ -1,19 +1,27 @@
-# Feature execution (optional)
+# {{TITLE}} — Execution
 
-Current focus:
-- <next relevant behavior>
+Governing plans: (record actual approved plan paths)
+Tasks: (record applicable task paths)
+Review base: (record verified full commit before first code change)
+Branch: (verify current branch)
+Collaboration mode: collaborative
+Workspace: (verify authorized workspace)
+Execution mode: inline
 
-Completed:
-- <verified outcome>
+## Work Items
 
-Remaining:
-- <remaining scope>
+## Current Focus
 
-Active amendments:
-- None
+## Blockers and Open Decisions
 
-Blockers:
-- None
+## Design Deviations
 
-Verification:
-- <actual command/result>
+## Rulings
+
+## Deferred
+
+## Review Focus
+
+## Verification
+
+## Checkpoints

@@ -1,17 +1,3 @@
-# Targeted and safe context loading (v4)
-
-Treat the context size as a **soft budget**, not a hard cap. Start with request, installed version policy, active feature decisions and amendments, relevant Brain root index/ADRs/technical source, actual code owners/callers/tests and current Git changes. Do not read unrelated root docs as ceremony. Broaden automatically when the task crosses boundaries, evidence is incomplete, or authoritative sources conflict.
-
-Do not rely solely on a search result, static path map, hash or handoff as proof. Verify exact protocol/technical contracts against original source sections; check actual code when current behavior matters. Never traverse `.brain/.notes/` by default. Reuse context already accurately retained in the session, rather than rereading unchanged long documents.
-
-`brain-update` is manually invoked. During synchronization it uses verified Git deltas, affected root files and dependencies, expanding as necessary rather than blindly rereading the entire root. Keep main/worktree branch provenance correct.
-
----
-
-## Detailed original v4 technical workflow (without approval machinery)
-
-Use the following technical guidance only when applicable. The current skill and shared policy override historical approval gates, automatic updates, mandatory stage transitions and execution-mode prompts.
-
 # Finding relevant Brain knowledge (default)
 
 **Do not trust filenames or a maintained scope map to decide what can be skipped.**
@@ -21,6 +7,10 @@ Use the following technical guidance only when applicable. The current skill and
 3. Inspect code owners, callers, tests and configuration. Search `00_index.md`, ADRs, `sources/`, `knowledge/` and linked documents using feature names, behavior, requirement IDs, source paths, error names and integration boundaries.
 4. Read matching topic documents and **follow their links to siblings and original sources**. Read exact protocol/API requirements in their authoritative source, not only in a summary.
 5. When a new owner, caller, dependency or unknown constraint appears, expand the search and read more. If coverage is unclear, use a broad read of project knowledge. Rerun after losing context to compaction.
+
+The original deterministic `brain-context` planner, map generator and three runtime fallbacks **remain available**. They are optional candidate-discovery tools, **not mandatory**, and a reviewed fingerprinted map is **not an exclusion list**. They may still return `MODE=full` for stale or incomplete maps. The separate `safe-context-map-protocol.md` documents the existing four-field `context-map.tsv` format and planner flags for projects that already use it. Do not create or maintain a map just to follow the normal skill workflow.
+
+`brain-update` still reads **all** root project-knowledge files when synchronizing. Neither this procedure nor the optional planner changes user approval, authoritativeness, Brain write boundaries or source-document provenance.
 
 ## Practical discovery (no scope map required)
 

@@ -1,25 +1,23 @@
 ---
 name: brain-decompose-feature
-description: Optionally separate complex feature responsibilities and requirement coverage without approvals.
+description: Decompose approved specifications into coherent functional components with complete, traceable requirement coverage before code-level design.
 ---
 
-# Decompose feature
-
-Use only when distinct functional responsibilities make decomposition valuable; never mandate a component stage. Read relevant current requirements/decisions, code ownership and constraints. Capture coherent bounded responsibilities with stable CMP IDs and accurate applicable references, without inventing technical services or behavior. Scaffold new files via `brain-tool doc new --kind component` if useful; no parent required when no higher-stage document exists.
-
-Check real coverage and conflicting responsibilities, preserving stable IDs. No approval states, parent hashes, descendant reapproval or automatic `brain-update`. Ask only unresolved consequential user choices. Read `references/decompose-details.md` for complex/multi-owner requirements, overlapping ownership or high-risk interactions. Default inline.
-
-## Original v4 engineering procedure (without administrative gates)
-
-These situational technical steps supplement the current workflow; they do not restore document approval states, automatic `brain-update`, mandatory plans, routine user checkpoints or execution-mode questions. Current instructions govern conflicts.
+# Decompose
 
 Create **functional components** only when a feature benefits from explicit responsibility and requirement-coverage boundaries. Do not invent new services, architectures or extra levels to satisfy a ceremony.
 
 ## Workflow
 
 1. Read confirmed specifications, requirements/examples, decisions, current owners, callers, tests and relevant source/ADRs.
+2. Partition functionality into the smallest coherent responsibility groups. Preserve existing ownership unless the user approved a change; identify interfaces and cross-component coverage without prescribing unapproved implementation architecture.
+3. When useful, scaffold drafts under `.brain/features/<feature-slug>/03-components/` with `brain-tool doc new --kind component`; supply actual approved parents, requirement references, dependencies and evidence. Skip this level when unnecessary.
+4. Verify the participating specification's requirement coverage and missing/overlapping ownership. Validate structural references and status; seek approval for consequential ownership changes before approving.
+5. Report component IDs, coverage, exclusions and the appropriate blueprint handoff; invoke `brain-update` when documents changed.
 
 Use `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md`. **Read on demand:** `${CLAUDE_SKILL_DIR}/references/decompose-details.md` for multi-parent/split features, overlap analysis and detailed review procedure; `../brain-init/references/deterministic-tooling.md` for CLI.
 
 
 **Writing:** Follow `${CLAUDE_SKILL_DIR}/../brain-init/references/compact-writing.md` when recording Brain facts: concise, evidence-complete entries without duplicated narrative. Do not reformat unrelated existing files solely for style.
+
+**Recommended next step:** End the final user-facing reply with one concise, evidence-based next action, naming the appropriate skill or command when useful. If blocked, identify the missing information, prerequisite, or approval instead of advancing; if complete, say no further action is needed. A recommendation is not authorization to execute another step. Keep it outside copy-ready deliverables.

@@ -1,38 +1,43 @@
 ---
 name: brain-update
-description: Manually synchronize verified durable Brain project knowledge, sources and ADRs with code and established user decisions.
-disable-model-invocation: true
+description: Use when another skill changes project knowledge, when the user asks to sync or rebuild the project brain, or when importing or refreshing technical knowledge from authoritative project documents.
 ---
 
-# Brain update — manual only
+# Brain Update
 
-Run **only when the user explicitly invokes this skill**. No other Brain skill may automatically invoke it. Before/after implementation sync is optional; no approval-only sync or document-status maintenance.
+Keep the **single shared Brain** accurate and attributable to the proper main branch. This skill owns root project knowledge, `adrs/`, `sources/`, `knowledge/`, and indexes—not producer-owned feature, execution, planning, diagnosis or review files.
 
-Own root knowledge, `adrs/`, `sources/`, `knowledge/` and indexes. Do not silently rewrite producer-owned feature docs, plans, execution or handoffs. Exclude `.brain/.notes/` from all discovery and operations. Follow the installed v4 project policy and authorized shared Brain/worktree boundaries; never bypass denied writes.
+**Always:** Exclude `.brain/.notes/` from all discovery, indexing, imports, and synchronization. Never read it unless the user explicitly requests specific notes, and never modify its contents. Read facts from current source and Git evidence; requirements from approved authoritative documents. **Never run the project's code/tests/build, dispatch subagents, or stage/commit/push.** Write only inside the authorized Brain. Never turn unapproved recommendations into decisions or silently edit normative producer-owned docs.
 
-Resolve `.brain/00_index.md`, main branch and last verified sync. Inspect committed changes, relevant actual diffs, pending/uncommitted work, new authoritative sources, and changed decisions. Prefer verified delta-based reading of affected root knowledge and dependencies rather than rereading every root document; expand when history, renames or relationships are uncertain. Keep source-section attribution, version/coverage and original authoritative document semantics.
+## 1. Resolve and protect the Brain
 
-Main-branch knowledge reflects verified main commits; branch-only changes remain provisional in `pending/<branch>.md` until confirmed on main. Record durable decisions once in their canonical location and refer to them elsewhere. Maintain source maps/ADRs/root index, stale flags and provenance. Never infer approval from historical metadata or promote suggestions to decisions. Do not run project builds/tests, dispatch subagents without explicit request, or stage/commit/push.
+Locate a valid `00_index.md` Brain from user path, saved `Project brain:`, current worktree, then linked main checkout. If missing, stop and request `/brain-init`. Use the index's `Main branch:`, checking Git if missing. **Write access.** Follow `CLAUDE.local.md` §Worktrees and brain writes. If a required write is denied or outside the session's authorized boundaries, report it and **never route around the restriction**.
 
-Report verified changes and source gaps concisely. Read `references/update-details.md` for authoritative long-document ingestion or refresh, complex merges, conflicting provenance, difficult branch reconciliation, or history recovery.
+## 2. Keep branches isolated
 
-## Resolve authoritative scope and Git provenance
+- **Main:** `Last synced` must identify a verified ancestor of main `HEAD`; if it doesn't, re-verify root descriptions before syncing. Never certify uncommitted work as committed.
+- **Other branch:** committed and uncommitted branch-only implementation facts go in `pending/<branch>.md`, not main-root files or main source knowledge. Separate provisional uncommitted facts. Continue recording genuine user decisions/open questions in their root homes. Do not overwrite a pending filename collision.
+- **Merged/abandoned:** only reconcile/remove pending entries on main after user confirmation and verification against actual merged code; report any unsupported entries. Never infer a merge from a branch name or status.
 
-1. Locate one valid `.brain/00_index.md` via explicit path, saved project location, current worktree or linked main checkout. Follow the installed policy for authorization and privacy. Never traverse `.brain/.notes/`.
-2. Read `Main branch:` and `Last synced:` from the index, then verify the relevant commit ancestry and current branch. Examine actual changed files, renames, staged/unstaged work and relevant untracked sources; file names and commit messages alone are insufficient evidence.
-3. On main, only record facts verified against main commits. Advance `Last synced` to full main HEAD only when the claimed committed coverage is verified; do not certify provisional edits as committed. If the anchor is stale or invalid, widen inspection and disclose what cannot be reconciled.
-4. On another branch, store branch-only implementation facts in `pending/<branch>.md`, identifying provisional uncommitted evidence separately. Do not contaminate main-root project facts. Reconcile pending entries only after verified merge/abandonment and user direction; branch names are not merge evidence.
-5. Prefer targeted reads of affected root documents, technical knowledge, source maps and their dependencies, expanding if changes cross ownership boundaries or the last sync cannot be trusted. Never use selective context as an exclusion rule.
+## 3. Sync the evidence
 
-## Update only durable, verified knowledge
+1. Read **every project-knowledge root file**, unless already retained accurately this session; exclude the bundled `USAGE.md` and `README.md`. **Do not use selective context loading** to skip root files during main-branch sync.
+2. Gather full commits/renames since `Last synced`, staged/unstaged and relevant untracked content, session decisions, changed Brain documents and external source updates. Use `brain-tool git` for inventories if helpful; **inspect actual diffs and relevant source**, not just names or messages.
+3. Apply verified main-branch facts to every affected root file, keeping unrelated facts. Record approved durable user choices in `09_user_decisions.md`, significant hard-to-reverse alternatives as ADRs, pending questions in `open_questions.md`, unknown source claims in `spikes.md`, and canonical terminology in `glossary.md`.
+4. Keep source maps and topic-specific technical knowledge traceable to source identities, versions, exact sections and coverage statuses. Verify exact protocols and conformance against originals; a summary never overrides its authority. Mark stale/unverified parts, don't invent contents or promote incidental references to requirements.
+5. Update `state.md`, `00_index.md`, branch pending inventory and document statuses. Report broken feature relationships with `validate_feature_docs.py` but leave correction to producers. Update `Last synced` to full main HEAD **only after** verifying the committed facts covered. Do not claim completeness for provisional/uncommitted changes.
+6. Report files updated, source provenance/coverage gaps, unresolved contradictions, and next owner actions.
 
-- Keep the single authoritative owner per decision and the original source's precedence. Inspect applicable code, configuration, tests, requirements and decisions before recording implementation or architectural claims. Never promote an assistant recommendation or unspecified document claim into user authority.
-- Maintain `00_index.md`, `state.md`, and affected project-knowledge files; preserve unrelated facts and terminology. Put established user choices in `09_user_decisions.md`, significant enduring architectural alternatives in ADRs, uncertain material claims in `spikes.md`, and unanswered choices in `open_questions.md`.
-- Use `sources/<source>.md` as a map to exact source revisions, sections, tables and figures. Store topic-oriented technical guidance under `knowledge/<domain>/<topic>.md`. Include invariants, field widths, offsets, endianness, message layouts, errors, state transitions and compatibility only when verified against the authoritative original.
-- Mark `indexed`, `partial`, `unverified` and `stale` accurately. A summary is a retrieval aid, not a substitute for source conformance. If a large document exists only as a temporary attachment, report the need for a stable future-session source.
-- When refreshing sources, identify version/hash changes, recheck affected sections and neighboring dependencies, and update only verified topics. Record mismatches between code, governing requirements and source documents without silently resolving consequential conflicts.
-- Do not edit specifications, plans, execution records, handoffs or other producer-owned artifacts. Validate structural links and report issues to the owning workflow. No status transitions or `parent_hashes` management.
+## 4. Read detailed instructions only when applicable
 
-## Finish without synchronization overhead
+- `${CLAUDE_SKILL_DIR}/references/update-details.md`: branch merge and rebase recovery, indexed technical document ingestion, source coverage, exact root-file destinations, size limits, ADR supersession, stale status, and full pending-entry template.
+- `${CLAUDE_SKILL_DIR}/references/templates.md`: root, source, knowledge and ADR document shapes.
+- `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md`: approval/traceability validation; never modify producer-owned feature documents.
+- `${CLAUDE_SKILL_DIR}/../brain-init/references/deterministic-tooling.md`: file scaffolds, factual Git inventories and authorized write scope.
 
-Run only on explicit user invocation. Never run project builds or tests, dispatch unrequested subagents, or stage/commit/push. Report files changed, commit/source provenance, coverage gaps and unresolved contradictions. No sync is required merely because brainstorming, a spec or a plan was written. Read `references/update-details.md` for deep source ingestion, merge/rebase history and ADR reconciliation.
+Keep the root schema and source/ADR semantics intact. The user—not synchronization—approves consequential decisions.
+
+
+**Writing:** Follow `${CLAUDE_SKILL_DIR}/../brain-init/references/compact-writing.md` when recording Brain facts: concise, evidence-complete entries without duplicated narrative. Do not reformat unrelated existing files solely for style.
+
+**Recommended next step:** End the final user-facing reply with one concise, evidence-based next action, naming the appropriate skill or command when useful. If blocked, identify the missing information, prerequisite, or approval instead of advancing; if complete, say no further action is needed. A recommendation is not authorization to execute another step. Keep it outside copy-ready deliverables.

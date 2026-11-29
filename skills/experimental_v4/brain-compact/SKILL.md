@@ -1,25 +1,25 @@
 ---
 name: brain-compact
-description: Optional manual preview-first compaction of Brain Markdown without changing normative meaning.
+description: Preview and coordinate information-preserving compaction of existing Brain Markdown, respecting document owners, approvals and parent fingerprints.
 disable-model-invocation: true
+argument-hint: "[Brain file | feature slug | .brain] [--preview-only]"
 ---
 
-# Brain compact — optional and manual
-
-Operate only on explicit user request. Read selected files and applicable authoritative decisions, references and source evidence, excluding private `.brain/.notes/`. Propose a concise information-preserving rewrite or unified diff, identifying estimated savings and any ambiguity. **Preview first**, never auto-run or silently rewrite documents.
-
-After explicit user authorization to apply the specific preview, edit only authorized files and preserve IDs, requirements, normative design, provenance, amendments, verified history and references. Do not require a separate owning-skill invocation solely for a narrow editorial change. Do not alter substantive meaning; refer consequential corrections to user decisions. No approval status transitions, parent-hash cascades or automatic `brain-update`. Report changed files and checks.
-
-## Original v4 engineering procedure (without administrative gates)
-
-These situational technical steps supplement the current workflow; they do not restore document approval states, automatic `brain-update`, mandatory plans, routine user checkpoints or execution-mode questions. Current instructions govern conflicts.
+# Compact Existing Brain Documents
 
 Reduce redundant prose in **existing** `.brain` Markdown without altering meaning, authority, or verification evidence. This explicitly invoked skill is a **preview-first coordinator**, not a new writer for other skills' files.
 
 ## Workflow
 
-1. Resolve the explicitly selected files, ownership and user-authorized write scope. Inspect applicable source links and authoritative decisions before proposing any compression.
-2. Identify duplicated background, repeated explanations and redundant narrative. Preserve exact requirement IDs, decision rationale, public contracts, exceptions, unresolved questions, source citations and verification evidence. Do not coalesce distinct historical events.
-3. Produce a preview or unified diff identifying what is removed or linked instead, approximate savings and semantic ambiguity. Do not apply merely because the preview is shorter; ask for explicit authorization to apply the proposed changes.
-4. After approval of that specific edit, change only the selected files and inspect the resulting diff, references and document validator where applicable. Compaction is editorial; new behavior, revised security guarantees or changed technical authority require their owning workflows and consequential user decisions.
-5. If the source cannot safely be shortened without losing technical detail, state that and make no changes. Never trigger knowledge synchronization automatically.
+1. **Confirm mode and scope.** Follow `CLAUDE.local.md` `Execution mode selection`: recommend inline, but ask and wait if no mode was selected. Resolve the Brain and named file or feature; scan the whole Brain only on explicit request, in feature-sized batches. Exclude `.brain/.notes/` from every inventory, read, preview and write. Exclude installed `README.md` / `USAGE.md` unless specifically requested. Respect worktree authorization.
+2. **Inspect without edits.** Read target documents, provenance, approvals, exact history and the relevant parents/children; identify each file's producing skill. Use `${CLAUDE_SKILL_DIR}/../brain-init/references/compact-writing.md`. Separate binding decisions and acceptance criteria from descriptive code facts and execution evidence. Skip material that cannot be shortened without losing relevant information.
+3. **Preview changes.** Show original → proposed text or a unified diff for each proposed file, with content retained, owner, estimated savings, semantic equivalence and affected `parent_hashes`/approval dependencies. `--preview-only` ends here. Do **not write files before explicit user approval**. If equivalence cannot be supported, identify the blocker rather than guessing.
+4. **Approve the preview.** User approval of specific wording changes permits **only those editorial changes**; it does not approve revised requirements, binding design or implementation. If the rewrite changes meaning or exposes a conflict with binding authority, stop and return to the appropriate owning skill's normal approval workflow.
+5. **Apply through owners.** `brain-compact` **does not write producer-owned files**. If available, invoke their Skill tools with the approved diff, stable IDs, unchanged metadata and explicit documentation-only scope: `brain-brainstorm` (brief), `brain-write-spec` (spec), `brain-decompose-feature` (component), `brain-design-implementation` (plan), `brain-write-tasks` (task), `brain-implement` (`execution.md`; **no code change or increment advancement**), `brain-update` (root knowledge, ADR, sources and index), `brain-plan` (planning), and the corresponding review/diagnosis owner. Never commit or invoke implementation on the basis of compaction. If invocation is unavailable, **stop** and give a copyable owner command and context; never claim an unrun step completed.
+6. **Validate and report.** After owner edits, compare actual content with the approved preview; preserve decisions, timestamps, stable IDs, actual commands/results, distinct checkpoints, statuses and source references. Run `validate_feature_docs.py` for changed feature docs where possible. **Any edited parent changes its byte fingerprint**, even for editorial-only changes: route affected child `parent_hashes` checks and renewals through their owners, with review and required user approvals. No silent hash refresh or descendant reapproval; preserve unrelated work. Report previewed/applied/blocked files and verified savings. Failure to validate means incomplete.
+
+Do not combine distinct historical events or replace necessary self-contained requirements with vague links. No safe reduction → report that, without rewriting.
+
+**Read on demand:** `${CLAUDE_SKILL_DIR}/references/compact-details.md` for example/owner routing; `${CLAUDE_SKILL_DIR}/../brain-init/references/compact-writing.md` for shared style; `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md` for authority/approval/validation.
+
+**Recommended next step:** End the final user-facing reply with one concise, evidence-based next action, naming the appropriate skill or command when useful. If blocked, identify the missing information, prerequisite, or approval instead of advancing; if complete, say no further action is needed. A recommendation is not authorization to execute another step. Keep it outside copy-ready deliverables.

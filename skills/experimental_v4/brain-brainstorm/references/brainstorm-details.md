@@ -1,52 +1,11 @@
-# Brainstorming details (v4)
-
-> For complicated or high-risk work in this area, also load `../../brain-init/references/high-risk-engineering.md` as a **situational** checklist. It preserves technical safeguards, not old approval or automatic synchronization steps.
-
-**Preserve interactive, evidence-based brainstorming.** Brainstorming is not a specification-writing or code-editing authorization.
-
-## Discovery and decision table
-
-Read relevant project guidance, authoritative user decisions, source, interfaces and tests. Maintain a small table of `Established`, `Investigate`, `User decision`, `Deferred`. Confirm discoverable facts from code rather than interrogating the user. Ask the smallest useful set of dependency-ordered consequential questions (often 1–3), showing viable alternatives, tradeoffs and a recommendation.
-
-Use lenses when relevant: behavior/observability, architectural ownership, API/wire contracts, data lifecycle, failure handling, security, concurrency, boundary compatibility and preservation of existing behavior. Do not invent speculative requirements or insist on every lens for simple changes.
-
-## Design conversation
-
-Let the user describe intended code structure and patterns if they care. Distinguish explicitly established binding preferences from tentative ideas and local implementation discretion. Identify concrete examples, failure and compatibility behavior, non-goals and meaningful unknowns. Discuss until the user settles the direction; confirmation of direction is **not a document approval status transition**.
-
-## Result
-
-Give a concise summary: intended outcome, changed and preserved behavior, agreed technical constraints, remaining questions, known dependencies and recommended action. The user may immediately invoke `brain-implement` without a spec, plan, tasks, approval or `brain-update`. No additional skill invocation is required.
-
-For a new feature needing cross-session continuity, optionally save a brief/minimal authoritative decision record or `handoff.md` with references to existing decisions; avoid duplicated requirements. For an existing feature, directly update narrowly affected spec/plan sections when safe; for material mid-implementation changes, prefer a focused amendment with explicit supersession.
-
-Only show a visual companion when helpful and requested/appropriate. Use source evidence; do not call `brain-update` or edit production code automatically.
-
-## Complex decision analysis (load for substantial or high-risk work)
-
-For each material design issue maintain a concise, evolving decision table: ID, question, classification (Established / Investigate / User decision / Deferred), prerequisites, evidence and disposition. "Established" requires an actual user choice or existing authoritative requirement; "Investigate" requires examination of code, tests, configurations or original technical sources; "Deferred" applies only to reversible internal implementation details. Do not label observable semantics or intentionally user-selected code structure as Deferred.
-
-Begin with the existing owners, lifecycle, callers, downstream dependencies and tests. For an affected behavior identify invocation/defaults, successful result, failure and partial-failure behavior, boundary values (empty, duplicates, limits), concurrency or persistence effects, and behavior outside scope that must remain unchanged. For a network/data contract include wire format, error handling, versions, interoperability and recovery. Read the corresponding architecture/data/contracts/failure lenses when those concerns arise; do not apply unrelated lenses as ceremony.
-
-For each unresolved consequential decision:
-1. Investigate factual prerequisites before questioning the user, citing relevant source paths/lines or an authoritative source section.
-2. Compare preserving existing responsibility/ownership with the smallest viable different approach; consider other genuinely distinct alternatives only when they satisfy the established requirements.
-3. State the forces and tradeoffs: correctness, failure behavior, compatibility, complexity, maintenance and reversibility.
-4. Ask dependency-ordered questions in small useful groups (typically one to three), recommend an option based on evidence and await the answer. A recommendation is not a decision.
-5. Update the table after answers, checking for newly revealed dependent decisions or contradictions. Do not invent a non-goal or make a speculative extension point into a requirement.
-
-**Output contract for downstream skills:** record the changed and explicitly preserved observable behavior; actual user non-goals (if any); binding design preferences and their reasons; concrete verified facts and references; unresolved consequential questions; deferred local details. A spec can derive stable requirements/examples from this without re-asking settled choices. A user moving to the next skill establishes intent to use the settled direction without any separate document approval state. Do not treat unanswered or merely suggested options as settled. If the next session will lack the conversation, preserve those decisions in one minimal authoritative record or references in a handoff; a handoff does not supersede authoritative documents.
-
----
-
-## Detailed engineering procedure (retained from the original v4)
-
-The procedures below supply concrete evidence, failure, edge-case and implementation guidance. They do not restore approval statuses, mandatory documents, repeated `brain-update` calls, per-increment approval pauses or execution-mode prompts. Established decisions and the current project policy take precedence.
+# Detailed workflow — brain-brainstorm
 
 **Read only for the cases linked from SKILL.md.** This reference preserves the pre-simplification guidance; the current primary skill and central policy control where wording overlaps.
 
 
 # Brainstorm
+
+**Mechanical brief creation:** When an approved feature brief should be saved, use `sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-tool" doc new --kind brief` to allocate its path, draft ID and template. Supply the resolved Brain/feature and authorized root; preview before applying. You still write and confirm the actual brief content. See `${CLAUDE_SKILL_DIR}/../brain-init/references/deterministic-tooling.md` for the command contract, preview/authorization safeguards, and runtime fallbacks.
 
 
 **Project context (current rule):** Follow `CLAUDE.local.md` §Project brain loading; read core decisions, applicable feature plans, related technical documents and authoritative sources. Search by behavior and source paths, follow links and broaden when uncertain. The old mandatory context-map/full-root instruction is superseded.
@@ -92,9 +51,11 @@ Normally mark internal method boundaries, code names, and local helpers as **Def
 
 For every **new or materially changed observable behavior**, consider invocation and defaults, success results, applicable failures and unchanged state, boundaries (including empty, duplicates, and limits), and regressions in shared code. Record unresolved consequential choices in the decision table; group cases governed by the same decision instead of asking one question per edge case.
 
+Use current code and tests (`file:line`) to establish existing behavior. Preserve behavior outside the authorized change unless the user chooses otherwise; do not ask the user to reapprove established or unaffected behavior. Flag any adjacent behavior that the proposed change would materially alter. The code establishes what is, not what should be.
 
 ### User-directed implementation design
 
+Give the user room to describe **how they want the code to work**: ownership, patterns to use or avoid, existing classes to extend, data flow, and important signatures or method outlines. Ask for these preferences when they materially affect the proposed architecture, but never require the user to specify details they do not care about. Start with the user's preferred design; assess it against actual code, requirements, correctness, and maintenance cost, and explain concrete concerns instead of silently replacing it. Distinguish **binding approved preferences** from tentative ideas and illustrative examples. More detailed code design may be explored later through `/brain-design-implementation`.
 
 ## 3. Investigate facts yourself
 
@@ -138,6 +99,7 @@ The session currently owns the service connection (`src/session.py:42`). New com
 
 **Recommended:** A, based on current evidence. Do you want to keep session ownership?
 
+Never phrase a recommendation, common pattern, or inferred intention as an approved decision.
 
 ### Visual companion
 
@@ -164,5 +126,34 @@ When every row is **Established** or **Deferred**, ask: "Is there anything else 
 
 Present the final summary in this format, which `brain-write-spec` consumes:
 
+```markdown
+## Direction: <feature>
+
+**Behavior and scope:** <intended behavior and what is in scope>
+**Non-goals:** <exclusions the user stated, or "None stated">
+
+### Changes
+
+- <behavior>: <current behavior with `file:line`, or "new"> → <new behavior>. Why: <the user's reason, or the requirement it serves>
+
+**Unchanged (confirm only if affected):** <materially affected existing behaviors that the direction explicitly preserves, or "None">
+**Assumptions (confirm):** <everything in this direction the user didn't answer, or "None">
+
+### Decisions
+
+| ID | Decision | Status | Depends on | Resolution |
+|---|---|---|---|---|
+<every row>
+
+**Relevant facts:** <existing responsibilities and constraints, with locations>
+**Blocking open decisions:** <User decision rows that block the next stage, or "None">
+**Approved design preferences:** <explicitly confirmed patterns, owners, interfaces, structures, or "None">
+**Tentative implementation ideas:** <ideas discussed but not approved, or "None">
+**Deferred to implementation:** <Deferred rows only, or "None"; anything observable the user didn't answer goes under Assumptions>
+```
 
 Ask the user to confirm the direction, including each **Unchanged** and **Assumptions** line, before treating it as established. If it was already confirmed in the discussion, do not ask again. Do not begin implementation without authorization.
+
+Once the user confirms the direction, it is established. For a nontrivial feature, write an approved brief to `.brain/features/<feature-slug>/01-brief/brief.md` using `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md` and `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-templates.md`. Record the confirmed objective, motivation, scope, success criteria, binding decisions, open decisions, and approval source. Use stable `BRF-<NNN>` metadata, `kind: brief`, `parents: []`, `parent_hashes: []`, and mark `approved` only after explicit direction confirmation. Reuse the existing brief on revision and flag impacted descendants for revalidation; do not silently edit them. Trivial work may skip the brief; never create placeholders.
+
+Once the user confirms the direction, it is established. Preserve confirmed technical preferences in the summary for `brain-write-spec`, and suggest `/brain-design-implementation` for a collaborative code-level design after the spec. A tentative signature or pattern is not approved merely because Claude proposed it. When a brief was produced, report its ID and path. Then invoke `brain-update` with a one-line summary of what changed.

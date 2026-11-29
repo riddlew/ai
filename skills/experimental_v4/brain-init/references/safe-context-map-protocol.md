@@ -1,23 +1,6 @@
-# Optional context-map discovery protocol (v4)
-
-The deterministic `brain-context plan` tool may list candidate documents by feature, branch and source path. It is an accelerator, **not** an exclusion list or mandatory first step. Use current request and context to select relevant sources; read additional root/feature/ADR documents whenever needed. An unlisted relevant source is not permission to ignore it.
-
-Retain correct branch pending-file isolation and `.brain/.notes/` privacy. Treat map hashes and coverage markers as hints, not authorization or freshness guarantees. Do not introduce stale-approval gates, reread all project documentation without reason, or automatically invoke `brain-update`. Only the explicit update workflow changes owned source maps and root knowledge.
-
-## Conservative retrieval for complicated/high-risk work
-
-An optional brain-context plan begins with actual branch, relevant features and all known source paths including owners, callers, configuration and tests. Returned READ paths must be inspected, but are not proof of semantic coverage or permission to skip other governing documents. Re-run/expand discovery when new dependencies emerge, scope changes, a map becomes stale or compaction loses prior context.
-
-A map is a reviewed path/feature hint, not authority; its fingerprint only establishes content identity, not truth or applicability. For unknown scope, inconsistent/absent mappings, changed source, broken refs or conflicting contracts, read broadly. Always return to the original authoritative text for exact protocol bytes, timing guarantees, migration and security-sensitive claims. Exclude unrelated branches' pending state and private .brain/.notes/. No hard context budget may suppress material evidence.
-
----
-
-## Detailed original v4 technical workflow (without approval machinery)
-
-Use the following technical guidance only when applicable. The current skill and shared policy override historical approval gates, automatic updates, mandatory stage transitions and execution-mode prompts.
-
 # Optional deterministic context-map protocol (legacy-compatible)
 
+This reference describes the optional scope-map workflow, **not a mandatory loading gate**. If a project uses it, run the bundled `brain-context` planner for candidate documents, read every selected document, and independently search for related files. Its mapped paths and fingerprints never prove semantic completeness.
 
 # Safe selective Brain context loading
 
@@ -47,7 +30,7 @@ When they exist, the following are always selected in selective mode:
 - 00_index.md, 01_about.md, 02_features.md, 03_architecture.md
 - 09_user_decisions.md, open_questions.md, state.md, glossary.md
 
-The planner selects the active branch's pending file, not other branches' pending files, plus the entire selected feature folder (brief, specs, components, governing plans, tasks, execution evidence), and explicitly scoped ADR/source-map/technical-knowledge documents. It follows document-path and filename references in both directions, conservatively including multiple same-named candidates when ambiguous; purely navigational index/state links do not automatically load every listed document. It also checks Brain text for exact source-path and feature-path mentions.
+The planner selects the active branch's pending file, not other branches' pending files, plus the entire selected feature folder (brief, specs, components, approved plans, tasks, execution evidence), and explicitly scoped ADR/source-map/technical-knowledge documents. It follows document-path and filename references in both directions, conservatively including multiple same-named candidates when ambiguous; purely navigational index/state links do not automatically load every listed document. It also checks Brain text for exact source-path and feature-path mentions.
 
 All task-relevant repository guidance, existing code owners, callers, tests, external specifications and documentation must still be read separately. A source map is a pointer to authority, not proof of protocol bytes or conformance. A verified hash proves unchanged bytes, not correct applicability.
 
@@ -67,6 +50,10 @@ Example fields, with literal tab separators:
 
 Each data row has four fields: Brain-relative path, mode (global/scoped), selectors, and content hash. Global uses "-" and always loads. Scoped needs feature:<slug>, path:<exact-file>, or path:<directory/>. Multiple selectors are separated with semicolons. Directory matching respects boundaries: src/payments/ does not match src/payments-old/.
 
+Map **every** root project-knowledge Markdown file and every ADR, source map, technical knowledge, planning, diagnosis and review Markdown file. Feature documents and pending files are loaded through the active feature and branch and need no map rows. Unknown or newly created documents, changed fingerprints, malformed/duplicate rows, absent maps or unknown task scope force full loading. A mapping is a reviewed assertion of which modules each document governs, not a guess. Use global when uncertain.
+
+Do not refresh changed hashes merely to re-enable selective mode. Recheck content, scope, neighboring owners and links after meaningful changes. brain-update owns this map and **still reads all root project-knowledge files** during synchronization. Existing authoritativeness, approval and provenance rules are unchanged.
+
 ## Context expansion and fail-safe behavior
 
 1. Identify branch, features and likely affected source paths, including cross-module owners/callers.
@@ -74,3 +61,6 @@ Each data row has four fields: Brain-relative path, mode (global/scoped), select
 3. Read additional applicable ADRs, specs, knowledge, original sources, instructions, code and tests discovered during the work. The plan is a minimum set, **never an exclusion rule**.
 4. When new owner/caller/test/module paths appear, rerun the plan using all of them. If mappings cannot prove coverage, read broadly.
 5. After compaction or a governing content revision, rerun and reload lost context.
+6. Address conflicting requirements and stale approvals through existing workflow gates, not assumptions.
+
+The initial map is intentionally all-global. Token savings begin only when a reviewer scopes particular long documents responsibly. No deterministic path map can prove semantic completeness; measure actual tokens and run missed-constraint checks before claiming effectiveness. Do not change approval gates or the ownership of root project knowledge.
