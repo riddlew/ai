@@ -20,7 +20,7 @@ class ADRAuthorshipContract(unittest.TestCase):
         for required in (
             "established", "credible alternatives", "future maintainer",
             "reversal difficulty is", "not** a prerequisite", "skip", "trivial",
-            "without asking a separate", "not established",
+            "without asking a separate", "not** established",
         ):
             self.assertIn(required, contract)
         self.assertNotIn("reversing it would need meaningful coordination", contract)
