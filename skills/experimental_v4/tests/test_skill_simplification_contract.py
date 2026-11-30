@@ -210,7 +210,7 @@ class SimplificationContract(unittest.TestCase):
             self.assertNotIn("Required reapprovals remain", text)
             self.assertNotIn("waiting for each required user approval", text)
         self.assertIn("Pending collaborative/guided", skill)
-        self.assertIn("explicit implementation request", skill.lower())
+        self.assertIn("requires an explicit user request", skill.lower())
         self.assertIn("Default mode is read-only", skill)
         self.assertIn("without a plan", routing.lower() if "without a plan" in routing.lower() else skill.lower())
         self.assertEqual(1, skill.split("\n---\n", 1)[0].count("disable-model-invocation: true"))
