@@ -126,7 +126,7 @@ class SimplificationContract(unittest.TestCase):
         tiers = dict(re.findall(r"^\| `([^`]+)` \| \*\*(Sonnet|Opus)\*\* \|", section, re.M))
         usage = (ROOT / "brain-init/references/USAGE.md").read_text(encoding="utf-8")
         steps = re.findall(r"(?m)^## Step \d+:.*$", usage)
-        self.assertEqual(32, len(steps), "Documented steps must remain model-annotated")
+        self.assertEqual(26, len(steps), "Documented steps must remain model-annotated")
         lines = usage.splitlines()
         for i, line in enumerate(lines):
             if not re.match(r"^## Step \d+:", line):

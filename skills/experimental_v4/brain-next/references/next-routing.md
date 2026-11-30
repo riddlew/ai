@@ -57,17 +57,17 @@ Only a request explicitly asking to **update/reconcile** documents enables this 
 
 | Change | First owning skill | Revalidate descendants only where affected |
 |---|---|---|
-| Observable requirements, error semantics, compatibility, acceptance examples | `brain-write-plans` | `brain-write-plans` → `brain-write-plans` → `brain-write-plans` |
-| Functional component boundaries and coverage, unchanged behavior | `brain-write-plans` | `brain-write-plans` → `brain-write-plans` |
-| Binding architecture/API/threading/lifecycle, unchanged behavior | `brain-write-plans` | `brain-write-plans` |
+| Observable requirements, error semantics, compatibility, acceptance examples | `brain-write-plans` | Affected specifications, then only materially affected component/plan/task descendants |
+| Functional component boundaries and coverage, unchanged behavior | `brain-write-plans` | Affected components, then only impacted plans and tasks |
+| Binding architecture/API/threading/lifecycle, unchanged behavior | `brain-write-plans` | Affected implementation plans and dependent tasks, not unrelated specifications |
 | Task dependencies or acceptance evidence under unchanged design | `brain-write-plans` | No obligatory earlier stage |
 | Local illustrative helper or execution progress | No producer-document revision | Separately authorized `brain-implement` |
 | Shared root knowledge, ADR or index | Separate explicitly user-invoked `brain-update` | Never called by reconciliation; normative feature documents remain producer-owned |
 
 **Single-request reconciliation sequence:**
 1. Determine the precise user-established change and compare it against actual governing documents/code/source. Reject invented requirements and ask once for any material unresolved decision before mutating affected scope.
-2. Build the **minimum** owner route from the table. Omit any absent optional stage, unaffected descendant, or document that still satisfies the revised authority. Report the route once rather than prompting for approval of each document.
-3. With explicit reconciliation authorization and an available Skill invocation tool, invoke each affected owner sequentially. Each producer writes its full Markdown file, preserves stable IDs, and validates structural references plus semantic coverage. Read the actual saved diff before deciding whether any downstream owner is affected; stop at the first real blocker and preserve already verified work.
+2. Select the **minimum** affected document set through one producer invocation. Omit any absent optional stage, unaffected descendant, or document that still satisfies the revised authority. Report the route once rather than prompting for approval of each document.
+3. With explicit reconciliation authorization and an available Skill invocation tool, invoke `brain-write-plans` once for the scoped planning reconciliation; it updates affected documents in governing order and writes each full Markdown file, preserves stable IDs, and validates structural references plus semantic coverage. Read the actual saved diff before deciding whether any downstream document is affected; stop at the first real blocker and preserve already verified work.
 4. Finish with updated paths, actual validation, untouched documents and unresolved issues. The next implementation is a separately authorized request. Never auto-call `brain-update` or silently write files on behalf of an unavailable owner. Do not create a new feature stage solely because the table lists it.
 
 A confirmed conversation or `brain-brainstorm` direction supplies established decisions for later documents without a separate approval transition. Owners preserve stable IDs, `parents` and requirement coverage; use focused `amends`/`supersedes` where a material change warrants durable supersession. Never invent unresolved choices or maintain approval hashes. Preserve `execution.md` and verified increments. Don't use `brain-update` to rewrite owner documents.
