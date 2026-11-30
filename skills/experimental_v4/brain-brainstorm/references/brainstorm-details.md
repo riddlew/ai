@@ -5,7 +5,7 @@
 
 # Brainstorm
 
-**Mechanical brief creation:** When an approved feature brief should be saved, use `sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-tool" doc new --kind brief` to allocate its path, draft ID and template. Supply the resolved Brain/feature and authorized root; preview before applying. You still write and confirm the actual brief content. See `${CLAUDE_SKILL_DIR}/../brain-init/references/deterministic-tooling.md` for the command contract, preview/authorization safeguards, and runtime fallbacks.
+**Mechanical brief creation:** When a durable feature brief is useful, use `sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-tool" doc new --kind brief` to allocate its path, stable ID and complete Markdown template. Supply the resolved Brain/feature and authorized root; preview before applying. You must populate the actual brief with established decisions, scope, success criteria and open questions; scaffolding alone is not the deliverable. See `${CLAUDE_SKILL_DIR}/../brain-init/references/deterministic-tooling.md` for the command contract, preview/authorization safeguards, and runtime fallbacks.
 
 
 **Project context (current rule):** Follow `CLAUDE.local.md` §Project brain loading; read core decisions, applicable feature plans, related technical documents and authoritative sources. Search by behavior and source paths, follow links and broaden when uncertain. The old mandatory context-map/full-root instruction is superseded.
@@ -55,7 +55,7 @@ Use current code and tests (`file:line`) to establish existing behavior. Preserv
 
 ### User-directed implementation design
 
-Give the user room to describe **how they want the code to work**: ownership, patterns to use or avoid, existing classes to extend, data flow, and important signatures or method outlines. Ask for these preferences when they materially affect the proposed architecture, but never require the user to specify details they do not care about. Start with the user's preferred design; assess it against actual code, requirements, correctness, and maintenance cost, and explain concrete concerns instead of silently replacing it. Distinguish **binding approved preferences** from tentative ideas and illustrative examples. More detailed code design may be explored later through `/brain-design-implementation`.
+Give the user room to describe **how they want the code to work**: ownership, patterns to use or avoid, existing classes to extend, data flow, and important signatures or method outlines. Ask for these preferences when they materially affect the proposed architecture, but never require the user to specify details they do not care about. Start with the user's preferred design; assess it against actual code, requirements, correctness, and maintenance cost, and explain concrete concerns instead of silently replacing it. Distinguish **binding established preferences** from tentative ideas and illustrative examples. More detailed code design may be explored later through `/brain-design-implementation`.
 
 ## 3. Investigate facts yourself
 
@@ -99,7 +99,7 @@ The session currently owns the service connection (`src/session.py:42`). New com
 
 **Recommended:** A, based on current evidence. Do you want to keep session ownership?
 
-Never phrase a recommendation, common pattern, or inferred intention as an approved decision.
+Never phrase a recommendation, common pattern, or inferred intention as an established user decision.
 
 ### Visual companion
 
@@ -147,13 +147,13 @@ Present the final summary in this format, which `brain-write-spec` consumes:
 
 **Relevant facts:** <existing responsibilities and constraints, with locations>
 **Blocking open decisions:** <User decision rows that block the next stage, or "None">
-**Approved design preferences:** <explicitly confirmed patterns, owners, interfaces, structures, or "None">
-**Tentative implementation ideas:** <ideas discussed but not approved, or "None">
+**Established design preferences:** <explicitly confirmed patterns, owners, interfaces, structures, or "None">
+**Tentative implementation ideas:** <ideas discussed but not established, or "None">
 **Deferred to implementation:** <Deferred rows only, or "None"; anything observable the user didn't answer goes under Assumptions>
 ```
 
 Ask the user to confirm the direction, including each **Unchanged** and **Assumptions** line, before treating it as established. If it was already confirmed in the discussion, do not ask again. Do not begin implementation without authorization.
 
-Once the user confirms the direction, it is established. For a nontrivial feature, write an approved brief to `.brain/features/<feature-slug>/01-brief/brief.md` using `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md` and `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-templates.md`. Record the confirmed objective, motivation, scope, success criteria, binding decisions, open decisions, and approval source. Use stable `BRF-<NNN>` metadata, `kind: brief`, `parents: []`, `parent_hashes: []`, and mark `approved` only after explicit direction confirmation. Reuse the existing brief on revision and flag impacted descendants for revalidation; do not silently edit them. Trivial work may skip the brief; never create placeholders.
+Once the user has established a nontrivial direction and wants a durable record, write the brief at `.brain/features/<feature-slug>/01-brief/brief.md` using the complete template in `feature-document-templates.md`. Preserve the objective, motivation, in-scope and unchanged behavior, success criteria, binding design preferences, source evidence and unresolved consequential decisions. Keep stable `BRF-<NNN>` IDs on revision. Do not create an empty placeholder or require a separate approval transition. A simple direct implementation may skip the brief.
 
-Once the user confirms the direction, it is established. Preserve confirmed technical preferences in the summary for `brain-write-spec`, and suggest `/brain-design-implementation` for a collaborative code-level design after the spec. A tentative signature or pattern is not approved merely because Claude proposed it. When a brief was produced, report its ID and path. Then invoke `brain-update` with a one-line summary of what changed.
+The direction summary remains usable by `brain-write-spec` or directly by `brain-implement`. Advancing to the next requested skill uses established decisions without a new approval prompt. If a fresh session needs the decisions, create one compact authoritative record or a handoff pointing to it; do not duplicate normative text. Do not automatically invoke `brain-update`.

@@ -1,6 +1,6 @@
 # Execution record template
 
-This file is **only** the mutable implementation history for one feature, stored at `.brain/features/<feature-slug>/execution.md`. Technical designs remain in `04-implementation-plans/` and executable definitions in `05-tasks/`. Do not copy, overwrite, or combine approved plans into this file.
+This file is **only** the mutable implementation history for one feature, stored at `.brain/features/<feature-slug>/execution.md`. Technical designs remain in `04-implementation-plans/` and executable definitions in `05-tasks/`. Do not copy, overwrite, or combine governing plans into this file.
 
 ```markdown
 # <Feature> — Execution
@@ -26,7 +26,7 @@ Pair mode: AI-led | developer-led | Learning Mode (only with brain-pair-program)
 - None.
 
 ## Design Deviations
-- None. (Do not edit an approved technical plan to reflect implementation.)
+- None. (Do not edit a binding technical plan merely to reflect implementation.)
 
 ## Rulings
 - **<YYYY-MM-DD> · <actor> · <work-ID>:** Decision: <exact ruling>; scope: <constraint/exception>; basis: <source or rationale>; risk: <if known>.
@@ -55,4 +55,4 @@ Pair mode: AI-led | developer-led | Learning Mode (only with brain-pair-program)
 - Do not mark a task `[x]` until relevant evidence is observed and, in collaborative/guided mode, the user approved the increment. Verification without approval remains pending review.
 - Record command outcomes only when actually executed. Preserve existing user changes, worktree history, blockers, deviations and checkpoints.
 - Use meaningful testable behavior increments. For unticketed/direct implementations, work items may refer to verified behaviors instead of task IDs.
-- A changed binding implementation plan requires renewed approval before affected work continues; execution history remains intact.
+- A changed binding implementation plan requires reconciliation of affected scope and consultation only for unresolved consequential decisions; execution history remains intact.

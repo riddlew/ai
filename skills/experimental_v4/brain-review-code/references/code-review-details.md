@@ -39,10 +39,10 @@ When the requested scope covers uncommitted work, inspect staged, unstaged, and 
 
 Use the first that applies:
 
-1. specification or approved ticket supplied by the user;
+1. specification or established ticket supplied by the user;
 2. governing specification or ticket recorded by the invoking workflow;
-3. an unambiguous relevant approved specification under `.brain/features/<feature-slug>/02-specifications/` (plus applicable approved task acceptance criteria under `05-tasks/`);
-4. requirements explicitly established in the current task or approved discussion.
+3. an unambiguous relevant governing specification under `.brain/features/<feature-slug>/02-specifications/` (plus applicable task acceptance criteria under `05-tasks/`);
+4. requirements explicitly established in the current task or established discussion.
 
 Do not invent a specification or choose among conflicting ones. Ask only when ambiguity prevents a faithful review. If no reliable basis exists, skip Requirement fit and say why.
 
@@ -50,9 +50,9 @@ Also read applicable repository guidance, tooling configuration, `.brain/glossar
 
 ## 3. Choose the execution mode
 
-- **Confirm mode first:** Follow `CLAUDE.local.md` §Execution mode selection; if no mode is confirmed, ask and wait. **Scope, component count and changed-line count do not authorize subagents.** Recommend inline but never select it silently.
-- **Inline:** When selected, complete all three assessments in this session, even for large changes. Do not revise earlier conclusions to match later ones. Report that assessments did not run in separate contexts.
-- **Delegated (explicit opt-in):** Only if the user selected subagents, dispatch one standard-tier subagent per assessment with isolated packets (below). If tools are unavailable, ask before switching to inline.
+- **Default inline:** Use the current session for all assessments unless the user explicitly requested subagents. Scope, component count and changed-line count do not authorize delegation.
+- **Inline:** Complete all three assessments in this session, even for large changes. Do not revise earlier conclusions to match later ones. Report that assessments did not run in separate contexts.
+- **Delegated (explicit opt-in):** Only if the user selected subagents, dispatch one standard-tier subagent per assessment with isolated packets (below). If selected tools are unavailable, report the limitation; do not claim independent assessments.
 
 Every packet contains the resolved base, the commit range and any working-tree files, and the changed files. Separate contexts reduce shared assumptions; they do not guarantee correctness. Step 5 applies in both modes.
 
@@ -76,14 +76,14 @@ Do not report style, maintainability, or specification mismatches here.
 
 ### Requirement fit
 
-**Packet:** the change set, the governing requirements and approved decisions, and the code implementing the required behavior.
+**Packet:** the change set, the governing requirements and established decisions, and the code implementing the required behavior.
 
 Trace each applicable requirement and specification Example to the implementation. Report:
 
 - missing or incomplete required behavior;
 - behavior contradicting the specification;
 - material observable behavior or contract changes the specification does not authorize;
-- changes to an explicitly approved responsibility or architectural boundary.
+- changes to an explicitly established responsibility or architectural boundary.
 
 Undocumented local implementation details are not unsupported behavior. Category: `Requirement`. Give no maintainability advice here.
 
@@ -155,4 +155,4 @@ Do not derive an overall pass/fail verdict. If a correction requires a consequen
 
 ## 7. Optional durable report
 
-Deliver findings in the conversation by default. When the user requests a saved review or the invoking workflow explicitly needs a durable record, follow `${CLAUDE_SKILL_DIR}/references/report-storage.md` and write `.brain/reviews/code/<NN>-<short-slug>/review.md`. Include the base and reviewed revision, change-set scope, three assessments and coverage table, verification limits, and findings. For a repeat review, reconcile relevant prior saved findings against the current code before concluding. Do not edit reviewed code or previous review reports. The new report is the only review-owned file written unless supporting artifacts were explicitly requested; invoke `brain-update` to index it. Report the saved path, or explain why it could not be saved.
+Deliver findings in the conversation by default. When the user requests a saved review or the invoking workflow explicitly needs a durable record, follow `${CLAUDE_SKILL_DIR}/references/report-storage.md` and write `.brain/reviews/code/<NN>-<short-slug>/review.md`. Include the base and reviewed revision, change-set scope, three assessments and coverage table, verification limits, and findings. For a repeat review, reconcile relevant prior saved findings against the current code before concluding. Do not edit reviewed code or previous review reports. The new report is the only review-owned file written unless supporting artifacts were explicitly requested; do not invoke `brain-update` automatically. Report the saved path, or explain why it could not be saved.

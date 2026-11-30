@@ -1,5 +1,10 @@
 # Brain Skills — Usage Guide
 
+## Applying the simplified Brain workflow
+
+These complete, optional engineering scenarios retain their technical procedures, exact source references and Markdown examples. **Documentation stages are optional**, but when selected they must write fully populated documents. Advancing to the next stage accepts established user decisions without document approval statuses or parent-hash reapproval. `brain-update` is explicitly user-invoked, never a routine producer handoff. Inline execution defaults; subagents require opt-in; AI-led/developer-led/Learning Mode pairing requires a separate explicit choice. Examples requiring code-increment approval are genuine collaborative/guided review checkpoints; they are **not document approval states**. Autonomous implementation skips routine code-review pauses only by explicit opt-in.
+
+
 **Compact writing:** New/revised `.brain` documents use concise factual entries without dropping required evidence. To shorten **existing** documents safely, call `/brain-compact <file-or-feature> --preview-only`; the skill shows proposed diffs and owner/approval impacts before any application. It never silently rewrites approved feature documents.
 
 
@@ -7,7 +12,7 @@ This guide explains when to use `brain-brainstorm` versus `brain-plan`, then dem
 
 The prompts, file names, code examples, review findings, and test results are **illustrative**, not results from a real repository. Adapt them to your codebase and the capabilities of your installed skills.
 
-**Execution mode:** If you have not chosen inline or subagents for this work, Claude asks before starting and waits. Inline is recommended but not automatically selected. Nested builder, code and final reviews inherit this mode; subagents require explicit opt-in.
+**Execution mode:** Inline is the automatic default, including nested reviews. Subagents require explicit opt-in; pair-programming authorship (AI-led, developer-led or Learning Mode) is selected separately.
 
 **Model labels** below are the README's **default main-session recommendations**, not automatic model switches or mandatory requirements. Deviate for task difficulty as the README describes; delegated subagents follow `CLAUDE.local.md` role assignments.
 
@@ -59,7 +64,7 @@ For a complete traceability example including ADR references, negative-path requ
 
 ## Hierarchical feature workflow
 
-**Default workflow:** `brain-brainstorm` (when needed) → `brain-write-spec` → `brain-design-implementation` → **`brain-implement` or `brain-pair-program`**. Use `brain-decompose-feature` **optionally** for separate responsibility/coverage approvals; use `brain-write-tasks` **optionally** for complex dependencies, delegation or handoffs. Simple functional boundaries can live in specifications and coherent ordered increments in implementation plans. An *existing* affected component or task must still be reconciled by its owner; optional only means new stages are not mandatory. Both implementation skills share `execution.md` and preserve its review base, history and pending approvals. See `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md`.
+**Default workflow:** `brain-brainstorm` (when needed) → **`brain-implement` or `brain-pair-program`**. Specifications and implementation plans are optional and remain thorough when chosen. Use `brain-decompose-feature` **optionally** for separate responsibility/coverage approvals; use `brain-write-tasks` **optionally** for complex dependencies, delegation or handoffs. Simple functional boundaries can live in specifications and coherent ordered increments in implementation plans. An *existing* affected component or task must still be reconciled by its owner; optional only means new stages are not mandatory. Both implementation skills share `execution.md` and preserve its review base, history and pending approvals. See `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md`.
 
 ## Pair programming with AI-led, developer-led or Learning Mode
 
@@ -70,10 +75,10 @@ Use `/brain-pair-program order-cancellation` in place of `/brain-implement` afte
 **Illustrative Spring Boot dialogue:**
 
 - **Claude:** "The existing entity and repository are present. The cancellation service will require two domain exceptions that don't exist yet. First increment: create those exceptions and verify compilation. This avoids using missing classes. Approve this structure?"
-- **Developer-led user:** "Yes, I'll implement the exceptions." Claude provides focused source snippets, explains the purpose, and **does not edit application code or tests**. When the user says "done," Claude inspects the actual files and diff, checks evidence, and waits for approval.
+- **Developer-led user:** "Yes, I'll implement the exceptions." Claude provides focused source snippets, explains the purpose, and **does not edit application code or tests**. When the user says "done," Claude inspects the actual files and diff, checks evidence, and discusses revisions if requested.
 - **AI-led user:** "Go ahead." Claude writes **only** the authorized exception increment, shows the actual diff and test results, then waits for review.
 - **User:** "Should cancellation handle processing orders?" Claude checks the approved behavior and whether the change affects a binding decision; if so, it routes to the owning spec/design skill rather than silently altering the implementation.
-- **After approval:** Move to the service and its tests, then its HTTP consumer and integration coverage. The exact order follows actual repository dependencies, not a universal layer recipe.
+- **After verification:** Move to the service and its tests, then its HTTP consumer and integration coverage. The exact order follows actual repository dependencies, not a universal layer recipe.
 
 All three modes write verification, rulings and checkpoints to the **same** `.brain/features/<feature>/execution.md` that `brain-implement` uses. Developer-led and Learning Mode edits remain user-owned; switching modes requires an explicit choice. Do not present an unfinished, unbuildable piece as approved, or skip the next checkpoint.
 
@@ -198,7 +203,7 @@ Claude should read the project brain and relevant source code, examine connectio
 
 Claude should **not** ask whether fields are little-endian or big-endian: the protocol already decides that.
 
-**Approval checkpoint:** Agree on the architectural direction and the genuinely unresolved failure semantics.
+**Decision checkpoint:** Establish consequential architecture and failure semantics; no document status transition.
 
 ## Step 2: `/brain-write-spec` — Define correctness
 
@@ -225,7 +230,7 @@ Require **golden byte vectors**: literal input values and expected byte sequence
 
 Also spell out stream behavior: one TCP receive call may return part of a frame, several frames, or an arbitrary mixture. TCP does **not** preserve message boundaries.
 
-**Approval checkpoint:** Approve expected behavior, conformance examples, error handling, and binding architectural constraints.
+**Behavior check:** Verify examples, error handling and binding constraints against established decisions; no separate document approval.
 
 **Optional coordination:** If the feature spans many modules or sessions, use `brain-plan` to organize phases and dependencies. Use `brain-decompose-feature` before code-level design when distinct functional responsibilities need definition; generate tasks with `brain-write-tasks` **after** the technical plans are approved. Neither replaces the specification.
 
@@ -292,7 +297,7 @@ Claude should evaluate the alternative, revise the blueprint if valid, and expla
 
 The blueprint should label **binding decisions** separately from **suggested signatures or pseudocode**.
 
-**Approval checkpoint:** You explicitly approve the code-level design before production code is modified.
+**Design check:** Review code-level design against established choices and source. Production edits require an explicit implementation request, not blueprint approval metadata.
 
 ## Step 5: `/brain-write-tasks` — Define executable work
 
@@ -374,9 +379,9 @@ The review should assess:
 
 Claude proposes a focused correction, you review it, and the tests run again. For substantial work, `brain-implement` may invoke `brain-review-code` as part of its final review; avoid duplicating the same assessment unnecessarily.
 
-Finally, `brain-update` records durable verified knowledge according to the project's branch and ownership rules.
+When explicitly invoked by the user, `brain-update` can record durable verified knowledge according to the project's branch and ownership rules.
 
-**Completion condition:** Approved requirements are covered, blocking review findings are resolved, verification is recorded, and collaborative checkpoints are approved.
+**Completion condition:** Established requirements are covered, blocking findings are resolved and actual verification is recorded.
 
 ---
 
@@ -516,7 +521,7 @@ Code review and Brain synchronization are conditional; they are not required for
 
 For an isolated one-line defect with a strong regression test, proportional self-review may suffice. If multiple message types have inconsistent byte ordering, expand the scope deliberately and consider `brain-review-code`.
 
-**Skills:** `brain-diagnose` → focused implementation/fix → optional `brain-review-code` → `brain-update` if durable knowledge needs recording. Do not require brainstorming or a blueprint for a well-understood isolated repair.
+**Skills:** `brain-diagnose` → focused implementation/fix → optional `brain-review-code`; the user can separately invoke `brain-update` if durable knowledge needs recording. Do not require brainstorming or a blueprint for a well-understood isolated repair.
 
 ---
 
@@ -663,7 +668,7 @@ You may object:
 
 > I don't want the dispatcher receiving the entire `ServerSession`. That exposes connection internals to the business layer. Give it a narrower interface for sending responses.
 
-Claude should revise the API and evaluate dependency direction before you approve the blueprint. The point is to catch these design issues **before** implementing the refactor.
+Claude should revise the API and evaluate dependency direction before the design is used. The point is to catch these design issues **before** implementing the refactor.
 
 ## Step 5: `/brain-implement` — Refactor in verified slices
 
@@ -678,7 +683,7 @@ A safe order is:
 5. Remove obsolete duplication and unnecessary wrappers.
 6. Run full regression and architecture/code reviews.
 
-In collaborative mode, each increment has a diff, verification, and your approval before further changes.
+Each increment has a meaningful diff and verification evidence; collaborative mode waits for code-review acceptance between increments.
 
 **Skills:** `brain-review-architecture` → `brain-brainstorm` → `brain-write-spec` → `brain-design-implementation` → `brain-implement` → `brain-review-code`.
 
@@ -1017,7 +1022,7 @@ An example golden output for a simple label:
 
 This is an **illustrative test vector** until checked against the approved renderer behavior and target printer requirements. Tests should compare expected command output, not merely check that rendering returns a nonempty string.
 
-### C. Approve a code-level blueprint
+### C. Review an optional code-level blueprint
 
 **Skill:** `brain-design-implementation`  
 **Model (main session):** **Opus** (`brain-design-implementation`).
@@ -1047,7 +1052,7 @@ def render_zpl(label: Label) -> bytes:
     """Serialize a validated label into ZPL bytes."""
 ```
 
-You might instead request `Label.render()` or a builder API. Claude should evaluate the alternatives and **revise the blueprint before coding**. The approved design belongs in the feature's `.brain/impl_plans/` document.
+You might instead request `Label.render()` or a builder API. Claude should evaluate the alternatives and **revise the blueprint before coding**. The established design belongs in the feature's `.brain/features/<feature>/04-implementation-plans/` document when one is used.
 
 ### D. Implement collaboratively
 
@@ -1060,7 +1065,7 @@ You might instead request `Label.render()` or a builder API. Claude should evalu
 Implement the approved basic label-rendering blueprint in
 collaborative mode. Write targeted specification-derived tests first.
 After each small, working increment, present the diff and test results
-and wait for my approval before proceeding. Preserve any manual edits.
+and use collaborative code-review checkpoints on verified increments. Preserve any manual edits.
 ```
 
 Possible increments:
@@ -1304,7 +1309,7 @@ Claude should distinguish **blocking bugs**, **unverified risks**, and **optiona
 
 ## Final session — Package, document, and release
 
-**Skills:** `brain-implement`, `brain-update`  
+**Skills:** `brain-implement`; separately user-invoked `brain-update` when durable knowledge synchronization is useful  
 **Models (main session):** **Sonnet** (`brain-implement`); **Sonnet** (`brain-update`).
 
 ```text
@@ -1330,7 +1335,7 @@ zplcli print label.yaml --tcp 192.168.1.50:9100
 
 These are proposed distribution and command names, not real package-installation instructions until the project adopts and publishes them.
 
-Run `brain-update` to record verified current architecture, API behavior, supported transports, implementation status, and durable decisions. Preserve source references where detailed ZPL or platform behavior comes from authoritative documentation.
+If durable project knowledge needs synchronization, explicitly invoke `brain-update` to record verified current architecture, API behavior, supported transports, implementation status, and durable decisions. Preserve source references where detailed ZPL or platform behavior comes from authoritative documentation.
 
 **Release criteria:** Approved specifications are covered, automated checks pass, blocking review findings are resolved, packaging works from a clean environment, and remaining limitations are explicit.
 
@@ -1363,9 +1368,9 @@ Don't reopen established decisions without concrete new evidence.
 |---|---|
 | `.brain/` root knowledge | Project purpose, current architecture, APIs, terminology, decisions, feature state |
 | `.brain/planning/` | Optional multi-session investigations and unresolved dependencies |
-| `.brain/specs/` | Approved, testable feature requirements |
-| `.brain/tickets/` | Implementation deliverables, when tickets are useful |
-| `.brain/impl_plans/` | Approved code-level blueprint and execution checkpoints |
+| `.brain/features/<feature>/02-specifications/` | Testable feature requirements when specifications are used |
+| `.brain/features/<feature>/05-tasks/` | Executable feature tasks when useful |
+| `.brain/features/<feature>/04-implementation-plans/` | Established code-level plans; mutable execution lives separately |
 | `.brain/adrs/` | Durable architectural decisions and their rationale |
 | Original technical sources | Exact ZPL commands, supported device behavior, platform contracts, and other authoritative details |
 
@@ -1382,11 +1387,11 @@ Complete **an end-to-end TCP label-printing path** before pursuing broad printer
 
 Defer USB, discovery, detailed printer status, advanced layout, and more transports until the core API has been exercised and validated.
 
-**Guiding principle:** Let the project brainstorm establish the architectural foundation, then iterate feature by feature through specification, approved blueprint, collaborative implementation, and independent review. Bring in `brain-plan` only when the path to a decision genuinely requires coordinated investigation.
+**Guiding principle:** Let the project brainstorm establish the architectural foundation, then iterate feature by feature through optional specification/design, verified implementation, and risk-proportionate review. Bring in `brain-plan` only when the path to a decision genuinely requires coordinated investigation.
 
 ---
 
-# Scenario 7 — Change an approved feature during implementation
+# Scenario 7 — Change established behavior during implementation
 
 **First run `/brain-next yaml-cli` to identify the next step.** By default it is **read-only**: it inspects approvals, dependencies, current code and `execution.md`, then recommends one action without running another skill or writing anything.
 
@@ -1396,8 +1401,8 @@ Defer USB, discovery, detailed printer status, advanced layout, and more transpo
 /brain-next yaml-cli --reconcile unknown fields should warn instead of error
 
 Use the confirmed decision. Reconcile only affected specs, components,
-plans and tasks through their respective owning skills, pausing for my
-approval when needed. Do not implement code.
+plans and tasks through their respective owning skills, consulting me only
+on consequential unresolved choices. Do not implement code.
 ```
 
 **After a normal discussion, without brainstorming:**
@@ -1427,7 +1432,7 @@ Suppose the ZPL YAML CLI from Scenario 6 has an **approved specification and imp
 
 **Model (main session):** **Sonnet** (`brain-implement`).
 
-Before changing an approved requirement, stop only the affected work. Preserve already-reviewed increments, uncommitted changes and the real test results. Independent, authorized work whose governing documents are unchanged may continue.
+Before changing established behavior, pause only affected work when a consequential decision remains unresolved. Preserve already-reviewed increments, uncommitted changes and the real test results. Independent, authorized work whose governing documents are unchanged may continue.
 
 **Example prompt in the active implementation session:**
 
@@ -1457,7 +1462,7 @@ fields, forward compatibility, and CLI exit status. Preserve other
 approved validation rules. Do not edit implementation code.
 ```
 
-A conversation or updated brief records the agreed direction, **not** automatic approval of an as-yet-unwritten revised specification or plan.
+A conversation or updated brief establishes settled direction for later documents without a separate approval-state transition. Unresolved consequential choices still require user input.
 
 ## Step 3: Revise the specification if behavior changed
 
@@ -1472,30 +1477,29 @@ Revise the existing YAML-validation specification to reflect the
 approved unknown-field warning behavior. Preserve existing document,
 requirement, and example IDs; assign new IDs only where needed.
 
-Show the changed requirements, examples, compatibility constraints,
-and expected CLI results. Mark a materially revised approved spec
-needs-revision until I explicitly approve the written revision.
+Write the changed requirements, examples, compatibility constraints and
+expected CLI results into the specification, preserving stable IDs.
+Do not use approval statuses, reapproval prompts or parent hashes.
 
 Identify which components, implementation plans, and tasks depend on
-this specification. Do not edit their documents or approval states.
+this specification. Do not edit their documents or invent new decision states.
 Do not implement code.
 ```
 
-`brain-write-spec` owns `02-specifications/`. It should report affected descendants, **not** silently rewrite `03-components/`, `04-implementation-plans/` or `05-tasks/`. The spec revision must be explicitly approved before affected downstream work resumes.
+`brain-write-spec` owns `02-specifications/`. It should report affected descendants, **not** silently rewrite `03-components/`, `04-implementation-plans/` or `05-tasks/`. The saved spec becomes the working basis for the next requested skill; genuinely unresolved consequential choices remain blockers.
 
 ## Step 4: Revalidate functional decomposition, if used and affected
 
 **Model (main session):** **Sonnet** (`brain-decompose-feature`).
 
-Skip this step when no component documents exist or none is affected. Otherwise review requirement coverage and existing boundaries; preserve stable IDs and unaffected approvals.
+Skip this step when no component documents exist or none is affected. Otherwise review requirement coverage and existing boundaries; preserve stable IDs and unaffected decisions.
 
 ```text
 /brain-decompose-feature
 
 Reconcile the YAML feature's component documents with the newly
 approved specification. Check which components cover the changed
-requirement, review dependency and coverage links, and renew affected
-approvals and parent fingerprints only after validation.
+requirement, review dependency and coverage links, and validate affected requirement links without approval states or parent fingerprints.
 
 Do not invent new owners or change binding code design.
 ```
@@ -1504,7 +1508,7 @@ Do not invent new owners or change binding code design.
 
 **Model (main session):** **Opus** (`brain-design-implementation`).
 
-**You do not always need a new design.** If the revised behavior fits the existing binding design, review and renew affected plan approvals and parent fingerprints as required. If it changes interfaces, error propagation, ownership, lifecycle or another binding choice, revise the design collaboratively and get explicit approval. If a plan's governing documents and binding decisions are unaffected, leave it alone.
+**You do not always need a new design.** If the revised behavior fits the existing binding design, preserve unaffected plans and reconcile only genuinely changed binding decisions. If it changes interfaces, error propagation, ownership, lifecycle or another binding choice, revise the design and resolve any consequential choice with the user. If a plan's governing documents and binding decisions are unaffected, leave it alone.
 
 ```text
 /brain-design-implementation
@@ -1515,19 +1519,19 @@ documents against the existing implementation plans and current code.
 Determine whether the unknown-field warning behavior changes any
 binding API, error flow, or ownership decision. Reuse existing plan
 IDs and preserve unaffected decisions. Revise affected plans, validate
-their governing parent references/fingerprints, and present any
-binding changes for my explicit approval.
+their governing references and requirement coverage; consult me only
+on unresolved consequential binding changes.
 
 Do not edit production code or execution.md.
 ```
 
-A stale parent fingerprint is a **review requirement**, not permission to update a hash without checking the changed parent.
+Historical parent fingerprints are inert; review actual governing behavior and update only affected content.
 
 ## Step 6: Reconcile affected tasks, if any
 
 **Model (main session):** **Sonnet** (`brain-write-tasks`).
 
-If `05-tasks/` was used and its work items are affected, update their acceptance criteria, examples, dependencies or coverage **after** their governing plans are approved. Reuse existing task IDs; do not reset verified implementation progress. Skip this step when there are no tasks or their approved scope is unaffected.
+If `05-tasks/` was used and its work items are affected, update their acceptance criteria, examples, dependencies or coverage **after** their governing plans reflect the established design. Reuse existing task IDs; do not reset verified implementation progress. Skip this step when there are no tasks or their approved scope is unaffected.
 
 ```text
 /brain-write-tasks
@@ -1535,7 +1539,7 @@ If `05-tasks/` was used and its work items are affected, update their acceptance
 Review existing YAML feature tasks against the approved revised
 requirements and implementation plans. Revise only affected tasks,
 preserve IDs and genuine dependencies, validate coverage and parent
-fingerprints, and request any required task approval.
+references and requirement coverage without a task approval status.
 
 Do not rewrite execution.md or implement code.
 ```
@@ -1544,7 +1548,7 @@ Do not rewrite execution.md or implement code.
 
 **Model (main session):** **Sonnet** (`brain-implement`).
 
-A revised spec, plan or task approval is **not** implementation authorization. Start a fresh implementation session with an explicit request, inspect actual Git/code/test state and `execution.md`, and verify that all **affected** governing documents are approved and current.
+A revised spec, plan or task is **not** independently production-edit authorization. Start a fresh implementation session with an explicit request, inspect actual Git/code/test state and `execution.md`, and verify that all **affected** governing documents are approved and current.
 
 ```text
 /brain-implement
@@ -1552,18 +1556,18 @@ A revised spec, plan or task approval is **not** implementation authorization. S
 Resume implementation of the YAML CLI's approved unknown-field
 warning behavior. I explicitly authorize the revised implementation.
 
-Read the revised approved spec, applicable component/design/task
+Read the revised governing spec, applicable component/design/task
 documents, and execution.md. Reconcile existing code and tests with
 the last reviewed increment and current Git state. Stop if affected
-approvals or parent fingerprints are still stale.
+governing decisions conflict or remain unresolved.
 
-Continue in collaborative mode, show each small verified diff and
-test result, and wait for approval before proceeding.
+Continue in coherent increments; inspect actual diffs and test results
+with collaborative/guided code-review checkpoints between verified increments.
 ```
 
-**If only architecture changed:** skip Steps 2–4 when requirements and functional ownership remain valid; begin at Step 5, then Step 6 only if tasks are affected, followed by Step 7. **If only an illustrative helper or other local implementation detail changed:** stay in `brain-implement` without revisiting the spec or blueprint. A consequential change already approved in conversation still needs to be recorded and validated in its owning document.
+**If only architecture changed:** skip Steps 2–4 when requirements and functional ownership remain valid; begin at Step 5, then Step 6 only if tasks are affected, followed by Step 7. **If only an illustrative helper or other local implementation detail changed:** stay in `brain-implement` without revisiting the spec or blueprint. A consequential change established in conversation should be recorded in its owning document when applicable, without reapproval.
 
-`brain-update` may synchronize shared root knowledge, ADRs and indexes after a producing skill records the revision. It does **not** own or reapprove feature specs, components, plans or tasks. A material change to an approved parent requires review of its **affected** descendants; do not automatically invalidate independent work or silently refresh approval hashes.
+A separately **user-invoked** `brain-update` may synchronize shared root knowledge, ADRs and indexes after a producing skill records the revision. It does **not** own or reapprove feature specs, components, plans or tasks. A material change to a governing document may affect descendants; reconcile only affected behavior and preserve unrelated work without approval hashes. Use `brain-update` only when the user explicitly invokes it for durable root knowledge.
 
 ---
 
@@ -1581,9 +1585,9 @@ Or, after approving the design:
 
 > **Next:** `/brain-implement messaging` — the plan already contains verifiable increments. **Optional:** `/brain-write-tasks messaging` — complex dependent increments will be handed to multiple agents.
 
-Once applicable approvals are current, a **real, recorded and unblocked** `INC-4.5` could produce `/brain-implement INC-4.5`.
+Once applicable governing decisions are current, a **real, recorded and unblocked** `INC-4.5` could produce `/brain-implement INC-4.5`.
 
-After `INC-4.5` is verified and approved, repeating `/brain-next <feature>` may recommend `/brain-implement INC-5` if `INC-5` exists and is the next ready work. **Never invent increment IDs or order solely by numbering, or skip pending increment approvals.** If no step is needed, it should say so. A recommendation never starts implementation: the user must explicitly invoke the recommended command.
+After `INC-4.5` is verified, repeating `/brain-next <feature>` may recommend `/brain-implement INC-5` if `INC-5` exists and is the next ready work. **Never invent increment IDs or order solely by numbering, or ignore unresolved consequential choices.** If no step is needed, it should say so. A recommendation never starts implementation: the user must explicitly invoke the recommended command.
 
 Use `/brain-next <feature> --reconcile <change>` only when you explicitly want feature documentation revised through the relevant owning skills. No global progress file or duplicated approval ledger is created.
 
@@ -1607,7 +1611,7 @@ After repeated failed fixes, confusing workflow directions or redundant context 
 | Identify the next workflow stage or increment | `/brain-next <feature>` (read-only default) | Decide whether to invoke its one evidence-backed recommendation. |
 | Improve recurring workflow problems | Optional `/brain-retro <feature>` (manual, read-only) | Review evidence and explicitly approve any later changes. |
 | Small, settled feature | `brain-implement` | Review the focused change and verification. |
-| Design-sensitive hands-on implementation | `/brain-pair-program <feature>` after the agreed design | Choose AI-led, developer-led or Learning Mode; approve each dependency-safe increment. |
+| Design-sensitive hands-on implementation | `/brain-pair-program <feature>` after the agreed design | Choose AI-led, developer-led or Learning Mode; verify and review dependency-safe increments with the user before moving on. |
 | Informal coding, review or debugging without a plan | `/brain-pair-program` with a selected mode | Work from actual code and goals; no invented spec, task ID or progress file. |
 | Understand AI-written code or an entire feature branch | `/brain-explain-changes [file, symbol, topic or branch]` | Ask questions and steer the read-only walkthrough before approving code separately. |
 | Isolated protocol bug | `brain-diagnose` → focused fix → optional `brain-review-code` | Review the diagnosis and correction. |
@@ -1624,6 +1628,6 @@ When you already know how you want the code organized, tell Claude **before** bl
 
 The most useful repeated pattern for design-sensitive work is:
 
-**User-directed design → approved specification and blueprint → small testable increments → independent final review.**
+**User-directed design → optional complete specification/blueprint → small verified increments → risk-proportionate final review.**
 
 For binary protocols, maintain an authoritative conformance suite with **literal golden byte vectors**. It gives implementers and reviewers an objective definition of correctness, independent of style or architectural preferences.

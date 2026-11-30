@@ -56,7 +56,7 @@ class ReviewStorageContract(unittest.TestCase):
         policy = (ROOT / "brain-init/references/CLAUDE.local.md").read_text()
         for phrase in ("coverage summary", "still supported", "resolved", "no longer applicable", "unverified", "by default"):
             self.assertIn(phrase, architecture)
-        self.assertIn("standalone `brain-review-architecture` saves a baseline by default", policy)
+        self.assertIn("standalone `brain-review-architecture` saves a baseline by default", policy.lower())
         self.assertIn("invoked solely as a specialist", architecture)
 
     def test_template_preserves_nested_review_layout_without_legacy_migration(self):

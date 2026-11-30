@@ -5,6 +5,10 @@ on:
     paths:
       - "skills/experimental_v4/**"
       - ".github/workflows/brain-deterministic-parity.yml"
+  pull_request:
+    paths:
+      - "skills/experimental_v4/**"
+      - ".github/workflows/brain-deterministic-parity.yml"
   workflow_dispatch:
 permissions:
   contents: read

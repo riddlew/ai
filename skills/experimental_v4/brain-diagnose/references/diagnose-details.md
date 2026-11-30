@@ -46,18 +46,18 @@ If the repair would change product or error semantics, state or connection owner
 1. Delete any temporary instrumentation by hand, not with git, and confirm with `git status` and `git diff`.
 2. Write the failing reproduction:
    - If the project has a working test runner, write a test and watch it fail for the symptom's reason. The test file is part of the fix diff.
-   - Otherwise, record the reproduction command and its failing output. Adding a test framework the project does not declare needs the user's approval.
+   - Otherwise, record the reproduction command and its failing output. Adding a new test framework the project does not declare is a consequential dependency decision requiring user input.
 
    For a cause directly proven in §2, this reproduction is enough before the fix; if that fix fails, it is attempt 1.
 3. Make the smallest coherent change the diagnosed cause supports. Fix the bad value at its source, not where the error surfaces. If the user asks for a cast or conversion at the failing line, say it is a symptom patch, name the source, and apply it only after they confirm.
 4. Rerun the reproduction, plus adjacent tests and static checks; add a focused regression test when practical, or say why not. Inspect the diff for unrelated edits, duplicated ownership, accidental API changes, and needless abstractions.
-5. Apply the three-failed-fixes rule. Count fix attempts per symptom; investigating between attempts does not reset the count. A fix fails when verification fails or it reveals a new problem elsewhere. After three failures, stop. Report the pattern (suggesting a design problem, not a missing patch) and consult the user under `CLAUDE.local.md` before a fourth attempt.
+5. Track the observed outcome of each attempted fix and what it taught you. When repeated patches fail to distinguish plausible causes, change the diagnostic approach, inspect source assumptions and report the precise blocker. Do not impose a fixed number of attempts or repeat equivalent guesses. Consult the user only for material unresolved decisions, missing information or authorization.
 
 If verification fails, return to investigation instead of adding speculative patches.
 
 Report what passed, failed, or could not be reproduced, distinguishing pre-existing failures where evidence permits.
 
-After a verified fix, record the cause and fix in the conversation report (§5). Then invoke `brain-update` with a one-line summary of what changed.
+After a verified fix, record the cause, correction and verification in the conversation report (§5). Never automatically invoke `brain-update`; durable project knowledge is synchronized only when the user requests it.
 
 ## 5. Report
 
@@ -90,7 +90,7 @@ Confirmed, best-supported, or unknown, with justification.
 ## Proposed Correction
 Minimal justified repair, not an approval to redesign.
 
-## Decisions Requiring Approval
+## Consequential Decisions Requiring User Input
 Unresolved material alternatives and questions, if any.
 
 ## Fix and Regression Evidence

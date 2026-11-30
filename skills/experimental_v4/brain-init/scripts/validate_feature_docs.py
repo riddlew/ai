@@ -18,12 +18,12 @@ LEVELS = {
     "04-implementation-plans": ("implementation-plan", "PLAN", 4),
     "05-tasks": ("task", "TASK", 5),
 }
-SEQUENCES = {"parents", "requirements", "depends_on", "parent_hashes"}
-REQUIRED = {"id", "kind", "status", *SEQUENCES}
-STATUSES = {"draft", "approved", "needs-revision"}
+SEQUENCES = {"parents", "requirements", "depends_on", "amends", "supersedes", "parent_hashes"}
+REQUIRED = {"id", "kind", "parents", "requirements", "depends_on"}
 REQUIREMENT = re.compile(r"^(SPEC-\d{3})#(REQ-\d{3})$")
 PARENT_HASH = re.compile(r"^((?:BRF|SPEC|CMP|PLAN|TASK)-\d{3})@([0-9a-f]{40})$")
 DECLARED_REQUIREMENT = re.compile(r"^\s*(?:[-*]\s*)?(REQ-\d{3}):", re.MULTILINE)
+DECISION_REF = re.compile(r"^((?:BRF|SPEC|CMP|PLAN|TASK)-\d{3})#([A-Za-z][A-Za-z0-9_-]*)$")
 
 
 def _items(value: str) -> list[str]:
@@ -101,9 +101,8 @@ def validate_feature(feature: Path, check_coverage: bool = False) -> list[str]:
                 errors.append(f"{file}: kind must be {kind}")
             if not re.fullmatch(rf"{prefix}-\d{{3}}", metadata["id"]):
                 errors.append(f"{file}: invalid {kind} id {metadata['id']!r}")
-            if metadata["status"] not in STATUSES:
-                errors.append(f"{file}: invalid status {metadata['status']!r}")
             for key in SEQUENCES:
+                metadata.setdefault(key, [])
                 if not isinstance(metadata[key], list):
                     errors.append(f"{file}: {key} must be a sequence")
                 if len(metadata[key]) != len(set(metadata[key])):
@@ -133,33 +132,13 @@ def validate_feature(feature: Path, check_coverage: bool = False) -> list[str]:
         # governing chain simply because the filenames are different.
         if doc["level"] > 2 and meta["requirements"] and not meta["parents"]:
             errors.append(f"{path}: requirements need at least one governing parent")
-        parent_hashes: dict[str, str] = {}
-        for recorded in meta["parent_hashes"]:
-            match = PARENT_HASH.fullmatch(recorded)
-            if not match:
-                errors.append(f"{path}: malformed parent hash {recorded!r}")
-                continue
-            parent_id, digest = match.groups()
-            if parent_id in parent_hashes:
-                errors.append(f"{path}: duplicate parent hash for {parent_id}")
-            parent_hashes[parent_id] = digest
-            if parent_id not in meta["parents"]:
-                errors.append(f"{path}: parent hash for non-parent {parent_id}")
+        # Historical approval status and parent hashes are intentionally inert.
         for parent_id in meta["parents"]:
             parent = documents.get(parent_id)
             if parent is None:
                 errors.append(f"{path}: unknown parent {parent_id}")
             elif parent["level"] >= doc["level"]:
                 errors.append(f"{path}: parent {parent_id} must be from an earlier level")
-            elif meta["status"] == "approved" and parent["meta"]["status"] != "approved":
-                errors.append(f"{path}: approved document has unapproved parent {parent_id}")
-            if parent is not None and meta["status"] == "approved":
-                actual = git_blob_sha(parent["path"])
-                recorded = parent_hashes.get(parent_id)
-                if recorded is None:
-                    errors.append(f"{path}: approved document missing parent hash for {parent_id}")
-                elif recorded != actual:
-                    errors.append(f"{path}: stale parent hash for {parent_id} (parent was revised)")
         for dep_id in meta["depends_on"]:
             dep = documents.get(dep_id)
             if dep is None:
@@ -168,8 +147,6 @@ def validate_feature(feature: Path, check_coverage: bool = False) -> list[str]:
                 errors.append(f"{path}: dependency {dep_id} must be at the same level")
             elif dep_id == doc["id"]:
                 errors.append(f"{path}: self-dependency {dep_id}")
-            elif meta["status"] == "approved" and dep["meta"]["status"] != "approved":
-                errors.append(f"{path}: approved document has unapproved dependency {dep_id}")
         parent_requirements: set[str] = set()
         for parent_id in meta["parents"]:
             parent = documents.get(parent_id)
@@ -181,6 +158,31 @@ def validate_feature(feature: Path, check_coverage: bool = False) -> list[str]:
                 )
             else:
                 parent_requirements.update(parent["meta"]["requirements"])
+        if bool(meta["amends"]) != bool(meta["supersedes"]):
+            errors.append(f"{path}: amendments require both amends and supersedes")
+        for original_id in meta["amends"]:
+            original = documents.get(original_id)
+            if original is None or original["level"] != doc["level"] or original_id == doc["id"]:
+                errors.append(f"{path}: invalid amendment target {original_id}")
+        for ref in meta["supersedes"]:
+            match = DECISION_REF.fullmatch(ref)
+            if match is None or match.group(1) not in meta["amends"]:
+                errors.append(f"{path}: invalid supersession {ref}")
+                continue
+            original = documents.get(match.group(1))
+            if original is None:
+                continue
+            anchor = match.group(2)
+            known_anchors: set[str] = set()
+            for line in original["body"].splitlines():
+                bullet = re.match(r"^\s*[-*]\s+([A-Za-z][A-Za-z0-9_-]*):", line)
+                heading = re.match(r"^#{1,6}\s+(.+)$", line)
+                if bullet:
+                    known_anchors.add(bullet.group(1))
+                if heading:
+                    known_anchors.add(re.sub(r"\s+", "-", heading.group(1).strip().lower()))
+            if anchor not in known_anchors:
+                errors.append(f"{path}: superseded anchor not found {ref}")
         for req in meta["requirements"]:
             if doc["level"] >= 3 and meta["parents"] and req not in parent_requirements:
                 errors.append(f"{path}: requirement {req} is not supported by a parent")
@@ -195,35 +197,42 @@ def validate_feature(feature: Path, check_coverage: bool = False) -> list[str]:
             elif requirement_id not in set(DECLARED_REQUIREMENT.findall(spec["body"])):
                 errors.append(f"{path}: unknown requirement {req}")
 
-    # Cycles on explicit same-level dependencies, even when dependencies are valid IDs.
-    visiting: set[str] = set()
-    visited: set[str] = set()
+    # Dependency and amendment cycles are independently invalid.
+    for field in ("depends_on", "amends"):
+        visiting: set[str] = set()
+        visited: set[str] = set()
 
-    def walk(doc_id: str, path: tuple[str, ...]) -> None:
-        if doc_id in visiting:
-            errors.append(f"{documents[doc_id]['path']}: dependency cycle: {' -> '.join((*path, doc_id))}")
-            return
-        if doc_id in visited:
-            return
-        visiting.add(doc_id)
-        for dep in documents[doc_id]["meta"]["depends_on"]:
-            if dep in documents and dep != doc_id:
-                walk(dep, (*path, doc_id))
-        visiting.remove(doc_id)
-        visited.add(doc_id)
+        def walk(doc_id: str, path: tuple[str, ...]) -> None:
+            if doc_id in visiting:
+                errors.append(f"{documents[doc_id]['path']}: {field} cycle: {' -> '.join((*path, doc_id))}")
+                return
+            if doc_id in visited:
+                return
+            visiting.add(doc_id)
+            for next_id in documents[doc_id]["meta"][field]:
+                if next_id in documents and next_id != doc_id:
+                    walk(next_id, (*path, doc_id))
+            visiting.remove(doc_id)
+            visited.add(doc_id)
 
-    for doc_id in documents:
-        walk(doc_id, ())
+        for doc_id in documents:
+            walk(doc_id, ())
+
+    claims: dict[str, str] = {}
+    for doc_id, doc in documents.items():
+        for ref in doc["meta"]["supersedes"]:
+            if ref in claims:
+                errors.append(f"{doc['path']}: conflicting supersession {ref} "
+                              f"claimed by {claims[ref]} and {doc_id}")
+            else:
+                claims[ref] = doc_id
 
     if check_coverage:
         required = {
-            f"{doc['id']}#{req}"
-            for doc in by_level[2] if doc["meta"]["status"] == "approved"
-            for req in DECLARED_REQUIREMENT.findall(doc["body"])
+            doc["id"]: {f"{doc['id']}#{req}" for req in DECLARED_REQUIREMENT.findall(doc["body"])}
+            for doc in by_level[2]
         }
-        # A level may be intentionally skipped for one specification while
-        # another specification in the same feature uses it. Coverage is
-        # complete per participating specification, not feature-wide.
+        # Only check stages and specification scopes that actually participate.
         for level in range(3, 6):
             participants: dict[str, list[dict]] = {}
             for doc in by_level[level]:
@@ -232,28 +241,24 @@ def validate_feature(feature: Path, check_coverage: bool = False) -> list[str]:
                     for value in doc["meta"]["requirements"]
                     if (match := REQUIREMENT.fullmatch(value))
                 }
-                scope.update(parent for parent in doc["meta"]["parents"]
-                             if parent.startswith("SPEC-"))
+                scope.update(parent for parent in doc["meta"]["parents"] if parent.startswith("SPEC-"))
                 for spec_id in scope:
                     participants.setdefault(spec_id, []).append(doc)
             for spec_id, scoped_docs in participants.items():
-                if any(doc["meta"]["status"] != "approved" for doc in scoped_docs):
-                    continue  # A draft is not a claim of complete coverage.
-                expected = {req for req in required if req.startswith(f"{spec_id}#")}
-                covered = {
-                    req for doc in scoped_docs for req in doc["meta"]["requirements"]
-                }
-                for req in sorted(expected - covered):
+                if spec_id not in required:
+                    continue
+                covered = {req for doc in scoped_docs for req in doc["meta"]["requirements"]}
+                for req in sorted(required[spec_id] - covered):
                     errors.append(
                         f"{feature / next(k for k, v in LEVELS.items() if v[2] == level)}: "
-                        f"no approved document covers {req}"
+                        f"no document covers {req}"
                     )
     return errors
 
 
 
 def describe_parent_hashes(path: Path) -> list[str]:
-    """Print a valid fingerprint list to copy into an approved child document."""
+    """Legacy compatibility helper; parent hashes are never required for new documents."""
     metadata, _ = parse_document(path)
     feature = path.parent.parent
     known: dict[str, Path] = {}
@@ -286,7 +291,7 @@ def main() -> int:
     parser.add_argument("--show-parent-hashes", type=Path, metavar="DOCUMENT",
                         help="print hashes for a child's current parents, without editing files")
     parser.add_argument("--check-coverage", action="store_true",
-                        help="require each populated downstream stage to cover approved requirements")
+                        help="check requirement coverage for populated downstream stages")
     args = parser.parse_args()
     if args.show_parent_hashes is not None:
         try:

@@ -72,14 +72,19 @@ class GraderChecks(unittest.TestCase):
         self.assertFalse(report("TASK-002 is done. Shall I commit?"))
 
 
-class ApprovalInvalidationContract(unittest.TestCase):
-    def test_material_spec_revision_needs_explicit_reapproval(self):
-        rule = section(WRITE_SPEC, "**Revising an approved spec.**", "### Technical Decisions")
-        for phrase in ("`status: needs-revision` in the same edit", "never renumber",
-                       "not approval of the written revision", "Editorial changes",
-                       "`brain-decompose-feature`, `brain-design-implementation`, `brain-write-tasks`",
-                       "do not change their status or `parent_hashes` yourself", "**Unaffected:**"):
-            self.assertIn(phrase, rule)
+class WorkflowWithoutApprovalState(unittest.TestCase):
+    def test_spec_revisions_preserve_ids_without_reapproval(self):
+        self.assertIn("**Revising a governing spec.**", WRITE_SPEC)
+        self.assertIn("Preserve existing requirement and example IDs", WRITE_SPEC)
+        self.assertIn("focused", WRITE_SPEC.lower())
+        self.assertNotIn("status: needs-revision", WRITE_SPEC)
+        self.assertNotIn("parent_hashes", WRITE_SPEC)
+        self.assertIn("no separate document approval", POLICY.lower())
+
+    def test_manual_knowledge_sync_and_worktree_safety(self):
+        self.assertIn("disable-model-invocation: true", UPDATE)
+        self.assertIn("explicit user invocation", UPDATE.lower())
+        self.assertIn("**Worktrees and brain writes.**", POLICY)
 
 
 class RunnerLimits(unittest.TestCase):

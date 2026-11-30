@@ -59,7 +59,8 @@ class DeterministicCliContract(unittest.TestCase):
                 desc = (brain / "features/demo/02-specifications/start.md").read_text()
                 self.assertIn("id: SPEC-001", desc)
                 self.assertIn("parents: [BRF-001]", desc)
-                self.assertIn("status: draft", desc)
+                self.assertNotIn("status:", desc)
+                self.assertNotIn("parent_hashes:", desc)
                 self.assertNotIn("REQ-001:", desc, "template examples are not requirements")
                 self.assertIn("AFFECTED SPEC-001", invoke(
                     runtime, "validate", "--brain", brain,
@@ -232,15 +233,58 @@ class DeterministicCliContract(unittest.TestCase):
                 self.assertIn("VALID feature documents", result.stdout)
 
 
+    def test_supersession_headings_and_parent_requirement_parity(self):
+        for runtime in ("python", "node", "sh"):
+            with self.subTest(runtime=runtime), tempfile.TemporaryDirectory() as temp:
+                repo = Path(temp)
+                subprocess.run(["git", "init", "-q", str(repo)], check=True)
+                subprocess.run(["git", "-C", str(repo), "-c", "user.name=CI",
+                                "-c", "user.email=ci@example.com", "commit",
+                                "--allow-empty", "-qm", "base"], check=True)
+                brain = repo / ".brain"
+                init = ("init", "--repo", repo, "--brain", brain, "--tracking", "tracked",
+                        "--apply", "--authorized-root", repo)
+                invoke(runtime, *init)
+                feature = brain / "features/example"
+                def write(folder, name, doc_id, kind, parents, reqs, body, extra=""):
+                    dest = feature / folder
+                    dest.mkdir(parents=True, exist_ok=True)
+                    path = dest / f"{name}.md"
+                    path.write_text("---\nid: "+doc_id+"\nkind: "+kind+
+                        "\nparents: ["+", ".join(parents)+"]\nrequirements: ["+
+                        ", ".join(reqs)+"]\ndepends_on: []\n"+extra+
+                        "---\n"+body+"\n")
+                    return path
+                write("02-specifications","spec","SPEC-001","specification",[],[],
+                      "## Requirements\n- REQ-001: Valid behavior\n- REQ-002: Other behavior")
+                write("04-implementation-plans","original","PLAN-001","implementation-plan",
+                      ["SPEC-001"],["SPEC-001#REQ-001"],"## Dispatch Strategy\nDefined")
+                write("04-implementation-plans","amend","PLAN-002","implementation-plan",
+                      ["SPEC-001"],["SPEC-001#REQ-001"],"## Replacement",
+                      "amends: [PLAN-001]\nsupersedes: [PLAN-001#dispatch-strategy]\n")
+                self.assertIn("VALID feature documents", invoke(
+                    runtime, "validate", "--brain", brain).stdout)
+                unsupported = write("05-tasks","task","TASK-001","task",
+                    ["PLAN-001"],["SPEC-001#REQ-002"],"## Action")
+                result = invoke(runtime, "validate", "--brain", brain, ok=False)
+                self.assertNotEqual(0, result.returncode)
+                self.assertIn("not supported by a parent", result.stdout+result.stderr)
+                unsupported.write_text(unsupported.read_text().replace(
+                    "SPEC-001#REQ-002","SPEC-001#REQ-001"))
+                self.assertIn("VALID feature documents", invoke(
+                    runtime, "validate", "--brain", brain).stdout)
+                unsupported.write_text(unsupported.read_text().replace(
+                    "parents: [PLAN-001]", "parents: []"))
+                result = invoke(runtime, "validate", "--brain", brain, ok=False)
+                self.assertNotEqual(0, result.returncode)
+                self.assertIn("requirements need at least one governing parent",
+                              result.stdout + result.stderr)
+
     def test_validation_rejects_structural_defects_in_every_runtime(self):
         changes = {
             "duplicate id": lambda root: shutil.copy2(
                 root / "features/start-machine/05-tasks/TASK-001-registry-start.md",
                 root / "features/start-machine/05-tasks/copy.md"),
-            "stale parent": lambda root: (
-                root / "features/start-machine/04-implementation-plans/machine-start.md"
-            ).write_text((root / "features/start-machine/04-implementation-plans/machine-start.md"
-                          ).read_text() + "\nChanged design.\n"),
             "unsupported list": lambda root: (
                 root / "features/start-machine/05-tasks/TASK-001-registry-start.md"
             ).write_text((root / "features/start-machine/05-tasks/TASK-001-registry-start.md"
@@ -260,11 +304,6 @@ class DeterministicCliContract(unittest.TestCase):
             ).write_text((root / "features/start-machine/05-tasks/TASK-001-registry-start.md"
                           ).read_text().replace("parents: [PLAN-002]",
                                                 "parents: [PLAN-002, PLAN-002]")),
-            "unexpected parent hash": lambda root: (
-                root / "features/start-machine/05-tasks/TASK-001-registry-start.md"
-            ).write_text((root / "features/start-machine/05-tasks/TASK-001-registry-start.md"
-                          ).read_text().replace("parent_hashes: [PLAN-002@",
-                                                "parent_hashes: [PLAN-999@" + "0"*40 + ", PLAN-002@")),
             "wrong kind for folder": lambda root: (
                 root / "features/start-machine/05-tasks/TASK-001-registry-start.md"
             ).write_text((root / "features/start-machine/05-tasks/TASK-001-registry-start.md"
@@ -294,6 +333,38 @@ class DeterministicCliContract(unittest.TestCase):
                     self.assertNotEqual(got.returncode, 0,
                                         f"{runtime} accepted {name}: {got.stdout}")
 
+
+    def test_optional_document_scaffolding_is_real_and_parity_safe(self):
+        for runtime in ("python", "node", "sh"):
+            with self.subTest(runtime=runtime), tempfile.TemporaryDirectory() as temp:
+                repo = Path(temp)
+                subprocess.run(["git", "init", "-q", str(repo)], check=True)
+                subprocess.run(["git", "-C", str(repo), "-c", "user.name=CI",
+                                "-c", "user.email=ci@example.com", "commit",
+                                "--allow-empty", "-qm", "base"], check=True)
+                brain = repo / ".brain"
+                opts = ("--apply", "--authorized-root", repo)
+                invoke(runtime, "init", "--repo", repo, "--brain", brain,
+                       "--tracking", "tracked", *opts)
+                for kind, filename in (("brief", "01-brief/brief.md"),
+                                      ("specification", "02-specifications/spec.md"),
+                                      ("component", "03-components/part.md"),
+                                      ("plan", "04-implementation-plans/design.md"),
+                                      ("task", "05-tasks/TASK-001-work.md")):
+                    args = ("doc", "--brain", brain, "--feature", "demo", "--kind", kind)
+                    if kind != "brief":
+                        args += ("--slug", {"specification": "spec", "component": "part",
+                                           "plan": "design", "task": "work"}[kind])
+                    invoke(runtime, *args, *opts)
+                    file = brain / "features/demo" / filename
+                    self.assertTrue(file.exists(), (runtime, kind))
+                    text = file.read_text()
+                    self.assertIn("kind:", text)
+                    self.assertIn("## ", text)
+                    self.assertNotIn("status:", text)
+                    self.assertNotIn("parent_hashes:", text)
+                self.assertIn("VALID feature documents",
+                    invoke(runtime, "validate", "--brain", brain).stdout)
 
     def test_context_selection_fingerprints_and_estimates(self):
         rel = "features/start-machine/02-specifications/start-machine.md"

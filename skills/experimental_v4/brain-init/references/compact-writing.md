@@ -7,14 +7,14 @@ All Brain document producers use this standard for **new** content and the passa
 - **Preserve all relevant facts.** Keep actor, date, scope, explicit wording of decisions/rulings, supplied rationale or risks, approval, status, dependencies, negative constraints, provenance/versions, commands and **actual results with revision**. Keep unresolved uncertainty visible. Never merge distinct historical events, erase checkpoints, or turn a reported outcome into a verified test.
 - **Record deltas, not repeated histories.** Put each decision and verification in its owning document. Later updates can cite the earlier entry if its evidence remains accessible and complete; avoid repeating whole sessions. A linked summary is not authority to discard unique evidence.
 - **No arbitrary word or token limits.** Longer text is justified for an exact protocol, failure path, API contract, or consequential rationale. Do not trade clarity for abbreviations.
-- **Keep approval structure stable.** Preserve `id`, `status`, `parents`, `requirements`, `depends_on` and valid `parent_hashes`. A stylistic edit to an approved parent changes its Git-blob hash and may require child-owner review. `execution.md` records facts; it does not override a binding plan. Never silently update approval or fingerprints.
+- **Keep stable structural identity and authority.** Preserve IDs, genuine parents, requirements, governing decisions, source provenance and verified results. Historical status and parent hashes are inert; editorial changes require no child reapproval.
 
 ## Compact examples
 
 **Ruling and basis:**
 `- **2026-11-20 · user · INC-7:** Decision: "ignore" stale PLAN-001 runner notes (\`compose down\`, old helpers/line refs); no plan refresh requested. Basis: second 2026-11-20 execution refresh + current \`run.sh\` (not PLAN-001 line refs).`
 
-Check whether ignored text is illustrative. If it is binding plan content, seek `brain-design-implementation` approval instead of editing away the conflict.
+Check whether ignored text is illustrative. If it is binding plan content, consult the user for unresolved material design instead of editing away the conflict.
 
 **Requirement and example:**
 `- REQ-004: Unknown YAML fields produce warnings; exit 0 if no other error.`

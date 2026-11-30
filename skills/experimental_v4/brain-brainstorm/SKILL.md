@@ -9,11 +9,11 @@ Settle genuinely consequential behavior and design decisions **before** writing 
 
 ## Workflow
 
-1. Read applicable project decisions, architecture, source and tests under `CLAUDE.local.md`. Note the objective, confirmed scope, binding design preferences and affected behavior.
+1. Read applicable project decisions, architecture, source and tests under `CLAUDE.local.md`. Note the objective, established scope, binding design preferences and affected behavior.
 2. Maintain a small decision table: `Established`, `Investigate`, `User decision`, `Deferred`. Resolve factual questions yourself. For user decisions, compare the smallest viable approach against materially different alternatives, including preservation of existing ownership.
 3. Ask the smallest set of prerequisite-resolved questions (usually 1–3); state evidence, tradeoffs and a recommendation. Wait for answers. Do not invent extra requirements, decisions or speculative architecture.
 4. Verify observable success/failure/boundary behavior and the user's intentional design choices. Mark unresolved consequential decisions explicitly; don't silently settle them as implementation details.
-5. Show the final behavior/scope, intended changes, preserved behavior, assumptions, decisions and relevant source facts. Confirm the direction with the user. Only then optionally scaffold a nontrivial approved `.brain/features/<feature-slug>/01-brief/brief.md` via `brain-tool doc new --kind brief`; keep stable IDs and record approval evidence. Invoke `brain-update` when Brain content changes.
+5. Show the final behavior/scope, intended changes, preserved behavior, assumptions, decisions and relevant source facts. When the user asks to write up a nontrivial direction or a durable brief would help a future session, scaffold `.brain/features/<feature-slug>/01-brief/brief.md` via `brain-tool doc new --kind brief`, then **write the established decisions and unresolved questions into the file**; keep stable IDs. Validate the written brief's metadata, decision coverage and real source links where tooling is available. Advancing to the next skill accepts settled decisions without an approval-state step. Do not automatically invoke `brain-update`.
 
 See `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md` for document rules and `${CLAUDE_SKILL_DIR}/../brain-init/references/deterministic-tooling.md` for safe CLI invocation.
 
@@ -22,4 +22,4 @@ See `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md` 
 
 **Writing:** Follow `${CLAUDE_SKILL_DIR}/../brain-init/references/compact-writing.md` when recording Brain facts: concise, evidence-complete entries without duplicated narrative. Do not reformat unrelated existing files solely for style.
 
-**Recommended next step:** End the final user-facing reply with one concise, evidence-based next action, naming the appropriate skill or command when useful. If blocked, identify the missing information, prerequisite, or approval instead of advancing; if complete, say no further action is needed. A recommendation is not authorization to execute another step. Keep it outside copy-ready deliverables.
+**Recommended next step:** End the final user-facing reply with one concise, evidence-based next action, naming the appropriate skill or command when useful. If blocked, identify the missing information, prerequisite, or consequential decision instead of advancing; if complete, say no further action is needed. A recommendation is not authorization to execute another step. Keep it outside copy-ready deliverables.
