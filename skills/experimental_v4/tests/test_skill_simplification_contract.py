@@ -215,6 +215,19 @@ class SimplificationContract(unittest.TestCase):
         self.assertIn("without a plan", routing.lower() if "without a plan" in routing.lower() else skill.lower())
         self.assertEqual(1, skill.split("\n---\n", 1)[0].count("disable-model-invocation: true"))
 
+    def test_single_reconciliation_routes_owners_without_approval_loops(self):
+        primary = (ROOT / "brain-next/SKILL.md").read_text()
+        details = (ROOT / "brain-next/references/next-routing.md").read_text()
+        for phrase in ("**Read-only", "per-document or per-stage approval prompts",
+                       "minimal affected", "sequentially", "actual Markdown artifact",
+                       "subsequent owners were *not* executed", "one bounded reconciliation"):
+            self.assertIn(phrase.lower(), primary.lower())
+        self.assertIn("**Single-request reconciliation sequence:**", details)
+        self.assertIn("Never auto-call `brain-update`", details)
+        self.assertIn("Omit any absent optional stage", details)
+        self.assertIn("next implementation is a separately authorized request", details.lower())
+        self.assertNotIn("reapprove their own documents", primary)
+
     def test_next_skill_is_read_only_by_default_and_routes_optional_revisions(self):
         skill = (ROOT / "brain-next/SKILL.md").read_text()
         details = (ROOT / "brain-next/references/next-routing.md").read_text()
