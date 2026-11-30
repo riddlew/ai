@@ -74,9 +74,10 @@ A review should be able to trace a verified task back through its plan, componen
 | `01-brief/` | `brain-brainstorm` (or user-authored material accepted as a brief) |
 | `02-specifications/`, `03-components/`, `04-implementation-plans/`, `05-tasks/` | `brain-write-plans` (one producer; selective artifacts) |
 | `execution.md` | `brain-implement` or `brain-pair-program` (shared history, never competing copies) |
-| Root brain knowledge, `adrs/`, `sources/`, `knowledge/` | `brain-update` (initialized by `brain-init`) |
+| `.brain/adrs/` | `brain-brainstorm` or `brain-write-plans`, whichever first records an established decision (shared ADR authoring contract; never duplicate) |
+| Root brain knowledge, `sources/`, `knowledge/`, `00_index.md` | `brain-update` (initialized by `brain-init`; indexes ADRs) |
 
-`brain-update` may index and report problems with producer-owned files, not silently edit them. `brain-plan` owns its separate `planning/` records and calls the appropriate producer when the objective is ready.
+An ADR is outside the five-level hierarchy; cite it by path in feature-document prose, never in `parents:` metadata. Record only established, durable architectural rationale under `brain-init/references/adr-authoring.md`; later explicit `brain-update` synchronizes its root/index references. `brain-update` may index and report problems with producer-owned files, not silently edit them. `brain-plan` owns its separate `planning/` records and calls the appropriate producer when the objective is ready.
 
 ## Concise, information-preserving writing
 

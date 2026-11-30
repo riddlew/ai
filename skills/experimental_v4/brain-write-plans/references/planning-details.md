@@ -32,3 +32,7 @@ These paths are relative to `.brain/features/<feature-slug>/`. Preserve existing
 5. Never use spec, plan or task approval as permission to edit production code. `brain-implement` requires a separate explicit request and honors its collaborative/guided/autonomous review checkpoints.
 
 For an explicitly requested **documentation reconciliation**, one `brain-write-plans` invocation may update multiple affected levels in governing order; do not spawn the retired stage-specific skills or rewrite unaffected files.
+
+## Durable architectural choices
+
+While converting established decisions into specifications/plans, apply `../brain-init/references/adr-authoring.md`. If a non-obvious, durable architectural choice has credible alternatives and is not already covered by an ADR, write one in `.brain/adrs/` with the originating decision source and explicit feature/branch applicability. Reversibility does not disqualify an ADR. Do not manufacture alternatives, reopen settled choices, or defer an otherwise warranted ADR to a separate `brain-update` invocation. Link the ADR in relevant feature documents without treating it as a `parents:` ID. Do not update the root index or `09_user_decisions.md`; `brain-update` owns later synchronization.
