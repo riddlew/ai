@@ -2,6 +2,8 @@
 
 ## Applying the simplified Brain workflow
 
+**Consolidated planning:** `brain-write-plans` replaces the former separate specification, component, technical design and feature-task skills. One invocation may write the selected artifacts in the unchanged `02-specifications/`, `03-components/`, `04-implementation-plans/` and `05-tasks/` directories. `brain-brainstorm` still owns `01-brief/brief.md`; `brain-plan` still owns multi-session research/decision coordination; implementation still requires `/brain-implement` or selected pairing authorization.
+
 These complete, optional engineering scenarios retain their technical procedures, exact source references and Markdown examples. **Documentation stages are optional**, but when selected they must write fully populated documents. Advancing to the next stage accepts established user decisions without document approval statuses or parent-hash reapproval. `brain-update` is explicitly user-invoked, never a routine producer handoff. Inline execution defaults; subagents require opt-in; AI-led/developer-led/Learning Mode pairing requires a separate explicit choice. Examples requiring code-increment approval are genuine collaborative/guided review checkpoints; they are **not document approval states**. Autonomous implementation skips routine code-review pauses only by explicit opt-in.
 
 
@@ -35,11 +37,11 @@ They're complementary, not necessarily sequential.
 | Understanding dependencies across several modules | `brain-plan` | **Opus** |
 | Organizing a large feature into stages and deliverables | `brain-plan` | **Opus** |
 | Coordinating work over multiple sessions | `brain-plan` | **Opus** |
-| Designing exact classes, APIs, and method signatures | `brain-design-implementation` | **Opus** |
+| Designing exact classes, APIs, and method signatures | `brain-write-plans` | **Opus** |
 
 ## Example: TCP messaging with unsettled architecture
 
-You know the exact wire format but haven't decided where serialization, buffering, and message dispatch should live. Start with **`brain-brainstorm`** to settle those architectural decisions. Use `brain-plan` if implementation then requires coordinating multiple modules, milestones, or investigations. Use `brain-write-spec` and `brain-design-implementation` as appropriate to record binding requirements and agree on the code-level design.
+You know the exact wire format but haven't decided where serialization, buffering, and message dispatch should live. Start with **`brain-brainstorm`** to settle those architectural decisions. Use `brain-plan` if implementation then requires coordinating multiple modules, milestones, or investigations. Use `brain-write-plans` and `brain-write-plans` as appropriate to record binding requirements and agree on the code-level design.
 
 ## Example: Large feature with settled architecture
 
@@ -54,7 +56,7 @@ You want to display the most recent UDP heartbeat timestamp, and the necessary s
 1. **Are there unresolved product or architectural choices?** If yes, use `brain-brainstorm`.
 2. **Is the work large enough to require coordinated stages, dependencies, or multiple sessions?** If yes, use `brain-plan`.
 
-If both are true, use both. **`brain-plan` is not a substitute for `brain-design-implementation`:** planning decides work breakdown and sequencing; blueprinting defines the code-level implementation. You do not need every skill for every feature. Use the smallest workflow that resolves the actual uncertainty and complexity.
+If both are true, use both. **`brain-plan` is not a substitute for `brain-write-plans`:** planning decides work breakdown and sequencing; blueprinting defines the code-level implementation. You do not need every skill for every feature. Use the smallest workflow that resolves the actual uncertainty and complexity.
 
 For a brand-new, multi-session project, see [Scenario 6: ZPL printer library and YAML CLI](#scenario-6--build-a-zpl-printer-library-and-yaml-cli-across-multiple-sessions) for an example of project-level brainstorming followed by repeated feature cycles.
 
@@ -64,7 +66,7 @@ For a complete traceability example including ADR references, negative-path requ
 
 ## Hierarchical feature workflow
 
-**Default workflow:** `brain-brainstorm` (when needed) → **`brain-implement` or `brain-pair-program`**. Specifications and implementation plans are optional and remain thorough when chosen. Use `brain-decompose-feature` **optionally** for separate responsibility and requirement coverage; use `brain-write-tasks` **optionally** for complex dependencies, delegation or handoffs. Simple functional boundaries can live in specifications and coherent ordered increments in implementation plans. An *existing* affected component or task must still be reconciled by its owner; optional only means new stages are not mandatory. Both implementation skills share `execution.md` and preserve its review base, history and pending approvals. See `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md`.
+**Default workflow:** `brain-brainstorm` (when needed) → **`brain-implement` or `brain-pair-program`**. Specifications and implementation plans are optional and remain thorough when chosen. Use `brain-write-plans` optionally for specifications, separate responsibility coverage, code-level design and tasks; use it for complex dependencies, delegation or handoffs. Simple functional boundaries can live in specifications and coherent ordered increments in implementation plans. An *existing* affected component or task must still be reconciled by its owner; optional only means new stages are not mandatory. Both implementation skills share `execution.md` and preserve its review base, history and pending approvals. See `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md`.
 
 ## Pair programming with AI-led, developer-led or Learning Mode
 
@@ -205,105 +207,21 @@ Claude should **not** ask whether fields are little-endian or big-endian: the pr
 
 **Decision checkpoint:** Establish consequential architecture and failure semantics; no document status transition.
 
-## Step 2: `/brain-write-spec` — Define correctness
+## Step 2: `/brain-write-plans` — Define correctness and an actionable plan
 
-**Model (main session):** **Opus** (`brain-write-spec`).
+**Model (main session):** **Opus** (`brain-write-plans`).
 
-**Example prompt:**
+> `/brain-write-plans`
 
-> `/brain-write-spec`
->
-> Write the TCP messaging specification from our approved direction. Treat `protocol/wire-v1.md` as authoritative. Include conformance examples for each message type and important framing edge cases.
+For substantial TCP messaging, Opus may create a specification with stable requirements, invariants, normal/error examples and verification boundaries in `02-specifications/`. If meaningful independent functional responsibilities need explicit coverage, it may also write `03-components/`. For nontrivial code design, inspect current source and capture interfaces, unchanged ownership, control flow and risks in `04-implementation-plans/`. Where dependencies or delegation justify it, write actionable tasks in `05-tasks/`.
 
-The resulting feature specification might include:
+**All four artifact types are optional**. The command can produce only requested types and should reuse existing documents and IDs rather than redo finished work. One invocation is enough for a fully settled feature. Consequential new ownership or public-contract choices still require consultation. No document approval status transitions or code edits occur.
 
-| ID | Requirement |
-|---|---|
-| R1 | Encode each frame exactly according to protocol v1. |
-| R2 | Decode each message payload using its specified field layout. |
-| R3 | Handle TCP fragmentation and coalescing correctly. |
-| R4 | Reject malformed frames according to the approved error policy. |
-| R5 | Preserve existing client/server connection ownership. |
-| R6 | Support bidirectional messaging without introducing another transport manager. |
+## Step 3: `/brain-implement` — Build and review coherent increments
 
-Require **golden byte vectors**: literal input values and expected byte sequences for each message type, including invalid cases. A round-trip test alone does not prove protocol compliance.
+**Model (main session):** **Sonnet** (`brain-implement`).
 
-Also spell out stream behavior: one TCP receive call may return part of a frame, several frames, or an arbitrary mixture. TCP does **not** preserve message boundaries.
-
-**Behavior check:** Verify examples, error handling and binding constraints against established decisions; no separate document approval.
-
-**Optional coordination:** If the feature spans many modules or sessions, use `brain-plan` to organize phases and dependencies. Use `brain-decompose-feature` before code-level design when distinct functional responsibilities need definition; generate tasks with `brain-write-tasks` **after** the technical plans reflect established design. Neither replaces the specification.
-
-## Step 3: `/brain-decompose-feature` — Define functional components
-
-**Model (main session):** **Sonnet** (`brain-decompose-feature`).
-
-For a substantial TCP messaging feature, first map the approved requirements to functional components such as message contract, framing/stream handling, dispatch, and lifecycle behavior. Produce `03-components/` documents with `CMP-` identifiers and qualified `SPEC-...#REQ-...` coverage; get approval of functional boundaries. Do not assume each functional component becomes a software class or service.
-
-## Step 4: `/brain-design-implementation` — Agree on the actual code design
-
-**Model (main session):** **Opus** (`brain-design-implementation`).
-
-**Example prompt:**
-
-> `/brain-design-implementation`
->
-> Create a collaborative implementation blueprint from the approved specification.
->
-> I want to review the actual classes, responsibilities, important method signatures, buffer management, and call flow before implementation.
->
-> Prefer the smallest changes to the existing connection classes. Show which code will be shared and which code remains client/server-specific.
-
-**Illustrative proposal:**
-
-| File | Responsibility |
-|---|---|
-| `shared/wire_codec.py` | Pure frame and payload encoding/decoding. |
-| `shared/stream_decoder.py` | Incremental TCP buffering and complete-frame extraction. |
-| `client/connection.py` | Existing client socket owner; uses codec. |
-| `server/session.py` | Existing server socket owner; uses codec. |
-| `server/dispatch.py` | Existing application dispatch; receives decoded messages. |
-
-**Proposed interfaces (illustrative Python):**
-
-```python
-class WireCodec:
-    @staticmethod
-    def encode(frame: Frame) -> bytes:
-        """Return the exact protocol-defined bytes."""
-
-    @staticmethod
-    def decode(frame_bytes: bytes) -> Frame:
-        """Validate and decode one complete frame."""
-
-
-class StreamDecoder:
-    def feed(self, data: bytes) -> list[Frame]:
-        """
-        Accumulate arbitrary TCP chunks.
-        Extract complete frames in order.
-        Preserve incomplete frames.
-        Reject invalid lengths before unbounded buffering.
-        """
-```
-
-**Explicitly unchanged:** Existing connection ownership, session lifecycle, application message handlers, and protocol-defined field formats.
-
-Now suppose you disagree with a separate stream-decoder class:
-
-> I don't want a separate `StreamDecoder` class. I'd rather keep the receive buffer inside each existing connection object and use a stateless codec to identify and decode complete frames. Show me how that works.
-
-Claude should evaluate the alternative, revise the blueprint if valid, and explain any concrete correctness risks. It might retain `WireCodec` while using a private buffer method in each current connection owner.
-
-The blueprint should label **binding decisions** separately from **suggested signatures or pseudocode**.
-
-**Design check:** Review code-level design against established choices and source. Production edits require an explicit implementation request, not blueprint approval metadata.
-
-## Step 5: `/brain-write-tasks` — Define executable work
-
-**Model (main session):** **Sonnet** (`brain-write-tasks`).
-
-From the governing code-level plans, create `05-tasks/` files with `TASK-` IDs, concrete technical actions, genuine dependencies, and verification criteria. Preserve the plan's decisions and map each requirement to the tasks that implement it. Skip task files when one small change can be implemented directly.
+The following implementation section illustrates the separately authorized code-writing phase. Preserve its collaborative/guided/autonomous review checkpoints.
 
 ## Step 6: `/brain-implement` — Build and review coherent increments
 
@@ -613,9 +531,9 @@ These are **proposals**, not approved changes. Claude may recommend first extrac
 
 Claude identifies genuinely consequential questions: Are public connection APIs allowed to change? Must existing behavior and error semantics remain byte-for-byte compatible? Can responsibility move between components? The approved choices become binding design constraints.
 
-## Step 4: `/brain-write-spec` and `/brain-design-implementation`
+## Step 4: `/brain-write-plans` and `/brain-write-plans`
 
-**Models (main session):** **Opus** (`brain-write-spec`); **Opus** (`brain-design-implementation`).
+**Models (main session):** **Opus** (`brain-write-plans`).
 
 For refactoring, the specification should emphasize what **must not change**:
 
@@ -624,7 +542,7 @@ For refactoring, the specification should emphasize what **must not change**:
 - Connection lifecycle and error semantics remain unchanged.
 - The new architecture must not introduce duplicate state ownership.
 
-Then use `brain-design-implementation` to design actual responsibilities and APIs.
+In the same `brain-write-plans` invocation, design actual responsibilities and APIs.
 
 **Before (illustrative):**
 
@@ -685,7 +603,7 @@ A safe order is:
 
 Each increment has a meaningful diff and verification evidence; collaborative mode waits for code-review acceptance between increments.
 
-**Skills:** `brain-review-architecture` → `brain-brainstorm` → `brain-write-spec` → `brain-design-implementation` → `brain-implement` → `brain-review-code`.
+**Skills:** `brain-review-architecture` → `brain-brainstorm` → `brain-write-plans` → `brain-implement` → `brain-review-code`.
 
 **Boundary:** Architecture reviews provide evidence and recommendations; they do **not** automatically authorize a redesign.
 
@@ -831,7 +749,7 @@ For a project like this, **default to a project-level brainstorm followed by rep
 |---|---|---|
 | The product goals or architecture are undecided | `brain-brainstorm` | Decide *what to build* and key boundaries |
 | Multiple technical investigations must be completed before decisions can be made | `brain-plan` | Track research, dependencies, and unresolved questions |
-| A feature's requirements are established | `brain-write-spec` or `brain-design-implementation` | Avoid unnecessary preliminary stages |
+| A feature's requirements are established | `brain-write-plans` or `brain-write-plans` | Avoid unnecessary preliminary stages |
 | The public behavior and code design are already settled | `brain-implement` | Deliver the smallest verified change |
 
 The recurring feature workflow is:
@@ -839,13 +757,9 @@ The recurring feature workflow is:
 ```text
 brain-brainstorm (Opus, when needed)
         ↓
-brain-write-spec (Opus)
+brain-write-plans (Opus)
         ↓
-brain-decompose-feature (Sonnet, if useful)
-        ↓
-brain-design-implementation (Opus)
-        ↓
-brain-write-tasks (Sonnet, if useful)
+brain-write-plans (Opus)
         ↓
 brain-implement (Sonnet by default; collaborative)
         ↓
@@ -994,13 +908,13 @@ that rendering cannot depend on a printer or the CLI.
 
 For example, decide whether label positions are represented in **printer dots**. Supporting millimeters later would require explicit DPI-dependent conversion and rounding behavior.
 
-### B. Write the specification
+### B. Plan the feature with `brain-write-plans`
 
-**Skill:** `brain-write-spec`  
-**Model (main session):** **Opus** (`brain-write-spec`).
+**Skill:** `brain-write-plans`  
+**Model (main session):** **Opus** (`brain-write-plans`).
 
 ```text
-/brain-write-spec
+/brain-write-plans
 
 Write the spec for constructing and rendering a text label.
 Capture the approved API constraints, supported commands, limits,
@@ -1022,13 +936,13 @@ An example golden output for a simple label:
 
 This is an **illustrative test vector** until checked against the approved renderer behavior and target printer requirements. Tests should compare expected command output, not merely check that rendering returns a nonempty string.
 
-### C. Review an optional code-level blueprint
+### C. Refine the optional technical design within `brain-write-plans`
 
-**Skill:** `brain-design-implementation`  
-**Model (main session):** **Opus** (`brain-design-implementation`).
+**Skill:** `brain-write-plans`  
+**Model (main session):** **Opus** (`brain-write-plans`).
 
 ```text
-/brain-design-implementation
+/brain-write-plans
 
 Design the minimal code structure for the approved label-rendering spec.
 Show the package layout, public API, element types, important method
@@ -1080,8 +994,8 @@ Possible increments:
 
 ## Feature cycle 2 — Read and validate YAML labels
 
-**Skills:** `brain-brainstorm` → `brain-write-spec` → `brain-design-implementation` → `brain-implement`  
-**Models (main session):** **Opus** (`brain-brainstorm`); **Opus** (`brain-write-spec`); **Opus** (`brain-design-implementation`); **Sonnet** (`brain-implement`).
+**Skills:** `brain-brainstorm` → `brain-write-plans` → `brain-implement`  
+**Models (main session):** **Opus** (`brain-brainstorm`); **Sonnet** (`brain-implement`).
 
 The YAML schema is a **public contract**. Decide its shape deliberately rather than letting the CLI parser invent one while coding.
 
@@ -1117,7 +1031,7 @@ label:
 **Spec prompt**
 
 ```text
-/brain-write-spec
+/brain-write-plans
 
 Write a focused specification for YAML v1 parsing and validation.
 Include valid examples, malformed YAML, missing required fields,
@@ -1127,7 +1041,7 @@ unknown elements, invalid values, and expected error semantics.
 **Blueprint prompt**
 
 ```text
-/brain-design-implementation
+/brain-write-plans
 
 Design the smallest YAML loader that converts validated input into
 existing public library models. The library must not import YAML or
@@ -1157,8 +1071,8 @@ zplcli render label.yaml --output label.zpl
 
 ## Feature cycle 3 — Add TCP printing
 
-**Skills:** `brain-brainstorm` (if needed) → `brain-write-spec` → `brain-design-implementation` → `brain-implement`  
-**Models (main session):** **Opus** (`brain-brainstorm`); **Opus** (`brain-write-spec`); **Opus** (`brain-design-implementation`); **Sonnet** (`brain-implement`). Implementation may warrant Opus for unusually complex concurrency or failure semantics.
+**Skills:** `brain-brainstorm` (if needed) → `brain-write-plans` → `brain-implement`  
+**Models (main session):** **Opus** (`brain-brainstorm`); **Sonnet** (`brain-implement`). Implementation may warrant Opus for unusually complex concurrency or failure semantics.
 
 **Feature prompt**
 
@@ -1213,8 +1127,8 @@ zplcli print label.yaml --tcp 192.168.1.50:9100
 
 ## Feature cycle 4 — Add barcodes and richer layout
 
-**Skills:** `brain-brainstorm` → `brain-write-spec` → `brain-design-implementation` → `brain-implement` (use only needed stages)  
-**Models (main session):** **Opus** (`brain-brainstorm`); **Opus** (`brain-write-spec`); **Opus** (`brain-design-implementation`); **Sonnet** (`brain-implement`).
+**Skills:** `brain-brainstorm` → `brain-write-plans` → `brain-implement` (use only needed stages)  
+**Models (main session):** **Opus** (`brain-brainstorm`); **Sonnet** (`brain-implement`).
 
 ```text
 /brain-brainstorm
@@ -1243,15 +1157,15 @@ Produce golden ZPL tests for the supported barcode behavior and regression tests
 
 ## Feature cycle 5 — Add USB printing
 
-**Skills:** `brain-plan` (if feasibility is unresolved) → `brain-brainstorm` → `brain-write-spec` → `brain-design-implementation` → `brain-implement`  
-**Models (main session):** **Opus** (`brain-plan`); **Opus** (`brain-brainstorm`); **Opus** (`brain-write-spec`); **Opus** (`brain-design-implementation`); **Sonnet** (`brain-implement`).
+**Skills:** `brain-plan` (if feasibility is unresolved) → `brain-brainstorm` → `brain-write-plans` → `brain-implement`  
+**Models (main session):** **Opus** (`brain-plan`); **Opus** (`brain-brainstorm`); **Sonnet** (`brain-implement`).
 
 USB is not simply TCP with a different address. Supported printer interfaces, OS queues, permissions, drivers, and bidirectional status capabilities may differ.
 
 **Design prompt**
 
 ```text
-/brain-design-implementation
+/brain-write-plans
 
 Design USB printing for the approved printer/OS support matrix and
 connection mechanism. Reuse the existing rendering and print-job path.
@@ -1423,9 +1337,9 @@ Suppose the ZPL YAML CLI from Scenario 6 has an **approved specification and imp
 | Kind of change | Workflow before resuming implementation |
 |---|---|
 | Undecided behavior or consequential architecture | `brain-brainstorm` first; then the applicable owning skills below |
-| New or changed requirement, invariant, public error, or acceptance example | `brain-write-spec` → review affected components/plans/tasks through their owners |
-| Only the binding code design changes; required behavior stays the same | `brain-design-implementation` → `brain-write-tasks` if affected tasks exist; **skip `brain-write-spec`** |
-| Only task sequencing or acceptance evidence changes, within an approved design | `brain-write-tasks` when existing tasks need revision; otherwise `brain-implement` |
+| New or changed requirement, invariant, public error, or acceptance example | `brain-write-plans` → review affected components/plans/tasks through their owners |
+| Only the binding code design changes; required behavior stays the same | `brain-write-plans` if affected tasks exist; **skip `brain-write-plans`** |
+| Only task sequencing or acceptance evidence changes, within an approved design | `brain-write-plans` when existing tasks need revision; otherwise `brain-implement` |
 | A small reversible implementation detail consistent with approved plans | Continue in `brain-implement`; no document rewrite needed |
 
 ## Step 1: Pause affected implementation and preserve evidence
@@ -1466,12 +1380,12 @@ A conversation or updated brief establishes settled direction for later document
 
 ## Step 3: Revise the specification if behavior changed
 
-**Model (main session):** **Opus** (`brain-write-spec`).
+**Model (main session):** **Opus** (`brain-write-plans`).
 
 For the example, this step is necessary because the accepted input and failure behavior change.
 
 ```text
-/brain-write-spec
+/brain-write-plans
 
 Revise the existing YAML-validation specification to reflect the
 approved unknown-field warning behavior. Preserve existing document,
@@ -1486,16 +1400,16 @@ this specification. Do not edit their documents or invent new decision states.
 Do not implement code.
 ```
 
-`brain-write-spec` owns `02-specifications/`. It should report affected descendants, **not** silently rewrite `03-components/`, `04-implementation-plans/` or `05-tasks/`. The saved spec becomes the working basis for the next requested skill; genuinely unresolved consequential choices remain blockers.
+`brain-write-plans` owns `02-specifications/`. It should report affected descendants, **not** silently rewrite `03-components/`, `04-implementation-plans/` or `05-tasks/`. The saved spec becomes the working basis for the next requested skill; genuinely unresolved consequential choices remain blockers.
 
 ## Step 4: Revalidate functional decomposition, if used and affected
 
-**Model (main session):** **Sonnet** (`brain-decompose-feature`).
+**Model (main session):** **Opus** (`brain-write-plans`).
 
 Skip this step when no component documents exist or none is affected. Otherwise review requirement coverage and existing boundaries; preserve stable IDs and unaffected decisions.
 
 ```text
-/brain-decompose-feature
+/brain-write-plans
 
 Reconcile the YAML feature's component documents with the newly
 approved specification. Check which components cover the changed
@@ -1506,12 +1420,12 @@ Do not invent new owners or change binding code design.
 
 ## Step 5: Revalidate or revise affected implementation plans
 
-**Model (main session):** **Opus** (`brain-design-implementation`).
+**Model (main session):** **Opus** (`brain-write-plans`).
 
 **You do not always need a new design.** If the revised behavior fits the existing binding design, preserve unaffected plans and reconcile only genuinely changed binding decisions. If it changes interfaces, error propagation, ownership, lifecycle or another binding choice, revise the design and resolve any consequential choice with the user. If a plan's governing documents and binding decisions are unaffected, leave it alone.
 
 ```text
-/brain-design-implementation
+/brain-write-plans
 
 Compare the revised approved YAML specification and any component
 documents against the existing implementation plans and current code.
@@ -1529,12 +1443,12 @@ Historical parent fingerprints are inert; review actual governing behavior and u
 
 ## Step 6: Reconcile affected tasks, if any
 
-**Model (main session):** **Sonnet** (`brain-write-tasks`).
+**Model (main session):** **Opus** (`brain-write-plans`).
 
 If `05-tasks/` was used and its work items are affected, update their acceptance criteria, examples, dependencies or coverage **after** their governing plans reflect the established design. Reuse existing task IDs; do not reset verified implementation progress. Skip this step when there are no tasks or their approved scope is unaffected.
 
 ```text
-/brain-write-tasks
+/brain-write-plans
 
 Review existing YAML feature tasks against the approved revised
 requirements and implementation plans. Revise only affected tasks,
@@ -1575,15 +1489,15 @@ A separately **user-invoked** `brain-update` may synchronize shared root knowled
 
 **Model (main session):** **Sonnet** (`brain-next`).
 
-Call `/brain-next <feature>` after any stage, including in a new session. Its default mode is **read-only**: it checks approved specifications, optional components, binding plans and tasks, per-feature `execution.md`, dependencies, actual code/tests and Git changes. Its **primary** recommendation normally uses `brain-brainstorm`, `brain-write-spec`, `brain-design-implementation` or `brain-implement`. It can add `brain-decompose-feature (optional) if <reason>` or `brain-write-tasks (optional) if <reason>` based on evidence. Existing affected documents are **required** revalidation, not optional new steps. `.brain/state.md` only helps find the feature, not track a global current increment. If multiple features match, it asks.
+Call `/brain-next <feature>` after any stage, including in a new session. Its default mode is **read-only**: it checks approved specifications, optional components, binding plans and tasks, per-feature `execution.md`, dependencies, actual code/tests and Git changes. Its **primary** recommendation normally uses `brain-brainstorm`, `brain-write-plans`, `brain-write-plans` or `brain-implement`. It can add `brain-write-plans (optional) if <reason>` or `brain-write-plans (optional) if <reason>` based on evidence. Existing affected documents are **required** revalidation, not optional new steps. `.brain/state.md` only helps find the feature, not track a global current increment. If multiple features match, it asks.
 
-For instance, after `INC-4`, a changed requirement may require `/brain-write-spec <feature>` and a stale binding plan may require `/brain-design-implementation <feature>`. New work normally skips separate decomposition/tasks, but existing affected component/task documents must be reconciled. A possible recommendation is:
+For instance, after `INC-4`, a changed requirement may require `/brain-write-plans <feature>` and a stale binding plan may require `/brain-write-plans <feature>`. New work normally skips separate decomposition/tasks, but existing affected component/task documents must be reconciled. A possible recommendation is:
 
-> **Next:** `/brain-design-implementation messaging` — the behavior is approved and needs a code-level design. **Optional:** `/brain-decompose-feature messaging` — distinct client/server owners benefit from independent requirement coverage and approval.
+> **Next:** `/brain-write-plans messaging` — the behavior is approved and needs a code-level design. **Optional:** `/brain-write-plans messaging` — distinct client/server owners benefit from independent requirement coverage and approval.
 
 Or, after approving the design:
 
-> **Next:** `/brain-implement messaging` — the plan already contains verifiable increments. **Optional:** `/brain-write-tasks messaging` — complex dependent increments will be handed to multiple agents.
+> **Next:** `/brain-implement messaging` — the plan already contains verifiable increments. **Optional:** `/brain-write-plans messaging` — complex dependent increments will be handed to multiple agents.
 
 Once applicable governing decisions are current, a **real, recorded and unblocked** `INC-4.5` could produce `/brain-implement INC-4.5`.
 
@@ -1607,7 +1521,7 @@ After repeated failed fixes, confusing workflow directions or redundant context 
 
 | Situation | Typical skill sequence | Your involvement |
 |---|---|---|
-| Large feature, rigid protocol | `brain-brainstorm` → `brain-write-spec` → optional `brain-decompose-feature` → `brain-design-implementation` → optional `brain-write-tasks` → `brain-implement` → `brain-review-code`; use `brain-plan` separately for unresolved research | Approve architecture, spec, blueprint, and implementation increments. |
+| Large feature, rigid protocol | `brain-brainstorm` → `brain-write-plans` → optional `brain-write-plans` → optional `brain-write-plans` → `brain-implement` → `brain-review-code`; use `brain-plan` separately for unresolved research | Approve architecture, spec, blueprint, and implementation increments. |
 | Identify the next workflow stage or increment | `/brain-next <feature>` (read-only default) | Decide whether to invoke its one evidence-backed recommendation. |
 | Improve recurring workflow problems | Optional `/brain-retro <feature>` (manual, read-only) | Review evidence and explicitly approve any later changes. |
 | Small, settled feature | `brain-implement` | Review the focused change and verification. |
@@ -1615,9 +1529,9 @@ After repeated failed fixes, confusing workflow directions or redundant context 
 | Informal coding, review or debugging without a plan | `/brain-pair-program` with a selected mode | Work from actual code and goals; no invented spec, task ID or progress file. |
 | Understand AI-written code or an entire feature branch | `/brain-explain-changes [file, symbol, topic or branch]` | Ask questions and steer the read-only walkthrough before approving code separately. |
 | Isolated protocol bug | `brain-diagnose` → focused fix → optional `brain-review-code` | Review the diagnosis and correction. |
-| Architecture cleanup | `brain-review-architecture` → `brain-brainstorm` → `brain-write-spec` → `brain-design-implementation` → `brain-implement` → `brain-review-code` | Choose improvements and shape the exact design. |
+| Architecture cleanup | `brain-review-architecture` → `brain-brainstorm` → `brain-write-plans` → `brain-implement` → `brain-review-code` | Choose improvements and shape the exact design. |
 | Third-party merge request | `brain-review-merge-request` (uses `brain-review-code`) | Evaluate findings and advisory merge recommendation. |
-| New multi-session project (ZPL library + YAML CLI) | `brain-init` → project `brain-brainstorm` → feature-level `brain-write-spec` → `brain-design-implementation` → `brain-implement` → reviews; use `brain-plan` when research needs coordination | Approve core architecture, then review each feature and its code increments. |
+| New multi-session project (ZPL library + YAML CLI) | `brain-init` → project `brain-brainstorm` → feature-level `brain-write-plans` → `brain-implement` → reviews; use `brain-plan` when research needs coordination | Approve core architecture, then review each feature and its code increments. |
 | Approved feature changes during implementation | `/brain-next <feature> --reconcile <decision>` coordinates affected document owners; `/brain-next <feature>` then recommends the next action. | Approve revised governing docs; explicitly request implementation separately. |
 
 ## How to communicate an intended design

@@ -1,6 +1,6 @@
 # Claude Code Skills
 
-An opinionated set of **23 Claude Code skills** for collaborative software development, built around a **project brain**: a `.brain/` folder that holds what the project is, how it is built, what you decided, what is open, and what is done. A new session reads the brain instead of re-reading the codebase. The goal is to produce straightforward, maintainable changes while keeping consequential product and architectural decisions under your control.
+An opinionated set of **20 Claude Code skills** for collaborative software development, built around a **project brain**: a `.brain/` folder that holds what the project is, how it is built, what you decided, what is open, and what is done. A new session reads the brain instead of re-reading the codebase. The goal is to produce straightforward, maintainable changes while keeping consequential product and architectural decisions under your control.
 
 The skills are **tools to use when needed**, not a mandatory pipeline. Small changes should stay small; complex or multi-session work can use more structure.
 
@@ -10,11 +10,11 @@ The skills are **tools to use when needed**, not a mandatory pipeline. Small cha
 
 ## Hierarchical feature documentation (current architecture)
 
-For new feature work the canonical document structure is `.brain/features/<feature-slug>/01-brief/`, `02-specifications/`, `03-components/`, `04-implementation-plans/`, and `05-tasks/`, with mutable execution state in `execution.md`. The hierarchy is optional when work is trivial or already fully settled; never create placeholder documents. `brain-decompose-feature` maps behavior to functional components. `brain-write-tasks` replaces the former ticket-writing skill and produces executable actions from approved implementation plans. There is no legacy feature-document layout support. The normative contract, templates, and worked example ship at `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md`, `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-templates.md`, and `${CLAUDE_SKILL_DIR}/../brain-init/references/start-machine-example.md`.
+For new feature work the canonical document structure is `.brain/features/<feature-slug>/01-brief/`, `02-specifications/`, `03-components/`, `04-implementation-plans/`, and `05-tasks/`, with mutable execution state in `execution.md`. The hierarchy is optional and paths/IDs remain unchanged. `brain-write-plans` produces only useful specifications, components, implementation plans and executable tasks, without a required order or approval gate; never create placeholder documents. There is no legacy feature-document layout support. The normative contract, templates, and worked example ship at `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md`, `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-templates.md`, and `${CLAUDE_SKILL_DIR}/../brain-init/references/start-machine-example.md`.
 
 ## Install
 
-Copy each skill directory into the project's `.claude/skills/` directory, then run `/brain-init`. **When upgrading from an older installation, remove the former `brain-blueprint/` and `brain-decompose/` skill directories** after installing `brain-design-implementation/` and `brain-decompose-feature/`; otherwise the old slash commands may remain available. Existing feature documents in `.brain/features/` keep their paths and IDs. It installs or merges `CLAUDE.local.md`, and copies its bundled `USAGE.md` and `README.md` into the selected project brain (normally `.brain/`). These guides are installed from `brain-init/references/`, so installation works even when the skill is installed independently:
+Copy each skill directory into the project's `.claude/skills/` directory, then run `/brain-init`. **When upgrading, remove the retired `brain-write-spec/`, `brain-decompose-feature/`, `brain-design-implementation/` and `brain-write-tasks/` directories** after installing `brain-write-plans/`. Remove any older `brain-blueprint/`, `brain-decompose/`, or `brain-write-tickets/` aliases too, so retired slash commands do not remain installed. Existing feature documents in `.brain/features/` keep their paths and IDs. It installs or merges `CLAUDE.local.md`, and copies its bundled `USAGE.md` and `README.md` into the selected project brain (normally `.brain/`). These guides are installed from `brain-init/references/`, so installation works even when the skill is installed independently:
 
 ```text
 project/
@@ -24,18 +24,17 @@ project/
 │   └── README.md                 # skill catalog (reference only)
 └── .claude/
     └── skills/
-        ├── brain-decompose-feature/     # SKILL.md — functional component decomposition
         ├── brain-brainstorm/            # SKILL.md + lenses/ + references/ + scripts/
         ├── brain-compact/               # SKILL.md + references/compact-details.md
         ├── brain-next/                  # SKILL.md + references/next-routing.md
         ├── brain-pair-program/          # SKILL.md + references/pair-program-details.md
-        ├── brain-design-implementation/ # SKILL.md + references/blueprint-template.md
         ├── brain-diagnose/
         ├── brain-distill-content/
         ├── brain-explain-changes/         # SKILL.md (read-only)
         ├── brain-implement/             # SKILL.md + references/
         ├── brain-init/                 # SKILL.md + references/{CLAUDE.local.md,USAGE.md,README.md}
         ├── brain-plan/
+        ├── brain-write-plans/            # SKILL.md + references/; stages 2–5
         ├── brain-refine-backlog/        # SKILL.md + references/
         ├── brain-review-architecture/
         ├── brain-review-code/           # SKILL.md + references/{findings.md,report-storage.md}
@@ -44,8 +43,6 @@ project/
         ├── brain-review-security/
         ├── brain-test-skill/            # SKILL.md + references/scenario-format.md
         ├── brain-update/                # SKILL.md + references/templates.md
-        ├── brain-write-spec/
-        └── brain-write-tasks/
 ```
 
 The bundled `CLAUDE.local.md` holds the current Brain decision authority and loading policy, so the project's own `CLAUDE.md` stays about the project. When upgrading an older Brain installation, `/brain-init` **replaces obsolete Brain-managed policy sections as a unit** with the new bundled policy while retaining the saved Brain location and unrelated project instructions. It previews ambiguous customizations for user approval rather than overwriting them silently; the deterministic CLI alone does not migrate an existing customized policy. `/brain-init` installs it from `${CLAUDE_SKILL_DIR}/../brain-init/references/CLAUDE.local.md` and preserves project-specific instructions when merging into an existing file; it asks before resolving conflicting instructions. It excludes an untracked file locally through Git's `info/exclude` (a tracked file remains tracked), and also saves a `Project brain:` line there when you specify an external brain. Claude Code loads it from the working directory and every folder above it, so worktrees inside the checkout, such as `.claude/worktrees/`, use it too. Keep `brain-init/references/CLAUDE.local.md` in sync when changing the policy. Keep `brain-init/references/USAGE.md` and `brain-init/references/README.md` in sync with the distribution guides when updating their content.
@@ -89,11 +86,11 @@ See `USAGE.md` for example workflows, when to use `brain-brainstorm` and `brain-
         └── execution.md
 ```
 
-The five numbered feature folders represent progressively more concrete documents, not mandatory steps. `brain-decompose-feature` defines functional pieces; `brain-design-implementation` owns stable technical implementation plans; `brain-write-tasks` turns governing plans into verifiable actions; and `brain-implement` separately maintains mutable progress in `execution.md`. No legacy feature-document paths or automatic migration are supported.
+The five numbered feature folders remain stable and optional. `brain-brainstorm` owns briefs, `brain-write-plans` owns specifications, components, technical plans and tasks, and `brain-implement` separately maintains mutable progress in `execution.md`. No legacy feature-document paths or automatic migration are supported.
 
 **Reading:** Project-aware skills load the project-knowledge root files once per session, excluding the bundled reference guides, and inspect relevant feature documents or technical knowledge on demand. Verify task-critical implementation facts against the current code and Git state. Avoid loading the full feature catalog into each agent context.
 
-**Writing:** All producers use `brain-init/references/compact-writing.md` for new or substantively revised content; `/brain-compact` previews optional rewrites of existing files and routes explicitly authorized edits through the file owners. It never automatically rewrites governing documents. `brain-init` installs the project brain, policy, and bundled guides. `brain-update` owns root knowledge, ADRs, source maps, and the document index; each feature-producing skill exclusively owns its respective numbered level. `brain-implement` owns `execution.md`. `brain-update` indexes and reports problems with producer-owned documents without rewriting them.
+**Writing:** All producers use `brain-init/references/compact-writing.md` for new or substantively revised content; `/brain-compact` previews optional rewrites of existing files and routes explicitly authorized edits through the file owners. It never automatically rewrites governing documents. `brain-init` installs the project brain, policy, and bundled guides. `brain-update` owns root knowledge, ADRs, source maps, and the document index; `brain-brainstorm` owns briefs and `brain-write-plans` owns levels 2–5. `brain-implement` owns `execution.md`. `brain-update` indexes and reports problems with producer-owned documents without rewriting them.
 
 **Git and worktrees:** `.brain/` is untracked by default, using the repository's local `info/exclude`. A shared brain in the main checkout cannot be written from an isolated worktree session; keep the brain outside the checkout when such sessions need to update it. Use `/brain-init <path>` to register an external location. `brain-update` keeps main-branch project facts separate from pending feature-branch changes under `pending/`.
 
@@ -125,14 +122,13 @@ For example, a request to extend communication in an existing `Session` does not
 | `brain-brainstorm` | **Opus** | **Sonnet** if requirements and ownership are already settled and only a narrow, low-risk choice remains. |
 | `brain-compact` | **Sonnet** | **Opus** if preserving nuanced, conflicting or safety-critical normative content needs difficult cross-document reasoning; never skip producer ownership or consequential user decisions. |
 | `brain-next` | **Sonnet** | **Opus** for consequential or ambiguous requirements, cross-system decisions or conflicting execution evidence; in explicit reconciliation mode follow the relevant producer-skill guidance. |
-| `brain-decompose-feature` | **Sonnet** | **Opus** when component boundaries, requirement ownership, or cross-system dependencies are unusually ambiguous or consequential; preserve existing ownership unless the user establishes a consequential change. |
 | `brain-diagnose` | **Sonnet** | **Opus** for intermittent concurrency bugs, distributed client/server failures, intricate lifecycle issues, or evidence supporting several competing root causes. |
 | `brain-distill-content` | **Sonnet** | **Opus** for lengthy, deeply interdependent technical or protocol material where losing a qualification could change the meaning. Check exact contractual wording regardless of model. |
-| `brain-design-implementation` | **Opus** | **Sonnet** for a small, familiar change with established architecture and straightforward interfaces; use Opus for consequential ownership, API, or cross-service design. |
 | `brain-explain-changes` | **Sonnet** | **Opus** for unusually intricate cross-file execution paths, distributed behavior or complex concurrency; keep the explanation direct and interactive regardless of model. |
 | `brain-implement` | **Sonnet** | **Opus** for tightly coupled multi-system changes, byte-exact protocol work, concurrency/state-machine correctness, risky migrations, or repeated design/test failures. Merely changing many files does not itself require Opus. In **subagent-driven** execution, keep the main coordinator on Sonnet as the policy specifies; explicit subagent/final-review roles follow the policy table. |
 | `brain-pair-program` | **Sonnet** | **Opus** when explaining or revising complex concurrency, protocols or architectural choices with the developer; use the explicitly selected pair and execution modes regardless of model. |
 | `brain-plan` | **Opus** | **Sonnet** when the architecture and requirements are settled and the work is primarily sequencing known tasks and maintaining planning state. |
+| `brain-write-plans` | **Opus** | **Sonnet** for straightforward documentation of settled requirements, small designs or simple task breakdowns; retain Opus for consequential, cross-system planning. |
 | `brain-refine-backlog` | **Sonnet** | **Opus** for ambiguous cross-service requirements, major compatibility constraints, or complex dependency and acceptance-criteria conflicts. |
 | `brain-review-architecture` | **Opus** | **Sonnet** for a narrow, well-understood module or interface assessment with few architectural tradeoffs. |
 | `brain-review-code` | **Sonnet** | **Opus** for broad, high-risk changes involving multiple interacting services, concurrency, security boundaries, exact wire contracts, or hard-to-trace regressions. Delegated assessment subagents remain Sonnet unless the central policy is changed. |
@@ -140,8 +136,6 @@ For example, a request to extend communication in an existing `Session` does not
 | `brain-review-merge-request` | **Sonnet** | **Opus** for large, consequential MRs/PRs with substantial cross-module behavior, protocol/security impact, migration risk, or difficult requirement reconciliation. |
 | `brain-review-security` | **Opus** | **Sonnet** only for a narrowly scoped, well-understood check with explicit threat assumptions; retain Opus for consequential trust-boundary, authentication, authorization, or cryptographic decisions. |
 | `brain-test-skill` | **Sonnet** | **Opus** when designing subtle adversarial scenarios or interpreting ambiguous, high-impact behavior failures. Test agents should still run at the tier of the role being tested, as defined in the policy. |
-| `brain-write-spec` | **Opus** | **Sonnet** when transcribing fully settled, unambiguous requirements with no consequential decisions remaining. |
-| `brain-write-tasks` | **Sonnet** | **Opus** when dividing tightly coupled, multi-system work into safe increments requires difficult dependency or protocol reasoning. |
 | `write-human` | **Sonnet** | **Opus** for lengthy, high-stakes, or technically dense prose where preserving nuanced qualifications and exact meaning requires careful cross-reference checks. Neither tier may invent or alter facts. |
 
 **Selection rule:** Prefer Sonnet for bounded execution, mechanical documentation, and routine review; use Opus when a mistake is costly and success requires reconciling ambiguous requirements, architecture, or interacting subsystems. Escalate for **reasoning difficulty and consequence**, not just feature size or file count. For a fixed task, a stronger model does not replace exact specifications, golden-vector tests, appropriate tool checks, or independent review. Keep risk-proportionate verification regardless of model; no routine approval checkpoint is required. See [Anthropic's model-selection guidance](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model) for current model capabilities.
@@ -157,8 +151,6 @@ For example, a request to extend communication in an existing `Session` does not
 | `brain-next` **(manual)** | Recommends one next action from established decisions, dependencies, per-feature `execution.md` and Git/code. Favors brainstorm (when needed) → direct implementation, with optional spec/design, with optional, justified decomposition/tasks. `--reconcile` coordinates affected document owners. | After any stage or when requesting documentation reconciliation. | One primary next command plus optional steps with concrete reasons; no extra progress ledger. |
 | `brain-diagnose` | Investigates failures using reproduction and discriminating hypotheses; applies a bounded fix only when authorized. Reproduces the failure before fixing, traces root causes to their source, changes diagnostic approach when repeated fixes fail, and uses a red-flags list. | A failure, regression, or intermittent issue needs explanation. | Diagnosis in conversation; `.brain/diagnoses/` only on request. |
 | `brain-distill-content` **(manual)** | Removes verbosity from technical documents while preserving all material information and accuracy, reorganizing where that reads more clearly. | AI-generated docs, MR descriptions, or RFCs are padded. | The distilled document. |
-| `brain-decompose-feature` | Maps established requirements to coherent functional component documents, with complete traceability and established user decisions. | A feature has meaningful functional pieces that benefit from separate design. | `.brain/features/<slug>/03-components/` documents. |
-| `brain-design-implementation` | Investigates the real code, then collaborates with you on files, ownership, call flow, important signatures, method outlines, unchanged boundaries, testable increments, and design review. Writes no production code; distinguishes binding constraints from illustrative sketches. | A substantial feature or code structure you want to influence before implementation. | Technical plan document(s) in `.brain/features/<feature-slug>/04-implementation-plans/`. |
 | `brain-explain-changes` | Interactive code understanding at any scope: explains purpose, implementation, design rationale and cross-file interactions, using verified source and a final cumulative diff for branch walkthroughs. Pauses for questions; not a code review or an approval. | You want to understand one function, an unfamiliar file, connected changes, or an entire branch while reviewing. | Read-only walkthrough in conversation; preserves implementation review checkpoints. |
 | `brain-implement` | Implements explicitly requested work with or without specs/plans in small verified behavioral increments, preserving actual diffs/tests with collaborative user **code-review checkpoints by default**, guided larger checkpoints or opt-in autonomous execution. Inline/subagent execution is independent. Proposes commits but commits only if explicitly asked. Performs proportionate final review. | You are ready to change code, with or without a formal spec; complex/high-risk work needs deeper reasoning but no mandatory blueprint. | Code changes and verification; optional `execution.md` for multi-session progress, separate from governing plans/tasks. |
 | `brain-pair-program` | Planned or informal pair programming and code feedback with adaptive, dependency-safe increments, design explanations, verification and user acceptance after each coherent code increment, with no document approval statuses. **AI-led (recommended)**: Claude edits; **developer-led**: user edits from Claude's proposals; **Learning Mode**: user proposes and implements, with Claude mentoring, debugging guidance and prioritized code feedback. Asks when unspecified. | You want to shape implementation piece by piece and discuss design choices while the code is being written. | One verified increment at a time; optional shared feature `execution.md` as `brain-implement`, not a new ledger. |
@@ -170,8 +162,6 @@ For example, a request to extend communication in an existing `Session` does not
 | `brain-review-merge-request` **(manual)** | Reviews an MR/PR against Jira acceptance criteria using `brain-review-code`, adding coverage, tests, performance, and a merge recommendation. Read-only except requested report export. | You want an advisory merge assessment. | Consolidated findings and Approve / Request changes; optional `.brain/reviews/merge-request/<NN>-<slug>/review.md`. |
 | `brain-review-security` | Examines realistic threats, trust boundaries, access control, credentials, and sensitive-data flows. | Work changes a security boundary or you request an audit. | Findings in conversation; optional `.brain/reviews/security/<NN>-<slug>/review.md`. |
 | `brain-test-skill` | Tests whether a skill changes what an agent does by running it in fresh agents on throwaway fixtures, before and after a change, with pressure scenarios for rules an agent may skip. It reports pass or fail per criterion with verbatim quotes, and never reports a reading of the skill as a test result. | You want to know whether a skill's rule holds, or you are creating a skill or changing what one does. | Per-criterion results in conversation, also recorded in the project's scenarios file when a skill changed. |
-| `brain-write-spec` | Records established requirements, invariants, concrete examples, and decisions without inventing missing choices; each spec is self-checked and read by a fresh builder reviewer. | A substantial feature needs a stable implementation contract. | `.brain/features/<feature-slug>/02-specifications/<NN>-<slug>.md`. |
-| `brain-write-tasks` | Decomposes established behavior into written executable tasks with real dependencies, stable IDs, acceptance examples and coverage; review is risk-proportionate, not an approval gate. | Established design or direct requirements benefit from optional executable task decomposition. | `.brain/features/<feature-slug>/05-tasks/TASK-<NNN>-<slug>.md`. |
 
 ## Compacting existing Brain documentation
 
@@ -206,16 +196,11 @@ Example: Add a `--json` option to an existing export command.
 
 ### Substantial feature
 
-Example: Add a share-link capability for notes.
+1. Use `/brain-brainstorm` if consequential behavior or architecture decisions remain unresolved; it can record `01-brief/brief.md`.
+2. Use `/brain-write-plans <feature>` to produce **only useful artifacts**: specifications in `02-specifications/`, optional functional components in `03-components/`, source-grounded implementation plans in `04-implementation-plans/`, and optional dependency-aware tasks in `05-tasks/`. Request one artifact or a full plan explicitly when needed.
+3. Use `/brain-implement <feature>` or the chosen `/brain-pair-program` workflow once implementation is explicitly requested. Even a complex feature can bypass planning documents if settled; it must still receive adequate technical reasoning and verification.
 
-1. Use `/brain-brainstorm` to resolve permission semantics, revocation, expiration, and major design preferences. When useful for durable continuity, it writes a complete brief under `01-brief/` without document approval metadata.
-2. Use `/brain-write-spec` to record stable requirements, invariants, examples, and governing constraints in `02-specifications/`.
-3. Use `/brain-decompose-feature` when distinct functional responsibilities require explicit coverage and boundaries. Approve the resulting `03-components/` set.
-4. Use `/brain-design-implementation` to inspect real source code and agree on affected files, ownership, interfaces, and verification. Write the established binding technical design in `04-implementation-plans/` with no approval status transition.
-5. Use `/brain-write-tasks` when executable increments improve reliability or multi-session coordination. The governing `05-tasks/` definitions reference their plans, requirements, and dependencies.
-6. Use `/brain-implement` to execute authorized tasks, verify behavior, and review coherent increments. Track actual progress and verification in an optional `execution.md`, never by rewriting the governing implementation plans.
-
-**Default path:** optional `brain-brainstorm` → optional `brain-write-spec` → optional `brain-design-implementation` → `brain-implement` **or `brain-pair-program`**. Simple functional boundaries can live in the specification, and ordered verifiable increments in the design. Use `brain-decompose-feature` only for meaningful separate requirement ownership/coverage, and `brain-write-tasks` for complex dependencies, delegation or multi-session handoff. Existing affected component/task documents still need their owners' review and approval. For complex unresolved decisions, `brain-plan` may coordinate investigations under `.brain/planning/`.
+**Default path:** optional `brain-brainstorm` → optional `brain-write-plans` → `brain-implement` **or `brain-pair-program`**. Avoid extra documents, skill handoffs and approval-only steps.
 
 ### Large, multi-session planning effort
 
@@ -274,9 +259,12 @@ A substantial feature keeps stable design and mutable execution evidence in **di
 └── execution.md
 ```
 
-`brain-design-implementation` writes established technical plans; `brain-write-tasks` creates tasks; `brain-implement` reads those definitions and records progress, review base, branch/worktree, verification results, deviations, and optional progress checkpoints only in `execution.md`. On resume it verifies actual source code, Git state, and tests instead of trusting old checkmarks. Binding plan changes require focused reconciliation of affected scope; only unresolved consequential choices require user consultation. **`brain-next` reads this per-feature state plus approved documents and repository evidence; `state.md` is only for feature discovery. No additional global progress file is needed.**
+`brain-write-plans` writes established technical plans and tasks; `brain-implement` reads those definitions and records progress, review base, branch/worktree, verification results, deviations, and optional progress checkpoints only in `execution.md`. On resume it verifies actual source code, Git state, and tests instead of trusting old checkmarks. Binding plan changes require focused reconciliation of affected scope; only unresolved consequential choices require user consultation. **`brain-next` reads this per-feature state plus approved documents and repository evidence; `state.md` is only for feature discovery. No additional global progress file is needed.**
 
 ## Verification
+
+| `brain-write-plans` | Write only requested/useful artifacts → validate actual documents, stable IDs, coverage and task dependencies → optional builder review; never edit production code |
+
 
 Implementation uses focused test-first increments, starting from the specification's examples and covering stated invariants and failure paths beyond them. In collaborative/guided mode, **technically verified is not finished until you review the increment**. A user may revise code between increments; Claude compares the actual diff and reruns impacted checks rather than undoing user edits. At completion, validation is proportional to scope and risk. `brain-review-code` runs for substantial or consequential changes, **not every trivial edit**; in subagent-driven mode each task also gets a task review with evidence-driven correction without a fixed round limit. `brain-review-security` is similarly risk-based. Review findings are handled by `${CLAUDE_SKILL_DIR}/../brain-implement/references/review-feedback.md`: verify before acting, and push back with evidence. No task is marked done without meaningful verification inspected in that session; when automated tests are inapplicable, alternatives and their limitations must be recorded.
 
@@ -292,9 +280,6 @@ Significant documents and work-item sets receive an author self-check, with a bu
 |---|---|
 | `brain-brainstorm` | None |
 | `brain-plan` | Owns investigation and decision tickets; executable tasks are produced separately from governing technical plans |
-| `brain-write-spec` | Write a complete spec → check examples/coverage → optional builder review |
-| `brain-write-tasks` | Write task files → check dependencies, examples and coverage → optional builder review |
-| `brain-design-implementation` | Investigate source → write complete design → verify contracts → optional builder review; no production edits |
 | `brain-implement` | Inspect current source → implement coherent increments with tests → review actual diff and risks → optional execution/handoff record; code-review acceptance before the next increment in collaborative/guided modes |
 
 Questions only you can answer come in one message, and anything left unanswered becomes an Open Decision, a blocked component/task, or an execution Blocker. A blueprint alone never authorizes production code edits; an explicit user request does, within established scope. The execution record's Review Focus lists failure cases no Example covers, and the final review checks each one. The shared reviewer prompt is `${CLAUDE_SKILL_DIR}/../brain-review-code/references/builder-review.md`.
