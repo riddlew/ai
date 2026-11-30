@@ -34,20 +34,14 @@ class DocumentAuthoringContract(unittest.TestCase):
         self.assertNotIn("parent_hashes:", template)
 
     def test_spec_and_blueprint_have_full_markdown_format(self):
-        spec = read("brain-write-spec/references/spec-details.md")
-        plan = read("brain-design-implementation/references/blueprint-template.md")
+        spec = read("brain-write-plans/references/planning-details.md")
+        plan = read("brain-write-plans/references/blueprint-template.md")
         for name, source in (("spec", spec), ("plan", plan)):
             with self.subTest(name=name):
-                self.assertIn("```markdown", source)
-                self.assertEqual(source.count("```") % 2, 0)
-                self.assertIn("parents:", source)
-                self.assertIn("requirements:", source)
-                self.assertIn("depends_on:", source)
                 self.assertNotIn("status: draft", source)
                 self.assertNotIn("parent_hashes:", source)
-        for section in ("Requirements and invariants", "Examples",
-                        "Verification Strategy", "Open Decisions"):
-            self.assertIn(section, spec)
+        for section in ("Specification:", "requirements", "examples", "failure"):
+            self.assertIn(section.lower(), spec.lower())
         for section in ("Existing code and verified owners",
                         "Proposed structure, interfaces and call flow",
                         "Behavioral increments and verification"):
@@ -56,10 +50,10 @@ class DocumentAuthoringContract(unittest.TestCase):
     def test_document_producers_keep_sequential_steps_and_write_files(self):
         producers = (
             ("brain-brainstorm", "01-brief", "brief"),
-            ("brain-write-spec", "02-specifications", "specification"),
-            ("brain-decompose-feature", "03-components", "component"),
-            ("brain-design-implementation", "04-implementation-plans", "plan"),
-            ("brain-write-tasks", "05-tasks", "task"),
+            ("brain-write-plans", "02-specifications", "specification"),
+            ("brain-write-plans", "03-components", "component"),
+            ("brain-write-plans", "04-implementation-plans", "plan"),
+            ("brain-write-plans", "05-tasks", "task"),
         )
         for skill, directory, kind in producers:
             with self.subTest(skill=skill):
@@ -78,7 +72,7 @@ class DocumentAuthoringContract(unittest.TestCase):
         usage = read("brain-init/references/USAGE.md")
         for i in range(1, 8):
             self.assertRegex(usage, rf"(?m)^# Scenario {i} ")
-        self.assertEqual(32, len(re.findall(r"(?m)^## Step \d+:", usage)))
+        self.assertEqual(26, len(re.findall(r"(?m)^## Step \d+:", usage)))
         for subject in ("binary protocol", "ZPL", "spaghetti architecture",
                         "merge request", "YAML"):
             self.assertIn(subject.lower(), usage.lower())

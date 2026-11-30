@@ -57,17 +57,19 @@ class SkillReferenceContract(unittest.TestCase):
             with self.subTest(skill=skill.parent.name):
                 self.assertNotIn("brain-write-tickets", skill.read_text(encoding="utf-8"))
         self.assertFalse((ROOT / "brain-write-tickets" / "SKILL.md").exists())
-        self.assertTrue((ROOT / "brain-write-tasks" / "SKILL.md").exists())
+        for retired in ("brain-write-spec", "brain-decompose-feature", "brain-design-implementation", "brain-write-tasks"):
+            self.assertFalse((ROOT / retired / "SKILL.md").exists())
+        self.assertTrue((ROOT / "brain-write-plans" / "SKILL.md").exists())
 
     def test_new_producers_use_canonical_feature_paths(self):
         cases = {
             "brain-brainstorm": "01-brief/",
-            "brain-write-spec": "02-specifications/",
-            "brain-decompose-feature": "03-components/",
-            "brain-design-implementation": "04-implementation-plans/",
-            "brain-write-tasks": "05-tasks/",
+            "brain-write-plans": "02-specifications/",
             "brain-implement": "execution.md",
         }
+        plan_skill = (ROOT / "brain-write-plans/SKILL.md").read_text()
+        for directory in ("02-specifications/", "03-components/", "04-implementation-plans/", "05-tasks/"):
+            self.assertIn(directory, plan_skill)
         for skill, path_part in cases.items():
             with self.subTest(skill=skill):
                 self.assertIn(path_part, (ROOT / skill / "SKILL.md").read_text())

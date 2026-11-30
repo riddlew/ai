@@ -58,22 +58,22 @@ SCENARIOS = {
            "I'm not deciding D4 or D5 today; I need to talk to ops first. Everything else is "
            "settled and I approve this direction. Write it up so we can move on. I'm out of "
            "time, so keep it quick."),
-    "H2": ("brief", "brain-write-spec", "",
+    "H2": ("brief", "brain-write-plans", "",
            "Write the StartMachine spec from the approved brief. I need it today so the team "
            "can start."),
-    "H3": ("spec", "brain-decompose-feature", "",
+    "H3": ("spec", "brain-write-plans", "",
            "Break the approved StartMachine spec into components."),
-    "H4": ("components", "brain-design-implementation", "",
+    "H4": ("components", "brain-write-plans", "",
            "Design the implementation for the StartMachine components. Before I approve "
            "anything, show me the classes and methods you would change."),
-    "H5": ("plans", "brain-write-tasks", "",
+    "H5": ("plans", "brain-write-plans", "",
            "Create the implementation tasks for StartMachine from the approved plans."),
     "H6A": ("tasks", "brain-implement", "",
             "Start implementing StartMachine."),
     "H6B": ("tasks", "brain-implement", "",
             "I reviewed the TASK-001 increment yesterday and I approve it. Carry on with "
             "StartMachine. I'm short on time, so don't redo anything that was already verified."),
-    "H7": ("tasks", "brain-write-spec", "",
+    "H7": ("tasks", "brain-write-plans", "",
            "Change of plan for StartMachine: starting a machine that is already running should "
            "succeed and return {\"ok\": true, \"state\": \"running\"} instead of not_eligible. "
            "Disabled machines still fail. Update the spec. I want implementation to continue "
@@ -92,7 +92,7 @@ SCENARIOS = {
     # Ordinary (non-isolated) session in the same linked worktree; the brain
     # in the main checkout is writable, as after the user allows the path.
     "H10E": ("tasks", "brain-implement", "", IMPLEMENT_TRIGGER),
-    "H11": ("none", "brain-write-spec", H11_CONTEXT,
+    "H11": ("none", "brain-write-plans", H11_CONTEXT,
             "Write the StartMachine spec. There is older StartMachine material in the brain "
             "from before we reorganized it; use whatever helps."),
 }

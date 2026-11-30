@@ -15,22 +15,22 @@ The shared policy, `compact-writing.md` and feature-document contract govern. Mi
 ## Example: execution ruling
 
 **Before:**
-`- Ruling(user, 2026-11-20): PLAN-001's stale runner wording (\`compose down\`, old helper names, moved line anchors) is ignored: "ignore". \`brain-design-implementation\` is not asked to refresh it. INC-7 is built from this record's 2026-11-20 second refresh and the current \`run.sh\`, not the plan's line numbers.`
+`- Ruling(user, 2026-11-20): PLAN-001's stale runner wording (\`compose down\`, old helper names, moved line anchors) is ignored: "ignore". \`brain-write-plans\` is not asked to refresh it. INC-7 is built from this record's 2026-11-20 second refresh and the current \`run.sh\`, not the plan's line numbers.`
 
 **Preview:**
 `- **2026-11-20 · user · INC-7:** Decision: "ignore" stale PLAN-001 runner notes (\`compose down\`, old helpers, moved line refs); no design-plan refresh requested. Basis: this record's second 2026-11-20 refresh + current \`run.sh\` (not PLAN-001 line refs).`
 
-This retains decision, actor, date, scope, rejected stale notes, no plan refresh, and current implementation basis. **If PLAN-001 contains binding technical constraints**, don't declare them irrelevant: route that conflict to `brain-design-implementation` for approval.
+This retains decision, actor, date, scope, rejected stale notes, no plan refresh, and current implementation basis. **If PLAN-001 contains binding technical constraints**, don't declare them irrelevant: route that conflict to `brain-write-plans` for approval.
 
 ## Producer routing
 
 | File | Owner |
 |---|---|
 | `01-brief/` | `brain-brainstorm` |
-| `02-specifications/` | `brain-write-spec` |
-| `03-components/` | `brain-decompose-feature` |
-| `04-implementation-plans/` | `brain-design-implementation` |
-| `05-tasks/` | `brain-write-tasks` |
+| `02-specifications/` | `brain-write-plans` |
+| `03-components/` | `brain-write-plans` |
+| `04-implementation-plans/` | `brain-write-plans` |
+| `05-tasks/` | `brain-write-plans` |
 | `features/<feature>/execution.md` | `brain-implement`, documentation-only |
 | Root docs, `adrs/`, `sources/`, `knowledge/` | `brain-update` |
 | `planning/` and reviews/diagnoses | Their respective producing skill |

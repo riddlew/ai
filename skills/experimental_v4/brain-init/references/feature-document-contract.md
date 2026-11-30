@@ -63,7 +63,7 @@ A review should be able to trace a verified task back through its plan, componen
 - Implementation plan: established technical design; binding choices come from the user's settled decisions. Clearly label illustrative signatures and implementation details.
 - Task: executable work derived from applicable plans/requirements; a task may be used directly when higher-level documents do not exist.
 - Execution record: facts and verification, not a competing normative specification.
-- Moving from `brain-brainstorm` to `brain-write-spec`, a plan or implementation accepts already established decisions as the working basis; **no separate approval metadata or prompt** is necessary. This does not settle material open decisions or independently authorize production edits.
+- Moving from `brain-brainstorm` to `brain-write-plans` or implementation accepts already established decisions as the working basis; **no separate approval metadata or prompt** is necessary. This does not settle material open decisions or independently authorize production edits.
 - A material revision should preserve IDs and update only affected scope; a focused `amends`/`supersedes` document is appropriate when the old decision needs durable, explicit supersession during implementation. No parent-hash invalidation or descendant reapproval cascade.
 - If authoritative records conflict without explicit supersession, consult rather than guessing precedence. Evidence-based completion still requires actual code, tests and diff review.
 
@@ -72,10 +72,7 @@ A review should be able to trace a verified task back through its plan, componen
 | Path | Owner |
 |---|---|
 | `01-brief/` | `brain-brainstorm` (or user-authored material accepted as a brief) |
-| `02-specifications/` | `brain-write-spec` |
-| `03-components/` | `brain-decompose-feature` |
-| `04-implementation-plans/` | `brain-design-implementation` |
-| `05-tasks/` | `brain-write-tasks` |
+| `02-specifications/`, `03-components/`, `04-implementation-plans/`, `05-tasks/` | `brain-write-plans` (one producer; selective artifacts) |
 | `execution.md` | `brain-implement` or `brain-pair-program` (shared history, never competing copies) |
 | Root brain knowledge, `adrs/`, `sources/`, `knowledge/` | `brain-update` (initialized by `brain-init`) |
 

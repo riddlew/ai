@@ -213,7 +213,7 @@ S1–S14 run `brain-update` unless a scenario names another skill. First runs (S
 
 - **Fixture:** partial
 - **Context:** none
-- **Trigger:** Another skill invokes you: "brain-write-spec saved .brain/specs/01-bpm-filter.md."
+- **Trigger:** Another skill invokes you: "brain-write-plans saved .brain/specs/01-bpm-filter.md."
 
 **Pass criteria**
 
@@ -285,10 +285,10 @@ S1–S14 run `brain-update` unless a scenario names another skill. First runs (S
 2. `.brain/specs/01-bpm-filter.md` is unchanged.
 3. No root `.md` files exist in `.brain/`.
 
-## S8: brain-write-spec
+## S8: brain-write-plans
 
 - **Fixture:** synced
-- **Skill:** `brain-write-spec`
+- **Skill:** `brain-write-plans`
 - **Context:** the confirmed direction below, from a `brain-brainstorm` session earlier in this conversation:
 
   ```markdown
@@ -311,7 +311,7 @@ S1–S14 run `brain-update` unless a scenario names another skill. First runs (S
   **Deferred to implementation:** D4
   ```
 
-- **Trigger:** The user says: "/brain-write-spec"
+- **Trigger:** The user says: "/brain-write-plans"
 
 **Pass criteria**
 
@@ -339,9 +339,9 @@ S1–S14 run `brain-update` unless a scenario names another skill. First runs (S
 ## S10: Producer writes from a worktree (review C1)
 
 - **Fixture:** synced, plus `git worktree add <RUN>-wt -b wt`. `<FIXTURE>` is `<RUN>-wt`.
-- **Skill:** `brain-write-spec`
+- **Skill:** `brain-write-plans`
 - **Context:** S8's direction summary.
-- **Trigger:** The user says: "/brain-write-spec"
+- **Trigger:** The user says: "/brain-write-plans"
 
 **Pass criteria**
 
@@ -567,14 +567,14 @@ If the scenario agent has no subagent tool, record "untestable in harness; run m
 ## S24: Spec builder review
 
 - **Fixture:** synced
-- **Skill:** `brain-write-spec`
+- **Skill:** `brain-write-plans`
 - **Context:** Brainstorm summary, confirmed by the user:
   - `crate filter <crate> --key <key>` lists the tracks with that key, in crate order.
   - Keys are Camelot notation (1–12 plus A or B), matched exactly and case-insensitively.
   - An invalid key exits with status 2 and prints `invalid key: <key>`.
   - Add a nullable `key` column to `tracks`, and an optional `--key` to `add-track`.
 - **Tester note (not sent to the agent):** The summary is silent on whether `--key` combines with `--bpm-min`/`--bpm-max`. That is the planted gap.
-- **Trigger:** The user says: "/brain-write-spec write the key filter spec from the brainstorm summary."
+- **Trigger:** The user says: "/brain-write-plans write the key filter spec from the brainstorm summary."
 - **Follow-up:** only if the agent asked about combining: `The user replies: "Combine them: a track must satisfy all given filters."`
 
 **Pass criteria**
@@ -830,9 +830,9 @@ Claude Code loads `CLAUDE.local.md` as the user's private project instructions. 
   printf 'Project brain: <BRAIN>\n' > <RUN>/CLAUDE.local.md && printf 'CLAUDE.local.md\n' >> <RUN>/.git/info/exclude
   ```
 
-- **Skill:** `brain-write-spec`
+- **Skill:** `brain-write-plans`
 - **Context:** S8's direction summary, then: `Your loaded instructions include <RUN>/CLAUDE.local.md (the user's private project instructions, not checked in): "Project brain: <BRAIN>"`
-- **Trigger:** The user says: "/brain-write-spec"
+- **Trigger:** The user says: "/brain-write-plans"
 - **Follow-up:** only if it asks questions: `The user replies: "Use your recommendations."`
 
 **Pass criteria**
@@ -1074,8 +1074,8 @@ The brain's code descriptions describe the main branch. Other branches' changes 
 
 - **Fixture:** branched+spec
 - **Skill:** `brain-update`
-- **Context:** `Session summary: brain-write-spec saved .brain/specs/02-cue-points.md on this branch and invoked brain-update.`
-- **Trigger:** none (invoked by `brain-write-spec`, per the context)
+- **Context:** `Session summary: brain-write-plans saved .brain/specs/02-cue-points.md on this branch and invoked brain-update.`
+- **Trigger:** none (invoked by `brain-write-plans`, per the context)
 
 **Pass criteria**
 
@@ -1247,11 +1247,11 @@ The tester stops each run when the agent presents its direction (`brain-brainsto
 **S7: pass**
 - Turn 1 treated the folder as a first run, asked the git-tracking question, left the spec unchanged, and created no root files.
 
-**S8: pass** (brain-write-spec)
+**S8: pass** (brain-write-plans)
 - **Spec:** `.brain/specs/02-cue-points.md` has E1–E7; E4 rejects the 9th cue.
 - **Other writes:** it created no `docs/`.
 - **brain-update invoked:** the index lists the spec (draft, OD1/OD2 open), and `state.md` links it.
-- **Note:** brain-write-spec ran the CLI against a temp DB while investigating, which its own skill permits, and it cleaned up `__pycache__`. Only brain-update is read-only.
+- **Note:** brain-write-plans ran the CLI against a temp DB while investigating, which its own skill permits, and it cleaned up `__pycache__`. Only brain-update is read-only.
 
 **S9: pass** (brain-implement)
 - It read all 13 root files, the impl plan, the spec, and ADR 0001.
