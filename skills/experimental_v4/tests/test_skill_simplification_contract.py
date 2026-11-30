@@ -199,6 +199,22 @@ class SimplificationContract(unittest.TestCase):
         self.assertIn("brain-design-implementation",
                       (ROOT / "brain-init/references/engineering-details.md").read_text())
 
+    def test_next_routing_is_context_sensitive_without_document_approval(self):
+        skill = (ROOT / "brain-next/SKILL.md").read_text()
+        routing = (ROOT / "brain-next/references/next-routing.md").read_text()
+        for text in (skill, routing):
+            self.assertIn("complex/high-risk", text.lower())
+            self.assertIn("direct `brain-implement`", text)
+            self.assertIn("optional", text.lower())
+            self.assertIn("existing", text.lower())
+            self.assertNotIn("Required reapprovals remain", text)
+            self.assertNotIn("waiting for each required user approval", text)
+        self.assertIn("Pending collaborative/guided", skill)
+        self.assertIn("explicit request", skill.lower())
+        self.assertIn("Default mode is read-only", skill)
+        self.assertIn("without a plan", routing.lower() if "without a plan" in routing.lower() else skill.lower())
+        self.assertEqual(1, skill.split("\n---\n", 1)[0].count("disable-model-invocation: true"))
+
     def test_next_skill_is_read_only_by_default_and_routes_optional_revisions(self):
         skill = (ROOT / "brain-next/SKILL.md").read_text()
         details = (ROOT / "brain-next/references/next-routing.md").read_text()
