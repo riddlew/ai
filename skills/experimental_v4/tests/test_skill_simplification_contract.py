@@ -233,7 +233,7 @@ class SimplificationContract(unittest.TestCase):
                      "optional"):
             self.assertIn(term.lower(), skill.lower())
         self.assertIn("dependencies", detail.lower())
-        self.assertIn("settled explicit implementation request", skill)
+        self.assertIn("small or settled explicitly authorized work", skill)
 
     def test_compact_skill_preview_ownership_and_information_preservation(self):
         skill = (ROOT / "brain-compact/SKILL.md").read_text().lower()
