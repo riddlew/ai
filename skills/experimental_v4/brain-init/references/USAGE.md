@@ -1316,11 +1316,10 @@ on consequential unresolved choices. Do not implement code.
 ```text
 /brain-next yaml-cli --reconcile unknown fields should warn instead of error
 
-Identify unresolved consequential details, then coordinate only the
-affected document-owning skills. Do not implement code.
+Identify unresolved consequential details, then coordinate only the affected documents through brain-write-plans. Do not implement code.
 ```
 
-**Model (main session):** **Sonnet** (`brain-next`); Opus for consequential or ambiguous decisions. If nested skill invocation is unavailable, it gives the exact next command rather than editing documents directly. The steps below explain the equivalent **manual fallback**, not commands you must run after `/brain-next --reconcile`.
+**Model (main session):** **Sonnet** (`brain-next`); Opus for consequential or ambiguous decisions. If nested skill invocation is unavailable, it gives the exact next command rather than editing documents directly. The steps below illustrate the equivalent planning and implementation phases; they are **not** separate mandatory skill calls after `/brain-next --reconcile`.
 
 Suppose the ZPL YAML CLI from Scenario 6 has an **approved specification and implementation plan**. `brain-implement` has already added parsing and tests, but you decide that unknown YAML fields should produce **warnings** instead of errors. That changes observable behavior, so simply editing `.brain/09_user_decisions.md`, discussing it in chat, or modifying implementation code is **not enough**: the owning feature documents and affected approvals must be reconciled.
 
@@ -1409,7 +1408,7 @@ Continue in coherent increments; inspect actual diffs and test results
 with collaborative/guided code-review checkpoints between verified increments.
 ```
 
-**If only architecture changed:** skip Steps 2–4 when requirements and functional ownership remain valid; begin at Step 5, then Step 6 only if tasks are affected, followed by Step 7. **If only an illustrative helper or other local implementation detail changed:** stay in `brain-implement` without revisiting the spec or blueprint. A consequential change established in conversation should be recorded in its owning document when applicable, without reapproval.
+**If only architecture changed:** skip brainstorming when the consequential decision is already settled, and use Step 3 to revise only affected plans and tasks before Step 4's separately authorized implementation. **If only an illustrative helper or other local implementation detail changed:** stay in `brain-implement` without revisiting the spec or blueprint. A consequential change established in conversation should be recorded in its owning document when applicable, without reapproval.
 
 A separately **user-invoked** `brain-update` may synchronize shared root knowledge, ADRs and indexes after a producing skill records the revision. It does **not** own or reapprove feature specs, components, plans or tasks. A material change to a governing document may affect descendants; reconcile only affected behavior and preserve unrelated work without approval hashes. Use `brain-update` only when the user explicitly invokes it for durable root knowledge.
 
@@ -1419,15 +1418,15 @@ A separately **user-invoked** `brain-update` may synchronize shared root knowled
 
 **Model (main session):** **Sonnet** (`brain-next`).
 
-Call `/brain-next <feature>` after any stage, including in a new session. Its default mode is **read-only**: it checks approved specifications, optional components, binding plans and tasks, per-feature `execution.md`, dependencies, actual code/tests and Git changes. Its **primary** recommendation normally uses `brain-brainstorm`, `brain-write-plans`, `brain-write-plans` or `brain-implement`. It can add `brain-write-plans (optional) if <reason>` or `brain-write-plans (optional) if <reason>` based on evidence. Existing affected documents are **required** revalidation, not optional new steps. `.brain/state.md` only helps find the feature, not track a global current increment. If multiple features match, it asks.
+Call `/brain-next <feature>` after any stage, including in a new session. Its default mode is **read-only**: it checks approved specifications, optional components, binding plans and tasks, per-feature `execution.md`, dependencies, actual code/tests and Git changes. Its **primary** recommendation normally uses `brain-brainstorm`, `brain-write-plans` or `brain-implement`. It may suggest a specific optional planning artifact only when the feature warrants it. Existing affected documents are **required** revalidation, not optional new steps. `.brain/state.md` only helps find the feature, not track a global current increment. If multiple features match, it asks.
 
-For instance, after `INC-4`, a changed requirement may require `/brain-write-plans <feature>` and a stale binding plan may require `/brain-write-plans <feature>`. New work normally skips separate decomposition/tasks, but existing affected component/task documents must be reconciled. A possible recommendation is:
+For instance, after `INC-4`, a changed requirement and stale binding plan may be reconciled in **one** `/brain-write-plans <feature>` invocation. New work normally skips separate decomposition/tasks, but existing affected component/task documents must be reconciled. A possible recommendation is:
 
-> **Next:** `/brain-write-plans messaging` — the behavior is approved and needs a code-level design. **Optional:** `/brain-write-plans messaging` — distinct client/server owners benefit from independent requirement coverage and approval.
+> **Next:** `/brain-write-plans messaging` — the behavior is approved and needs a code-level design. The same planning invocation can also define separate client/server component responsibilities if needed.
 
 Or, after approving the design:
 
-> **Next:** `/brain-implement messaging` — the plan already contains verifiable increments. **Optional:** `/brain-write-plans messaging` — complex dependent increments will be handed to multiple agents.
+> **Next:** `/brain-implement messaging` — the plan already contains verifiable increments. An optional `brain-write-plans` request can generate tasks for delegation if useful.
 
 Once applicable governing decisions are current, a **real, recorded and unblocked** `INC-4.5` could produce `/brain-implement INC-4.5`.
 
@@ -1451,7 +1450,7 @@ After repeated failed fixes, confusing workflow directions or redundant context 
 
 | Situation | Typical skill sequence | Your involvement |
 |---|---|---|
-| Large feature, rigid protocol | `brain-brainstorm` → `brain-write-plans` → optional `brain-write-plans` → optional `brain-write-plans` → `brain-implement` → `brain-review-code`; use `brain-plan` separately for unresolved research | Approve architecture, spec, blueprint, and implementation increments. |
+| Large feature, rigid protocol | `brain-brainstorm` → optional `brain-write-plans` → `brain-implement` → `brain-review-code`; use `brain-plan` separately for unresolved research | Settle consequential choices, write only useful planning artifacts, then review actual implementation increments. |
 | Identify the next workflow stage or increment | `/brain-next <feature>` (read-only default) | Decide whether to invoke its one evidence-backed recommendation. |
 | Improve recurring workflow problems | Optional `/brain-retro <feature>` (manual, read-only) | Review evidence and explicitly approve any later changes. |
 | Small, settled feature | `brain-implement` | Review the focused change and verification. |
