@@ -43,7 +43,7 @@ class PlanningConsolidationContract(unittest.TestCase):
             "source", "verification", "design inspected at:",
         ):
             self.assertIn(phrase, skill)
-        self.assertNotIn("mandatory pipeline", skill)
+        self.assertIn("not a mandatory pipeline", skill)
 
     def test_path_contract_ownership_and_router(self):
         contract = read("brain-init/references/feature-document-contract.md")
