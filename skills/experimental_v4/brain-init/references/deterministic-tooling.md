@@ -1,6 +1,6 @@
 # Deterministic Brain tooling
 
-Use the bundled CLI for mechanical operations; AI still owns project facts, requirements, design, semantic coverage, approvals and reviews. This reference applies to experimental_v4 Brain skills.
+Use the bundled CLI for mechanical operations; AI still owns project facts, requirements, design, semantic coverage, consequential decisions and code reviews; document approval statuses are obsolete. This reference applies to experimental_v4 Brain skills.
 
 Run `sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-tool"` from sibling skills or `sh "${CLAUDE_SKILL_DIR}/scripts/brain-tool"` from brain-init. The launcher prefers Python 3, then Node.js, then POSIX shell and awk. Set `BRAIN_RUNTIME=python|node|sh` to override. Python uses only its standard library, Node only built-ins, and shell only POSIX utilities; Git is required for Git operations and fingerprints. No pip/npm packages or network are used.
 
@@ -9,15 +9,15 @@ All writes preview by default. After confirming the Brain path and **authorized*
 | Family | Deterministic operation |
 |---|---|
 | `init` | `init --repo <repo> --brain <brain> --tracking ignored|tracked [--save-location]`; create index, install bundled guides and absent policy, exclude untracked personal policy from Git; preserve conflicting files and refuse a mismatched saved Brain path |
-| `doc` | `doc new --brain <brain> --feature <slug> --kind brief|specification|component|plan|task --slug <slug> [--parent ID]`; stable IDs, canonical metadata, draft status |
+| `doc` | `doc new --brain <brain> --feature <slug> --kind brief|specification|component|plan|task --slug <slug> [--parent ID]`; stable IDs and canonical metadata without document approval status |
 | `doc` | `--kind execution|planning-index|planning-ticket|diagnosis|review`; optional record; review requires `--report-type architecture|code|merge-request|security` |
-| `validate` | `validate --brain <brain> [--check-coverage]`, `--affected ID`, or `--show-parent-hashes <file>`; reports only, no writes |
+| `validate` | `validate --brain <brain> [--check-coverage]`, `--affected ID`; legacy `--show-parent-hashes <file>` is optional compatibility information, not a document approval requirement; reports only, no writes |
 | `git` | `git --repo <repo> [--since SHA]` lists changes; `git --brain <brain> --pending --branch <branch> --at YYYY-MM-DD` creates an empty pending scaffold, not branch facts |
 | `record` | `record --brain <brain> --feature <slug> --event <slug> --detail <one-line fact>` appends a unique factual execution checkpoint |
-| `context` | `context --brain <brain> [--branch <branch>] [--feature <slug>] [--hashes] [--estimate]` lists paths, sizes, statuses, fingerprints and approximate token volume; `--select <relative-path>` reads an explicitly chosen Brain document without traversing outside it |
+| `context` | `context --brain <brain> [--branch <branch>] [--feature <slug>] [--hashes] [--estimate]` lists paths, sizes, legacy metadata where present, fingerprints and approximate token volume; `--select <relative-path>` reads an explicitly chosen Brain document without traversing outside it |
 | `brain-context` | `sh <installed-brain-init>/scripts/brain-context plan --brain <brain> --branch <branch> [--feature <slug>] [--path <source-path>]` provides an **optional** READ-list candidate discovery tool for feature work; `map --brain <brain>` generates an all-global reviewed scope-map starter. See `safe-context-loading.md`. |
 
-Guardrails: preview before applying; never overwrite existing user content or silently assign approvals; never update approved child hashes simply because a parent changed; do not generate unrequested feature stages. Branch-only changes remain provisional in `pending/<branch>.md` pending verification on main. The CLI does not apply semantic pending entries, write root project facts, infer completion, or decide whether a design is valid.
+Guardrails: preview before applying; never overwrite existing user content or infer consequential decisions; historical status and parent hashes are inert; do not generate unrequested feature stages. Branch-only changes remain provisional in `pending/<branch>.md` pending verification on main. The CLI does not apply semantic pending entries, write root project facts, infer completion, or decide whether a design is valid.
 
 The existing `validate_feature_docs.py` remains available for compatibility. The CLI is exercised with identical fixtures under Python, Node and shell; report unsupported formats rather than silently weakening validation. `context` and `brain-context` are optional discovery aids; the policy requires reading governing core and task-related technical knowledge and broadening context when coverage is uncertain.
 

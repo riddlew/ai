@@ -5,10 +5,10 @@
 These complete, optional engineering scenarios retain their technical procedures, exact source references and Markdown examples. **Documentation stages are optional**, but when selected they must write fully populated documents. Advancing to the next stage accepts established user decisions without document approval statuses or parent-hash reapproval. `brain-update` is explicitly user-invoked, never a routine producer handoff. Inline execution defaults; subagents require opt-in; AI-led/developer-led/Learning Mode pairing requires a separate explicit choice. Examples requiring code-increment approval are genuine collaborative/guided review checkpoints; they are **not document approval states**. Autonomous implementation skips routine code-review pauses only by explicit opt-in.
 
 
-**Compact writing:** New/revised `.brain` documents use concise factual entries without dropping required evidence. To shorten **existing** documents safely, call `/brain-compact <file-or-feature> --preview-only`; the skill shows proposed diffs and owner/approval impacts before any application. It never silently rewrites approved feature documents.
+**Compact writing:** New/revised `.brain` documents use concise factual entries without dropping required evidence. To shorten **existing** documents safely, call `/brain-compact <file-or-feature> --preview-only`; the skill shows proposed diffs and producer ownership, references and consequential decisions before any application. It never silently rewrites approved feature documents.
 
 
-This guide explains when to use `brain-brainstorm` versus `brain-plan`, then demonstrates seven example workflows: five involving existing TCP/UDP client and server applications, one multi-session ZPL printer library and YAML-driven CLI project, and one example of revising approved work after implementation has started.
+This guide explains when to use `brain-brainstorm` versus `brain-plan`, then demonstrates seven example workflows: five involving existing TCP/UDP client and server applications, one multi-session ZPL printer library and YAML-driven CLI project, and one example of revising established behavior after implementation has started.
 
 The prompts, file names, code examples, review findings, and test results are **illustrative**, not results from a real repository. Adapt them to your codebase and the capabilities of your installed skills.
 
@@ -64,13 +64,13 @@ For a complete traceability example including ADR references, negative-path requ
 
 ## Hierarchical feature workflow
 
-**Default workflow:** `brain-brainstorm` (when needed) → **`brain-implement` or `brain-pair-program`**. Specifications and implementation plans are optional and remain thorough when chosen. Use `brain-decompose-feature` **optionally** for separate responsibility/coverage approvals; use `brain-write-tasks` **optionally** for complex dependencies, delegation or handoffs. Simple functional boundaries can live in specifications and coherent ordered increments in implementation plans. An *existing* affected component or task must still be reconciled by its owner; optional only means new stages are not mandatory. Both implementation skills share `execution.md` and preserve its review base, history and pending approvals. See `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md`.
+**Default workflow:** `brain-brainstorm` (when needed) → **`brain-implement` or `brain-pair-program`**. Specifications and implementation plans are optional and remain thorough when chosen. Use `brain-decompose-feature` **optionally** for separate responsibility and requirement coverage; use `brain-write-tasks` **optionally** for complex dependencies, delegation or handoffs. Simple functional boundaries can live in specifications and coherent ordered increments in implementation plans. An *existing* affected component or task must still be reconciled by its owner; optional only means new stages are not mandatory. Both implementation skills share `execution.md` and preserve its review base, history and pending approvals. See `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md`.
 
 ## Pair programming with AI-led, developer-led or Learning Mode
 
 **Model (main session):** **Sonnet** (`brain-pair-program`); **Opus** when significant concurrency, cross-system contracts or design revisions require deeper reasoning.
 
-Use `/brain-pair-program order-cancellation` in place of `/brain-implement` after approved specifications and binding design, **or directly without a spec or implementation plan** for informal coding, design feedback and review. Claude asks for **pair mode** (**AI-led recommended**, **developer-led**, or **Learning Mode** if unspecified), and separately for **execution mode** (inline recommended or subagents), without assuming either. In all three pair modes, implementation proceeds through **adaptive, logically coherent, dependency-safe increments** with explanations focused on important decisions rather than every line. Mandatory review and approval follows **each** increment.
+Use `/brain-pair-program order-cancellation` in place of `/brain-implement` after governing specifications and binding design, **or directly without a spec or implementation plan** for informal coding, design feedback and review. Claude asks for **pair mode** (**AI-led recommended**, **developer-led**, or **Learning Mode** if unspecified), and separately for **execution mode** (inline recommended or subagents), without assuming either. In all three pair modes, implementation proceeds through **adaptive, logically coherent, dependency-safe increments** with explanations focused on important decisions rather than every line. Mandatory review and approval follows **each** increment.
 
 **Illustrative Spring Boot dialogue:**
 
@@ -80,7 +80,7 @@ Use `/brain-pair-program order-cancellation` in place of `/brain-implement` afte
 - **User:** "Should cancellation handle processing orders?" Claude checks the approved behavior and whether the change affects a binding decision; if so, it routes to the owning spec/design skill rather than silently altering the implementation.
 - **After verification:** Move to the service and its tests, then its HTTP consumer and integration coverage. The exact order follows actual repository dependencies, not a universal layer recipe.
 
-All three modes write verification, rulings and checkpoints to the **same** `.brain/features/<feature>/execution.md` that `brain-implement` uses. Developer-led and Learning Mode edits remain user-owned; switching modes requires an explicit choice. Do not present an unfinished, unbuildable piece as approved, or skip the next checkpoint.
+All three modes write verification, rulings and checkpoints to the **same** `.brain/features/<feature>/execution.md` that `brain-implement` uses. Developer-led and Learning Mode edits remain user-owned; switching modes requires an explicit choice. Do not present an unfinished, unbuildable piece as accepted, or skip the next checkpoint.
 
 ### Learning Mode: independent implementation with technical mentorship
 
@@ -92,7 +92,7 @@ Choose **Learning Mode** when you want to practice solving the next approved inc
 - **You:** "My concurrency test fails." Claude initially suggests how to investigate competing writes, versions and transactions; if you request the direct cause or fix, it answers directly.
 - **Claude:** Reviews the actual diff, distinguishes confirmed defects from potential risks, meaningful design concerns and optional style improvements, and helps choose tests. After an important concept, it may briefly invite you to explain a tradeoff, but never forces a quiz.
 
-This is peer-style collaboration, not a mandatory teaching script. User questions control guidance depth; existing plans, `execution.md`, design approvals and implementation checkpoints remain authoritative **when present**. Informal review needs no feature record.
+This is peer-style collaboration, not a mandatory teaching script. User questions control guidance depth; existing plans, `execution.md`, established design decisions and code-review checkpoints remain authoritative **when present**. Informal review needs no feature record.
 
 ### Example: informal Spring Boot coding without a spec
 
@@ -232,7 +232,7 @@ Also spell out stream behavior: one TCP receive call may return part of a frame,
 
 **Behavior check:** Verify examples, error handling and binding constraints against established decisions; no separate document approval.
 
-**Optional coordination:** If the feature spans many modules or sessions, use `brain-plan` to organize phases and dependencies. Use `brain-decompose-feature` before code-level design when distinct functional responsibilities need definition; generate tasks with `brain-write-tasks` **after** the technical plans are approved. Neither replaces the specification.
+**Optional coordination:** If the feature spans many modules or sessions, use `brain-plan` to organize phases and dependencies. Use `brain-decompose-feature` before code-level design when distinct functional responsibilities need definition; generate tasks with `brain-write-tasks` **after** the technical plans reflect established design. Neither replaces the specification.
 
 ## Step 3: `/brain-decompose-feature` — Define functional components
 
@@ -303,7 +303,7 @@ The blueprint should label **binding decisions** separately from **suggested sig
 
 **Model (main session):** **Sonnet** (`brain-write-tasks`).
 
-From the approved code-level plans, create `05-tasks/` files with `TASK-` IDs, concrete technical actions, genuine dependencies, and verification criteria. Preserve the plan's decisions and map each requirement to the tasks that implement it. Skip task files when one small change can be implemented directly.
+From the governing code-level plans, create `05-tasks/` files with `TASK-` IDs, concrete technical actions, genuine dependencies, and verification criteria. Preserve the plan's decisions and map each requirement to the tasks that implement it. Skip task files when one small change can be implemented directly.
 
 ## Step 6: `/brain-implement` — Build and review coherent increments
 

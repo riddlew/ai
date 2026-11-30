@@ -9,6 +9,19 @@ SKILL_REF = re.compile(r"\$\{CLAUDE_SKILL_DIR\}/((?:\.\./)*[\w./-]+\.(?:md|py|sh
 
 
 class SkillReferenceContract(unittest.TestCase):
+    def test_init_policy_replacement_contract(self):
+        skill = (ROOT / "brain-init/SKILL.md").read_text()
+        details = (ROOT / "brain-init/references/init-details.md").read_text()
+        readme = (ROOT / "brain-init/references/README.md").read_text()
+        for word in ("replace the old Brain-managed policy", "Project brain:",
+                     "project-specific", "idempotence"):
+            self.assertIn(word.lower(), skill.lower())
+        self.assertIn("replace its Brain-managed sections", details)
+        self.assertIn("It does not perform this policy replacement", details)
+        self.assertIn("show a focused replacement diff", details)
+        self.assertIn("new bundled policy content is complete", details)
+        self.assertIn("CLI alone does not migrate", readme)
+
     def test_referenced_bundled_files_exist(self):
         self.assertTrue(SKILLS, "No skills discovered")
         for skill in SKILLS:
