@@ -17,21 +17,21 @@
 
 ## Default workflow and optional depth
 
-Choose based on complexity, risk, current source evidence and the user's requested outcome. When consequential choices are unresolved, recommend `brain-brainstorm`. For complex/high-risk multi-component work, recommend the relevant unfinished portions of `brain-brainstorm` → `brain-write-spec` → `brain-design-implementation` → `brain-implement` when those artifacts would materially reduce ambiguity; explain why. For small **or already settled** work, recommend direct `brain-implement` (or `brain-pair-program` if selected). An explicit implementation request can bypass optional documents at any complexity, but not risk-proportionate reasoning or verification. Existing completed stages are not re-run; new `brain-decompose-feature` and `brain-write-tasks` levels remain optional. Specifications can record simple responsibility boundaries; implementation plans can contain an ordered, verifiable increment checklist without separate components or task files.
+Choose based on complexity, risk, current source evidence and the user's requested outcome. When consequential choices are unresolved, recommend `brain-brainstorm`. For complex/high-risk multi-component work, recommend `brain-brainstorm` when consequential choices remain unresolved, and `brain-write-plans` for the minimum necessary specification, component, implementation-plan and task artifacts. For small **or already settled** work, recommend direct `brain-implement` (or `brain-pair-program` if selected). An explicit implementation request can bypass optional documents at any complexity, but not risk-proportionate reasoning or verification. Existing complete stages need no rerun. A specification may describe simple responsibility boundaries; a plan may include verifiable increments without task files.
 
 Optional examples:
-- `Next: /brain-design-implementation messaging`; `Optional: /brain-decompose-feature messaging — separate client/server owners need explicit independent requirement coverage`. If chosen, decompose **before** design.
-- `Next: /brain-implement messaging`; `Optional: /brain-write-tasks messaging — dependent increments will be delegated to multiple agents across sessions`. If chosen, write tasks **before** implementation.
+- `Next: /brain-write-plans messaging — write specification and implementation plan; add components only if separate functional coverage helps`.
+- `Next: /brain-implement messaging`; `Optional: /brain-write-plans messaging — add dependency-aware tasks for multi-session delegation`.
 
 Neither optional skill is a routine gate. An **existing** component or task whose content contradicts a newly established material decision should be reconciled by its owning skill when affected; unchanged documents require no reapproval. Distinguish existing affected artifacts from unneeded new documents.
 
 ## Recommend one next step
 
 1. **Unresolved consequential behavior/design decision:** `brain-brainstorm` or a focused user question. A prior-session decision must be recorded or provided, not reconstructed.
-2. **Requested specification or materially unclear high-risk requirements:** recommend `brain-write-spec` when a written contract improves correctness. If existing specifications change, reconcile only materially affected descendants; never demand specs for a settled direct implementation.
-3. **Affected existing component coverage:** reconcile that document through `brain-decompose-feature` only if it materially contradicts current requirements; otherwise offer it only when separate ownership/traceability has concrete value.
-4. **Meaningful unresolved or outdated binding design:** recommend `brain-design-implementation` when the user wants a design artifact or the high-risk technical choices benefit from one. If implementation is explicitly requested without a plan, let `brain-implement` reason and verify; consult for consequential choices rather than constructing a mandatory plan.
-5. **Tasks used and materially affected:** coordinate `brain-write-tasks` for contradictions in existing governing tasks; for new complex dependencies/delegation suggest it only as an optional planning aid. Small settled work can use plan-level increments.
+2. **Planning artifact requested or useful:** recommend `brain-write-plans` for the smallest necessary set (specification, components, implementation plan and/or tasks). Where existing governing artifacts materially change, reconcile only affected descendants through the same producer. Do not create absent optional levels merely to satisfy document order. Skip plans entirely for settled direct implementation requests.
+3. **Materially changed decisions:** if binding planning documents are stale, recommend `/brain-write-plans <feature> — reconcile affected documents`, preserving stable IDs and unaffected scope.
+4. **Already-planned work:** prefer direct implementation when specs/plan/tasks are current; optional additional planning needs a concrete dependency or correctness reason.
+5. **No document approval gates:** prior specification or blueprint approval does not authorize code; conversely absence of historical approval metadata is not a blocker.
 6. **Current increment in progress, tests failing or review pending:** recommend resuming/reviewing **that increment**, or `brain-diagnose` for an unresolved failure. Do not erase real blockers, verified user changes, or a **pending collaborative/guided implementation code-review checkpoint**. Such checkpoints block moving to the next increment until the user accepts or requests revisions; document approval metadata does not.
 7. **Ready work:** after verifying established governing decisions, actual Git/test state and `depends_on`, recommend `/brain-implement <real-unblocked-id>` (or `/brain-pair-program <real-unblocked-id>` when that implementation workflow was explicitly chosen). If `INC-4.5` is recorded, unblocked and prioritized, it can come before `INC-5`. Never invent either ID or order solely by numbers. If several independent increments are ready and no priority is established, disclose the tie and ask.
 8. **After verified completion:** recommend risk-proportionate `brain-review-code`, explicit `brain-update` only when the user wants durable knowledge synchronized, or no further action. If repeated failed fixes, redundant investigation or confusing instructions are evidenced, optionally suggest `/brain-retro <feature>` with a concrete reason, **never invoke it**. Ordinary review findings alone are insufficient.
@@ -42,10 +42,10 @@ Neither optional skill is a routine gate. An **existing** component or task whos
 
 | Actual evidence | Next recommendation |
 |---|---|
-| A confirmed change after INC-4 modifies behavior; spec needs revision | `/brain-write-spec <feature>` |
-| Established specification change affects component coverage | `/brain-decompose-feature <feature>` |
-| Components current, binding implementation plan stale | `/brain-design-implementation <feature>` |
-| Established plan change affects task definitions/dependencies | `/brain-write-tasks <feature>` |
+| A confirmed change after INC-4 modifies behavior; spec needs revision | `/brain-write-plans <feature> — reconcile specification and affected descendants` |
+| Established specification change affects component coverage | `/brain-write-plans <feature> — update affected components` |
+| Components current, binding implementation plan stale | `/brain-write-plans <feature> — update binding implementation plan` |
+| Established plan change affects task definitions/dependencies | `/brain-write-plans <feature> — update affected tasks` |
 | An **existing recorded** INC-4.5 is unblocked, governing decisions current, user has not yet requested implementation | `/brain-implement INC-4.5` (recommendation only) |
 | INC-4.5 has verified code but an unresolved consequential decision | Resolve that decision before INC-5 |
 | INC-4.5 verified and user-reviewed when collaborative/guided, INC-5 recorded and next unblocked | `/brain-implement INC-5` |
@@ -57,10 +57,10 @@ Only a request explicitly asking to **update/reconcile** documents enables this 
 
 | Change | First owning skill | Revalidate descendants only where affected |
 |---|---|---|
-| Observable requirements, error semantics, compatibility, acceptance examples | `brain-write-spec` | `brain-decompose-feature` → `brain-design-implementation` → `brain-write-tasks` |
-| Functional component boundaries and coverage, unchanged behavior | `brain-decompose-feature` | `brain-design-implementation` → `brain-write-tasks` |
-| Binding architecture/API/threading/lifecycle, unchanged behavior | `brain-design-implementation` | `brain-write-tasks` |
-| Task dependencies or acceptance evidence under unchanged design | `brain-write-tasks` | No obligatory earlier stage |
+| Observable requirements, error semantics, compatibility, acceptance examples | `brain-write-plans` | `brain-write-plans` → `brain-write-plans` → `brain-write-plans` |
+| Functional component boundaries and coverage, unchanged behavior | `brain-write-plans` | `brain-write-plans` → `brain-write-plans` |
+| Binding architecture/API/threading/lifecycle, unchanged behavior | `brain-write-plans` | `brain-write-plans` |
+| Task dependencies or acceptance evidence under unchanged design | `brain-write-plans` | No obligatory earlier stage |
 | Local illustrative helper or execution progress | No producer-document revision | Separately authorized `brain-implement` |
 | Shared root knowledge, ADR or index | Separate explicitly user-invoked `brain-update` | Never called by reconciliation; normative feature documents remain producer-owned |
 

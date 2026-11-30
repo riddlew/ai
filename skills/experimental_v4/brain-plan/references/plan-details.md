@@ -10,19 +10,19 @@
 
 **Project context (current rule):** Follow `CLAUDE.local.md` §Project brain loading; read core decisions, applicable feature plans, related technical documents and authoritative sources. Search by behavior and source paths, follow links and broaden when uncertain. The old mandatory context-map/full-root instruction is superseded.
 
-Track planning state for substantial or uncertain efforts across sessions. This skill owns planning scope, planning tickets and their dependencies, and cross-session continuation. It delegates interactive decisions to `brain-brainstorm` and executable implementation decomposition to `brain-write-tasks` after approved functional and technical design. Planning tickets remain bounded investigations or decisions, not implementation tasks. Follow `CLAUDE.local.md` for decision authority.
+Track planning state for substantial or uncertain efforts across sessions. This skill owns planning scope, planning tickets and their dependencies, and cross-session continuation. It delegates interactive decisions to `brain-brainstorm` and executable implementation decomposition to `brain-write-plans` after approved functional and technical design. Planning tickets remain bounded investigations or decisions, not implementation tasks. Follow `CLAUDE.local.md` for decision authority.
 
 ## Boundaries
 
 - **Plan, do not implement.** Bounded investigations, prerequisite tasks, and minimal prototypes are permitted planning work. None of them, nor completed planning, authorizes implementing the final objective.
-- **Planning state is not implementation state.** Do not create feature implementation plans, executable tasks, or implementation checklists here. `brain-design-implementation` owns feature-level `04-implementation-plans/`, `brain-write-tasks` owns `05-tasks/`, and `brain-implement` separately owns `execution.md`. The planning directory remains the record of planning decisions.
+- **Planning state is not implementation state.** Do not create feature implementation plans, executable tasks, or implementation checklists here. `brain-write-plans` owns feature-level specifications, components, `04-implementation-plans/` and `05-tasks/`, and `brain-implement` separately owns `execution.md`. The planning directory remains the record of planning decisions.
 
 ## Start
 
 1. Establish the **final objective** and known exclusions.
 2. Inspect project context as needed to separate known facts from open decisions.
 3. Before creating planning tickets, survey the major in-scope uncertainties breadth-first: consequential user decisions, facts to investigate, prototype questions, and prerequisites. Capture questions that can be stated precisely as tickets and less-defined areas under Open Areas. Do not deeply resolve each question during this initial survey.
-4. Decide whether the effort warrants multi-session planning. If it can be resolved in one session, do not create a planning directory; use `brain-brainstorm` or `brain-write-spec` instead, without interrupting a straightforward authorized task to ask.
+4. Decide whether the effort warrants multi-session planning. If it can be resolved in one session, do not create a planning directory; use `brain-brainstorm` or `brain-write-plans` instead, without interrupting a straightforward authorized task to ask.
 
 Otherwise create `.brain/planning/<feature-stub>/` with a concise, stable stub:
 
@@ -125,4 +125,4 @@ For a ticket outside the objective: mark it `excluded`, record it under **Out of
 
 ## Hand off to the hierarchical feature workflow
 
-Review unresolved tickets and Open Areas before handoff; resolve every consequential decision that blocks an unambiguous requirement. Record a feature brief through `brain-brainstorm` when appropriate, then invoke `brain-write-spec` for approved behavior, `brain-decompose-feature` for meaningful functional boundaries, `brain-design-implementation` for code-aware implementation plans, and `brain-write-tasks` for executable tasks when task decomposition adds value. A simple settled change may skip unnecessary levels. Planning tickets in `.brain/planning/` remain investigation/decision records, never executable tasks. Do not authorize implementation merely because planning concluded.
+Review unresolved tickets and Open Areas before handoff; resolve every consequential decision that blocks an unambiguous requirement. Record a feature brief through `brain-brainstorm` when appropriate, then invoke `brain-write-plans` for approved behavior, `brain-write-plans` for meaningful functional boundaries, `brain-write-plans` for code-aware implementation plans, and `brain-write-plans` for executable tasks when task decomposition adds value. A simple settled change may skip unnecessary levels. Planning tickets in `.brain/planning/` remain investigation/decision records, never executable tasks. Do not authorize implementation merely because planning concluded.
