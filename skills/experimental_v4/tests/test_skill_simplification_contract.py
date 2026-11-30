@@ -210,7 +210,7 @@ class SimplificationContract(unittest.TestCase):
             self.assertNotIn("Required reapprovals remain", text)
             self.assertNotIn("waiting for each required user approval", text)
         self.assertIn("Pending collaborative/guided", skill)
-        self.assertIn("explicit request", skill.lower())
+        self.assertIn("explicit implementation request", skill.lower())
         self.assertIn("Default mode is read-only", skill)
         self.assertIn("without a plan", routing.lower() if "without a plan" in routing.lower() else skill.lower())
         self.assertEqual(1, skill.split("\n---\n", 1)[0].count("disable-model-invocation: true"))
@@ -218,7 +218,7 @@ class SimplificationContract(unittest.TestCase):
     def test_single_reconciliation_routes_owners_without_approval_loops(self):
         primary = (ROOT / "brain-next/SKILL.md").read_text()
         details = (ROOT / "brain-next/references/next-routing.md").read_text()
-        for phrase in ("**Read-only", "per-document or per-stage approval prompts",
+        for phrase in ("Default mode is read-only", "per-document or per-stage approval prompts",
                        "minimal affected", "sequentially", "actual Markdown artifact",
                        "subsequent owners were *not* executed", "one bounded reconciliation"):
             self.assertIn(phrase.lower(), primary.lower())
