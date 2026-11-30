@@ -1,12 +1,12 @@
 ---
 name: brain-update
 disable-model-invocation: true
-description: Manually synchronize durable project knowledge, decisions, source maps and ADRs only when explicitly invoked by the user.
+description: Manually synchronize durable project knowledge, established decisions, source maps and ADR indexes only when explicitly invoked by the user.
 ---
 
 # Brain Update
 
-**Run only on explicit user invocation; no other Brain skill invokes this automatically.** Keep the **single shared Brain** accurate and attributable to the proper main branch. This skill owns root project knowledge, `adrs/`, `sources/`, `knowledge/`, and indexes—not producer-owned feature, execution, planning, diagnosis or review files.
+**Run only on explicit user invocation; no other Brain skill invokes this automatically.** Keep the **single shared Brain** accurate and attributable to the proper main branch. This skill owns root project knowledge, `sources/`, `knowledge/`, and indexes—including ADR index entries—not producer-authored ADR, feature, execution, planning, diagnosis or review files.
 
 **Always:** Exclude `.brain/.notes/` from all discovery, indexing, imports, and synchronization. Never read it unless the user explicitly requests specific notes, and never modify its contents. Read facts from current source and Git evidence; requirements from established authoritative documents. **Never run the project's code/tests/build, dispatch subagents, or stage/commit/push.** Write only inside the authorized Brain. Never turn unapproved recommendations into decisions or silently edit normative producer-owned docs.
 
@@ -24,7 +24,7 @@ Locate a valid `00_index.md` Brain from user path, saved `Project brain:`, curre
 
 1. **Read every project-knowledge root file**, including the index, unless it was already read in this session and remains accurate in context. Exclude installed workflow guides `USAGE.md` and `README.md` unless needed; never enter `.notes/`. This full-root consistency read is intentional during **explicitly invoked synchronization**; use selective retrieval only for additional feature/source details, not to skip root knowledge.
 2. Gather full commits/renames since `Last synced`, staged/unstaged and relevant untracked content, session decisions, changed Brain documents and external source updates. Use `brain-tool git` for inventories if helpful; **inspect actual diffs and relevant source**, not just names or messages.
-3. Apply verified main-branch facts to every affected root file, keeping unrelated facts. Record established durable user choices in `09_user_decisions.md`, significant hard-to-reverse alternatives as ADRs, pending questions in `open_questions.md`, unknown source claims in `spikes.md`, and canonical terminology in `glossary.md`.
+3. Apply verified main-branch facts to every affected root file, keeping unrelated facts. Record established durable user choices in `09_user_decisions.md`, **index existing accepted ADRs** and report architectural choices missing warranted ADRs to `brain-brainstorm` or `brain-write-plans`; record pending questions in `open_questions.md`, unknown source claims in `spikes.md`, and canonical terminology in `glossary.md`. **Do not create or revise ADR bodies, or infer acceptance from code.**
 4. Keep source maps and topic-specific technical knowledge traceable to source identities, versions, exact sections and coverage statuses. Verify exact protocols and conformance against originals; a summary never overrides its authority. Mark stale/unverified parts, don't invent contents or promote incidental references to requirements.
 5. Update `state.md`, `00_index.md`, branch pending inventory and document references. Report broken feature relationships with `validate_feature_docs.py` but leave correction to producers. Update `Last synced` to full main HEAD **only after** verifying the committed facts covered. Do not claim completeness for provisional/uncommitted changes.
 6. Report files updated, source provenance/coverage gaps, unresolved contradictions, and next owner actions.
@@ -36,7 +36,7 @@ Locate a valid `00_index.md` Brain from user path, saved `Project brain:`, curre
 - `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md`: link/traceability validation without approval states; never modify producer-owned feature documents.
 - `${CLAUDE_SKILL_DIR}/../brain-init/references/deterministic-tooling.md`: file scaffolds, factual Git inventories and authorized write scope.
 
-Keep the root schema and source/ADR semantics intact. The user—not synchronization—approves consequential decisions.
+Keep root schema and accepted ADR/supersession semantics intact. See `../brain-init/references/adr-authoring.md` for the producers' qualification and duplicate-prevention contract. The user—not synchronization—approves consequential decisions.
 
 
 **Writing:** Follow `${CLAUDE_SKILL_DIR}/../brain-init/references/compact-writing.md` when recording Brain facts: concise, evidence-complete entries without duplicated narrative. Do not reformat unrelated existing files solely for style.

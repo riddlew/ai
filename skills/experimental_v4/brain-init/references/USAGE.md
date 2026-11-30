@@ -2,6 +2,8 @@
 
 ## Applying the simplified Brain workflow
 
+**ADRs alongside decisions:** When `brain-brainstorm` or `brain-write-plans` establishes or consumes an approved non-obvious architecture decision, it checks for an existing ADR and writes `.brain/adrs/NNNN-<slug>.md` only when the rationale merits preserving. It links rather than duplicates existing ADRs, records branch/feature scope, and leaves root indexing to explicitly invoked `brain-update`. No extra approval or workflow stage is required. See `brain-init/references/adr-authoring.md`.
+
 **Consolidated planning:** `brain-write-plans` replaces the former separate specification, component, technical design and feature-task skills. One invocation may write the selected artifacts in the unchanged `02-specifications/`, `03-components/`, `04-implementation-plans/` and `05-tasks/` directories. `brain-brainstorm` still owns `01-brief/brief.md`; `brain-plan` still owns multi-session research/decision coordination; implementation still requires `/brain-implement` or selected pairing authorization.
 
 These complete, optional engineering scenarios retain their technical procedures, exact source references and Markdown examples. **Documentation stages are optional**, but when selected they must write fully populated documents. Advancing to the next stage accepts established user decisions without document approval statuses or parent-hash reapproval. `brain-update` is explicitly user-invoked, never a routine producer handoff. Inline execution defaults; subagents require opt-in; AI-led/developer-led/Learning Mode pairing requires a separate explicit choice. Examples requiring code-increment approval are genuine collaborative/guided review checkpoints; they are **not document approval states**. Autonomous implementation skips routine code-review pauses only by explicit opt-in.
@@ -205,7 +207,7 @@ Claude should read the project brain and relevant source code, examine connectio
 
 Claude should **not** ask whether fields are little-endian or big-endian: the protocol already decides that.
 
-**Decision checkpoint:** Establish consequential architecture and failure semantics; no document status transition.
+**Decision checkpoint:** Establish consequential architecture and failure semantics; no document status transition. Once a choice such as preserving TCP connection ownership is confirmed, evaluate whether its alternatives and rationale merit a new ADR. If yes, capture it in `.brain/adrs/0001-<slug>.md` (next unused number) with references and scope; do not invent the choice or block planning on a separate ADR approval.
 
 ## Step 2: `/brain-write-plans` — Define correctness and an actionable plan
 
@@ -215,7 +217,7 @@ Claude should **not** ask whether fields are little-endian or big-endian: the pr
 
 For substantial TCP messaging, Opus may create a specification with stable requirements, invariants, normal/error examples and verification boundaries in `02-specifications/`. If meaningful independent functional responsibilities need explicit coverage, it may also write `03-components/`. For nontrivial code design, inspect current source and capture interfaces, unchanged ownership, control flow and risks in `04-implementation-plans/`. Where dependencies or delegation justify it, write actionable tasks in `05-tasks/`.
 
-**All four artifact types are optional**. The command can produce only requested types and should reuse existing documents and IDs rather than redo finished work. One invocation is enough for a fully settled feature. Consequential new ownership or public-contract choices still require consultation. No document approval status transitions or code edits occur.
+**All four artifact types are optional**. If a material architectural decision is already settled but lacks its ADR, `brain-write-plans` can create that concise record during this invocation without re-running brainstorming. The command can produce only requested types and should reuse existing documents and IDs rather than redo finished work. One invocation is enough for a fully settled feature. Consequential new ownership or public-contract choices still require consultation. No document approval status transitions or code edits occur.
 
 ## Step 3: `/brain-implement` — Build and review coherent increments
 
@@ -1277,7 +1279,7 @@ Don't reopen established decisions without concrete new evidence.
 | `.brain/features/<feature>/02-specifications/` | Testable feature requirements when specifications are used |
 | `.brain/features/<feature>/05-tasks/` | Executable feature tasks when useful |
 | `.brain/features/<feature>/04-implementation-plans/` | Established code-level plans; mutable execution lives separately |
-| `.brain/adrs/` | Durable architectural decisions and their rationale |
+| `.brain/adrs/` | Established architectural decisions and alternatives, authored during brainstorming/planning; indexed by explicitly invoked `brain-update` |
 | Original technical sources | Exact ZPL commands, supported device behavior, platform contracts, and other authoritative details |
 
 ### Recommended first milestone
@@ -1410,7 +1412,7 @@ with collaborative/guided code-review checkpoints between verified increments.
 
 **If only architecture changed:** skip brainstorming when the consequential decision is already settled, and use Step 3 to revise only affected plans and tasks before Step 4's separately authorized implementation. **If only an illustrative helper or other local implementation detail changed:** stay in `brain-implement` without revisiting the spec or blueprint. A consequential change established in conversation should be recorded in its owning document when applicable, without reapproval.
 
-A separately **user-invoked** `brain-update` may synchronize shared root knowledge, ADRs and indexes after a producing skill records the revision. It does **not** own or reapprove feature specs, components, plans or tasks. A material change to a governing document may affect descendants; reconcile only affected behavior and preserve unrelated work without approval hashes. Use `brain-update` only when the user explicitly invokes it for durable root knowledge.
+A separately **user-invoked** `brain-update` may synchronize shared root knowledge and index existing ADRs after a producing skill records the revision. It does **not** own or reapprove feature specs, components, plans or tasks. A material change to a governing document may affect descendants; reconcile only affected behavior and preserve unrelated work without approval hashes. Use `brain-update` only when the user explicitly invokes it for durable root knowledge.
 
 ---
 

@@ -32,7 +32,8 @@ This retains decision, actor, date, scope, rejected stale notes, no plan refresh
 | `04-implementation-plans/` | `brain-write-plans` |
 | `05-tasks/` | `brain-write-plans` |
 | `features/<feature>/execution.md` | `brain-implement`, documentation-only |
-| Root docs, `adrs/`, `sources/`, `knowledge/` | `brain-update` |
+| `adrs/` | `brain-brainstorm` or `brain-write-plans` (ADR authoring contract; never alter historical accepted decisions) |
+| Root docs, `sources/`, `knowledge/`, index | `brain-update` |
 | `planning/` and reviews/diagnoses | Their respective producing skill |
 
 A denied Brain write or absent owner invocation is a **blocker**, not permission to use a shell workaround. Preserve approved semantics, editor authority, and user checkpoints.

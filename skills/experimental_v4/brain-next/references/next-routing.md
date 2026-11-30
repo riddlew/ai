@@ -62,7 +62,8 @@ Only a request explicitly asking to **update/reconcile** documents enables this 
 | Binding architecture/API/threading/lifecycle, unchanged behavior | `brain-write-plans` | Affected implementation plans and dependent tasks, not unrelated specifications |
 | Task dependencies or acceptance evidence under unchanged design | `brain-write-plans` | No obligatory earlier stage |
 | Local illustrative helper or execution progress | No producer-document revision | Separately authorized `brain-implement` |
-| Shared root knowledge, ADR or index | Separate explicitly user-invoked `brain-update` | Never called by reconciliation; normative feature documents remain producer-owned |
+| Established architectural decision missing its ADR | `brain-brainstorm` or `brain-write-plans` (who owns the established direction) | Create/link a warranted ADR without a new decision gate; preserve existing records |
+| Shared root knowledge or ADR **index** | Separate explicitly user-invoked `brain-update` | Never called by reconciliation; ADR bodies and normative feature documents remain producer-owned |
 
 **Single-request reconciliation sequence:**
 1. Determine the precise user-established change and compare it against actual governing documents/code/source. Reject invented requirements and ask once for any material unresolved decision before mutating affected scope.

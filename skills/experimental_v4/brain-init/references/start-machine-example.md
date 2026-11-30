@@ -6,7 +6,7 @@ This is a **planning and traceability example**, not a verified software impleme
 
 The user requests a TCP server operation that starts an eligible stopped machine and returns a protocol-compliant result. An illustrative established ADR at `.brain/adrs/001-session-owns-connection.md` says the existing session object retains connection ownership; a new connection manager needs a consequential user decision if not already established.
 
-The ADR is referenced in document prose, **not** placed in `parents:`: parents belong exclusively to the five-level hierarchy. If the ADR does not exist or is not established, do not claim it as established. Record the open design question instead.
+A real `brain-brainstorm` or `brain-write-plans` invocation checks whether the established ownership decision warrants writing this ADR. The ADR is referenced in document prose, **not** placed in `parents:`: parents belong exclusively to the five-level hierarchy. If the ADR does not exist or is not established, do not claim it as established. Record the open design question instead.
 
 ## 1. Brief — `01-brief/brief.md`
 
@@ -71,7 +71,7 @@ Each component governed by this specification uses `parents: [SPEC-001]` with st
 
 An implementation plan contains its own `Design inspected at:` SHA, approved binding design constraints, known owners, intended changes and verification strategy. A SHA or file path is **not invented** when no codebase has been inspected. The sample fixture uses an explicitly illustrative inspection value and must not be adopted unchanged.
 
-`brain-design-implementation` writes established binding design without approval-status metadata; mutable execution evidence remains outside the plan.
+`brain-write-plans` writes established binding design without approval-status metadata; mutable execution evidence remains outside the plan.
 
 ## 5. Tasks — `05-tasks/`
 
