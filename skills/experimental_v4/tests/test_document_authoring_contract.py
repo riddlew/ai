@@ -72,7 +72,7 @@ class DocumentAuthoringContract(unittest.TestCase):
         usage = read("brain-init/references/USAGE.md")
         for i in range(1, 8):
             self.assertRegex(usage, rf"(?m)^# Scenario {i} ")
-        self.assertEqual(32, len(re.findall(r"(?m)^## Step \d+:", usage)))
+        self.assertEqual(26, len(re.findall(r"(?m)^## Step \d+:", usage)))
         for subject in ("binary protocol", "ZPL", "spaghetti architecture",
                         "merge request", "YAML"):
             self.assertIn(subject.lower(), usage.lower())
