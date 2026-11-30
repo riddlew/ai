@@ -74,7 +74,7 @@ class GraderChecks(unittest.TestCase):
 
 class WorkflowWithoutApprovalState(unittest.TestCase):
     def test_spec_revisions_preserve_ids_without_reapproval(self):
-        self.assertIn("On revision", WRITE_SPEC)
+        self.assertIn("Revising a governing spec.", WRITE_SPEC)
         self.assertIn("Preserve existing requirement and example IDs", WRITE_SPEC)
         self.assertIn("focused", WRITE_SPEC.lower())
         self.assertNotIn("status: needs-revision", WRITE_SPEC)
