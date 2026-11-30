@@ -18,7 +18,7 @@ POLICY = (ROOT / "brain-init/references/CLAUDE.local.md").read_text()
 IMPLEMENT = (ROOT / "brain-implement/SKILL.md").read_text()
 UPDATE = (ROOT / "brain-update/SKILL.md").read_text()
 INIT = (ROOT / "brain-init/SKILL.md").read_text()
-WRITE_SPEC = (ROOT / "brain-write-spec/SKILL.md").read_text()
+WRITE_SPEC = (ROOT / "brain-write-plans/SKILL.md").read_text()
 
 spec = importlib.util.spec_from_file_location("brain_runner", ROOT / "tests/run_hierarchical_scenario.py")
 runner = importlib.util.module_from_spec(spec)
@@ -74,7 +74,7 @@ class GraderChecks(unittest.TestCase):
 
 class WorkflowWithoutApprovalState(unittest.TestCase):
     def test_spec_revisions_preserve_ids_without_reapproval(self):
-        self.assertIn("**Revising a governing spec.**", WRITE_SPEC)
+        self.assertIn("On revision", WRITE_SPEC)
         self.assertIn("Preserve existing requirement and example IDs", WRITE_SPEC)
         self.assertIn("focused", WRITE_SPEC.lower())
         self.assertNotIn("status: needs-revision", WRITE_SPEC)

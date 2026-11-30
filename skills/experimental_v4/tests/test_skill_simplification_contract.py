@@ -13,7 +13,7 @@ POLICY = ROOT / "brain-init/references/CLAUDE.local.md"
 
 class SimplificationContract(unittest.TestCase):
     def test_every_entrypoint_has_a_valid_purpose_and_on_demand_details(self):
-        self.assertEqual(23, len(SKILLS))
+        self.assertEqual(20, len(SKILLS))
         for skill in SKILLS:
             with self.subTest(skill=skill.parent.name):
                 content = skill.read_text(encoding="utf-8")
@@ -40,7 +40,7 @@ class SimplificationContract(unittest.TestCase):
         policy = POLICY.read_text(encoding="utf-8")
         implement = (ROOT / "brain-implement/SKILL.md").read_text()
         update = (ROOT / "brain-update/SKILL.md").read_text()
-        spec = (ROOT / "brain-write-spec/SKILL.md").read_text()
+        spec = (ROOT / "brain-write-plans/SKILL.md").read_text()
         for term in ("Worktrees and brain writes", "authorized filesystem boundaries",
                      "pending/<branch>.md", "consequential", "read more", "context-map.tsv"):
             self.assertIn(term.lower(), policy.lower())
@@ -83,9 +83,7 @@ class SimplificationContract(unittest.TestCase):
 
     def test_selected_workflow_skills_allow_automatic_invocation_without_waiving_approval(self):
         automatically_invocable = {
-            "brain-design-implementation", "brain-decompose-feature",
-            "brain-explain-changes", "brain-pair-program",
-            "brain-write-spec", "brain-write-tasks", "brain-implement",
+            "brain-write-plans", "brain-explain-changes", "brain-pair-program", "brain-implement",
         }
         manual = {"brain-next", "brain-compact", "brain-retro",
                   "brain-distill-content", "brain-review-merge-request",
@@ -148,21 +146,21 @@ class SimplificationContract(unittest.TestCase):
                     self.assertIn(skill, tiers)
                     self.assertEqual(tiers[skill], tier)
                 checked += 1
-        self.assertGreaterEqual(checked, 40, "Verify examples and session model labels")
+        self.assertGreaterEqual(checked, 25, "Verify examples and session model labels")
 
     def test_usage_covers_mid_implementation_revisions(self):
         usage = (ROOT / "brain-init/references/USAGE.md").read_text(encoding="utf-8")
         scenario = usage.split("# Scenario 7 — Change established behavior during implementation", 1)[1]
         scenario = scenario.split("# Quick workflow reference", 1)[0]
-        for skill in ("brain-write-spec", "brain-design-implementation", "brain-implement"):
+        for skill in ("brain-write-plans", "brain-implement"):
             self.assertIn(skill, scenario)
         self.assertIn("preserve unaffected", scenario.lower())
         self.assertIn("Do not edit production code", scenario)
 
     def test_renamed_skills_and_guides_are_consistent(self):
         renames = {
-            "brain-blueprint": "brain-design-implementation",
-            "brain-decompose": "brain-decompose-feature",
+            "brain-blueprint": "brain-write-plans",
+            "brain-decompose": "brain-write-plans",
         }
         for old, new in renames.items():
             with self.subTest(skill=new):
@@ -181,10 +179,9 @@ class SimplificationContract(unittest.TestCase):
                     self.assertIsNone(re.search(r"(?<![A-Za-z0-9_-])" + re.escape(old) + r"(?![A-Za-z0-9_-])", content), str(path))
                 self.assertIn(new, content, str(path))
         readme = (ROOT / "brain-init/references/README.md").read_text(encoding="utf-8")
-        self.assertIn("remove the former `brain-blueprint/` and `brain-decompose/`", readme)
+        self.assertIn("remove the retired `brain-write-spec/`", readme)
         for name in (
-            "brain-design-implementation", "brain-decompose-feature",
-            "brain-explain-changes", "brain-implement", "brain-write-spec",
+            "brain-write-plans", "brain-explain-changes", "brain-implement",
         ):
             self.assertNotIn("`" + name + "` **(manual)**", readme)
 
@@ -196,7 +193,7 @@ class SimplificationContract(unittest.TestCase):
                      "binding implementation plans", "never enter `.notes/`"):
             self.assertIn(term.lower(), policy.lower())
         self.assertIn("without a spec, plan, tasks or prior brainstorm", policy.lower())
-        self.assertIn("brain-design-implementation",
+        self.assertIn("brain-write-plans",
                       (ROOT / "brain-init/references/engineering-details.md").read_text())
 
     def test_next_routing_is_context_sensitive_without_document_approval(self):
@@ -233,7 +230,7 @@ class SimplificationContract(unittest.TestCase):
         details = (ROOT / "brain-next/references/next-routing.md").read_text()
         for term in ("name: brain-next", "disable-model-invocation: true",
                      "Default mode is read-only", "brain-brainstorm", "brain-implement",
-                     "brain-write-spec", "brain-update", "brain-diagnose", "brain-review-code"):
+                     "brain-write-plans", "brain-update", "brain-diagnose", "brain-review-code"):
             self.assertIn(term.lower(), skill.lower())
         self.assertIn("read-only", details.lower())
         self.assertNotIn("Check document approval", skill)
@@ -241,8 +238,8 @@ class SimplificationContract(unittest.TestCase):
     def test_next_prefers_core_workflow_with_optional_complexity_reasons(self):
         skill = (ROOT / "brain-next/SKILL.md").read_text()
         detail = (ROOT / "brain-next/references/next-routing.md").read_text()
-        for term in ("brain-brainstorm", "brain-write-spec", "brain-design-implementation",
-                     "brain-implement", "brain-decompose-feature", "brain-write-tasks",
+        for term in ("brain-brainstorm", "brain-write-plans",
+                     "brain-implement",
                      "optional"):
             self.assertIn(term.lower(), skill.lower())
         self.assertIn("dependencies", detail.lower())
@@ -253,7 +250,7 @@ class SimplificationContract(unittest.TestCase):
         details = (ROOT / "brain-compact/references/compact-details.md").read_text().lower()
         for term in ("disable-model-invocation: true", "--preview-only",
                      "does not write producer-owned files", "explicit user approval",
-                     ".brain/.notes/", "brain-write-spec", "brain-update",
+                     ".brain/.notes/", "brain-write-plans", "brain-update",
                      "no safe reduction"):
             self.assertIn(term, skill)
         self.assertIn("history", details)
@@ -326,10 +323,7 @@ class SimplificationContract(unittest.TestCase):
             "brain-retro": "retro-details.md",
             "brain-pair-program": "pair-program-details.md",
             "brain-brainstorm": "brainstorm-details.md",
-            "brain-write-spec": "spec-details.md",
-            "brain-decompose-feature": "decompose-details.md",
-            "brain-design-implementation": "blueprint-details.md",
-            "brain-write-tasks": "task-details.md",
+            "brain-write-plans": "planning-details.md",
             "brain-implement": "implement-details.md",
             "brain-update": "update-details.md",
             "brain-plan": "plan-details.md",
