@@ -1381,7 +1381,7 @@ One invocation can revise the existing YAML-validation specification, inspect ch
 Reconcile the confirmed YAML unknown-field warning behavior across
 existing feature documents. Update the specification's affected
 requirements and examples; revise only impacted components, technical
-plans and tasks. Preserve IDs and unrelated behavior, verify current
+plans and tasks. Preserve IDs, preserve unaffected documents and behavior, verify current
 code assumptions, validate traceability and coverage, and report blockers.
 Do not edit production code or execution.md.
 ```
