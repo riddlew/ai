@@ -197,17 +197,4 @@ When the project has several domains, use one section and table per domain.
 
 ## ADR
 
-```markdown
-# <Approved Decision>
-
-## Context
-The actual constraints and situation.
-
-## Decision
-What was selected, and its scope.
-
-## Rationale
-Why this option was chosen over the meaningful alternatives. Label the user's stated reasons separately from inferred implications.
-```
-
-Add Consequences, Alternatives, Status, or References only when useful.
+ADRs are authored by `brain-brainstorm` or `brain-write-plans` under `brain-init/references/adr-authoring.md`. Use that shared compact template (status, scope, decision source, alternatives, rationale, consequences, references, optional supersession). `brain-update` **indexes existing ADRs and links their decisions**; it never creates, rewrites or silently approves ADR content.

@@ -55,7 +55,7 @@ Use current code and tests (`file:line`) to establish existing behavior. Preserv
 
 ### User-directed implementation design
 
-Give the user room to describe **how they want the code to work**: ownership, patterns to use or avoid, existing classes to extend, data flow, and important signatures or method outlines. Ask for these preferences when they materially affect the proposed architecture, but never require the user to specify details they do not care about. Start with the user's preferred design; assess it against actual code, requirements, correctness, and maintenance cost, and explain concrete concerns instead of silently replacing it. Distinguish **binding established preferences** from tentative ideas and illustrative examples. More detailed code design may be explored later through `/brain-design-implementation`.
+Give the user room to describe **how they want the code to work**: ownership, patterns to use or avoid, existing classes to extend, data flow, and important signatures or method outlines. Ask for these preferences when they materially affect the proposed architecture, but never require the user to specify details they do not care about. Start with the user's preferred design; assess it against actual code, requirements, correctness, and maintenance cost, and explain concrete concerns instead of silently replacing it. Distinguish **binding established preferences** from tentative ideas and illustrative examples. More detailed code design may be explored later through `/brain-write-plans`.
 
 ## 3. Investigate facts yourself
 
@@ -124,7 +124,7 @@ When every row is **Established** or **Deferred**, ask: "Is there anything else 
 
 ## 7. Confirm the direction
 
-Present the final summary in this format, which `brain-write-spec` consumes:
+Present the final summary in this format, which `brain-write-plans` consumes:
 
 ```markdown
 ## Direction: <feature>
@@ -154,6 +154,6 @@ Present the final summary in this format, which `brain-write-spec` consumes:
 
 Ask the user to confirm the direction, including each **Unchanged** and **Assumptions** line, before treating it as established. If it was already confirmed in the discussion, do not ask again. Do not begin implementation without authorization.
 
-Once the user has established a nontrivial direction and wants a durable record, write the brief at `.brain/features/<feature-slug>/01-brief/brief.md` using the complete template in `feature-document-templates.md`. Preserve the objective, motivation, in-scope and unchanged behavior, success criteria, binding design preferences, source evidence and unresolved consequential decisions. Keep stable `BRF-<NNN>` IDs on revision. Do not create an empty placeholder or require a separate approval transition. A simple direct implementation may skip the brief.
+Once the user has established a nontrivial direction and wants a durable record, write the brief at `.brain/features/<feature-slug>/01-brief/brief.md` using the complete template in `feature-document-templates.md`. Preserve the objective, motivation, in-scope and unchanged behavior, success criteria, binding design preferences, source evidence and unresolved consequential decisions. Keep stable `BRF-<NNN>` IDs on revision. Do not create an empty placeholder or require a separate approval transition. A simple direct implementation may skip the brief. Evaluate any established architectural decision against `../brain-init/references/adr-authoring.md`: write one ADR when warranted and authorized, or link an existing ADR. Do not require a brief, duplicate a decision in another ADR, or create an accepted record for a pending user decision. If written, report its path and reference it in the brief when present; leave root indexing to `brain-update`.
 
-The direction summary remains usable by `brain-write-spec` or directly by `brain-implement`. Advancing to the next requested skill uses established decisions without a new approval prompt. If a fresh session needs the decisions, create one compact authoritative record or a handoff pointing to it; do not duplicate normative text. Do not automatically invoke `brain-update`.
+The direction summary remains usable by `brain-write-plans` or directly by `brain-implement`. Advancing to the next requested skill uses established decisions without a new approval prompt. If a fresh session needs the decisions, create one compact authoritative record or a handoff pointing to it; do not duplicate normative text. Do not automatically invoke `brain-update`.
