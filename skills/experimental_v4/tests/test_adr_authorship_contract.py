@@ -19,7 +19,7 @@ class ADRAuthorshipContract(unittest.TestCase):
         contract = read("brain-init/references/adr-authoring.md").lower()
         for required in (
             "established", "credible alternatives", "future maintainer",
-            "reversal difficulty is not", "skip", "trivial",
+            "reversal difficulty is", "not** a prerequisite", "skip", "trivial",
             "without asking a separate", "no separate", "not established",
         ):
             self.assertIn(required, contract)
