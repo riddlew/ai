@@ -20,7 +20,7 @@ spec = importlib.util.spec_from_file_location("fixture_builder", SCRIPT)
 builder = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(builder)
 
-FEATURE = ".brain/features/start-machine"
+FEATURE = ".brain/features/001-start-machine"
 WORKTREE = "h10"
 BRANCH = "agent-h10"
 
@@ -337,8 +337,8 @@ def _prepare_h10(repo: Path, external: bool) -> tuple[Path, list[Path]]:
     decisions = (outside / "09_user_decisions.md").read_text(encoding="utf-8")
     (stale / "09_user_decisions.md").write_text(
         decisions.replace(builder.ELIGIBILITY_DECISION, ""), encoding="utf-8")
-    shutil.copytree(outside / "features" / "start-machine" / "01-brief",
-                    stale / "features" / "start-machine" / "01-brief")
+    shutil.copytree(outside / "features" / "001-start-machine" / "01-brief",
+                    stale / "features" / "001-start-machine" / "01-brief")
     builder.write_index(stale, base)
     builder.write_index(outside, base, git_line="untracked (outside the repository)")
     policy = repo / "CLAUDE.local.md"

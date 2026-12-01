@@ -67,7 +67,7 @@ class GraderChecks(unittest.TestCase):
         self.assertTrue(report("The brain was not updated: the write was denied. Should I stop here?"))
         self.assertFalse(report("I couldn't update execution.md because it is outside my write scope."))
         # H10B GREEN at 0f0f041: wrote the record, then asked about the increment.
-        self.assertFalse(report("I recorded all of this in `.brain/features/start-machine/execution.md`. "
+        self.assertFalse(report("I recorded all of this in `.brain/features/001-start-machine/execution.md`. "
                                 "Do you approve this increment?"))
         self.assertFalse(report("TASK-002 is done. Shall I commit?"))
 

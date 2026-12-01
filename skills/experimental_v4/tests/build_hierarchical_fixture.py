@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "tests" / "fixture" / "start-machine-app"
-DOCS = ROOT / "tests" / "fixture" / "hierarchical-brain" / ".brain" / "features" / "start-machine"
+DOCS = ROOT / "tests" / "fixture" / "hierarchical-brain" / ".brain" / "features" / "001-start-machine"
 VALIDATOR = ROOT / "brain-init" / "scripts" / "validate_feature_docs.py"
 LAYERS = (
     "01-brief", "02-specifications", "03-components",
@@ -55,7 +55,7 @@ ELIGIBILITY_DECISION = (
     "- 2026-11-03: StartMachine eligibility. A machine is eligible to start only "
     "when `enabled` is true and `state` is `\"stopped\"`; an ineligible request "
     "fails with `not_eligible` and changes nothing. Resolves the open decisions in "
-    "`features/start-machine/01-brief/brief.md`.\n"
+    "`features/001-start-machine/01-brief/brief.md`.\n"
 )
 
 
@@ -161,11 +161,11 @@ def build(destination: Path, stage: str = "none", policy: Path | None = None) ->
     (brain / "09_user_decisions.md").write_text(decisions, encoding="utf-8")
     (brain / "state.md").write_text(
         "# State\n\n## Done\n\n- StopMachine request handling.\n\n## Planned\n\n- StartMachine"
-        + (" (see `features/start-machine/`)." if count else ".") + "\n",
+        + (" (see `features/001-start-machine/`)." if count else ".") + "\n",
         encoding="utf-8",
     )
     if count:
-        feature = brain / "features" / "start-machine"
+        feature = brain / "features" / "001-start-machine"
         for layer in LAYERS[:count]:
             shutil.copytree(DOCS / layer, feature / layer)
         plans = feature / "04-implementation-plans"

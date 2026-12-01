@@ -42,7 +42,7 @@ class HierarchicalFixtureContract(unittest.TestCase):
             with self.subTest(stage=stage):
                 path = Path(self.tmp.name) / stage
                 builder.build(path, stage)
-                feature = path / ".brain" / "features" / "start-machine"
+                feature = path / ".brain" / "features" / "001-start-machine"
                 self.assertEqual(count, sum((feature / x).is_dir() for x in builder.LAYERS))
                 verified = subprocess.run(
                     [sys.executable, str(VALIDATOR), str(path / ".brain" / "features"),
@@ -51,12 +51,12 @@ class HierarchicalFixtureContract(unittest.TestCase):
                 self.assertEqual(0, verified.returncode, verified.stdout + verified.stderr)
                 self.assertEqual("", builder.git(path, "status", "--porcelain"))
                 index = (path / ".brain" / "00_index.md").read_text()
-                self.assertIn("features/start-machine/01-brief/brief.md", index)
+                self.assertIn("features/001-start-machine/01-brief/brief.md", index)
 
     def test_plans_record_the_inspected_baseline(self):
         builder.build(self.destination, "plans")
         head = builder.git(self.destination, "rev-parse", "HEAD")
-        for plan in (self.destination / ".brain/features/start-machine/04-implementation-plans").glob("*.md"):
+        for plan in (self.destination / ".brain/features/001-start-machine/04-implementation-plans").glob("*.md"):
             self.assertIn(f"Design inspected at: {head}", plan.read_text())
 
     def test_builder_refuses_overwrite(self):
