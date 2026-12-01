@@ -47,7 +47,7 @@ class SafeContextContract(unittest.TestCase):
             "knowledge/payments/checks.md": "# Checks\nReview payment validation invariants.\n",
             "knowledge/payments/validation.md": "# Validation\nSee 10_gateway.md for invariants.\n",
             "sources/payment-api.md": "# API\nPayment protocol and source coverage.\n",
-            "features/payments/02-specifications/settlement.md": "# Settlement\n",
+            "features/001-payments/02-specifications/settlement.md": "# Settlement\n",
             "pending/feature--payments.md": "# Pending\n",
         }
         for name, data in self.documents.items():
@@ -99,7 +99,7 @@ class SafeContextContract(unittest.TestCase):
             "knowledge/payments/rules.md", "knowledge/payments/checks.md",
             "knowledge/payments/validation.md",
             "sources/payment-api.md",
-            "features/payments/02-specifications/settlement.md",
+            "features/001-payments/02-specifications/settlement.md",
             "pending/feature--payments.md",
         }
         self.assertTrue(required.issubset(files), required - files)

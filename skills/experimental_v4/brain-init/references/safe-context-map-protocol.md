@@ -10,12 +10,12 @@ The objective is to **avoid repeatedly sending unrelated Brain documents into Cl
 
 The bundled launcher is in the installed brain-init skill's scripts/brain-context. Run it with sh. It prefers Python 3.10+, falls back to Node.js 18+, then POSIX shell/awk/Git; no pip/npm dependencies.
 
-First locate the **single** project Brain according to CLAUDE.local.md. Determine the actual Git branch, relevant feature slugs, and **all known candidate source paths** before planning. A guessed or narrowed path list is not coverage. Claude must expand paths after inspecting owners, callers, tests, configuration and related modules.
+First locate the **single** project Brain according to CLAUDE.local.md. Determine the actual Git branch, relevant numbered feature names or unique stubs, and **all known candidate source paths** before planning. A guessed or narrowed path list is not coverage. Claude must expand paths after inspecting owners, callers, tests, configuration and related modules.
 
     sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-context" plan \
       --brain /absolute/path/to/.brain \
       --branch feature/payment-retry \
-      --feature payment-retry \
+      --feature 001-payment-retry \
       --path src/payments/gateway.py \
       --path tests/test_gateway.py
 

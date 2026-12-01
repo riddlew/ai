@@ -56,7 +56,7 @@ class DeterministicCliContract(unittest.TestCase):
                 invoke(runtime, "doc", "--brain", brain, "--feature", "demo",
                        "--kind", "specification", "--slug", "start",
                        "--parent", "BRF-001", *common)
-                desc = (brain / "features/demo/02-specifications/start.md").read_text()
+                desc = (brain / "features/001-demo/02-specifications/start.md").read_text()
                 self.assertIn("id: SPEC-001", desc)
                 self.assertIn("parents: [BRF-001]", desc)
                 self.assertNotIn("status:", desc)
@@ -100,7 +100,7 @@ class DeterministicCliContract(unittest.TestCase):
                        "--at", "2026-01-01", *common)
                 self.assertIn("Branch: feature/demo",
                     (brain / "pending/feature--demo.md").read_text())
-                record = brain / "features/demo/execution.md"
+                record = brain / "features/001-demo/execution.md"
                 invoke(runtime, "record", "--brain", brain, "--feature", "demo",
                        "--event", "test", "--detail", "passed", *common)
                 before = record.read_bytes()
@@ -109,7 +109,7 @@ class DeterministicCliContract(unittest.TestCase):
                 self.assertEqual(before, record.read_bytes())
                 manifest = invoke(runtime, "context", "--brain", brain,
                                   "--feature", "demo").stdout
-                self.assertIn("DOC features/demo/02-specifications/start.md", manifest)
+                self.assertIn("DOC features/001-demo/02-specifications/start.md", manifest)
                 self.assertIn("DOC 00_index.md", manifest)
                 listing = invoke(runtime, "git", "--repo", repo).stdout
                 self.assertIn("BRANCH", listing)
@@ -117,6 +117,47 @@ class DeterministicCliContract(unittest.TestCase):
                 outcomes.append(snapshot(repo))
         self.assertEqual(outcomes[0], outcomes[1], "Node files differ from Python")
         self.assertEqual(outcomes[0], outcomes[2], "shell files differ from Python")
+
+    def test_numbered_feature_allocation_and_resolution(self):
+        for runtime in ("python", "node", "sh"):
+            with self.subTest(runtime=runtime), tempfile.TemporaryDirectory() as temp:
+                repo = Path(temp)
+                brain = repo / ".brain"
+                brain.mkdir()
+                (brain / "00_index.md").write_text("# Brain\n")
+                features = brain / "features"
+                args = ("doc", "new", "--brain", brain)
+                apply = ("--apply", "--authorized-root", repo)
+                preview = invoke(runtime, *args, "--feature", "http-refactor", "--kind", "brief")
+                self.assertIn("001-http-refactor", preview.stdout)
+                self.assertFalse(features.exists())
+                invoke(runtime, *args, "--feature", "http-refactor", "--kind", "brief", *apply)
+                invoke(runtime, *args, "--feature", "001-http-refactor", "--kind", "specification", "--parent", "BRF-001", *apply)
+                self.assertTrue((features / "001-http-refactor/02-specifications/http-refactor.md").is_file())
+                invoke(runtime, *args, "--feature", "http-refactor", "--kind", "execution", *apply)
+                self.assertTrue((features / "001-http-refactor/execution.md").is_file())
+                (features / "007-other").mkdir()
+                invoke(runtime, *args, "--feature", "new-work", "--kind", "execution", *apply)
+                self.assertTrue((features / "008-new-work/execution.md").is_file())
+                for identifier in ("http-refactor", "001-http-refactor"):
+                    result = invoke(runtime, "context", "--brain", brain, "--feature", identifier)
+                    self.assertIn("features/001-http-refactor/execution.md", result.stdout)
+                for invalid in ("004-missing", "../bad"):
+                    result = invoke(runtime, *args, "--feature", invalid, "--kind", "brief", *apply, ok=False)
+                    self.assertNotEqual(result.returncode, 0)
+                (features / "009-http-refactor").mkdir()
+                result = invoke(runtime, *args, "--feature", "http-refactor", "--kind", "plan", *apply, ok=False)
+                self.assertNotEqual(result.returncode, 0)
+                (features / "009-http-refactor").rmdir()
+                (features / "007-duplicate").mkdir()
+                self.assertNotEqual(invoke(runtime, "validate", "--brain", brain, ok=False).returncode, 0)
+                (features / "007-duplicate").rmdir()
+                (features / "legacy").mkdir()
+                self.assertNotEqual(invoke(runtime, *args, "--feature", "newer", "--kind", "brief", *apply, ok=False).returncode, 0)
+                self.assertNotEqual(invoke(runtime, "validate", "--brain", brain, ok=False).returncode, 0)
+                (features / "legacy").rmdir()
+                (features / "999-final").mkdir()
+                self.assertNotEqual(invoke(runtime, *args, "--feature", "overflow", "--kind", "brief", *apply, ok=False).returncode, 0)
 
     def test_init_preserves_customized_guide(self):
         for runtime in ("python", "node", "sh"):
@@ -206,7 +247,7 @@ class DeterministicCliContract(unittest.TestCase):
                          str(FIXTURE / "features"), "--check-coverage"],
                          text=True, capture_output=True)
         self.assertEqual(expected.returncode, 0, expected.stderr + expected.stdout)
-        doc = FIXTURE / "features/start-machine/05-tasks/TASK-001-registry-start.md"
+        doc = FIXTURE / "features/001-start-machine/05-tasks/TASK-001-registry-start.md"
         expected_hashes = subprocess.run(["python3", str(VALIDATOR),
                          "--show-parent-hashes", str(doc)],
                          text=True, capture_output=True)
@@ -223,7 +264,7 @@ class DeterministicCliContract(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp) / ".brain"
             shutil.copytree(FIXTURE, target)
-            doc = target / "features/start-machine/05-tasks/TASK-001-registry-start.md"
+            doc = target / "features/001-start-machine/05-tasks/TASK-001-registry-start.md"
             original = doc.read_text()
             doc.write_text(original.replace("parents: [PLAN-002]",
                                             "parents:\n  - PLAN-002"))
@@ -245,7 +286,7 @@ class DeterministicCliContract(unittest.TestCase):
                 init = ("init", "--repo", repo, "--brain", brain, "--tracking", "tracked",
                         "--apply", "--authorized-root", repo)
                 invoke(runtime, *init)
-                feature = brain / "features/example"
+                feature = brain / "features/001-example"
                 def write(folder, name, doc_id, kind, parents, reqs, body, extra=""):
                     dest = feature / folder
                     dest.mkdir(parents=True, exist_ok=True)
@@ -283,39 +324,39 @@ class DeterministicCliContract(unittest.TestCase):
     def test_validation_rejects_structural_defects_in_every_runtime(self):
         changes = {
             "duplicate id": lambda root: shutil.copy2(
-                root / "features/start-machine/05-tasks/TASK-001-registry-start.md",
-                root / "features/start-machine/05-tasks/copy.md"),
+                root / "features/001-start-machine/05-tasks/TASK-001-registry-start.md",
+                root / "features/001-start-machine/05-tasks/copy.md"),
             "unsupported list": lambda root: (
-                root / "features/start-machine/05-tasks/TASK-001-registry-start.md"
-            ).write_text((root / "features/start-machine/05-tasks/TASK-001-registry-start.md"
+                root / "features/001-start-machine/05-tasks/TASK-001-registry-start.md"
+            ).write_text((root / "features/001-start-machine/05-tasks/TASK-001-registry-start.md"
                           ).read_text().replace("parents: [PLAN-002]",
                                                 "parents: PLAN-002")),
             "duplicate metadata": lambda root: (
-                root / "features/start-machine/05-tasks/TASK-001-registry-start.md"
-            ).write_text((root / "features/start-machine/05-tasks/TASK-001-registry-start.md"
+                root / "features/001-start-machine/05-tasks/TASK-001-registry-start.md"
+            ).write_text((root / "features/001-start-machine/05-tasks/TASK-001-registry-start.md"
                           ).read_text().replace("status: approved",
                                                 "status: approved\nstatus: approved")),
             "missing required list": lambda root: (
-                root / "features/start-machine/05-tasks/TASK-001-registry-start.md"
-            ).write_text((root / "features/start-machine/05-tasks/TASK-001-registry-start.md"
+                root / "features/001-start-machine/05-tasks/TASK-001-registry-start.md"
+            ).write_text((root / "features/001-start-machine/05-tasks/TASK-001-registry-start.md"
                           ).read_text().replace("depends_on: []\n", "")),
             "duplicate parent reference": lambda root: (
-                root / "features/start-machine/05-tasks/TASK-001-registry-start.md"
-            ).write_text((root / "features/start-machine/05-tasks/TASK-001-registry-start.md"
+                root / "features/001-start-machine/05-tasks/TASK-001-registry-start.md"
+            ).write_text((root / "features/001-start-machine/05-tasks/TASK-001-registry-start.md"
                           ).read_text().replace("parents: [PLAN-002]",
                                                 "parents: [PLAN-002, PLAN-002]")),
             "wrong kind for folder": lambda root: (
-                root / "features/start-machine/05-tasks/TASK-001-registry-start.md"
-            ).write_text((root / "features/start-machine/05-tasks/TASK-001-registry-start.md"
+                root / "features/001-start-machine/05-tasks/TASK-001-registry-start.md"
+            ).write_text((root / "features/001-start-machine/05-tasks/TASK-001-registry-start.md"
                           ).read_text().replace("kind: task", "kind: specification")),
             "unknown parent": lambda root: (
-                root / "features/start-machine/05-tasks/TASK-001-registry-start.md"
-            ).write_text((root / "features/start-machine/05-tasks/TASK-001-registry-start.md"
+                root / "features/001-start-machine/05-tasks/TASK-001-registry-start.md"
+            ).write_text((root / "features/001-start-machine/05-tasks/TASK-001-registry-start.md"
                           ).read_text().replace("parents: [PLAN-002]",
                                                 "parents: [PLAN-999]")),
             "unknown requirement": lambda root: (
-                root / "features/start-machine/05-tasks/TASK-001-registry-start.md"
-            ).write_text((root / "features/start-machine/05-tasks/TASK-001-registry-start.md"
+                root / "features/001-start-machine/05-tasks/TASK-001-registry-start.md"
+            ).write_text((root / "features/001-start-machine/05-tasks/TASK-001-registry-start.md"
                           ).read_text().replace("SPEC-001#REQ-002",
                                                 "SPEC-999#REQ-001")),
         }
@@ -356,7 +397,7 @@ class DeterministicCliContract(unittest.TestCase):
                         args += ("--slug", {"specification": "spec", "component": "part",
                                            "plan": "design", "task": "work"}[kind])
                     invoke(runtime, *args, *opts)
-                    file = brain / "features/demo" / filename
+                    file = brain / "features/001-demo" / filename
                     self.assertTrue(file.exists(), (runtime, kind))
                     text = file.read_text()
                     self.assertIn("kind:", text)
@@ -367,7 +408,7 @@ class DeterministicCliContract(unittest.TestCase):
                     invoke(runtime, "validate", "--brain", brain).stdout)
 
     def test_context_selection_fingerprints_and_estimates(self):
-        rel = "features/start-machine/02-specifications/start-machine.md"
+        rel = "features/001-start-machine/02-specifications/start-machine.md"
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp) / ".brain"
             shutil.copytree(FIXTURE, target)
@@ -432,7 +473,7 @@ class DeterministicCliContract(unittest.TestCase):
                 self.assertNotEqual(write.returncode, 0)
                 self.assertFalse((outside / "demo/01-brief").exists())
                 (brain / "features").unlink()
-                slot = brain / "features/demo"
+                slot = brain / "features/001-demo"
                 slot.mkdir(parents=True)
                 external = outside / "execution.md"
                 external.write_text("## Checkpoints\n")
@@ -444,7 +485,7 @@ class DeterministicCliContract(unittest.TestCase):
                 self.assertNotEqual(edit.returncode, 0)
                 self.assertEqual(external.read_text(), "## Checkpoints\n")
                 read = invoke(runtime, "context", "--brain", brain,
-                    "--select", "features/demo/execution.md", ok=False)
+                    "--select", "features/001-demo/execution.md", ok=False)
                 self.assertNotEqual(read.returncode, 0)
 
 

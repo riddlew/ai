@@ -48,7 +48,7 @@ A test-first red stage is normal **during** an increment; finish with a buildabl
 
 ## Reuse existing execution history
 
-For feature work with an existing record, use `.brain/features/<feature-slug>/execution.md` and `brain-implement/references/todo-template.md`, not `pair-progress.md` or another checklist. Do not require a record for an informal review. Retain original `Review base`, branch/workspace, collaboration and execution modes, approvals, verification and decisions. For a feature record, optional fields can distinguish the implementation workflow without changing the template contract:
+For feature work with an existing record, use `.brain/features/NNN-<stub>/execution.md` and `brain-implement/references/todo-template.md`, not `pair-progress.md` or another checklist. Do not require a record for an informal review. Retain original `Review base`, branch/workspace, collaboration and execution modes, approvals, verification and decisions. For a feature record, optional fields can distinguish the implementation workflow without changing the template contract:
 
 ```markdown
 Implementation workflow: brain-pair-program

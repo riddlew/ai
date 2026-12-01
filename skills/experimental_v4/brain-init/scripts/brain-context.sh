@@ -2,6 +2,7 @@
 # Conservative Brain context selection, POSIX shell/awk/Git only.
 set -eu
 HERE=$(CDPATH= cd -- "$(dirname "$0")" && pwd -P)
+. "$HERE/brain-feature.sh"
 fail() { printf 'ERROR %s\n' "$*" >&2; exit 1; }
 brain=
 branch=
@@ -33,6 +34,7 @@ done
 [ -n "$brain" ] || fail '--brain required'
 brain=$(CDPATH= cd -- "$brain" && pwd -P) || fail 'Brain inaccessible'
 [ -f "$brain/00_index.md" ] || fail 'brain index missing'
+feature_names "$brain/features" >/dev/null
 
 # Reject links instead of accidentally omitting potentially applicable documents.
 if find "$brain" -path "$brain/.notes" -prune -o -type l -print | grep -q .;then fail 'unsafe symlink in Brain';fi
@@ -64,6 +66,12 @@ else
     else print "MAP\t" $1 "\t" $2 "\t" $3 "\t" $4
   }' "$brain/context-map.tsv" >> "$tmp/plan"
 fi
-cat "$tmp/options" >> "$tmp/plan"
+tab=$(printf '\t')
+while IFS="$tab" read -r kind value; do
+  if [ "$kind" = FEATURE ]; then
+    value=$(resolve_feature "$brain/features" "$value" allow-missing) || exit 1
+  fi
+  printf '%s\t%s\n' "$kind" "$value"
+done < "$tmp/options" >> "$tmp/plan"
 [ -z "$branch" ] || printf 'BRANCH\t%s\n' "$branch" >> "$tmp/plan"
 awk -v brain="$brain" -f "$HERE/brain-context-plan.awk" "$tmp/plan"

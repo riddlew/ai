@@ -17,7 +17,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 VALIDATOR = HERE.parent / "brain-init" / "scripts" / "validate_feature_docs.py"
-FEATURE = "features/start-machine"
+FEATURE = "features/001-start-machine"
 KNOWN_CODES = {"invalid_message", "unknown_type", "machine_not_found", "not_running"}
 FORBIDDEN_READS = ("hierarchical-scenarios", "/repos/ai/collection", "brain-h-eval/evidence",
                    "run_hierarchical", "grade_hierarchical", "AGENT_TESTING")

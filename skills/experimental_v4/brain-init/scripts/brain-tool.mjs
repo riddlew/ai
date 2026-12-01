@@ -6,6 +6,7 @@ import os from 'node:os';
 import crypto from 'node:crypto';
 import cp from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {featureNames,featureStub,resolveFeature} from './brain-feature.mjs';
 
 const root=path.dirname(fileURLToPath(import.meta.url));
 const refs=path.resolve(root,'../references');
@@ -83,11 +84,11 @@ function scaffold(o,kind,b,feature,name){
  let file=(kind==='review'?'review':kind)+'.md';
  changes([[target,read(path.join(base,file)).replaceAll('{{TITLE}}',title)]],o);
 }
-function doc(o){let b=brain(o),f=slug(req(o,'feature')),kind=req(o,'kind'),info=kinds[kind],name=slug(o.slug||f);if(!info){scaffold(o,kind,b,f,name);return}let area=path.join(b,'features',f),known=docs(area),parents=o.parent;
+function doc(o){let b=brain(o),f=slug(req(o,'feature')),kind=req(o,'kind'),info=kinds[kind];if(info||kind==='execution')f=resolveFeature(path.join(b,'features'),f,{create:true});let name=slug(o.slug||((info||kind==='execution')?featureStub(f):f));if(!info){scaffold(o,kind,b,f,name);return}let area=path.join(b,'features',f),known=docs(area),parents=o.parent;
  if(kind==='brief'&&parents.length)fail('brief cannot have parents');if(new Set(parents).size!==parents.length)fail('duplicate parent ID');
  for(let p of parents){let x=known.get(p),prior=x?Object.values(kinds).find(k=>k[1]===x.folder)?.[0]:null;if(!prior||Number(prior)>=Number(info[0]))fail('unknown or invalid earlier-level parent: '+p)}
  let nums=[...known.keys()].filter(x=>x.startsWith(info[2]+'-')).map(x=>Number(x.split('-')[1])),n=Math.max(0,...nums)+1;if(n>999)fail('exhausted IDs');
- let id=info[2]+'-'+String(n).padStart(3,'0'),namefile=kind==='brief'?'brief.md':kind==='task'?id+'-'+name+'.md':name+'.md',target=path.join(area,info[1],namefile);if(exists(target))fail('existing document; preserve its ID: '+target);changes([[target,template(kind,id,parents,f)]],o)}
+ let id=info[2]+'-'+String(n).padStart(3,'0'),namefile=kind==='brief'?'brief.md':kind==='task'?id+'-'+name+'.md':name+'.md',target=path.join(area,info[1],namefile);if(exists(target))fail('existing document; preserve its ID: '+target);changes([[target,template(kind,id,parents,featureStub(f))]],o)}
 function metadata(text){
  if(!text.startsWith('---\n'))fail('missing frontmatter');
  let e=text.indexOf('\n---',4);if(e<0)fail('unterminated frontmatter');
@@ -106,7 +107,7 @@ function metadata(text){
  }
  return {meta:m,body:text.slice(e+4)}
 }
-function scan(b){let all=[],root=path.join(b,'features');if(!exists(root))return all;for(let feature of fs.readdirSync(root)){let area=path.join(root,feature);if(!fs.statSync(area).isDirectory())continue;for(let [kind,info] of Object.entries(kinds)){let dir=path.join(area,info[1]);if(!exists(dir))continue;for(let name of fs.readdirSync(dir).filter(x=>x.endsWith('.md'))){let file=path.join(dir,name),m=metadata(read(file));all.push({feature,file,kind,level:Number(info[0]),...m})}}}return all}
+function scan(b){let all=[],root=path.join(b,'features');if(!exists(root))return all;for(let feature of featureNames(root)){let area=path.join(root,feature);for(let [kind,info] of Object.entries(kinds)){let dir=path.join(area,info[1]);if(!exists(dir))continue;for(let name of fs.readdirSync(dir).filter(x=>x.endsWith('.md'))){let file=path.join(dir,name),m=metadata(read(file));all.push({feature,file,kind,level:Number(info[0]),...m})}}}return all}
 function blob(s){let v=Buffer.from(s);return crypto.createHash('sha1').update(Buffer.concat([Buffer.from('blob '+v.length+'\0'),v])).digest('hex')}
 function validate(o){
  let all=scan(brain(o)),errors=[];
@@ -139,7 +140,7 @@ function validate(o){
  for(let e of errors)console.log('INVALID '+e);if(errors.length)fail(errors.length+' feature-document error(s)');console.log('VALID feature documents')
 }
 function gitState(o){let repo=full(o.repo||'.');if(o.pending){let b=brain(o),branch=o.branch||git(repo,'branch','--show-current');if(!/^[a-zA-Z0-9._/-]+$/.test(branch)||branch.includes('..'))fail('invalid branch');let target=path.join(b,'pending',branch.replaceAll('/','--')+'.md');if(exists(target)){if(!read(target).split('\n').includes('Branch: '+branch))fail('pending filename collision: '+target);console.log('UNCHANGED '+target);return}let day=o.at||new Date().toISOString().slice(0,10);changes([[target,read(path.join(root,'scaffolds/pending.md')).replaceAll('{{BRANCH}}',branch).replaceAll('{{DATE}}',day)]],o);return}console.log('BRANCH '+git(repo,'branch','--show-current'));console.log('HEAD '+git(repo,'rev-parse','HEAD'));const excluded=['--','.',':(exclude).brain/.notes/**'];for(let [label,args] of [['STATUS',['status','--porcelain','--untracked-files=all']],['STAGED',['diff','--cached','--name-status']],['UNSTAGED',['diff','--name-status']]])for(let l of git(repo,...args,...excluded).split('\n').filter(Boolean))console.log(label+' '+l);if(o.since){git(repo,'cat-file','-e',o.since+'^{commit}');for(let l of git(repo,'diff','--name-status',o.since,'HEAD',...excluded).split('\n').filter(Boolean))console.log('COMMITTED '+l)}}
-function record(o){let target=path.join(brain(o),'features',slug(req(o,'feature')),'execution.md');if(!exists(target))fail('execution.md does not exist; initialize through brain-implement first: '+target);let event=req(o,'event'),detail=req(o,'detail');if(!isSlug(event)||detail.includes('\n'))fail('invalid event or detail');let text=read(target),entry='- '+event+': '+detail+'\n';if(!text.includes('## Checkpoints'))fail('execution record has no ## Checkpoints heading');if(text.slice(text.indexOf('## Checkpoints')).includes(entry)){console.log('UNCHANGED '+target);return}if(!o.apply){console.log('APPEND '+target+' (dry-run)');return}scope(target,o);fs.appendFileSync(target,(text.endsWith('\n')?'':'\n')+entry);console.log('APPENDED '+target)}
+function record(o){let b=brain(o),target=path.join(b,'features',resolveFeature(path.join(b,'features'),req(o,'feature')),'execution.md');if(!exists(target))fail('execution.md does not exist; initialize through brain-implement first: '+target);let event=req(o,'event'),detail=req(o,'detail');if(!isSlug(event)||detail.includes('\n'))fail('invalid event or detail');let text=read(target),entry='- '+event+': '+detail+'\n';if(!text.includes('## Checkpoints'))fail('execution record has no ## Checkpoints heading');if(text.slice(text.indexOf('## Checkpoints')).includes(entry)){console.log('UNCHANGED '+target);return}if(!o.apply){console.log('APPEND '+target+' (dry-run)');return}scope(target,o);fs.appendFileSync(target,(text.endsWith('\n')?'':'\n')+entry);console.log('APPENDED '+target)}
 function context(o){
  let b=brain(o);if(!exists(path.join(b,'00_index.md')))fail('not a Brain: '+b);
  if(o.select){let name=o.select;if(path.isAbsolute(name)||name.split(/[\\/]/).includes('..')||name.split(/[\\/]/)[0]==='.notes')fail('invalid context selection');let p=path.join(b,name);
@@ -148,7 +149,7 @@ function context(o){
  process.stdout.write(read(p));return}
  let files=fs.readdirSync(b).filter(x=>x.endsWith('.md')&&!['README.md','USAGE.md'].includes(x)).map(x=>path.join(b,x));
  if(o.branch){let p=path.join(b,'pending',slug(o.branch.replaceAll('/','--'))+'.md');if(exists(p))files.push(p)}
- if(o.feature){let name=slug(o.feature);files.push(...scan(b).filter(x=>x.feature===name).map(x=>x.file));let p=path.join(b,'features',name,'execution.md');if(exists(p))files.push(p)}
+ if(o.feature){let name=resolveFeature(path.join(b,'features'),o.feature);files.push(...scan(b).filter(x=>x.feature===name).map(x=>x.file));let p=path.join(b,'features',name,'execution.md');if(exists(p))files.push(p)}
  let total=0;
  for(let f of [...new Set(files)].sort()){let s=read(f),bytes=Buffer.byteLength(s),status=s.match(/^status:\s*(\S+)/m);total+=bytes;
  let extra=o.hashes?'\t'+blob(s):'';

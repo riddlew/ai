@@ -21,7 +21,7 @@ These are **artifact choices**, not user-visible modes. A medium feature may nee
 | Implementation plan | `04-implementation-plans/<slug>.md` | `plan` | `PLAN-001` |
 | Task | `05-tasks/TASK-001-<slug>.md` | `task` | `TASK-001` |
 
-These paths are relative to `.brain/features/<feature-slug>/`. Preserve existing names/IDs and use actual parent IDs at the nearest applicable governing level; **skipping a level does not justify creating a placeholder**. Full Markdown examples are in `../brain-init/references/feature-document-templates.md`; include frontmatter `id`, `kind`, `parents`, `requirements`, `depends_on`, with `kind: implementation-plan` for plans. Use `SPEC-001#REQ-001` and `SPEC-001#E1` for cross-document traceability. Do not manufacture `status`, `parent_hashes`, or administrative approvals.
+These paths are relative to `.brain/features/NNN-<stub>/`. Preserve existing names/IDs and use actual parent IDs at the nearest applicable governing level; **skipping a level does not justify creating a placeholder**. Full Markdown examples are in `../brain-init/references/feature-document-templates.md`; include frontmatter `id`, `kind`, `parents`, `requirements`, `depends_on`, with `kind: implementation-plan` for plans. Use `SPEC-001#REQ-001` and `SPEC-001#E1` for cross-document traceability. Do not manufacture `status`, `parent_hashes`, or administrative approvals.
 
 ## Review and revision
 

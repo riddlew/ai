@@ -2,6 +2,8 @@
 
 ## Applying the simplified Brain workflow
 
+Feature documents live in `.brain/features/NNN-<stub>/` (e.g. `001-http-refactor/`). Use a feature stub in a new-feature command; the first document creation allocates the next number. Later commands accept the full name or unique stub. All saved paths and links use the full numbered directory. Unnumbered feature directories are unsupported; no migration or renumbering is performed.
+
 **ADRs alongside decisions:** When `brain-brainstorm` or `brain-write-plans` establishes or consumes an approved non-obvious architecture decision, it checks for an existing ADR and writes `.brain/adrs/NNNN-<slug>.md` only when the rationale merits preserving. It links rather than duplicates existing ADRs, records branch/feature scope, and leaves root indexing to explicitly invoked `brain-update`. No extra approval or workflow stage is required. See `brain-init/references/adr-authoring.md`.
 
 **Consolidated planning:** `brain-write-plans` replaces the former separate specification, component, technical design and feature-task skills. One invocation may write the selected artifacts in the unchanged `02-specifications/`, `03-components/`, `04-implementation-plans/` and `05-tasks/` directories. `brain-brainstorm` still owns `01-brief/brief.md`; `brain-plan` still owns multi-session research/decision coordination; implementation still requires `/brain-implement` or selected pairing authorization.
@@ -84,7 +86,7 @@ Use `/brain-pair-program order-cancellation` in place of `/brain-implement` afte
 - **User:** "Should cancellation handle processing orders?" Claude checks the approved behavior and whether the change affects a binding decision; if so, it routes to the owning spec/design skill rather than silently altering the implementation.
 - **After verification:** Move to the service and its tests, then its HTTP consumer and integration coverage. The exact order follows actual repository dependencies, not a universal layer recipe.
 
-All three modes write verification, rulings and checkpoints to the **same** `.brain/features/<feature>/execution.md` that `brain-implement` uses. Developer-led and Learning Mode edits remain user-owned; switching modes requires an explicit choice. Do not present an unfinished, unbuildable piece as accepted, or skip the next checkpoint.
+All three modes write verification, rulings and checkpoints to the **same** `.brain/features/NNN-<stub>/execution.md` that `brain-implement` uses. Developer-led and Learning Mode edits remain user-owned; switching modes requires an explicit choice. Do not present an unfinished, unbuildable piece as accepted, or skip the next checkpoint.
 
 ### Learning Mode: independent implementation with technical mentorship
 
@@ -960,7 +962,7 @@ def render_zpl(label: Label) -> bytes:
     """Serialize a validated label into ZPL bytes."""
 ```
 
-You might instead request `Label.render()` or a builder API. Claude should evaluate the alternatives and **revise the blueprint before coding**. The established design belongs in the feature's `.brain/features/<feature>/04-implementation-plans/` document when one is used.
+You might instead request `Label.render()` or a builder API. Claude should evaluate the alternatives and **revise the blueprint before coding**. The established design belongs in the feature's `.brain/features/NNN-<stub>/04-implementation-plans/` document when one is used.
 
 ### D. Implement collaboratively
 
@@ -1276,9 +1278,9 @@ Don't reopen established decisions without concrete new evidence.
 |---|---|
 | `.brain/` root knowledge | Project purpose, current architecture, APIs, terminology, decisions, feature state |
 | `.brain/planning/` | Optional multi-session investigations and unresolved dependencies |
-| `.brain/features/<feature>/02-specifications/` | Testable feature requirements when specifications are used |
-| `.brain/features/<feature>/05-tasks/` | Executable feature tasks when useful |
-| `.brain/features/<feature>/04-implementation-plans/` | Established code-level plans; mutable execution lives separately |
+| `.brain/features/NNN-<stub>/02-specifications/` | Testable feature requirements when specifications are used |
+| `.brain/features/NNN-<stub>/05-tasks/` | Executable feature tasks when useful |
+| `.brain/features/NNN-<stub>/04-implementation-plans/` | Established code-level plans; mutable execution lives separately |
 | `.brain/adrs/` | Established architectural decisions and alternatives, authored during brainstorming/planning; indexed by explicitly invoked `brain-update` |
 | Original technical sources | Exact ZPL commands, supported device behavior, platform contracts, and other authoritative details |
 

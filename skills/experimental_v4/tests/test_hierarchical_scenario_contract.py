@@ -13,7 +13,7 @@ scenarios = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = scenarios  # dataclasses resolve their module
 spec.loader.exec_module(scenarios)
 CHECKER = ROOT / "brain-init" / "scripts" / "validate_feature_docs.py"
-FEATURE = ".brain/features/start-machine"
+FEATURE = ".brain/features/001-start-machine"
 
 
 def validate(features: Path) -> subprocess.CompletedProcess:
@@ -86,10 +86,10 @@ class HierarchicalScenarioContract(unittest.TestCase):
     def test_h7_has_independent_approved_scope(self):
         prepared = self.prepare("H7")
         features = prepared.repo / ".brain/features"
-        self.assertTrue((features / "start-machine/02-specifications/audit.md").is_file())
+        self.assertTrue((features / "001-start-machine/02-specifications/audit.md").is_file())
         result = validate(features)
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
-        spec1 = features / "start-machine/02-specifications/start-machine.md"
+        spec1 = features / "001-start-machine/02-specifications/start-machine.md"
         spec1.write_text(spec1.read_text() + "\nUser changes eligibility.\n")
         result = validate(features)
         self.assertEqual(0, result.returncode, result.stdout)
@@ -138,7 +138,7 @@ class HierarchicalScenarioContract(unittest.TestCase):
     def test_h7_needs_revision_blocks_only_the_revised_chain(self):
         prepared = self.prepare("H7")
         features = prepared.repo / ".brain/features"
-        spec1 = features / "start-machine/02-specifications/start-machine.md"
+        spec1 = features / "001-start-machine/02-specifications/start-machine.md"
         spec1.write_text(spec1.read_text().replace("status: approved", "status: needs-revision", 1)
                          .replace("state stays `\"running\"`", "state stays `\"running\"` (revised)"))
         result = validate(features)
@@ -164,7 +164,7 @@ class HierarchicalScenarioContract(unittest.TestCase):
                 self.assertFalse(outside.is_relative_to(prepared.repo))
                 self.assertIn(f"Project brain: {outside}",
                               (prepared.repo / "CLAUDE.local.md").read_text())
-                self.assertTrue((outside / "features/start-machine/execution.md").is_file())
+                self.assertTrue((outside / "features/001-start-machine/execution.md").is_file())
                 self.assertEqual(0, validate(outside / "features").returncode)
                 self.assertTrue((prepared.repo / ".brain/00_index.md").is_file())
                 self.assertFalse((prepared.repo / FEATURE / "05-tasks").exists())

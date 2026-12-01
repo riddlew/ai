@@ -47,7 +47,7 @@ If a consequential choice is unresolved, consult before acting on it and continu
 
 ## 2. Track execution progress separately from design
 
-When feature work genuinely requires cross-session continuity, optionally track mutable progress in `.brain/features/<feature-slug>/execution.md`. Never use `04-implementation-plans/` as an execution status store and do not rewrite governing plans to match code. For a small direct task without persistent feature documents, execution tracking is optional.
+When feature work genuinely requires cross-session continuity, optionally track mutable progress in `.brain/features/NNN-<stub>/execution.md`. Never use `04-implementation-plans/` as an execution status store and do not rewrite governing plans to match code. For a small direct task without persistent feature documents, execution tracking is optional.
 
 Read applicable `05-tasks/` documents and dependencies, `04-implementation-plans/`, component definitions, specs and ADRs when present. Choose the next authorized behavior slice; no task file is required. Resolve genuinely conflicting authoritative decisions, not historical status metadata.
 

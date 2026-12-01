@@ -22,7 +22,7 @@ class FeatureDocumentContract(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.feature = Path(self.temp.name) / "features" / "start-machine"
+        self.feature = Path(self.temp.name) / "features" / "001-start-machine"
         self.feature.mkdir(parents=True)
         self.write("BRF-001", "brief")
         self.write("SPEC-001", "specification", parents=["BRF-001"],

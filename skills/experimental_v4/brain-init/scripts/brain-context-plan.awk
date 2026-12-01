@@ -40,7 +40,7 @@ function selector_match(selectors,f,p, a,n,j,v) {
   n=split(selectors,a,";")
   for(j=1;j<=n;j++){
     v=a[j]
-    if(substr(v,1,8)=="feature:" && f!="" && substr(v,9)==f)return 1
+    if(substr(v,1,8)=="feature:" && f!="" && (substr(v,9)==f || (f ~ /^[0-9][0-9][0-9]-/ && substr(v,9)==substr(f,5))))return 1
     if(substr(v,1,5)=="path:" && p!=""){
       v=substr(v,6)
       if(p==v || p==substr(v,1,length(v)-1)&&substr(v,length(v),1)=="/")return 1

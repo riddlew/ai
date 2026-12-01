@@ -280,7 +280,20 @@ def validate_features(features_root: Path, check_coverage: bool = False) -> list
     if not features_root.is_dir():
         return [f"{features_root}: expected directory, found non-directory"]
     errors: list[str] = []
-    for feature in sorted(p for p in features_root.iterdir() if p.is_dir()):
+    numbers = set()
+    for feature in sorted(features_root.iterdir()):
+        if feature.is_symlink():
+            errors.append(f"{feature}: unsafe feature symlink")
+            continue
+        if not feature.is_dir():
+            continue
+        match = re.fullmatch(r"([0-9]{3})-[a-z0-9]+(?:-[a-z0-9]+)*", feature.name)
+        if not match or match[1] == "000":
+            errors.append(f"{feature}: expected NNN-<stub> feature directory")
+            continue
+        if match[1] in numbers:
+            errors.append(f"{feature}: duplicate feature number {match[1]}")
+        numbers.add(match[1])
         errors.extend(validate_feature(feature, check_coverage))
     return errors
 

@@ -10,7 +10,7 @@ The skills are **tools to use when needed**, not a mandatory pipeline. Small cha
 
 ## Hierarchical feature documentation (current architecture)
 
-For new feature work the canonical document structure is `.brain/features/<feature-slug>/01-brief/`, `02-specifications/`, `03-components/`, `04-implementation-plans/`, and `05-tasks/`, with mutable execution state in `execution.md`. The hierarchy is optional and paths/IDs remain unchanged. `brain-write-plans` produces only useful specifications, components, implementation plans and executable tasks, without a required order or approval gate; never create placeholder documents. There is no legacy feature-document layout support. The normative contract, templates, and worked example ship at `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md`, `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-templates.md`, and `${CLAUDE_SKILL_DIR}/../brain-init/references/start-machine-example.md`.
+For new feature work the canonical document structure is `.brain/features/NNN-<stub>/01-brief/`, `02-specifications/`, `03-components/`, `04-implementation-plans/`, and `05-tasks/`, with mutable execution state in `execution.md`. The hierarchy is optional. Feature directories use stable three-digit numbers, allocated on first document creation, e.g. `001-http-refactor/`. Commands accept a full numbered name or unique stub; saved paths use the full name. Unnumbered directories are unsupported; no automatic migration or renumbering. Document IDs and inner folders are unchanged. `brain-write-plans` produces only useful specifications, components, implementation plans and executable tasks, without a required order or approval gate; never create placeholder documents. There is no legacy feature-document layout support. The normative contract, templates, and worked example ship at `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md`, `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-templates.md`, and `${CLAUDE_SKILL_DIR}/../brain-init/references/start-machine-example.md`.
 
 ## Install
 
@@ -77,7 +77,7 @@ See `USAGE.md` for example workflows, when to use `brain-brainstorm` and `brain-
 ├── diagnoses/           Investigation records when needed
 ├── pending/             Branch-specific knowledge pending merge
 └── features/
-    └── <feature-slug>/
+    └── NNN-<stub>/
         ├── 01-brief/brief.md
         ├── 02-specifications/<name>.md
         ├── 03-components/<name>.md
@@ -166,7 +166,7 @@ For example, a request to extend communication in an existing `Session` does not
 
 ## Compacting existing Brain documentation
 
-Use `/brain-compact .brain/features/<feature-slug> --preview-only` to **preview**, without modifying files, a reduced-prose version of one feature's documents. Review the diff and authoritative references; request an owner-applied edit only when normative meaning, provenance and verification history are preserved. Historical parent hashes do not require descendant reapproval. A broad `/brain-compact .brain` request works in reviewed batches, never a bulk silent rewrite. All new documents use the same concise-writing rules automatically.
+Use `/brain-compact .brain/features/NNN-<stub> --preview-only` to **preview**, without modifying files, a reduced-prose version of one feature's documents. Review the diff and authoritative references; request an owner-applied edit only when normative meaning, provenance and verification history are preserved. Historical parent hashes do not require descendant reapproval. A broad `/brain-compact .brain` request works in reviewed batches, never a bulk silent rewrite. All new documents use the same concise-writing rules automatically.
 
 ## Improve the workflow after friction
 
@@ -208,7 +208,7 @@ Example: Add a `--json` option to an existing export command.
 1. Use `brain-plan` to record the objective, dependencies, investigations, and decisions in `.brain/planning/<feature>/`.
 2. Resolve planning tickets through research, user consultation, or minimal prototypes. These are **not** executable implementation tasks.
 3. Once enough behavior is settled, prepare the brief/specifications and (where useful) functional components, established technical plans, and executable tasks.
-4. Use `brain-implement` to execute explicitly authorized work, resuming from `.brain/features/<feature>/execution.md` while rechecking Git, code, and verification on each session.
+4. Use `brain-implement` to execute explicitly authorized work, resuming from `.brain/features/NNN-<stub>/execution.md` while rechecking Git, code, and verification on each session.
 
 ### Diagnose and fix a failure
 
@@ -252,7 +252,7 @@ Brain implementation has separate collaboration preferences and execution mode. 
 A substantial feature keeps stable design and mutable execution evidence in **different documents**:
 
 ```text
-.brain/features/start-machine/
+.brain/features/001-start-machine/
 ├── 02-specifications/message-contract.md
 ├── 03-components/message-routing.md
 ├── 04-implementation-plans/routing.md

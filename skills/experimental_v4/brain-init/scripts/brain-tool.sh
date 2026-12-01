@@ -3,6 +3,7 @@
 set -eu
 HERE=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
 REFS=$HERE/../references
+. "$HERE/brain-feature.sh"
 die() { printf 'ERROR %s\n' "$*" >&2; exit 1; }
 need() { [ -n "$2" ] || die "--$1 is required"; }
 slug() { case "$1" in ''|*[!a-z0-9-]*|*-|-*|*--) die "invalid slug: $1";; esac; }
@@ -240,7 +241,14 @@ init)
   ;;
 doc)
   need brain "$BRAIN";need feature "$FEATURE";need kind "$KIND";slug "$FEATURE"
-  [ -n "$NAME" ] || NAME=$FEATURE;slug "$NAME"
+  case "$KIND" in
+    brief|specification|component|plan|task|execution) FEATURE=$(resolve_feature "$BRAIN/features" "$FEATURE" create);;
+  esac
+  case "$KIND" in
+    brief|specification|component|plan|task|execution) default_name=$(feature_stub "$FEATURE");;
+    *) default_name=$FEATURE;;
+  esac
+  [ -n "$NAME" ] || NAME=$default_name;slug "$NAME"
   case "$KIND" in
     execution|planning-index|planning-ticket|diagnosis|review) scaffold "$KIND" "$FEATURE" "$NAME";exit 0;;
     brief) num=01;folder=01-brief;prefix=BRF;;
@@ -278,7 +286,7 @@ doc)
   case "$KIND" in brief) filename=brief.md;;task)filename=$id-$NAME.md;;*)filename=$NAME.md;;esac
   target=$area/$folder/$filename
   [ ! -e "$target" ] || die "existing document: $target"
-  awk -v num="$num" -v id="$id" -v parents="$PARENTS" -v kind="$KIND" -v feature="$FEATURE" '
+  awk -v num="$num" -v id="$id" -v parents="$PARENTS" -v kind="$KIND" -v feature="$(feature_stub "$FEATURE")" '
     BEGIN {fence=sprintf("%c%c%c",96,96,96);list="[";n=split(parents,a," ");for(i=1;i<=n;i++)if(a[i]!=""){if(list!="[")list=list", ";list=list a[i]}list=list"]"}
     /^## / && $2==num{active=1;next}
     active && index($0,fence"markdown")==1 {inside=1;next}
@@ -323,7 +331,7 @@ git)
   ;;
 record)
   need brain "$BRAIN";need feature "$FEATURE";need event "$EVENT";need detail "$DETAIL"
-  slug "$FEATURE";slug "$EVENT"
+  slug "$EVENT";FEATURE=$(resolve_feature "$BRAIN/features" "$FEATURE")
   target=$BRAIN/features/$FEATURE/execution.md
   [ -f "$target" ] || die "execution record missing: $target"
   grep -Fx '## Checkpoints' "$target" >/dev/null || die 'missing Checkpoints heading'
@@ -358,7 +366,7 @@ context)
     [ ! -f "$f" ] || emit_context_doc "$f" "pending/$safe.md"
   fi
   if [ -n "$FEATURE" ]; then
-    slug "$FEATURE";dir=$BRAIN/features/$FEATURE
+    FEATURE=$(resolve_feature "$BRAIN/features" "$FEATURE");dir=$BRAIN/features/$FEATURE
     if [ -d "$dir" ]; then
       find "$dir" -type f -name '*.md' | LC_ALL=C sort | while IFS= read -r p;do
         n=$(printf '%s' "$p" | sed "s|^$BRAIN/||")
@@ -372,6 +380,7 @@ context)
   ;;
 validate)
   need brain "$BRAIN"
+  feature_names "$BRAIN/features" >/dev/null
   tmp=$(mktemp -d);trap 'rm -rf "$tmp"' 0 HUP INT TERM
   : > "$tmp/manifest"
   if [ -d "$BRAIN/features" ]; then
