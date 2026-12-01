@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import crypto from 'node:crypto';
+import {featureNames,featureStub,resolveFeature} from './brain-feature.mjs';
 
 const VERSION='# brain-context-map v1';
 const EXCLUDED=new Set(['README.md','USAGE.md']);
@@ -37,7 +38,7 @@ function inventory(brain){
 const governed=rel=>!rel.startsWith('features/')&&!rel.startsWith('pending/');
 function scopeMatch(selectors,features,paths){
  return selectors.split(';').some(item=>{
-  if(item.startsWith('feature:'))return features.includes(item.slice(8));
+  if(item.startsWith('feature:'))return features.some(f=>f===item.slice(8)||featureStub(f)===item.slice(8));
   if(item.startsWith('path:')){const p=item.slice(5);return paths.some(candidate=>candidate===p.replace(/\/$/,'')||(p.endsWith('/')&&candidate.startsWith(p)))}
   return false
  })
@@ -138,6 +139,8 @@ function parseArgs(argv){
 function main(){
  const args=parseArgs(process.argv.slice(2)),brain=fs.realpathSync(args.brain);
  const docs=inventory(brain);
+ featureNames(path.join(brain,'features'));
+ args.features=args.features.map(f=>resolveFeature(path.join(brain,'features'),f,{allowMissing:true}));
  if(args.action==='map'){
   console.log(VERSION);console.log('# Review scope declarations before using selective loading.');
   for(let [name,content] of [...docs].sort(([a],[b])=>a<b?-1:a>b?1:0))if(governed(name))console.log(name+'\tglobal\t-\t'+blob(content));

@@ -12,6 +12,8 @@ import re
 import subprocess
 import sys
 
+from brain_feature import feature_names, feature_stub, resolve_feature
+
 VERSION = "1"
 KINDS = {
     "brief": ("01", "01-brief", "BRF", "brief"),
@@ -285,7 +287,12 @@ def doc(options: dict) -> None:
     brain = brain_path(options)
     feature = slug(required(options, "feature"))
     kind = required(options, "kind")
-    name = slug(str(options.get("slug") or feature))
+    if kind in KINDS or kind == "execution":
+        feature = resolve_feature(brain / "features", feature, create=True)
+        default_name = feature_stub(feature)
+    else:
+        default_name = feature
+    name = slug(str(options.get("slug") or default_name))
     if kind not in KINDS:
         scaffold(options, kind, brain, feature, name)
         return
@@ -319,7 +326,7 @@ def doc(options: dict) -> None:
     target = area / folder / filename
     if target.exists():
         raise Problem(f"existing document; preserve its ID: {target}")
-    changes([(target, template(kind, doc_id, parents, feature))], options)
+    changes([(target, template(kind, doc_id, parents, feature_stub(feature)))], options)
 
 
 def load_validator():
@@ -340,6 +347,7 @@ def validate(options: dict) -> None:
         print("parent_hashes: [" + ", ".join(values) + "]")
         return
     feature_root = brain_path(options) / "features"
+    feature_names(feature_root)
     if "affected" in options:
         ident = str(options["affected"])
         docs = {}
@@ -412,7 +420,7 @@ def git_state(options: dict) -> None:
 
 def record(options: dict) -> None:
     brain = brain_path(options)
-    feature = slug(required(options, "feature"))
+    feature = resolve_feature(brain / "features", required(options, "feature"))
     target = brain / "features" / feature / "execution.md"
     if not target.is_file():
         raise Problem(f"execution.md does not exist; initialize through brain-implement first: {target}")
@@ -463,7 +471,7 @@ def context(options: dict) -> None:
         if item.is_file():
             files.append(item)
     if options.get("feature"):
-        feature = slug(str(options["feature"]))
+        feature = resolve_feature(brain / "features", str(options["feature"]))
         files += list((brain / "features" / feature).rglob("*.md"))
     total = 0
     for file in sorted(set(files)):

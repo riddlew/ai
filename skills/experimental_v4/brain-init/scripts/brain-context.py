@@ -13,6 +13,8 @@ from pathlib import Path
 import re
 import sys
 
+from brain_feature import feature_names, feature_stub, resolve_feature
+
 VERSION = "# brain-context-map v1"
 EXCLUDED_ROOT = {"README.md", "USAGE.md"}
 CATALOGS = {"00_index.md", "state.md"}
@@ -74,7 +76,7 @@ def governed(rel: str) -> bool:
 def scope_match(selectors: str, features: list[str], paths: list[str]) -> bool:
     for selector in selectors.split(";"):
         if selector.startswith("feature:"):
-            if selector[8:] in features:
+            if selector[8:] in features or any(feature_stub(f) == selector[8:] for f in features):
                 return True
         elif selector.startswith("path:"):
             prefix = selector[5:]
@@ -230,6 +232,8 @@ def main() -> None:
                         re.fullmatch(r"[A-Za-z0-9._/-]+", args.branch)):
         die("invalid branch")
     docs = inventory(brain)
+    feature_names(brain / "features")
+    features = [resolve_feature(brain / "features", f, allow_missing=True) for f in features]
 
     if args.action == "map":
         print(VERSION)
