@@ -1,6 +1,6 @@
 # Worked example: StartMachine through the five document levels
 
-This is a **planning and traceability example**, not a verified software implementation. The fixture at `skills/experimental_v4/tests/fixture/hierarchical-brain/.brain/features/start-machine/` is synthetic. It can validate document references and coverage, but does not prove an actual TCP server accepts `StartMachine`.
+This is a **planning and traceability example**, not a verified software implementation. The fixture at `skills/experimental_v4/tests/fixture/hierarchical-brain/.brain/features/001-start-machine/` is synthetic. It can validate document references and coverage, but does not prove an actual TCP server accepts `StartMachine`.
 
 ## Starting intent and governing decision
 
