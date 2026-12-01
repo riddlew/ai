@@ -26,7 +26,7 @@ A response to continue accepts **only the presented increment**, not future chan
 
 ## 2. Track execution progress separately from design
 
-For multi-session or complex feature work, optionally use `.brain/features/<feature-slug>/execution.md`, **not** `04-implementation-plans/`, for true review base, verification, blockers, rulings and deviations. Read existing history and preserve factual evidence; do not require an execution record for direct one-session work. Scaffold a missing record with `brain-tool doc new --kind execution` and append verified events with `record`; preview writes and pass the real authorized scope. Do not mark a task complete from a checkbox or successful scaffold.
+For multi-session or complex feature work, optionally use `.brain/features/NNN-<stub>/execution.md`, **not** `04-implementation-plans/`, for true review base, verification, blockers, rulings and deviations. Read existing history and preserve factual evidence; do not require an execution record for direct one-session work. Scaffold a missing record with `brain-tool doc new --kind execution` and append verified events with `record`; preview writes and pass the real authorized scope. Do not mark a task complete from a checkbox or successful scaffold.
 
 If that write is denied or outside the session's authorized boundaries, follow `CLAUDE.local.md` §Worktrees and brain writes. Never route around a restriction. For new/changed tracked work items, review task/plan coverage using `${CLAUDE_SKILL_DIR}/references/impl-plan-review.md`. On resume, inspect the actual diff and any user changes **since the last reviewed checkpoint** before editing.
 

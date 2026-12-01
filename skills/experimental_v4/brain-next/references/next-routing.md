@@ -4,12 +4,14 @@
 
 ## Sources and ownership
 
+Feature identifiers are full `NNN-<stub>` names or unique stubs. Resolve against actual numbered directories, and use the full name for paths and follow-up commands. An ambiguous stub or invalid directory is a blocker, not a reason to create a new feature.
+
 | Evidence | Use | Limitation |
 |---|---|---|
 | `.brain/state.md` and `00_index.md` | Discover features, links, high-level project status | Owned by `brain-update`; potentially stale; never a global active-increment pointer |
 | `01-brief/`, `02-specifications/` | Scope, established requirements and acceptance examples | Check governing decisions and unresolved questions |
 | `03-components/`, `04-implementation-plans/`, `05-tasks/` | Optional coverage, binding design, executable tasks and `depends_on` | Check requirement IDs, `parents` and amendments; historical approval metadata is inert |
-| `features/<feature>/execution.md` | Per-feature increments, review base, verification, blockers and current focus | `brain-implement` owns it; must verify against actual Git/code/tests |
+| `features/NNN-<stub>/execution.md` | Per-feature increments, review base, verification, blockers and current focus | `brain-implement` owns it; must verify against actual Git/code/tests |
 | Git, code, diffs, tests | What is present and verified in the current branch/worktree | Facts about implementation, not authority to rewrite requirements |
 | `pending/<branch>.md` / `planning/` | Current branch facts and longer-running investigation | Do not promote other branches' pending work into this feature |
 

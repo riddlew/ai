@@ -4,7 +4,7 @@ This file is the **single reference** for the hierarchy produced by the Brain sk
 
 ## Structure and purpose
 
-Within `.brain/features/<feature-slug>/`:
+Within `.brain/features/NNN-<stub>/`:
 
 | Level | Directory | Owns / answers |
 |---|---|---|
@@ -16,6 +16,10 @@ Within `.brain/features/<feature-slug>/`:
 | Execution (outside levels) | `execution.md` | Actual progress, evidence, review, blockers, and deviations |
 
 Other project brain material retains its purpose: root knowledge documents and `state.md`; durable architectural decisions under `adrs/`; cross-session unresolved planning in `planning/`; reviews, source maps, branch pending changes, and domain knowledge. They are **not additional composition levels**.
+
+## Feature identity and allocation
+
+Every feature directory has a unique three-digit number (001–999) followed by a lowercase hyphenated stub, e.g. `001-http-refactor`. Allocate the next number after the highest existing feature number, starting at 001. Use `brain-tool doc new --feature <stub>` to allocate on the first authorized document write (including an execution-only feature). A preview never reserves a number. Subsequent commands accept the exact full numbered directory name or an unambiguous stub. Use the resolved full name in saved paths, links and indexes. Reject an unknown explicit numbered name, ambiguous stub, duplicate feature number or unnumbered feature directory; do not guess or create a parallel directory. Never renumber, migrate or silently rename existing features. The separate `planning/` research workspace and per-feature BRF/SPEC/CMP/PLAN/TASK identifiers are unchanged. If the CLI is unavailable, apply the same rules manually within authorized write scope.
 
 ## Frontmatter (minimal YAML subset)
 
