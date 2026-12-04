@@ -258,7 +258,7 @@ Claude should **not** ask whether fields are little-endian or big-endian: the pr
 
 ### Collaboratively plan TCP test coverage (inline during brainstorming)
 
-**Model (main session):** **Opus** (`high`, `brain-test` planning); **Opus** (`xhigh`) for complex framing, lifecycle, concurrency or interoperability risk.
+**Testing activity (main session):** **Opus** (`high`, collaborative test planning); **Opus** (`xhigh`) for complex framing, lifecycle, concurrency or interoperability risk.
 
 Ask Claude to inspect the existing tests and propose a risk-based strategy rather than generating test methods immediately. Discuss this illustrative matrix and adapt expected outcomes to the actual agreed protocol:
 
@@ -513,7 +513,7 @@ For an isolated one-line defect with a strong regression test, proportional self
 
 ## Step 1: `/brain-review-architecture` — Discover evidence
 
-**Model (main session):** **Opus** (`xhigh` for complex cross-module architecture, otherwise `high`, `brain-review-architecture`).
+**Model (main session):** **Opus** (`high`, `brain-review-architecture`); use `xhigh` for complex cross-module architecture.
 
 Standalone architecture reviews save a revision-specific report under `.brain/reviews/architecture/<NN>-<slug>/review.md` when a writable brain exists. Subsequent reviews validate prior findings against current code rather than assuming they remain correct.
 
@@ -1220,7 +1220,7 @@ Produce golden ZPL tests for the supported barcode behavior and regression tests
 ## Feature cycle 5 — Add USB printing
 
 **Skills:** `brain-plan` (if feasibility is unresolved) → `brain-brainstorm` → `brain-write-plans` → `brain-implement`  
-**Models (main session):** **Opus** (`high` or `xhigh`, `brain-plan`); **Opus** (`high`, `brain-brainstorm`); **Sonnet** (`high`, `brain-implement`).
+**Models (main session):** **Opus** (`high`, `brain-plan`); **Opus** (`high`, `brain-brainstorm`); **Sonnet** (`high`, `brain-implement`). Use `xhigh` for complex investigations.
 
 USB is not simply TCP with a different address. Supported printer interfaces, OS queues, permissions, drivers, and bidirectional status capabilities may differ.
 

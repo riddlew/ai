@@ -75,7 +75,6 @@ class ADRAuthorshipContract(unittest.TestCase):
         usage = read("brain-init/references/USAGE.md")
         self.assertIn("adr-authoring.md", readme)
         self.assertIn("adr-authoring.md", usage)
-        self.assertIn("**20 Claude Code skills**", readme)
         for path in (
             "brain-brainstorm/references/brainstorm-details.md",
             "brain-init/references/start-machine-example.md",

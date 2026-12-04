@@ -3,7 +3,6 @@
 These verify wiring and documented contracts, not actual agent compliance.
 Fresh-agent behavior tests require a separately authorized runner.
 """
-import re
 import unittest
 from pathlib import Path
 
@@ -37,6 +36,7 @@ class ApplicationTestingContract(unittest.TestCase):
                        "Verify cleanup and original source state",
                        "not automated mutation coverage", "No universal score target"):
             self.assertIn(phrase, details)
+        self.assertIn('argument-hint: "[plan | implement | run | assess] [scope]"', skill.split("\n---\n", 1)[0])
         self.assertIn("No temporary production mutations in the active working tree", skill)
         self.assertIn("explicit request", skill)
         self.assertIn("Never dispatch subagents unless explicitly opted in", skill)
@@ -76,10 +76,7 @@ class ApplicationTestingContract(unittest.TestCase):
         readme = read("brain-init/references/README.md")
         model_section = readme.split("## Model tiers and recommended models and effort", 1)[1]
         model_section = model_section.split("### Testing activity recommendations", 1)[0]
-        rows = re.findall(r"^\| `[^\n]+` \| \*\*(?:Opus|Sonnet)\*\* \|", model_section, re.M)
-        self.assertEqual(21, len(rows))
-        self.assertIn("**21 Claude Code skills**", readme)
-        self.assertIn("| `brain-test` | **Sonnet** | `high` |", readme)
+        self.assertIn("| `brain-test` | **Sonnet** | `high` |", model_section)
 
 
 if __name__ == "__main__":

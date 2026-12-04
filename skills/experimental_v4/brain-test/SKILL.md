@@ -38,4 +38,4 @@ Treat testing as engineering design, not a byproduct of implementation. Use the 
 
 **Read on demand:** `${CLAUDE_SKILL_DIR}/references/testing-details.md` for detailed technique selection, collaborative scenario table, mutation workflow, execution cadence, and quality criteria. Follow the shared project policy and existing producer ownership; do not invoke `brain-update` automatically. `brain-test-skill` remains separate for testing AI skills.
 
-**Recommended next step:** State one useful next action or blocker; a recommendation is not authorization.
+**Recommended next step:** End the final user-facing reply with one concise, evidence-based next action, naming the appropriate skill or command when useful. If blocked, identify the missing information, prerequisite, or consequential decision instead of advancing; if complete, say no further action is needed. A recommendation is not authorization to execute another step. Keep it outside copy-ready deliverables.
