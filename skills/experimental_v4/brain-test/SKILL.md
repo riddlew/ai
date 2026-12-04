@@ -1,6 +1,7 @@
 ---
 name: brain-test
 description: Collaboratively plan application test coverage, write and run authorized tests, and assess test effectiveness using risk-proportionate verification and mutation testing. Use for feature test strategy, test-suite improvements, regression coverage, or independent test assessment; not for testing AI skill behavior.
+argument-hint: "[plan | implement | run | assess] [scope]"
 ---
 
 # Test
