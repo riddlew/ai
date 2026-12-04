@@ -11,6 +11,10 @@ This reference is **on demand**, not a required sequence. The primary `brain-wri
 
 These are **artifact choices**, not user-visible modes. A medium feature may need only a spec and plan; a complicated feature may need all four; an already settled change may need just tasks, a single plan, or none. If explicitly asked for only a spec, don't automatically write tasks.
 
+## Test strategy in existing artifacts
+
+Use the inline `brain-test` planning activity to examine requirements, current suites and infrastructure; propose behavior/scenario, independent expected outcome, risk, test boundary/type, technique and existing/new coverage. For substantial features discuss missing scenarios, meaningful alternatives and material exclusions with the user. Preserve established decisions without repeated questions. Use a brief for durable success/coverage decisions, a specification for required behavior/examples and verification boundaries, and an implementation plan for the concrete test approach, dependencies, fixtures, execution cadence and scoped effectiveness checks (including mutation where warranted). Tasks cite the applicable coverage and verification, not duplicate the strategy. If a level is skipped, keep the strategy in the nearest useful existing artifact or conversation. Actual commands/results belong to execution evidence, not normative documents.
+
 ## Existing folder and identifier contract
 
 | Artifact | Directory | `brain-tool doc new --kind` | Identity |

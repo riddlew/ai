@@ -1,6 +1,6 @@
 # Claude Code Skills
 
-An opinionated set of **20 Claude Code skills** for collaborative software development, built around a **project brain**: a `.brain/` folder that holds what the project is, how it is built, what you decided, what is open, and what is done. A new session reads the brain instead of re-reading the codebase. The goal is to produce straightforward, maintainable changes while keeping consequential product and architectural decisions under your control.
+An opinionated set of **21 Claude Code skills** for collaborative software development, built around a **project brain**: a `.brain/` folder that holds what the project is, how it is built, what you decided, what is open, and what is done. A new session reads the brain instead of re-reading the codebase. The goal is to produce straightforward, maintainable changes while keeping consequential product and architectural decisions under your control.
 
 The skills are **tools to use when needed**, not a mandatory pipeline. Small changes should stay small; complex or multi-session work can use more structure.
 
@@ -41,6 +41,7 @@ project/
         ├── brain-retro/                 # SKILL.md + references/retro-details.md
         ├── brain-review-merge-request/
         ├── brain-review-security/
+        ├── brain-test/                  # SKILL.md + references/testing-details.md
         ├── brain-test-skill/            # SKILL.md + references/scenario-format.md
         ├── brain-update/                # SKILL.md + references/templates.md
 ```
@@ -50,6 +51,8 @@ The bundled `CLAUDE.local.md` holds the current Brain decision authority and loa
 `brain-brainstorm/scripts/` is an optional browser companion for mockups. It needs Node.js, has no npm dependencies, and makes no network request beyond localhost. It is adapted from obra/superpowers (MIT; see `brain-brainstorm/scripts/LICENSE` and `brain-brainstorm/scripts/README.md`).
 
 `brain-review-architecture`, `brain-review-security`, and `brain-review-merge-request` read the shared finding format and review-storage rules from `${CLAUDE_SKILL_DIR}/../brain-review-code/references/findings.md` and `${CLAUDE_SKILL_DIR}/../brain-review-code/references/report-storage.md`, so install them together with `brain-review-code`. Likewise, `brain-init` uses `brain-update`'s root-file rules and templates, so install the two together.
+
+Install `brain-test` alongside brainstorming, planning, implementation, pairing and code review skills; they use it inline for application testing. `brain-test-skill` remains for testing agent/skill behavior.
 
 Skills labeled **manual** use `disable-model-invocation: true` and must be explicitly invoked (for example, `/brain-review-merge-request`). Other skills may be selected when relevant, and can also be invoked explicitly.
 
@@ -135,8 +138,22 @@ For example, a request to extend communication in an existing `Session` does not
 | `brain-retro` | **Sonnet** | `medium` | **Opus** for ambiguous, consequential process causes across multiple skills or subsystems; always read-only and manual. |
 | `brain-review-merge-request` | **Sonnet** | `high` | **Opus** for large, consequential MRs/PRs with substantial cross-module behavior, protocol/security impact, migration risk, or difficult requirement reconciliation. |
 | `brain-review-security` | **Opus** | `high` | **Sonnet** only for a narrowly scoped, well-understood check with explicit threat assumptions; retain Opus for consequential trust-boundary, authentication, authorization, or cryptographic decisions. |
+| `brain-test` | **Sonnet** | `high` | Opus `high` for collaborative coverage planning; Opus `xhigh` for complex strategy/high-risk independent assessment; Sonnet `medium` for routine runs. See activity guidance below. |
 | `brain-test-skill` | **Sonnet** | `high` | **Opus** when designing subtle adversarial scenarios or interpreting ambiguous, high-impact behavior failures. Test agents should still run at the tier of the role being tested, as defined in the policy. |
 | `write-human` | **Sonnet** | `medium` | **Opus** for lengthy, high-stakes, or technically dense prose where preserving nuanced qualifications and exact meaning requires careful cross-reference checks. Neither tier may invent or alter facts. |
+
+### Testing activity recommendations
+
+| Activity | Model | Effort | When to use |
+|---|---|---|---|
+| Collaborative test planning | **Opus** | `high` | Agree scenarios, expected outcomes and test levels with the user. |
+| Complex test strategy | **Opus** | `xhigh` | Cross-system protocols, concurrency, security, hardware or difficult failure semantics. |
+| Test implementation | **Sonnet** | `high` | Write behavior-focused tests and perform TDD in authorized increments. |
+| Mutation analysis | **Sonnet** | `high` | Investigate surviving mutants, distinguish equivalent mutants, strengthen warranted assertions. |
+| Independent test quality assessment | **Opus** | `high` / `xhigh` | Use xhigh for high-risk or ambiguous coverage; fresh session for independent review. |
+| Routine test execution | **Sonnet** | `medium` | Run known commands, inspect results, report limitations; raise effort for difficult failures. |
+
+These are main-session starting points, not automatic switches or subagent assignments. Keep Opus for collaborative test design in the planning chat and Sonnet for test implementation and mutation analysis in the implementation chat; use an independent review session when warranted. Do not change models just for a routine test run inside a longer session.
 
 **Effort selection:** These are quality-oriented starting points for current Opus and Sonnet models (including the 5.5 generation), not measured optima or enforced skill settings. Use `medium` for bounded reading, synchronization and routine documentation; `high` for consequential reasoning, implementation and review. Escalate a `medium` task to `high` when evidence is difficult to reconcile. Reserve `xhigh` for unusually complex architecture, cross-system planning, difficult debugging or implementation, and high-risk security, concurrency, protocol or data-integrity reviews. For straightforward work, `medium` may also suffice for skills listed at `high`. Select effort independently of model and use only levels supported by the installed model.
 
@@ -166,7 +183,14 @@ For example, a request to extend communication in an existing `Session` does not
 | `brain-retro` **(manual)** | Analyzes evidenced workflow friction and suggests up to three durable improvements; never edits files or runs automatically. | After repeated avoidable rework, context loss, confusing instructions or an explicit request. | Read-only proposals with evidence, confidence and verification ideas. |
 | `brain-review-merge-request` **(manual)** | Reviews an MR/PR against Jira acceptance criteria using `brain-review-code`, adding coverage, tests, performance, and a merge recommendation. Read-only except requested report export. | You want an advisory merge assessment. | Consolidated findings and Approve / Request changes; optional `.brain/reviews/merge-request/<NN>-<slug>/review.md`. |
 | `brain-review-security` | Examines realistic threats, trust boundaries, access control, credentials, and sensitive-data flows. | Work changes a security boundary or you request an audit. | Findings in conversation; optional `.brain/reviews/security/<NN>-<slug>/review.md`. |
+| `brain-test` | Collaboratively plans application coverage, writes/runs explicitly authorized tests, and assesses assertion quality and effectiveness, including scoped mutation testing. | During nontrivial feature planning, implementation, independent review or standalone suite improvement. | Proposed scenarios and strategy in existing owner documents, test changes and observed verification, or evidence-backed assessment findings. No new mandatory file. |
 | `brain-test-skill` | Tests whether a skill changes what an agent does by running it in fresh agents on throwaway fixtures, before and after a change, with pressure scenarios for rules an agent may skip. It reports pass or fail per criterion with verbatim quotes, and never reports a reading of the skill as a test result. | You want to know whether a skill's rule holds, or you are creating a skill or changing what one does. | Per-criterion results in conversation, also recorded in the project's scenarios file when a skill changed. |
+
+## Testing workflow
+
+For nontrivial features, `brain-brainstorm` calls `brain-test` planning inline to discuss behavior, scenarios, suitable test levels, techniques and gaps. `brain-write-plans` records the strategy in existing verification sections when useful. `brain-implement` and `brain-pair-program` use it for test-first increments, baseline/regression checks and effectiveness assessment. `brain-review-code` assesses actual test coverage and assertion quality, considering scoped mutation testing for meaningful logic and high-risk behavior. A small settled bug still goes directly to implementation with a focused regression test. No separate mandatory testing stage, per-test approval, or new document hierarchy.
+
+Standalone examples: `/brain-test plan messaging`, `/brain-test assess messaging`, `/brain-test implement messaging` (explicitly authorized test-only edits), `/brain-test run messaging` (authorized checks). Assessment remains read-only for code/tests; adding infrastructure or production changes needs separate authority. Mutation testing is risk-based, not a universal score gate. See the USAGE guide for concrete scenarios and the testing activity model/effort recommendations above.
 
 ## Compacting existing Brain documentation
 

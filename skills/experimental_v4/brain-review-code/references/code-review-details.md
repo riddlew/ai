@@ -87,6 +87,8 @@ Trace each applicable requirement and specification Example to the implementatio
 
 Undocumented local implementation details are not unsupported behavior. Category: `Requirement`. Give no maintainability advice here.
 
+Apply the inline `brain-test` assessment to the bounded change set: examine actual test bodies, independent expected outcomes, gaps in scenario/type coverage, regression assertions, deterministic fixtures and meaningful failure paths. For relevant high-risk logic consider targeted mutation testing; require safe authorized isolation, a passing baseline and survivor triage, or disclose why it was not run. Never edit reviewed source/tests or mutate the active checkout. Include substantiated test-quality findings in Correctness or Requirement fit as appropriate; no fourth assessment or duplicate ledger.
+
 Also build a coverage table: one row for each specification Example, and one for each acceptance criterion of the tickets in scope, plus one per Review Focus item (`RF<n>`) when provided. An unmet RF row is a finding graded by its effect, and the summary counts include RF rows. Mark a `blocked` RF item `unverifiable`, naming its pending decision. It is not a finding and never enters a fix pass. Mark each row:
 
 - **met** — cite the test that verifies it, or the file:line that implements it and "not executed" when no behavioral check ran; distinguish static code evidence from observed runtime behavior;

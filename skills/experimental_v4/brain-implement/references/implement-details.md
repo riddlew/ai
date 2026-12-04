@@ -72,7 +72,7 @@ If the agreed design cannot support a requirement, explain the concrete problem 
 
 ## 5. Test-first increments
 
-Use red-green cycles for new or changed observable behavior when a reliable test surface exists. Do not request approval per test.
+Apply `brain-test` inline before the first affected increment: reuse the agreed coverage strategy, inspect test infrastructure and baseline, and discuss material coverage gaps for substantial/high-risk changes. Use red-green cycles for new or changed observable behavior when a reliable test surface exists. Do not request approval per test. For test-only improvements to already-correct behavior, use meaningful negative controls or scoped mutation when warranted rather than inventing a red. Use existing strategy and cadence for regression, integration/system or other risk-appropriate checks. At completion assess assertion quality, traceability and mutation effectiveness where applicable; report skipped/blocked checks and keep actual evidence with the implementation owner.
 
 **Start from the specification's Examples.** Each Example is a candidate first test. Then add tests for the stated invariants and failure paths the Examples do not cover; examples are not exhaustive.
 
