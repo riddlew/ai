@@ -13,7 +13,7 @@ POLICY = ROOT / "brain-init/references/CLAUDE.local.md"
 
 class SimplificationContract(unittest.TestCase):
     def test_every_entrypoint_has_a_valid_purpose_and_on_demand_details(self):
-        self.assertEqual(20, len(SKILLS))
+        self.assertEqual(21, len(SKILLS))
         for skill in SKILLS:
             with self.subTest(skill=skill.parent.name):
                 content = skill.read_text(encoding="utf-8")
@@ -83,7 +83,7 @@ class SimplificationContract(unittest.TestCase):
 
     def test_selected_workflow_skills_allow_automatic_invocation_without_waiving_approval(self):
         automatically_invocable = {
-            "brain-write-plans", "brain-explain-changes", "brain-pair-program", "brain-implement",
+            "brain-write-plans", "brain-explain-changes", "brain-pair-program", "brain-implement", "brain-test",
         }
         manual = {"brain-next", "brain-compact", "brain-retro",
                   "brain-distill-content", "brain-review-merge-request",
@@ -111,19 +111,21 @@ class SimplificationContract(unittest.TestCase):
 
     def test_model_tier_readme_covers_every_skill_once(self):
         readme = (ROOT / "brain-init/references/README.md").read_text(encoding="utf-8")
-        heading = "## Model tiers and recommended models\n"
+        heading = "## Model tiers and recommended models and effort\n"
         self.assertEqual(1, readme.count(heading))
         section = readme.split(heading, 1)[1].split("\n## ", 1)[0]
-        entries = re.findall(r"^\| `([^`]+)` \| \*\*(Sonnet|Opus)\*\* \|", section, re.M)
-        names = [name for name, _ in entries]
+        entries = re.findall(r"^\| `([^`]+)` \| \*\*(Sonnet|Opus)\*\* \| `(medium|high|xhigh)` \|", section, re.M)
+        names = [name for name, _, _ in entries]
+        self.assertIn(f"**{len(SKILLS)} Claude Code skills**", readme)
         self.assertEqual(len(SKILLS), len(names))
         self.assertEqual(len(names), len(set(names)), "Each skill must appear exactly once")
         self.assertEqual({skill.parent.name for skill in SKILLS}, set(names))
 
     def test_usage_step_models_match_readme_tiers(self):
         readme = (ROOT / "brain-init/references/README.md").read_text(encoding="utf-8")
-        section = readme.split("## Model tiers and recommended models\n", 1)[1].split("\n## ", 1)[0]
-        tiers = dict(re.findall(r"^\| `([^`]+)` \| \*\*(Sonnet|Opus)\*\* \|", section, re.M))
+        section = readme.split("## Model tiers and recommended models and effort\n", 1)[1].split("\n## ", 1)[0]
+        tiers = {name: (model, effort) for name, model, effort in re.findall(
+            r"^\| `([^`]+)` \| \*\*(Sonnet|Opus)\*\* \| `(medium|high|xhigh)` \|", section, re.M)}
         usage = (ROOT / "brain-init/references/USAGE.md").read_text(encoding="utf-8")
         steps = re.findall(r"(?m)^## Step \d+:.*$", usage)
         self.assertEqual(26, len(steps), "Documented steps must remain model-annotated")
@@ -141,12 +143,16 @@ class SimplificationContract(unittest.TestCase):
         self.assertGreaterEqual(len(annotations), len(steps))
         checked = 0
         for annotation in annotations:
-            for tier, skill in re.findall(r"\*\*(Sonnet|Opus)\*\* \(\x60([^\x60]+)\x60\)", annotation):
-                with self.subTest(skill=skill, tier=tier):
+            if "No skill-specific tier for reviewing source material" in annotation:
+                continue
+            entries = re.findall(r"\*\*(Sonnet|Opus)\*\* \(`(medium|high|xhigh)`, `([a-z][a-z0-9-]+)`\)", annotation)
+            self.assertTrue(entries, f"Missing model/effort/skill annotation: {annotation}")
+            for tier, effort, skill in entries:
+                with self.subTest(skill=skill, tier=tier, effort=effort):
                     self.assertIn(skill, tiers)
-                    self.assertEqual(tiers[skill], tier)
+                    self.assertEqual(tiers[skill], (tier, effort))
                 checked += 1
-        self.assertGreaterEqual(checked, 25, "Verify examples and session model labels")
+        self.assertGreaterEqual(checked, 25, "Verify examples and session model/effort labels")
 
     def test_usage_covers_mid_implementation_revisions(self):
         usage = (ROOT / "brain-init/references/USAGE.md").read_text(encoding="utf-8")
@@ -335,6 +341,7 @@ class SimplificationContract(unittest.TestCase):
             "brain-explain-changes": "explain-details.md",
             "brain-distill-content": "distill-details.md",
             "brain-refine-backlog": "refine-details.md",
+            "brain-test": "testing-details.md",
             "brain-test-skill": "skill-testing-details.md",
             "write-human": "human-writing-details.md",
         }

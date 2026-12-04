@@ -70,7 +70,6 @@ class PlanningConsolidationContract(unittest.TestCase):
     def test_catalog_and_upgrading_guides(self):
         readme = read("brain-init/references/README.md")
         usage = read("brain-init/references/USAGE.md")
-        self.assertIn("**20 Claude Code skills**", readme)
         self.assertEqual(1, len(re.findall(r"^\| `brain-write-plans` \| \*\*Opus\*\* \|", readme, re.M)))
         self.assertEqual(1, len(re.findall(r"^\| `brain-write-plans` \| Adaptively|^\| `brain-write-plans` \| Produces", readme, re.M)))
         for name in RETIRED:

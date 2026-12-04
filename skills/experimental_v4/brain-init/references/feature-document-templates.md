@@ -48,6 +48,8 @@ depends_on: []
 ## Open decisions and exclusions
 ```
 
+When useful, the existing Verification strategy section links requirements/examples to scenarios, independent expected outcomes, test levels/techniques and material coverage exclusions. Use the agreed `brain-test` planning strategy, not a new document kind. The implementation plan carries concrete fixtures, environments, execution cadence and risk-proportionate effectiveness checks; tasks reference applicable evidence. Actual run results belong in execution history.
+
 The specification *declares* its own requirements in the body; the `requirements` metadata lists externally governing requirements only when appropriate, otherwise `[]`.
 
 ## 03 — Component (`03-components/<slug>.md`)

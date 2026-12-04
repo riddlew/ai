@@ -24,6 +24,49 @@ The prompts, file names, code examples, review findings, and test results are **
 
 **Typical session split:** Keep brainstorming and planning together on Opus `high` (or `xhigh` for complex design). If you explicitly need a pre-handoff `brain-update`, keep Opus and lower effort to `medium`; otherwise skip it. Start a fresh Sonnet `high` implementation session from saved documents. Use a fresh Sonnet `high` or Opus `xhigh` review session for substantial changes when independent review is useful; ordinary self-review can stay in the implementation session. Explicitly invoke `brain-update` at `medium` when durable knowledge needs synchronization. Avoid switching models solely for a short step in a long session because a model switch can invalidate the prompt cache. Small settled changes can stay in a single Sonnet session.
 
+## Testing as part of feature design and implementation
+
+Use `brain-test` inline, not a new mandatory chat or workflow stage. During substantial brainstorming, collaborate on the proposed coverage and test types; preserve settled choices in existing brief/specification/plan verification sections through their owners. Implementation reuses the strategy, runs a baseline when feasible, applies TDD, and checks coverage and effectiveness. Review checks actual assertions and risk coverage, including mutation testing where warranted. A small settled change uses a focused regression test without a formal test plan.
+
+| Testing activity | Model | Effort | Example scenario |
+|---|---|---|---|
+| Collaborative test planning | **Opus** | `high` | Agree scenarios, expected outcomes and test levels with the user. |
+| Complex test strategy | **Opus** | `xhigh` | Cross-system protocols, concurrency, security, hardware or difficult failure semantics. |
+| Test implementation | **Sonnet** | `high` | Write behavior-focused tests and perform TDD in authorized increments. |
+| Mutation analysis | **Sonnet** | `high` | Investigate surviving mutants, distinguish equivalent mutants, strengthen warranted assertions. |
+| Independent test quality assessment | **Opus** | `high` / `xhigh` | Use xhigh for high-risk or ambiguous coverage; fresh session for independent review. |
+| Routine test execution | **Sonnet** | `medium` | Run known commands, inspect results, report limitations; raise effort for difficult failures. |
+
+Keep planning activities in the current Opus chat, then implement and analyze scoped mutations in the Sonnet implementation chat. Routine execution does not justify switching models mid-session; lower effort if appropriate. For independent test quality assessment, start a fresh Opus chat with governing documents, actual diff, tests and recorded evidence; use `xhigh` for high-risk cases. Model/effort recommendations do not override delegation or authoring policy.
+
+**Standalone prompts** (each is optional; scope to the relevant feature):
+
+```text
+/brain-test plan messaging
+Propose coverage, test types, expected outcomes and risks. Inspect the existing tests,
+recommend the smallest effective strategy, and discuss meaningful gaps with me.
+Do not write code or tests.
+```
+
+```text
+/brain-test implement messaging
+I authorize adding missing tests for the agreed framing behavior, including boundary
+and regression cases. Do not change production code. Report observed test results.
+```
+
+```text
+/brain-test assess messaging
+Review existing assertions, requirement coverage and test boundaries. Consider targeted
+mutation testing using configured tooling in an authorized isolated environment;
+report material survivors, equivalent/unresolved mutants and limitations. No code edits.
+```
+
+```text
+/brain-test run messaging
+Run the agreed focused tests in the test environment; report commands, actual results,
+skips and blockers. Do not install tools or change source/CI.
+```
+
 ---
 
 # Choosing `brain-brainstorm` vs. `brain-plan`
@@ -213,6 +256,23 @@ Claude should **not** ask whether fields are little-endian or big-endian: the pr
 
 **Decision checkpoint:** Establish consequential architecture and failure semantics; no document status transition. Once a choice such as preserving TCP connection ownership is confirmed, evaluate whether its alternatives and rationale merit a new ADR. If yes, capture it in `.brain/adrs/0001-<slug>.md` (next unused number) with references and scope; do not invent the choice or block planning on a separate ADR approval.
 
+### Collaboratively plan TCP test coverage (inline during brainstorming)
+
+**Testing activity (main session):** **Opus** (`high`, collaborative test planning); **Opus** (`xhigh`) for complex framing, lifecycle, concurrency or interoperability risk.
+
+Ask Claude to inspect the existing tests and propose a risk-based strategy rather than generating test methods immediately. Discuss this illustrative matrix and adapt expected outcomes to the actual agreed protocol:
+
+| Scenario | Type / technique | Evidence |
+|---|---|---|
+| Exact wire encoding and invalid lengths | Unit / golden vectors, boundaries | Literal expected bytes and specified rejection |
+| Fragmented or coalesced frames | Integration / property-based cases | Real buffer and codec, exact ordered messages |
+| Malformed inputs and partial disconnect | Integration / fuzz, fault injection | Specified error/recovery and cleanup |
+| Complete client/server exchange | Contract / end-to-end | Verified interoperability across the real boundary |
+| Concurrent sessions and reconnects | System / load, state transitions | Required isolation, ordering and resource guarantees |
+| Package startup and minimal exchange | Smoke | Critical deployment behavior |
+
+Decide with Claude whether performance/load/soak, security, hardware or other checks are relevant, and agree measurable targets and environments before expensive tests. Identify existing coverage and deliberate exclusions; clarify behavior rather than inventing expected results. `brain-write-plans` records the settled strategy in existing verification sections. No separate test document or per-test approval.
+
 ## Step 2: `/brain-write-plans` — Define correctness and an actionable plan
 
 **Model (main session):** **Opus** (`high`, `brain-write-plans`).
@@ -269,6 +329,8 @@ You inspect the code and request a refinement:
 
 Claude makes the correction and presents the revised increment. Only after you approve does work continue.
 
+Before completion, `brain-test` checks the relevant pre-change baseline, focused red/green evidence, cross-boundary regression runs and test quality. Sonnet `high` can use configured targeted mutation testing for important frame-length guards; a surviving non-equivalent boundary mutant suggests adding a discriminating test. Record actual baseline, command, outcomes, survivors and limits; do not claim a full mutation score from a manual negative control. Use Sonnet `medium` for routine test execution. Keep expensive fuzz/load/soak checks at the agreed CI or release cadence rather than running them after every increment.
+
 ## Step 4: `/brain-review-code` — Independent final review
 
 **Model (main session):** **Sonnet** (`high`, `brain-review-code`).
@@ -298,6 +360,8 @@ The review should assess:
 Claude proposes a focused correction, you review it, and the tests run again. For substantial work, `brain-implement` may invoke `brain-review-code` as part of its final review; avoid duplicating the same assessment unnecessarily.
 
 When explicitly invoked by the user, `brain-update` can record durable verified knowledge according to the project's branch and ownership rules.
+
+For an independent test-quality assessment on high-risk wire contracts, use Opus `high` or `xhigh` in the fresh review session. `brain-review-code` invokes `brain-test` assessment inline: inspect actual test assertions and requirement coverage, investigate material surviving mutants and gaps, distinguish static inspection from executed checks, and recommend corrections without editing reviewed code/tests.
 
 **Completion condition:** Established requirements are covered, blocking findings are resolved and actual verification is recorded.
 
@@ -449,7 +513,7 @@ For an isolated one-line defect with a strong regression test, proportional self
 
 ## Step 1: `/brain-review-architecture` — Discover evidence
 
-**Model (main session):** **Opus** (`xhigh` for complex cross-module architecture, otherwise `high`, `brain-review-architecture`).
+**Model (main session):** **Opus** (`high`, `brain-review-architecture`); use `xhigh` for complex cross-module architecture.
 
 Standalone architecture reviews save a revision-specific report under `.brain/reviews/architecture/<NN>-<slug>/review.md` when a writable brain exists. Subsequent reviews validate prior findings against current code rather than assuming they remain correct.
 
@@ -1156,7 +1220,7 @@ Produce golden ZPL tests for the supported barcode behavior and regression tests
 ## Feature cycle 5 — Add USB printing
 
 **Skills:** `brain-plan` (if feasibility is unresolved) → `brain-brainstorm` → `brain-write-plans` → `brain-implement`  
-**Models (main session):** **Opus** (`high` or `xhigh`, `brain-plan`); **Opus** (`high`, `brain-brainstorm`); **Sonnet** (`high`, `brain-implement`).
+**Models (main session):** **Opus** (`high`, `brain-plan`); **Opus** (`high`, `brain-brainstorm`); **Sonnet** (`high`, `brain-implement`). Use `xhigh` for complex investigations.
 
 USB is not simply TCP with a different address. Supported printer interfaces, OS queues, permissions, drivers, and bidirectional status capabilities may differ.
 
@@ -1459,6 +1523,7 @@ After repeated failed fixes, confusing workflow directions or redundant context 
 | Large feature, rigid protocol | `brain-brainstorm` → optional `brain-write-plans` → `brain-implement` → `brain-review-code`; use `brain-plan` separately for unresolved research | Settle consequential choices, write only useful planning artifacts, then review actual implementation increments. |
 | Identify the next workflow stage or increment | `/brain-next <feature>` (read-only default) | Decide whether to invoke its one evidence-backed recommendation. |
 | Improve recurring workflow problems | Optional `/brain-retro <feature>` (manual, read-only) | Review evidence and explicitly approve any later changes. |
+| Plan or improve application test coverage | `brain-test plan` or `brain-test assess`; explicitly authorize `brain-test implement` for test-only changes | Discuss material coverage choices; assess real assertions and scoped mutation evidence; no mandatory extra stage. |
 | Small, settled feature | `brain-implement` | Review the focused change and verification. |
 | Design-sensitive hands-on implementation | `/brain-pair-program <feature>` after the agreed design | Choose AI-led, developer-led or Learning Mode; verify and review dependency-safe increments with the user before moving on. |
 | Informal coding, review or debugging without a plan | `/brain-pair-program` with a selected mode | Work from actual code and goals; no invented spec, task ID or progress file. |
