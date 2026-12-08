@@ -13,7 +13,7 @@ POLICY = ROOT / "brain-init/references/CLAUDE.local.md"
 
 class SimplificationContract(unittest.TestCase):
     def test_every_entrypoint_has_a_valid_purpose_and_on_demand_details(self):
-        self.assertEqual(21, len(SKILLS))
+        self.assertEqual(22, len(SKILLS))
         for skill in SKILLS:
             with self.subTest(skill=skill.parent.name):
                 content = skill.read_text(encoding="utf-8")
@@ -87,7 +87,7 @@ class SimplificationContract(unittest.TestCase):
         }
         manual = {"brain-next", "brain-compact", "brain-retro",
                   "brain-distill-content", "brain-review-merge-request",
-                  "brain-update", "write-human"}
+                  "brain-update", "brain-write-prompt", "write-human"}
         for name in sorted(automatically_invocable | manual):
             with self.subTest(skill=name):
                 header = (ROOT / name / "SKILL.md").read_text().split("\n---\n", 1)[0]
