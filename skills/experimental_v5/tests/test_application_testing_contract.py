@@ -39,7 +39,8 @@ class ApplicationTestingContract(unittest.TestCase):
         self.assertIn('argument-hint: "[plan | implement | run | assess] [scope]"', skill.split("\n---\n", 1)[0])
         self.assertIn("No temporary production mutations in the active working tree", skill)
         self.assertIn("explicit request", skill)
-        self.assertIn("Never dispatch subagents unless explicitly opted in", skill)
+        self.assertIn("Never dispatch implementation, test execution or review subagents unless explicitly opted in", skill)
+        self.assertIn("automatic read-only context rehearsal", skill)
         self.assertIn("no agent code/test edits", skill)
         self.assertIn("Essential unverified behavior remains open", skill)
 

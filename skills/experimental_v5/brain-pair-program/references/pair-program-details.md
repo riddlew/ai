@@ -5,9 +5,9 @@ Use this when implementation modes or checkpoint behavior need more detail. **Pr
 | Choice | Modes | Controls |
 |---|---|---|
 | Pair programming | **AI-led (recommended)**, **developer-led**, or **Learning Mode** | Who edits code and whether Claude proposes implementation first |
-| Execution | **Inline (recommended)** or **subagents** | Who carries out Claude's research/review |
+| Execution | **Inline (recommended)** or **subagents** | Who carries out implementation/review (context rehearsal is separate) |
 
-Ask once for the pair-programming mode when unspecified and wait. Inline execution defaults automatically; subagents require explicit opt-in. Record the chosen pair mode when continuity warrants it. In developer-led Claude may read code, propose snippets, inspect actual diffs, and perform authorized non-editing checks; it must not write application code, tests or database migrations. Updating the authorized `execution.md` record is permitted. In Learning Mode the user proposes and implements first; Claude mentors without automatically revealing code. Read `learning-mode.md` when selected. Explicitly confirm a switch before Claude takes over edits; subagents do not change authorship or waive consequential user decisions.
+Ask once for the pair-programming mode when unspecified and wait. Inline execution defaults automatically; implementation and review subagents require explicit opt-in; automatic read-only context rehearsal is separate and respects authorship. Record the chosen pair mode when continuity warrants it. In developer-led Claude may read code, propose snippets, inspect actual diffs, and perform authorized non-editing checks; it must not write application code, tests or database migrations. Updating the authorized `execution.md` record is permitted. In Learning Mode the user proposes and implements first; Claude mentors without automatically revealing code. Read `learning-mode.md` when selected. Explicitly confirm a switch before Claude takes over edits; subagents do not change authorship or waive consequential user decisions.
 
 ## Informal coding and review without a plan
 

@@ -5,10 +5,12 @@ on:
     branches: [feature/hierarchical-brain]
     paths:
       - "skills/experimental_v4/**"
+      - "skills/experimental_v5/**"
       - ".github/workflows/brain-static-contracts.yml"
   pull_request:
     paths:
       - "skills/experimental_v4/**"
+      - "skills/experimental_v5/**"
       - ".github/workflows/brain-static-contracts.yml"
   workflow_dispatch:
 
@@ -17,6 +19,10 @@ permissions:
 
 jobs:
   contracts:
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [experimental_v4, experimental_v5]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -25,11 +31,11 @@ jobs:
         with:
           python-version: "3.11"
       - name: Compile validator and contract tests
-        run: python -m compileall -q skills/experimental_v4/brain-init/scripts skills/experimental_v4/tests
+        run: python -m compileall -q skills/${{ matrix.version }}/brain-init/scripts skills/${{ matrix.version }}/tests
       - name: Run Python static contract tests
-        run: python -m unittest discover -s skills/experimental_v4/tests -p 'test_*_contract.py' -v
+        run: python -m unittest discover -s skills/${{ matrix.version }}/tests -p 'test_*_contract.py' -v
       - name: Validate StartMachine feature fixture
         run: >
-          python skills/experimental_v4/brain-init/scripts/validate_feature_docs.py
-          skills/experimental_v4/tests/fixture/hierarchical-brain/.brain/features
+          python skills/${{ matrix.version }}/brain-init/scripts/validate_feature_docs.py
+          skills/${{ matrix.version }}/tests/fixture/hierarchical-brain/.brain/features
           --check-coverage

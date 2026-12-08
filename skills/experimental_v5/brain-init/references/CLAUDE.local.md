@@ -81,12 +81,13 @@ Skills refer to "standard tier" and "strongest tier"; this table provides option
 | Task implementer, task reviewer, scoped re-review, spec, ticket-set, blueprint, and impl plan builder reviews | standard | Sonnet |
 | Difficult diagnostic escalation, high-risk final review or fix pass when warranted | strongest | Opus |
 | Main session: brainstorming, writing specs, collaborative blueprints, architecture review | strongest | Opus |
+| Automatic read-only context rehearsal | economy | Haiku |
 | Main session: coordinating subagent-driven mode | standard | Sonnet |
 | `brain-review-code` delegated assessment subagents | standard | Sonnet |
 | `brain-test-skill` test agents, unless the role under test is strongest tier | standard | Sonnet |
 
 Rules:
-- Every subagent dispatch names its model explicitly, using this table.
+- Every subagent dispatch names its model explicitly, using this table. If the economy model or read-only exploration role cannot be selected, skip rehearsal and continue inline; do not change the main session's model.
 - When a `brain-` skill starts, suggest switching only on a clear mismatch, say so once, and continue either way:
   - Sonnet while brainstorming, writing a spec, collaboratively designing a blueprint, or reviewing architecture → suggest `/model opus`.
   - Opus while coordinating subagent-driven mode → suggest `/model sonnet`.
