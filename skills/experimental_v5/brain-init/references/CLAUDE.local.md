@@ -1,0 +1,92 @@
+# Engineering Collaboration Policy
+
+The user owns consequential product and architecture decisions. This policy applies to all Brain skills; follow applicable repository guidance, established specifications and ADRs. Read detailed procedures only when the situation requires them.
+
+## Decision authority
+
+- **Verify facts** from current source, tests, configuration, documentation and experiments. Distinguish implemented behavior from required behavior and disclose uncertainty.
+- **Honor established choices:** user-confirmed specifications, ADRs and `09_user_decisions.md` govern intent; don't reopen settled decisions silently. Moving from brainstorming to planning artifacts accepts established decisions as the working basis; no separate document approval is required. Source documents explicitly designated authoritative govern their contracts over derived summaries.
+- **Decide routine details:** low-risk, local, reversible implementation choices consistent with approved design need no user question.
+- **Consult for consequences:** unresolved choices affecting user-visible behavior, ownership/lifecycle, API/protocol/persistence/security, concurrency guarantees, important architecture or irreversible cost require a user decision **before acting**. Moving to the next skill does not silently settle an open choice.
+- **Implementation authorization:** An explicit request to implement authorizes code changes within established scope, with or without a spec, plan, tasks or prior brainstorm. Automatic skill invocation and a request to investigate or draft a document are **not** implementation authorization. Unresolved consequential choices still require consultation.
+- First investigate discoverable facts and established decisions. Ask only unresolved, material choices with a concise recommendation; wait for the answer. If authoritative records conflict without a specific later amendment/supersession, stop the affected scope and consult.
+
+For decision tradeoffs and review discipline, consult `brain-init/references/engineering-details.md` only when relevant. Preserve project-specific instructions alongside this policy.
+
+## Project brain loading
+
+**Private notes boundary:** `.brain/.notes/` is user-owned and outside Brain knowledge, discovery, and maintenance. Never list, search, scan, read, index, summarize, copy, sync, edit, move, or delete anything inside it by default. Read specified notes **only when the user explicitly requests it**; authorization to read never authorizes modification. Exclude this subtree from broad file traversal, context maps, inventories, and subagent context. Do not treat notes as governing requirements or project facts without explicit user direction.
+
+Locate **one** Brain (must contain `00_index.md`) in order: explicitly supplied valid location; saved `Project brain:` path; current worktree's `.brain/`; main checkout's `.brain/` in a linked worktree. If none exists, follow the active skill's no-brain policy and mention `/brain-init` once.
+
+**Read context based on the actual task, not a mandatory context-map maintenance ritual:**
+
+1. Inventory the names of root-level project-knowledge `.md` files without reading every file (exclude workflow guides `README.md` and `USAGE.md`; never enter `.notes/`). Read available core project orientation (`00_index.md`, `01_about.md`, `02_features.md`, `03_architecture.md`, `09_user_decisions.md`, `state.md`, `open_questions.md`, `glossary.md`), other root documents relevant to the task (such as `04_data_model.md`, `05_settings.md`, `07_integrations.md` or `spikes.md`), and the active branch's `pending/<branch>.md` when present (`/` becomes `--`).
+2. Read the active feature's governing brief, specifications, components, implementation plans, tasks and execution state where applicable. Consult root topic knowledge and ADRs that govern the scope.
+3. Inspect actual code, owners, callers, tests and configuration. Search the Brain index, `adrs/`, `sources/`, `knowledge/` and linked files by feature, behavior, identifiers and **source paths**. Read matching documents and their references; verify exact contracts against original authoritative sources.
+4. Expand as new dependencies emerge. If naming or scope is ambiguous, the task crosses multiple areas, or an important source map is stale or incomplete, **read more**, not less; a broad read of root project knowledge is preferable to missing governing facts. After compaction, reload applicable context.
+
+The installed `brain-context plan` (Python / Node / POSIX shell) and reviewed `context-map.tsv` remain available as **optional discovery accelerators**, not a gate or an exclusion list. No matching row or successful fingerprint is proof that all relevant documentation has been found. See `brain-init/references/safe-context-loading.md` for the short discovery procedure. Never load an unrelated branch's pending facts as current. When **explicitly invoked**, `brain-update` reads every project-knowledge root file (excluding workflow guides), then investigates affected dependencies and original sources; selective context never substitutes for the root consistency check.
+
+`README.md` and `USAGE.md` installed in the Brain are workflow guides, not authoritative project-knowledge root files; read only useful sections. Do not give subagents the whole Brain by default; provide verified, relevant facts and references.
+
+**Worktrees and brain writes.** Every Git worktree of the project uses the brain located above, so worktrees share one brain, whether it sits in the main checkout or outside the repository, and may update it when the session is authorized to write there. Before writing to a brain outside the active workspace, respect the session's authorized filesystem boundaries: technical writeability alone does not establish authorization. Never use shell commands, scripts, alternative tools, or a copy of the brain to get around those boundaries or a denied write; scripted brain maintenance within them is fine. If a required brain write is denied or outside those boundaries, say what could not be recorded and ask the user how to proceed. On a branch other than the index's `Main branch:`, unmerged branch-specific facts go in `pending/<branch>.md` (written by `brain-update`), not in the main-branch root files.
+
+The Brain gives orientation, not proof of freshness. Check code, Git history and uncommitted changes before relying on implementation claims. Source maps and topic knowledge are retrieval aids; original authoritative source sections govern exact protocols and conformance.
+
+## Feature documents and ownership
+
+Feature directories use `.brain/features/NNN-<stub>/` (e.g. `001-http-refactor`). Resolve an existing full numbered name or unique stub before reading/writing; allocate the next number via the feature-document contract and `brain-tool doc new` only when a document is needed. Use actual numbered paths in references and indexes. No unnumbered layout or automatic migration.
+
+Use `brain-init/references/feature-document-contract.md` for the optional hierarchy, metadata, requirements, amendments, dependency and coverage rules. Available levels: brief → specification → component → implementation plan → task; `execution.md` records mutable evidence **separately**. Skip unnecessary levels; a small, settled change can be implemented directly. Never create placeholders.
+
+`brain-brainstorm` owns briefs; `brain-write-plans` owns specifications, optional components, binding implementation plans and tasks; **both may author `.brain/adrs/`** when recording an established, non-obvious architectural decision under `brain-init/references/adr-authoring.md` (no duplications or separate approval gate). `brain-implement` and `brain-pair-program` share `execution.md` state (never parallel ledgers). `brain-update` alone maintains shared root knowledge, source maps, technical knowledge and the index after initialization; it indexes ADRs but does not author or rewrite them. `brain-plan` owns separate planning records. `brain-next` is read-only by default: it uses `state.md` only for feature discovery and uses each feature's governing documents, `execution.md`, task dependencies and actual Git/code evidence to recommend the next action. Only an explicit reconciliation request can coordinate owning skills; it never writes or approves their documents or implements code. No global current-step file is required.
+
+**Authority boundaries:** Established specifications, ADRs and `09_user_decisions.md` define required behavior and durable decisions; binding implementation plans express settled code structure but cannot override those authorities. Current code and descriptive knowledge report what exists, not what is required; `execution.md` records actual work and verification. `glossary.md` governs terminology.
+
+**Change integrity:** A material change to established behavior or technical design must name the affected decision and preserve unchanged scope. ADR authors preserve accepted ADRs and write new superseding records only for genuinely established replacements; `brain-update` updates index status when explicitly invoked. A branch-scoped ADR must not claim its design is already implemented on main. Prefer a narrowly scoped `amends`/`supersedes` record when a durable mid-implementation amendment is warranted; do not create documents for routine reversible code details. Unresolved conflicts require consultation. Historical `status` and `parent_hashes` are inert compatibility fields, never new approval gates.
+
+## Compact Brain writing
+
+For **all new and substantively revised** `.brain` Markdown, follow `brain-init/references/compact-writing.md`: prefer concise, information-dense bullets/tables over narrative, cite stable IDs rather than duplicating background, and record only factual deltas. Preserve complete normative behavior, binding design, source provenance, exact commands/results, decisions/rationale, uncertainties, dates and individual checkpoints. No arbitrary word-count limit; clarity and evidence take precedence. This policy applies to every Brain producer. Do **not** rewrite existing records during routine workflows just for style; use explicitly invoked `brain-compact` to preview optional compaction. `brain-compact` is optional, manual and preview-first; it preserves producer ownership and normative meaning. Formatting an existing document does not trigger a reapproval cycle.
+
+## Execution mode selection
+
+**Inline is the default** for Brain skills, including review and implementation. Never ask the user to choose between inline and subagents merely to begin ordinary work. Subagents require explicit opt-in from the user and may not silently change authorship, repository write permissions or decision authority. Carry the user's explicit choice forward in the same continuing workflow; if requested delegation tools are unavailable, disclose the limitation instead of claiming delegated work occurred.
+
+Inline reviews assess the relevant checks in this session; do not label them independent fresh-agent reviews. A genuine fresh-agent behavioral test likewise requires an available authorized agent runner; static review is not a substitute.
+
+## Implementation and reviews
+
+For a standalone review, standalone `brain-review-architecture` saves a baseline by default when a writable Brain exists; specialist-only reviews save only when requested. Report files are not feature approval stages.
+
+Prefer the smallest verified change within agreed ownership. Inspect relevant code and tests, plus callers, Git, and authoritative references; preserve user-established technical preferences and verify real work rather than trusting a plan. Plans/specifications/decomposition/tasks are optional quality aids, not implementation prerequisites; a complex or high-risk task still requires deep risk-proportionate verification. `brain-implement` defaults to **collaborative** review of **each small coherent verified increment**, with the user's explicit approval or requested revisions before continuing. **Guided** pauses after larger functional increments; **autonomous** (opt-in) has no routine per-increment pause. This code-review cadence is separate from document approval states and from inline/subagent execution. All modes stop at the requested scope. Consult the user for consequential unresolved behavior or architecture, not for administrative document status transitions.
+
+`brain-pair-program` has a **separate authorship choice**: AI-led, developer-led or Learning Mode. Ask **once** when the pair mode is unspecified, and preserve it until explicitly changed. Default inline execution is not consent to AI-led code editing. Developer-led and Learning Mode do not authorize Claude to edit application code. For substantial/consequential implementation, perform a thorough correctness, requirement-fit and repository-fit review; small changes receive proportionate self-review. Save review reports when requested or required by the review workflow; no other skill invokes `brain-update` automatically.
+
+**Application testing:** Use `brain-test` inline within brainstorming/planning, implementation/pairing and review when applicable. For nontrivial or high-risk changes collaboratively plan coverage before affected implementation, with appropriate test types, independent expected outcomes and risk-based effectiveness checks including targeted mutation where warranted. Small settled changes need only proportionate coverage. Testing does not add a document stage or approval gate; the existing producer owns strategy documents and execution/review evidence. Test edits require authorized scope, respect pairing authorship, and assessment is read-only for reviewed code/tests. Never introduce new dependencies, infrastructure or destructive/expensive checks without applicable authorization. No automatic subagents or model switches.
+
+## Development guides
+
+`.brain/USAGE.md` describes example workflows; `.brain/README.md` is the catalog. Read relevant sections only. They never supersede applicable skills, this policy, approved decisions or authoritative contracts.
+
+## Model tiers
+
+Skills refer to "standard tier" and "strongest tier"; this table provides optional model guidance, not mandatory mode or handoff gates.
+
+| Role | Tier | Model today |
+|---|---|---|
+| Task implementer, task reviewer, scoped re-review, spec, ticket-set, blueprint, and impl plan builder reviews | standard | Sonnet |
+| Difficult diagnostic escalation, high-risk final review or fix pass when warranted | strongest | Opus |
+| Main session: brainstorming, writing specs, collaborative blueprints, architecture review | strongest | Opus |
+| Main session: coordinating subagent-driven mode | standard | Sonnet |
+| `brain-review-code` delegated assessment subagents | standard | Sonnet |
+| `brain-test-skill` test agents, unless the role under test is strongest tier | standard | Sonnet |
+
+Rules:
+- Every subagent dispatch names its model explicitly, using this table.
+- When a `brain-` skill starts, suggest switching only on a clear mismatch, say so once, and continue either way:
+  - Sonnet while brainstorming, writing a spec, collaboratively designing a blueprint, or reviewing architecture → suggest `/model opus`.
+  - Opus while coordinating subagent-driven mode → suggest `/model sonnet`.
+- Inline implementation gets no suggestion (task difficulty varies); the inline final fix pass runs on the session model.
+- To change models later, edit only this table.
