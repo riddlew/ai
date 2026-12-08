@@ -24,6 +24,45 @@ The prompts, file names, code examples, review findings, and test results are **
 
 **Typical session split:** Keep brainstorming and planning together on Opus `high` (or `xhigh` for complex design). If you explicitly need a pre-handoff `brain-update`, keep Opus and lower effort to `medium`; otherwise skip it. Start a fresh Sonnet `high` implementation session from saved documents. Use a fresh Sonnet `high` or Opus `xhigh` review session for substantial changes when independent review is useful; ordinary self-review can stay in the implementation session. Explicitly invoke `brain-update` at `medium` when durable knowledge needs synchronization. Avoid switching models solely for a short step in a long session because a model switch can invalidate the prompt cache. Small settled changes can stay in a single Sonnet session.
 
+## Prepare a better engineering prompt (optional)
+
+**Model (main session):** **Sonnet** (`high`, `brain-write-prompt`); Sonnet `medium` for a small settled prompt or straightforward audit, Opus `high` for complex cross-system constraints, architecture/pattern trade-offs or high-risk omission review.
+
+Use this manual, read-only skill when you have a rough request or an existing prompt that might omit important expectations. It is not a mandatory stage and works without a Brain. It evaluates the complete consideration catalog plus domain-specific risks, investigates relevant context, and asks all material questions together with recommendations. Accept all recommendations or override by number. No extra confirmation is needed after sufficient answers; ask follow-ups only for unresolved material issues. It does not execute the prompt, write files, or record preferences automatically.
+
+```text
+/brain-write-prompt
+
+Help me write a prompt to brainstorm adding retries to our existing HTTP client.
+I want to minimize churn and stay close to the current design.
+```
+
+Illustrative clarification batch (the actual batch adapts to known decisions):
+
+| # | Decision | Recommendation |
+|---|---|---|
+| 1 | Existing design | Surgical edits; retain ownership and APIs. |
+| 2 | Retry semantics | Defer exact retryable errors, backoff and idempotency to brainstorming. |
+| 3 | Dependencies | Reuse existing code; discuss any new dependency. |
+| 4 | Tests | Collaboratively plan test scenarios and levels; preserve regression coverage. |
+| 5 | Git workflow | Suggest commit boundaries and messages, and a final MR description; never commit automatically. |
+
+Reply: "Accept all except #3; a new dependency is acceptable if justified."
+
+The skill returns one complete copy-ready prompt for `/brain-brainstorm` with the agreed constraints, test planning, and later Git workflow expectations. Submit it yourself to start brainstorming. If the task is already settled, target `/brain-implement` instead, with explicit implementation authorization in the submitted prompt. The prompt writer does not change the downstream skill's collaboration, authorship, document ownership, or approval rules. For a generic coding agent, it emits ordinary instructions without Brain commands. If you repeatedly request commit messages or minimal churn, it can recommend storing that preference separately with your approval.
+
+### Compare architectures, patterns and best practices (including for reviews)
+
+```text
+/brain-write-prompt
+
+Help me write a code review prompt for our order service.
+Consider DDD, SOLID, design patterns and architecture, but avoid unnecessary churn.
+Help me compare alternatives and choose rather than deciding for me.
+```
+
+The skill considers relevant principles and patterns, such as strategic/tactical DDD, Clean/hexagonal architecture, layered or modular designs, OO/functional practices, GoF and enterprise patterns. It compares only viable options, including keeping the existing design, and explains concrete trade-offs, a recommendation and when another option would be better. These choices appear in the same numbered batch; you can accept, override or defer them. For a review prompt, select the assessment criteria rather than approve a redesign: ask the reviewer to distinguish defects from optional improvements and compare minimal remedies against larger changes when warranted. No pattern is a universal requirement. The generated prompt preserves your selections and leaves consequential unresolved choices for consultation, without running the review or editing code.
+
 ## Testing as part of feature design and implementation
 
 Use `brain-test` inline, not a new mandatory chat or workflow stage. During substantial brainstorming, collaborate on the proposed coverage and test types; preserve settled choices in existing brief/specification/plan verification sections through their owners. Implementation reuses the strategy, runs a baseline when feasible, applies TDD, and checks coverage and effectiveness. Review checks actual assertions and risk coverage, including mutation testing where warranted. A small settled change uses a focused regression test without a formal test plan.
@@ -1520,6 +1559,7 @@ After repeated failed fixes, confusing workflow directions or redundant context 
 
 | Situation | Typical skill sequence | Your involvement |
 |---|---|---|
+| Prepare or audit an engineering prompt | Optional `/brain-write-prompt <request>` (manual, read-only) | Accept recommendations in one batch or override by number; submit the generated prompt separately. |
 | Large feature, rigid protocol | `brain-brainstorm` → optional `brain-write-plans` → `brain-implement` → `brain-review-code`; use `brain-plan` separately for unresolved research | Settle consequential choices, write only useful planning artifacts, then review actual implementation increments. |
 | Identify the next workflow stage or increment | `/brain-next <feature>` (read-only default) | Decide whether to invoke its one evidence-backed recommendation. |
 | Improve recurring workflow problems | Optional `/brain-retro <feature>` (manual, read-only) | Review evidence and explicitly approve any later changes. |
