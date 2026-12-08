@@ -9,7 +9,7 @@ Review a **bounded change set** for **Correctness**, **Requirement fit**, and **
 
 ## Workflow
 
-**Execution mode:** Default to inline. Subagents require explicit user opt-in; large change sets alone never authorize delegation. Inline runs all three assessments in this session and reports independent-review limitations.
+**Execution mode:** Default to inline. Independent review subagents require explicit user opt-in; large change sets alone never authorize review delegation. Automatic read-only rehearsal may map the diff, dependencies and tests under the shared policy, but must not generate findings or substitute for independent evidence checks. Inline runs all three assessments in this session and reports independent-review limitations.
 
 1. Resolve **the actual comparison** (target base, source HEAD, merge base and working-tree scope). Never substitute the branch's own `@{upstream}` for the intended target. Include staged, unstaged and relevant untracked **contents** whenever in scope; preserve user edits.
 2. Read applicable governing specifications/Examples under `.brain/features/<feature-slug>/02-specifications/`, task acceptance criteria under `05-tasks/` when present, architecture/ADRs and repository guidance. If no authoritative requirement basis is available, explain why Requirement fit is limited; never invent it.

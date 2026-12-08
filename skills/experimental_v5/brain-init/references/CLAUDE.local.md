@@ -19,6 +19,8 @@ For decision tradeoffs and review discipline, consult `brain-init/references/eng
 
 Locate **one** Brain (must contain `00_index.md`) in order: explicitly supplied valid location; saved `Project brain:` path; current worktree's `.brain/`; main checkout's `.brain/` in a linked worktree. If none exists, follow the active skill's no-brain policy and mention `/brain-init` once.
 
+**Automatic context rehearsal (v5).** Before costly source discovery, reuse valid task context or automatically apply `brain-init/references/context-rehearsal.md` (installed with `brain-init`). Read that reference when substantial investigation is expected. Prefer one inexpensive, bounded, read-only exploration agent when it will reduce main-session reading; skip for local or already understood work. This is a narrow default permission for evidence gathering only, independent of execution and collaboration modes. Explicit inline-only/no-agent instructions, tool permissions and stricter skill-specific restrictions take precedence. No new command, user prompt, durable document or approval gate is required. If a suitable read-only economy agent is unavailable, continue inline without asking or claiming delegation occurred. The main session remains responsible for the following context and verification obligations.
+
 **Read context based on the actual task, not a mandatory context-map maintenance ritual:**
 
 1. Inventory the names of root-level project-knowledge `.md` files without reading every file (exclude workflow guides `README.md` and `USAGE.md`; never enter `.notes/`). Read available core project orientation (`00_index.md`, `01_about.md`, `02_features.md`, `03_architecture.md`, `09_user_decisions.md`, `state.md`, `open_questions.md`, `glossary.md`), other root documents relevant to the task (such as `04_data_model.md`, `05_settings.md`, `07_integrations.md` or `spikes.md`), and the active branch's `pending/<branch>.md` when present (`/` becomes `--`).
@@ -52,7 +54,7 @@ For **all new and substantively revised** `.brain` Markdown, follow `brain-init/
 
 ## Execution mode selection
 
-**Inline is the default** for Brain skills, including review and implementation. Never ask the user to choose between inline and subagents merely to begin ordinary work. Subagents require explicit opt-in from the user and may not silently change authorship, repository write permissions or decision authority. Carry the user's explicit choice forward in the same continuing workflow; if requested delegation tools are unavailable, disclose the limitation instead of claiming delegated work occurred.
+**Inline is the default** for Brain skills, including review and implementation. Never ask the user to choose between inline and subagents merely to begin ordinary work. Automatic read-only context rehearsal is the sole exception to explicit subagent opt-in; implementation, independent review, behavioral skill testing and all other delegation require explicit opt-in from the user and may not silently change authorship, repository write permissions or decision authority. Carry the user's explicit choice forward in the same continuing workflow; if requested delegation tools are unavailable, disclose the limitation instead of claiming delegated work occurred.
 
 Inline reviews assess the relevant checks in this session; do not label them independent fresh-agent reviews. A genuine fresh-agent behavioral test likewise requires an available authorized agent runner; static review is not a substitute.
 

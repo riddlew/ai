@@ -10,7 +10,7 @@ Use as an **alternative** to `brain-implement` when the user wants to shape the 
 ## 1. Establish modes, authority and scope
 
 1. **At the beginning**, ask: "Pair mode: **AI-led (recommended)**, **developer-led**, or **Learning Mode**?" **Wait** if unspecified; don't infer choice from a stale record. Switch only with user consent. **Developer-led and Learning Mode forbid Claude editing production code, tests or migrations.**
-2. **Independently**, default to `inline` execution without asking; subagents require explicit user request. Pair mode controls authorship and guidance; execution mode controls delegation. Subagents cannot bypass user authorship or consequential decisions.
+2. **Independently**, default to `inline` execution without asking; implementation and review subagents require explicit user request; automatic read-only context rehearsal is separate and must respect the selected authorship and Learning Mode. Pair mode controls authorship and guidance; execution mode controls delegation. Subagents cannot bypass user authorship or consequential decisions.
 3. Inspect actual code/tests, Git and existing Brain decisions; read specs, plans, tasks and `execution.md` **when present**. A **spec or implementation plan is not required** for informal coding, review or small settled changes; use the user's goal and edits. **Do not invent plans or task IDs.** Respect established requirements, original review base and worktree authority. For substantial/design-sensitive implementation inspect relevant contracts and risks; an optional implementation design can help but is not a prerequisite. Discussion or review **does not authorize AI-led code edits**.
 
 ## 2. Pair in coherent, verifiable increments

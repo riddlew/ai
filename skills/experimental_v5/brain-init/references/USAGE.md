@@ -18,7 +18,9 @@ This guide explains when to use `brain-brainstorm` versus `brain-plan`, then dem
 
 The prompts, file names, code examples, review findings, and test results are **illustrative**, not results from a real repository. Adapt them to your codebase and the capabilities of your installed skills.
 
-**Execution mode:** Inline is the automatic default, including nested reviews. Subagents require explicit opt-in; pair-programming authorship (AI-led, developer-led or Learning Mode) is selected separately.
+**Execution mode:** Inline is the automatic default, including nested reviews. Implementation and independent review subagents require explicit opt-in; automatic read-only context rehearsal is separate; pair-programming authorship (AI-led, developer-led or Learning Mode) is selected separately.
+
+**Automatic context rehearsal:** Use the normal skill commands. Large or unfamiliar investigations automatically use Haiku (economy, low–medium effort if supported) for read-only evidence collection, while your selected main-session model handles decisions, implementation and review. Small/local changes skip rehearsal; brainstorming → planning → implementation reuse current session evidence and refresh affected scope. For a large review the rehearsal maps the comparison and dependencies, not findings. An explicit inline-only/no-agent instruction disables rehearsal; unavailable tools fall back inline. No additional artifact or command is required. Do not assume token savings until measured.
 
 **Model and effort labels** below are main-session recommendations, not automatic switches or mandatory requirements. Use `medium` for routine synchronization/documentation, `high` for design, implementation and review, and `xhigh` for especially difficult or high-risk reasoning, as described in the README. Delegated subagents follow `CLAUDE.local.md` role assignments; these effort labels do not override them.
 

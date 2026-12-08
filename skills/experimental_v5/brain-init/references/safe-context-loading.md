@@ -2,7 +2,7 @@
 
 **Do not trust filenames or a maintained scope map to decide what can be skipped.**
 
-1. Resolve the single project Brain and current branch using `CLAUDE.local.md`.
+1. Resolve the single project Brain and current branch using `CLAUDE.local.md`. Before expensive source exploration, apply the automatic reuse/skip/rehearse decision in `context-rehearsal.md`; continue these steps inline for authority checks and gaps. The optional deterministic planner can supply candidate paths to either approach, never an exclusion list.
 2. Read the core root project context, active feature documents and the current branch's pending notes described in the policy. Never promote another branch's pending notes into the current implementation.
 3. Inspect code owners, callers, tests and configuration. Search `00_index.md`, ADRs, `sources/`, `knowledge/` and linked documents using feature names, behavior, requirement IDs, source paths, error names and integration boundaries.
 4. Read matching topic documents and **follow their links to siblings and original sources**. Read exact protocol/API requirements in their authoritative source, not only in a summary.

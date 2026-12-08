@@ -4,6 +4,10 @@ An opinionated set of **22 Claude Code skills** for collaborative software devel
 
 The skills are **tools to use when needed**, not a mandatory pipeline. Small changes should stay small; complex or multi-session work can use more structure.
 
+## Automatic context rehearsal (experimental v5)
+
+No new command or skill is needed. Project-aware skills automatically reuse valid context, skip rehearsal for small or familiar tasks, and use a read-only economy exploration agent (Haiku when available) for costly discovery. The main session loads a short orientation and requests focused evidence or reads original sources as needed. Context packs are transient session evidence, not Brain documents; changes to scope, Git state, source or governing documents require revalidation. Explicit no-agent instructions and stricter skill policies win; unavailable read-only tools fall back inline. Implementation and independent review still require explicit subagent opt-in, and collaboration modes are unchanged. `brain-update` still performs its full root consistency read inline. See `brain-init/references/context-rehearsal.md`.
+
 ## Current workflow policy
 
 **Default:** `brain-brainstorm` when consequential decisions remain unsettled, then an explicitly requested `brain-implement`. During authorized brainstorming or planning, record established, consequential architecture choices as **short ADRs** when their alternatives and rationale would otherwise be lost; no new skill, approval gate or mandatory intermediate stage. Specifications, components, implementation plans and task documents are optional quality aids, not prerequisites. When used, preserve their complete Markdown structure, requirement/example traceability, source evidence and validation. Historical document `status` and `parent_hashes` are inert; user decisions remain authoritative. No approval-only `brain-update` calls or routine per-increment acceptance pauses. Inline execution defaults, while pairing authorship must be selected separately. The detailed examples below remain available on demand; old approval checkpoint wording describes substantive decisions rather than document status gates.
