@@ -8,6 +8,12 @@ Evaluate the entire consideration catalog. Use an internal inventory of establis
 
 For each material item provide a stable number, decision, recommended answer, why it matters, and a materially different alternative when helpful. Mark a question that requires an explicit decision instead of implying a guessed answer. Use a short list or table; no arbitrary maximum that drops material risks. Include conditional choices in the same batch (e.g., if breaking changes are allowed, specify migration expectations). Prefer evidence and concrete trade-offs over generic advice. Do not force the user to answer catalog categories that don't apply.
 
+## Compare design options without deciding for the user
+
+When a material architecture, pattern, modeling or best-practice choice is open, use `design-options.md` to prepare a concise comparison. Include the current design or simplest viable baseline, other credible alternatives, the concrete problem each solves, advantages, disadvantages, fit with existing constraints, migration/churn cost and test/operational implications. Recommend one with reasoning, uncertainties and conditions that would change the recommendation. Explicitly ask the user to select, reject or defer the choice in the same numbered batch; do not silently adopt a recommendation, even if fashionable or conventionally preferred.
+
+If the user requests a prompt for architecture brainstorming, offer either to settle a high-level preference now or to ask the downstream agent for a fuller evidence-based comparison. For code review, ask which design criteria matter when not already established; do not require the user to select a replacement architecture before a read-only review. A prompt can ask the reviewer to compare remedies and identify design trade-offs, but not to apply changes. Preserve binding decisions and distinguish a new design choice from permission to execute it.
+
 ## Accept compact replies
 
 Say that the user can respond with "Accept all recommendations except #2: ...; #5: defer to brainstorming." Bulk approval applies only to the actual displayed recommendations; overrides replace the corresponding item. A material question without a recommendation must be answered or explicitly deferred. "Use your judgment" delegates routine choices only unless it explicitly selects a material alternative or authorizes an allowed mode; it never overrides governing policy. Skipped material items are unresolved, not consent. Preserve numbering for still-open items, and retain prior answers during revisions.

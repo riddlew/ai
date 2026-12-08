@@ -26,7 +26,7 @@ The prompts, file names, code examples, review findings, and test results are **
 
 ## Prepare a better engineering prompt (optional)
 
-**Model (main session):** **Sonnet** (`high`, `brain-write-prompt`); Sonnet `medium` for a small settled prompt or straightforward audit, Opus `high` for complex cross-system constraints or high-risk omission review.
+**Model (main session):** **Sonnet** (`high`, `brain-write-prompt`); Sonnet `medium` for a small settled prompt or straightforward audit, Opus `high` for complex cross-system constraints, architecture/pattern trade-offs or high-risk omission review.
 
 Use this manual, read-only skill when you have a rough request or an existing prompt that might omit important expectations. It is not a mandatory stage and works without a Brain. It evaluates the complete consideration catalog plus domain-specific risks, investigates relevant context, and asks all material questions together with recommendations. Accept all recommendations or override by number. No extra confirmation is needed after sufficient answers; ask follow-ups only for unresolved material issues. It does not execute the prompt, write files, or record preferences automatically.
 
@@ -50,6 +50,18 @@ Illustrative clarification batch (the actual batch adapts to known decisions):
 Reply: "Accept all except #3; a new dependency is acceptable if justified."
 
 The skill returns one complete copy-ready prompt for `/brain-brainstorm` with the agreed constraints, test planning, and later Git workflow expectations. Submit it yourself to start brainstorming. If the task is already settled, target `/brain-implement` instead, with explicit implementation authorization in the submitted prompt. The prompt writer does not change the downstream skill's collaboration, authorship, document ownership, or approval rules. For a generic coding agent, it emits ordinary instructions without Brain commands. If you repeatedly request commit messages or minimal churn, it can recommend storing that preference separately with your approval.
+
+### Compare architectures, patterns and best practices (including for reviews)
+
+```text
+/brain-write-prompt
+
+Help me write a code review prompt for our order service.
+Consider DDD, SOLID, design patterns and architecture, but avoid unnecessary churn.
+Help me compare alternatives and choose rather than deciding for me.
+```
+
+The skill considers relevant principles and patterns, such as strategic/tactical DDD, Clean/hexagonal architecture, layered or modular designs, OO/functional practices, GoF and enterprise patterns. It compares only viable options, including keeping the existing design, and explains concrete trade-offs, a recommendation and when another option would be better. These choices appear in the same numbered batch; you can accept, override or defer them. For a review prompt, select the assessment criteria rather than approve a redesign: ask the reviewer to distinguish defects from optional improvements and compare minimal remedies against larger changes when warranted. No pattern is a universal requirement. The generated prompt preserves your selections and leaves consequential unresolved choices for consultation, without running the review or editing code.
 
 ## Testing as part of feature design and implementation
 

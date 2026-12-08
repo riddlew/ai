@@ -1,6 +1,6 @@
 # Software engineering prompt consideration catalog
 
-Read the entire catalog for every prompt, including small tasks and existing-prompt audits. Each lens is an internal review question, not a mandatory user question or a required section in the output. Mark established, irrelevant, safe default, material choice or explicitly deferred; investigate facts when possible. Surface every material omission in one batch, combining related decisions. Extend the catalog with domain-specific concerns; it is a baseline, not a ceiling. Do not turn suggestions into approved requirements or design the underlying system instead of preparing its prompt.
+Read the entire catalog for every prompt, including small tasks and existing-prompt audits. Each lens is an internal review question, not a mandatory user question or a required section in the output. Mark established, irrelevant, safe default, material choice or explicitly deferred; investigate facts when possible. Surface every material omission in one batch, combining related decisions. Extend the catalog with domain-specific concerns; it is a baseline, not a ceiling. Do not turn suggestions into approved requirements. Help compare and choose relevant design options when useful to prompt preparation, without taking over the downstream design or implementation workflow.
 
 | Lens | Questions and potential omissions |
 |---|---|
@@ -46,6 +46,27 @@ Read the entire catalog for every prompt, including small tasks and existing-pro
 | Resource constraints | Time, cost, tokens, reasoning effort, model selection, build duration, runtime resources, budget for investigations and risk-proportionate depth. |
 | Instruction precedence | Project policies, user-confirmed decisions, authoritative sources, task-specific constraints, conflicting records and supersession; avoid duplicating or contradicting inherited rules. |
 | Completion behavior | Definition of done, when to stop, partial results, open decisions, blocked/unverified scope, final report and handoff; never claim unobserved success. |
+
+## Software design principles, patterns and architecture
+
+Use these lenses in addition to the general catalog. They are candidates to evaluate, not mandatory architecture or review findings. For relevant material decisions, read `design-options.md` and compare viable alternatives in the same clarification batch.
+
+| Lens | Questions and potential omissions |
+|---|---|
+| Object-oriented design | SOLID in context, encapsulation, cohesion, coupling, information hiding, composition over inheritance, substitutability, interface segregation, dependency inversion, Law of Demeter, Tell Don't Ask, ownership and behavioral invariants. |
+| Functional and data-oriented design | Pure functions, immutability, explicit effects, referential transparency, algebraic data types, composition, pipelines, explicit error values, data layout and performance; trade-offs against mutable state and idiomatic OO or procedural approaches. |
+| Domain-driven design (DDD) | Strategic vs tactical DDD; domain complexity, ubiquitous language, subdomains, bounded contexts, context maps, anti-corruption layers, entities, value objects, aggregates, invariants, domain services/events and repositories; distinguish rich domain models from simple CRUD or transaction scripts. |
+| Application architecture | Existing architecture, layered/N-tier, modular monolith, Clean Architecture, hexagonal architecture (ports and adapters), Onion Architecture, vertical slices, feature-first modules, MVC/MVP/MVVM; choose boundaries and dependency direction based on actual needs. |
+| System architecture | Monolith vs microservices, service-oriented architecture, event-driven, message-oriented, client/server, serverless, pipelines and plugins; independent deployment, ownership, network failure, consistency, scale and operational cost. |
+| Creational design patterns | Factory Method, Abstract Factory, Builder, Prototype, Singleton (global-state and testability risks), dependency injection; prefer direct construction where sufficient. |
+| Structural design patterns | Adapter, Bridge, Composite, Decorator, Facade, Flyweight, Proxy; identify the actual boundary, variation or composition problem before introducing indirection. |
+| Behavioral design patterns | Chain of Responsibility, Command, Interpreter, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method, Visitor; compare simple control flow or language-native constructs, avoid hypothetical extension points. |
+| Enterprise application patterns | Repository, Unit of Work, Data Mapper, Active Record, Identity Map, Service Layer, Transaction Script, Domain Model, CQRS, Event Sourcing, Specification; evaluate actual transaction, query, persistence and domain constraints. |
+| Integration and distributed patterns | Saga, transactional outbox/inbox, idempotent consumer, circuit breaker, bulkhead, retry/backoff, pub/sub, request/reply, API gateway, anti-corruption layer, strangler fig; consider delivery guarantees, failure, observability and operating complexity. |
+| State and concurrency patterns | Explicit state machines, actors, producer/consumer, queues, ownership, locks vs immutable messages, structured concurrency, reactive streams and backpressure; lifecycle, cancellation, ordering and correctness. |
+| Refactoring and evolvability | Characterization tests, incremental extraction, seams, feature toggles, branch by abstraction, strangler migration, duplication vs premature abstraction, design for change only where justified, migration/churn budget. |
+| Pragmatic engineering practices | Design by contract, fail fast vs recovery, least astonishment, explicit contracts, separation of concerns, dependency management, secure defaults, testability, readability, convention over configuration; distinguish established rules from optional style preferences. |
+| Design review criteria | Correctness, invariants, ownership, coupling/cohesion, architecture fit, pattern appropriateness, overengineering, maintainability, testability and evidence of concrete risks; distinguish defects, policy violations, design trade-offs and optional improvements. |
 
 ## Additional domain and lifecycle lenses
 

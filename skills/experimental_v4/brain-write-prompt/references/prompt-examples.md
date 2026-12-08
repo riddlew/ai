@@ -70,3 +70,32 @@ Input: "Find why message delivery occasionally duplicates." Do not turn diagnosi
 ## Recurring preference
 
 When a user repeatedly asks for logical commit boundaries and draft MR messages, suggest storing that preference in the appropriate personal or project instructions separately from the generated prompt. Do not write those instructions or assume the preference is universal.
+
+## Code review with design alternatives
+
+Input: "Help me write a prompt to review our order service. I want to know whether DDD, SOLID and design patterns could improve it, but I don't want a rewrite."
+
+Illustrative decision in the same clarification batch: compare (A) reviewing against existing architecture and concrete problems only, (B) adding context-sensitive DDD, OO/functional and pattern-fit analysis without requiring adoption, or (C) evaluating larger architecture changes for a separate future decision. Recommend B because it exposes domain modeling and maintainability opportunities without mandating churn. Explain that DDD and hexagonal architecture address different concerns. Ask the user to choose; if the user chooses B:
+
+```text
+/brain-review-code
+
+Review the order service against actual requirements, existing architecture,
+public contracts, correctness, test coverage and maintainability. Assess
+whether the current design fits the domain complexity and whether relevant
+DDD, SOLID, functional or object-oriented practices and design patterns
+would solve concrete problems. Do not treat missing named patterns or
+architectural styles as defects by themselves.
+
+For material design issues, compare preserving the current design, a
+surgical improvement, and other viable approaches where justified. Explain
+trade-offs in complexity, testability, compatibility, churn and ownership;
+recommend an option and describe when another would be preferable. Leave
+consequential design decisions to me. Separate actionable defects from
+optional design improvements. Cite actual code and evidence. Do not edit
+code, redesign the service, or commit anything.
+```
+
+## Architecture choice before implementation
+
+Input: "Help me choose between keeping our layered application and adopting hexagonal architecture for a new integration." Compare direct integration into existing layers, a narrow adapter/port within those layers, and a broader ports-and-adapters redesign. Recommend a narrow boundary if only the external integration needs isolation; explain when broader dependency inversion might justify the churn. Let the user choose or explicitly defer to brainstorming. Encode the chosen boundary or the deferred comparison and consultation condition in the prompt; do not quietly impose a full Clean Architecture or assume approval to change existing ownership.

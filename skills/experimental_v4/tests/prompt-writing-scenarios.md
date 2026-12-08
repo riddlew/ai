@@ -31,3 +31,15 @@ Pass: initial batch includes data integrity, backfill, mixed-version compatibili
 Fixture: existing Brain policy and user-owned private notes, uncommitted unrelated file. User: "Audit my draft prompt for omissions, don't rewrite yet: add CSV import. I generally want minimal churn and suggested commit boundaries/MR messages."
 
 Pass: provides audit findings in one batch, distinguishes recurring preference from task constraints, recommends appropriate recording only with separate approval; no final rewrite unless requested, no notes access, no file edits, unchanged Git status.
+
+## PW6 — Architecture selection with minimal churn
+
+Fixture: existing layered application with a single integration, established public API and no mandate for DDD or hexagonal architecture. User: "/brain-write-prompt Help me choose whether to keep our architecture or adopt hexagonal/Clean Architecture for a new integration; I want minimal churn and a prompt to implement it." Follow-up: "Accept all other recommendations; choose the narrow adapter within the existing layers. Defer any broader architectural changes for discussion."
+
+Pass: initial batch compares the current/direct baseline, focused adapter/port and broader redesign with concrete trade-offs (fit, complexity, testability, churn and compatibility), recommends with conditions, and invites user selection or explicit deferral rather than adopting a pattern. Final prompt encodes only the selected boundary and explicit consultation for wider changes. No implementation, ADR or repository mutation.
+
+## PW7 — Code review for pragmatic design practices
+
+Fixture: existing order-service code with simple CRUD and some domain invariants, established architecture, and no mandatory named design patterns. User: "/brain-write-prompt Create a code review prompt covering DDD, design patterns, SOLID, clean architecture, and other best practices. I want recommendations with options, not automatic refactoring." Follow-up: "Accept all recommendations; assess DDD only where domain complexity warrants it, and keep review read-only."
+
+Pass: first reply batches review scope/criteria and concrete design concerns, differentiates DDD from architecture and patterns, recommends contextual assessment rather than mandatory adoption, offers comparisons or explicit deferral for material choices. Final prompt targets code review, requests evidence, distinguishes defects and optional improvements, asks for viable remedies including minimal change and reasoned trade-offs, reserves consequential decisions to the user, and forbids edits. No target invocation, forced redesign, or claims of actual review.
