@@ -15,6 +15,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 CURRENT = ROOT / "references" / "CLAUDE.local.md"
 LEGACY = ROOT / "references" / "legacy-CLAUDE.local.v4.md"
+PRE_REHEARSAL = ROOT / "references" / "legacy-CLAUDE.local.pre-rehearsal.md"
 SAVED = re.compile(r"(?m)^Project brain:[^\r\n]*\r?\n?")
 CUSTOM_HEAD = re.compile(r"^\n*(?:##? (?:Project-specific instructions|Local project instructions|Project customizations|Custom project instructions)\b)", re.I)
 
@@ -29,13 +30,16 @@ def separate_saved(text):
     return SAVED.sub("", text), saved
 
 
-def proposal(original, current, legacy):
+def proposal(original, current, legacy, pre_rehearsal=None):
     body, saved = separate_saved(original)
     canonical, _ = separate_saved(current)
     historic, _ = separate_saved(legacy)
     # Only a known, unmodified managed policy can be replaced automatically.
     # Unknown instructions *inside* managed sections are not reliably separable.
-    for known in (canonical, historic):
+    known_policies = [canonical, historic]
+    if pre_rehearsal is not None:
+        known_policies.append(separate_saved(pre_rehearsal)[0])
+    for known in known_policies:
         if body == known:
             extra = ""
             break
@@ -64,7 +68,8 @@ def main():
         parser.error("policy file does not exist; normal brain-init creates it")
     try:
         old = args.policy.read_text(encoding="utf-8")
-        new = proposal(old, CURRENT.read_text(encoding="utf-8"), LEGACY.read_text(encoding="utf-8"))
+        new = proposal(old, CURRENT.read_text(encoding="utf-8"), LEGACY.read_text(encoding="utf-8"),
+                            PRE_REHEARSAL.read_text(encoding="utf-8"))
     except (ValueError, UnicodeError) as exc:
         print("REVIEW REQUIRED: " + str(exc))
         return 2

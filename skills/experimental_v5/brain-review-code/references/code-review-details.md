@@ -50,7 +50,7 @@ Also read applicable repository guidance, tooling configuration, `.brain/glossar
 
 ## 3. Choose the execution mode
 
-- **Default inline:** Use the current session for all assessments unless the user explicitly requested subagents. Scope, component count and changed-line count do not authorize delegation.
+- **Default inline:** Use the current session for all assessments unless the user explicitly requested subagents. Scope, component count and changed-line count do not authorize assessment delegation. Shared automatic read-only context rehearsal can map evidence, not produce findings.
 - **Inline:** Complete all three assessments in this session, even for large changes. Do not revise earlier conclusions to match later ones. Report that assessments did not run in separate contexts.
 - **Delegated (explicit opt-in):** Only if the user selected subagents, dispatch one standard-tier subagent per assessment with isolated packets (below). If selected tools are unavailable, report the limitation; do not claim independent assessments.
 

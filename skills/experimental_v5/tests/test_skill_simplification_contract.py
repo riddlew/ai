@@ -31,8 +31,12 @@ class SimplificationContract(unittest.TestCase):
         code = (ROOT / "brain-review-code/SKILL.md").read_text()
         pair = (ROOT / "brain-pair-program/SKILL.md").read_text()
         self.assertIn("Inline is the default", policy)
-        self.assertIn("Subagents require explicit opt-in", policy)
+        self.assertIn("Automatic read-only context rehearsal is the sole exception to explicit subagent opt-in", policy)
+        self.assertIn("implementation, independent review, behavioral skill testing and all other delegation require explicit opt-in", policy)
         self.assertIn("Default to inline", code)
+        self.assertIn("Independent review subagents require explicit user opt-in", code)
+        self.assertIn("must not generate findings", code)
+        self.assertIn("implementation and review subagents require explicit user request", pair)
         self.assertIn("Pair mode", pair)
         self.assertIn("ask:", pair.lower())
 

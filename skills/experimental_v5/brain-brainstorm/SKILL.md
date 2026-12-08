@@ -9,7 +9,7 @@ Settle genuinely consequential behavior and design decisions **before** writing 
 
 ## Workflow
 
-1. Read applicable project decisions, architecture, source and tests under `CLAUDE.local.md`. Note the objective, established scope, binding design preferences and affected behavior.
+1. Apply the shared automatic context rehearsal procedure in `${CLAUDE_SKILL_DIR}/../brain-init/references/context-rehearsal.md` before costly discovery. Read applicable project decisions, architecture, source and tests under `CLAUDE.local.md`. Note the objective, established scope, binding design preferences and affected behavior.
 2. Maintain a small decision table: `Established`, `Investigate`, `User decision`, `Deferred`. Resolve factual questions yourself. For user decisions, compare the smallest viable approach against materially different alternatives, including preservation of existing ownership.
 3. Ask the smallest set of prerequisite-resolved questions (usually 1–3); state evidence, tradeoffs and a recommendation. Wait for answers. Do not invent extra requirements, decisions or speculative architecture.
 4. Verify observable success/failure/boundary behavior and the user's intentional design choices. For nontrivial or high-risk work, invoke `brain-test` planning inline (or read its skill and relevant reference when invocation is unavailable): investigate existing coverage, propose concrete expected outcomes, appropriate test types/techniques and meaningful gaps, and discuss coverage and tradeoffs with the user before affected implementation. Preserve settled test decisions in the brief when written; no per-test approval or mandatory separate test artifact. Mark unresolved consequential decisions explicitly; don't silently settle them as implementation details.

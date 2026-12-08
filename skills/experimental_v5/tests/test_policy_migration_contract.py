@@ -33,6 +33,18 @@ class PolicyMigration(unittest.TestCase):
             self.assertEqual(0, run(policy, "--apply", "--authorized-root", root).returncode)
             self.assertEqual(updated, policy.read_text())
 
+    def test_pre_rehearsal_policy_migrates(self):
+        old = (ROOT / "brain-init/references/legacy-CLAUDE.local.pre-rehearsal.md").read_text()
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            policy = root / "CLAUDE.local.md"
+            policy.write_text(old + "Project brain: /tmp/existing-brain\n")
+            self.assertEqual(0, run(policy).returncode)
+            self.assertEqual(old + "Project brain: /tmp/existing-brain\n", policy.read_text())
+            self.assertEqual(0, run(policy, "--apply", "--authorized-root", root).returncode)
+            self.assertIn("Automatic context rehearsal (v5)", policy.read_text())
+            self.assertEqual(1, policy.read_text().count("Project brain: /tmp/existing-brain"))
+
     def test_separate_custom_instructions_survive(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

@@ -19,6 +19,8 @@ For decision tradeoffs and review discipline, consult `brain-init/references/eng
 
 Locate **one** Brain (must contain `00_index.md`) in order: explicitly supplied valid location; saved `Project brain:` path; current worktree's `.brain/`; main checkout's `.brain/` in a linked worktree. If none exists, follow the active skill's no-brain policy and mention `/brain-init` once.
 
+**Automatic context rehearsal (v5).** Before costly source discovery, reuse valid task context or automatically apply `brain-init/references/context-rehearsal.md` (installed with `brain-init`). Read that reference when substantial investigation is expected. Prefer one inexpensive, bounded, read-only exploration agent when it will reduce main-session reading; skip for local or already understood work. This is a narrow default permission for evidence gathering only, independent of execution and collaboration modes. Explicit inline-only/no-agent instructions, tool permissions and stricter skill-specific restrictions take precedence. No new command, user prompt, durable document or approval gate is required. If a suitable read-only economy agent is unavailable, continue inline without asking or claiming delegation occurred. The main session remains responsible for the following context and verification obligations.
+
 **Read context based on the actual task, not a mandatory context-map maintenance ritual:**
 
 1. Inventory the names of root-level project-knowledge `.md` files without reading every file (exclude workflow guides `README.md` and `USAGE.md`; never enter `.notes/`). Read available core project orientation (`00_index.md`, `01_about.md`, `02_features.md`, `03_architecture.md`, `09_user_decisions.md`, `state.md`, `open_questions.md`, `glossary.md`), other root documents relevant to the task (such as `04_data_model.md`, `05_settings.md`, `07_integrations.md` or `spikes.md`), and the active branch's `pending/<branch>.md` when present (`/` becomes `--`).
@@ -52,7 +54,7 @@ For **all new and substantively revised** `.brain` Markdown, follow `brain-init/
 
 ## Execution mode selection
 
-**Inline is the default** for Brain skills, including review and implementation. Never ask the user to choose between inline and subagents merely to begin ordinary work. Subagents require explicit opt-in from the user and may not silently change authorship, repository write permissions or decision authority. Carry the user's explicit choice forward in the same continuing workflow; if requested delegation tools are unavailable, disclose the limitation instead of claiming delegated work occurred.
+**Inline is the default** for Brain skills, including review and implementation. Never ask the user to choose between inline and subagents merely to begin ordinary work. Automatic read-only context rehearsal is the sole exception to explicit subagent opt-in; implementation, independent review, behavioral skill testing and all other delegation require explicit opt-in from the user and may not silently change authorship, repository write permissions or decision authority. Carry the user's explicit choice forward in the same continuing workflow; if requested delegation tools are unavailable, disclose the limitation instead of claiming delegated work occurred.
 
 Inline reviews assess the relevant checks in this session; do not label them independent fresh-agent reviews. A genuine fresh-agent behavioral test likewise requires an available authorized agent runner; static review is not a substitute.
 
@@ -64,7 +66,7 @@ Prefer the smallest verified change within agreed ownership. Inspect relevant co
 
 `brain-pair-program` has a **separate authorship choice**: AI-led, developer-led or Learning Mode. Ask **once** when the pair mode is unspecified, and preserve it until explicitly changed. Default inline execution is not consent to AI-led code editing. Developer-led and Learning Mode do not authorize Claude to edit application code. For substantial/consequential implementation, perform a thorough correctness, requirement-fit and repository-fit review; small changes receive proportionate self-review. Save review reports when requested or required by the review workflow; no other skill invokes `brain-update` automatically.
 
-**Application testing:** Use `brain-test` inline within brainstorming/planning, implementation/pairing and review when applicable. For nontrivial or high-risk changes collaboratively plan coverage before affected implementation, with appropriate test types, independent expected outcomes and risk-based effectiveness checks including targeted mutation where warranted. Small settled changes need only proportionate coverage. Testing does not add a document stage or approval gate; the existing producer owns strategy documents and execution/review evidence. Test edits require authorized scope, respect pairing authorship, and assessment is read-only for reviewed code/tests. Never introduce new dependencies, infrastructure or destructive/expensive checks without applicable authorization. No automatic subagents or model switches.
+**Application testing:** Use `brain-test` inline within brainstorming/planning, implementation/pairing and review when applicable. For nontrivial or high-risk changes collaboratively plan coverage before affected implementation, with appropriate test types, independent expected outcomes and risk-based effectiveness checks including targeted mutation where warranted. Small settled changes need only proportionate coverage. Testing does not add a document stage or approval gate; the existing producer owns strategy documents and execution/review evidence. Test edits require authorized scope, respect pairing authorship, and assessment is read-only for reviewed code/tests. Never introduce new dependencies, infrastructure or destructive/expensive checks without applicable authorization. No automatic test implementation, execution or assessment delegation or main-session model switches; automatic read-only context rehearsal may gather evidence only.
 
 ## Development guides
 
@@ -79,12 +81,13 @@ Skills refer to "standard tier" and "strongest tier"; this table provides option
 | Task implementer, task reviewer, scoped re-review, spec, ticket-set, blueprint, and impl plan builder reviews | standard | Sonnet |
 | Difficult diagnostic escalation, high-risk final review or fix pass when warranted | strongest | Opus |
 | Main session: brainstorming, writing specs, collaborative blueprints, architecture review | strongest | Opus |
+| Automatic read-only context rehearsal | economy | Haiku |
 | Main session: coordinating subagent-driven mode | standard | Sonnet |
 | `brain-review-code` delegated assessment subagents | standard | Sonnet |
 | `brain-test-skill` test agents, unless the role under test is strongest tier | standard | Sonnet |
 
 Rules:
-- Every subagent dispatch names its model explicitly, using this table.
+- Every subagent dispatch names its model explicitly, using this table. If the economy model or read-only exploration role cannot be selected, skip rehearsal and continue inline; do not change the main session's model.
 - When a `brain-` skill starts, suggest switching only on a clear mismatch, say so once, and continue either way:
   - Sonnet while brainstorming, writing a spec, collaboratively designing a blueprint, or reviewing architecture → suggest `/model opus`.
   - Opus while coordinating subagent-driven mode → suggest `/model sonnet`.
