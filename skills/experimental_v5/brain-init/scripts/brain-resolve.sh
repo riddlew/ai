@@ -25,6 +25,7 @@ worktrees=$(git -C "$repo" worktree list --porcelain) || die 'cannot list worktr
 primary=$(printf '%s\n' "$worktrees" | sed -n '1s/^worktree //p')
 [ -n "$primary" ] && [ -d "$primary" ] || die 'primary checkout unavailable; specify a valid checkout'
 primary=$(physical "$primary")
+[ "$(git -C "$primary" rev-parse --path-format=absolute --git-common-dir)" = "$common" ] || die "primary checkout belongs to a different repository"
 [ "$(git -C "$primary" rev-parse --is-bare-repository)" = false ] || die 'bare primary repository requires a non-bare primary checkout'
 workspace=$(dirname "$primary")
 shared=$workspace/.brain

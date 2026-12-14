@@ -58,7 +58,7 @@ done
 if [ "$allowed" != 1 ]; then echo "ERROR outside authorized write root: $brain" >&2; exit 1; fi
 lock=$brain/.brain-write-lock
 if ! mkdir "$lock" 2>/dev/null; then echo "ERROR concurrent Brain writer or stale lock: $lock; inspect before retrying" >&2; exit 1; fi
-trap 'rmdir "$lock"' EXIT
+trap 'rmdir "$lock"' 0
 trap 'exit 1' HUP INT TERM
 # Run in a subshell so the runtime exec does not bypass cleanup.
 (run_runtime "$@")

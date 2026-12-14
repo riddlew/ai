@@ -9,7 +9,7 @@ All writes preview by default. After confirming the Brain path and **authorized*
 | Family | Deterministic operation |
 |---|---|
 | `resolve` | `resolve --repo <checkout> [--brain <valid path>] [--saved <absolute configured path>] [--layout shared\|local]`; read-only, outputs BRAIN_ROOT, REPO_ROOT, PRIMARY_ROOT and GIT_COMMON_DIR; exit 2 means no Brain, exit 1 means error. `--layout` permits a proposed not-yet-created location. Do not eval output. |
-| `init` | `init --repo <repo> --brain <brain> --tracking ignored|tracked|external [--save-location]`; create index, install bundled guides and absent policy, exclude untracked personal policy from Git; preserve conflicting files and refuse a mismatched saved Brain path |
+| `init` | `init --repo <repo> --brain <brain> --tracking ignored\|tracked\|external [--save-location]`; create index, install bundled guides and absent policy, exclude untracked personal policy from Git; preserve conflicting files and refuse a mismatched saved Brain path |
 | `doc` | `doc new --brain <brain> --feature <stub-or-numbered-name> --kind brief|specification|component|plan|task --slug <slug> [--parent ID]`; stable IDs and canonical metadata without document approval status |
 | `doc` | `--kind execution|planning-index|planning-ticket|diagnosis|review`; optional record; review requires `--report-type architecture|code|merge-request|security` |
 | `validate` | `validate --brain <brain> [--check-coverage]`, `--affected ID`; legacy `--show-parent-hashes <file>` is optional compatibility information, not a document approval requirement; reports only, no writes |
