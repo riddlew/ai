@@ -1587,3 +1587,7 @@ The most useful repeated pattern for design-sensitive work is:
 **User-directed design → optional complete specification/blueprint → small verified increments → risk-proportionate final review.**
 
 For binary protocols, maintain an authoritative conformance suite with **literal golden byte vectors**. It gives implementers and reviewers an objective definition of correctness, independent of style or architectural preferences.
+
+### Shared Brain for Git worktrees
+
+For a workspace `project/main/`, `project/feature/`, keep one `project/.brain/`. Run `/brain-init` from the main-branch checkout and select shared storage (or explicitly request migration of an existing Brain). The resolver uses Git worktree metadata and the primary checkout's saved `Project brain:` path, so sibling worktrees automatically share the Brain. Ordinary repository-local storage remains supported. All `.brain/` examples refer to the resolved Brain, not necessarily a directory inside the checkout. Source, tests and Git operations always use the active worktree. Branch-only knowledge stays provisional in `pending/`. External Brain writes require explicit filesystem authorization; keep a separate backup, since repository Git does not track them. Concurrent writers must coordinate semantic edits; the bundled launcher serializes mechanical allocation/checkpoint writes. A parent `CLAUDE.local.md` is optional only when parent instruction loading and workspace ownership are confirmed.

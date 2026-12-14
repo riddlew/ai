@@ -35,7 +35,7 @@ def opt(argv: list[str]) -> tuple[list[str], dict[str, object]]:
     options: dict[str, object] = {"parent": []}
     boolean = {"apply", "check-coverage", "pending", "estimate", "hashes", "save-location"}
     values = {"brain", "repo", "tracking", "revision", "at", "main-branch",
-              "feature", "kind", "slug", "authorized-root", "affected",
+              "feature", "kind", "slug", "authorized-root", "authorized-brain-root", "affected",
               "show-parent-hashes", "since", "event", "detail", "branch",
               "report-type", "select"}
     i = 0
@@ -81,14 +81,14 @@ def path(value: str) -> Path:
 
 
 def in_scope(destination: Path, options: dict) -> None:
-    root = options.get("authorized-root")
-    if not root:
+    roots = [options.get("authorized-root"), options.get("authorized-brain-root")]
+    if not roots[0]:
         raise Problem("--authorized-root is required for --apply")
     dest = destination.resolve()
-    try:
-        dest.relative_to(path(str(root)))
-    except ValueError as exc:
-        raise Problem(f"outside authorized write root: {destination}") from exc
+    for root in filter(None, roots):
+        if dest.is_relative_to(path(str(root))):
+            return
+    raise Problem(f"outside authorized write root: {destination}")
 
 
 def changes(items: list[tuple[Path, str]], options: dict) -> None:
@@ -134,8 +134,10 @@ def init(options: dict) -> None:
     brain = brain_path(options)
     repo = path(str(options.get("repo", ".")))
     mode = str(options.get("tracking", "ignored"))
-    if mode not in ("ignored", "tracked"):
-        raise Problem("--tracking must be ignored or tracked")
+    if mode not in ("ignored", "tracked", "external"):
+        raise Problem("--tracking must be ignored, tracked or external")
+    if mode == "external" and brain.is_relative_to(repo):
+        raise Problem("external Brain must be outside the checkout")
     existing = brain / "00_index.md"
     if existing.is_file():
         index = existing.read_text()
