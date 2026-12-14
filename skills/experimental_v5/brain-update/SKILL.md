@@ -12,7 +12,7 @@ description: Manually synchronize durable project knowledge, established decisio
 
 ## 1. Resolve and protect the Brain
 
-Locate a valid `00_index.md` Brain from user path, saved `Project brain:`, current worktree, then linked main checkout. If missing, stop and request `/brain-init`. Use the index's `Main branch:`, checking Git if missing. **Write access.** Follow `CLAUDE.local.md` §Worktrees and brain writes. If a required write is denied or outside the session's authorized boundaries, report it and **never route around the restriction**.
+Locate a valid `00_index.md` Brain with the central `brain-tool resolve` procedure in `CLAUDE.local.md`; use `BRAIN_ROOT` for documents and `REPO_ROOT` for Git/source evidence. Stop on invalid/conflicting locations. If missing, stop and request `/brain-init`. Use the index's `Main branch:`, checking Git if missing. **Write access.** Follow `CLAUDE.local.md` §Worktrees and brain writes. If a required write is denied or outside the session's authorized boundaries, report it and **never route around the restriction**.
 
 ## 2. Keep branches isolated
 
