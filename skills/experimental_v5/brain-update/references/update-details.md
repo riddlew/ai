@@ -20,7 +20,7 @@
 
 ## 1. Find the brain
 
-A brain is a folder that has `00_index.md`. Look first where the user says it is, or where a `Project brain:` line in your loaded instructions points. Then look at `.brain/` in the current worktree root. Inside a linked git worktree, then look at `.brain/` in the main checkout: the parent directory of `git rev-parse --path-format=absolute --git-common-dir`. Use the first brain you find, and write there. A `.brain/` folder without `00_index.md` (for example, one holding a spec another skill saved) is not a brain.
+A brain is a folder that has `00_index.md`. Use the central `brain-tool resolve` procedure in the bundled `CLAUDE.local.md` to identify `BRAIN_ROOT` and the current `REPO_ROOT`. Do not fall back after invalid or conflicting paths. All `.brain/` paths below refer to the resolved Brain, even outside the checkout.
 
 If the user gave a location, use it only if it is a brain, and tell them `/brain-init <path>` saves it for later sessions. If it isn't a brain, say so, and stop.
 

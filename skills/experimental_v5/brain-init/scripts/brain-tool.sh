@@ -24,9 +24,13 @@ abs() {
 guard() {
   [ ! -L "$1" ] || die "symlink file is not an authorized write target: $1"
   [ -n "$AUTHORIZED" ] || die '--authorized-root is required for --apply'
-  case "$1" in "$AUTHORIZED"|"$AUTHORIZED"/*) :;; *) die "outside authorized write root: $1";; esac
-  root_real=$(CDPATH= cd -- "$AUTHORIZED" 2>/dev/null && pwd -P) ||
-    die "authorized write root missing: $AUTHORIZED"
+  allowed=$AUTHORIZED
+  case "$1" in "$AUTHORIZED"|"$AUTHORIZED"/*) :;; *)
+    [ -n "$AUTHORIZED_BRAIN" ] || die "outside authorized write root: $1"
+    case "$1" in "$AUTHORIZED_BRAIN"|"$AUTHORIZED_BRAIN"/*) allowed=$AUTHORIZED_BRAIN;; *) die "outside authorized write root: $1";; esac;;
+  esac
+  root_real=$(CDPATH= cd -- "$allowed" 2>/dev/null && pwd -P) ||
+    die "authorized write root missing: $allowed"
   parent=$(dirname "$1")
   while [ ! -d "$parent" ]; do
     next=$(dirname "$parent")
@@ -111,17 +115,17 @@ family=help
 if [ "$#" -gt 0 ]; then family=$1;shift;fi
 case "$family" in help|--help|-h) echo 'brain-tool <init|doc|validate|git|record|context> [options]';exit 0;; esac
 case "${1:-}" in new|list|summary) shift;; esac
-SAVELOCATION=0 PENDING=0 HASHES=0 ESTIMATE=0 SELECT= BRAIN= FEATURE= KIND= NAME= REPO=. AUTHORIZED= APPLY=0 TRACKING=ignored REVISION= DATE= MAIN=main PARENTS= SINCE= AFFECTED= HASHFILE= COVERAGE=0 EVENT= DETAIL= BRANCH= REPORTTYPE=
+SAVELOCATION=0 PENDING=0 HASHES=0 ESTIMATE=0 SELECT= BRAIN= FEATURE= KIND= NAME= REPO=. AUTHORIZED= AUTHORIZED_BRAIN= APPLY=0 TRACKING=ignored REVISION= DATE= MAIN=main PARENTS= SINCE= AFFECTED= HASHFILE= COVERAGE=0 EVENT= DETAIL= BRANCH= REPORTTYPE=
 while [ "$#" -gt 0 ]; do
   arg=$1;shift
   case "$arg" in
     --apply) APPLY=1;; --save-location) SAVELOCATION=1;; --check-coverage) COVERAGE=1;; --pending) PENDING=1;; --estimate) ESTIMATE=1;; --hashes) HASHES=1;;
-    --brain|--feature|--kind|--slug|--repo|--authorized-root|--tracking|--revision|--at|--main-branch|--parent|--since|--affected|--show-parent-hashes|--event|--detail|--branch|--report-type|--select)
+    --brain|--feature|--kind|--slug|--repo|--authorized-root|--authorized-brain-root|--tracking|--revision|--at|--main-branch|--parent|--since|--affected|--show-parent-hashes|--event|--detail|--branch|--report-type|--select)
       [ "$#" -gt 0 ] || die "missing value for $arg"
       v=$1;shift
       case "$arg" in
         --brain) BRAIN=$v;; --feature) FEATURE=$v;; --kind) KIND=$v;; --slug) NAME=$v;;
-        --repo) REPO=$v;; --authorized-root) AUTHORIZED=$v;; --tracking) TRACKING=$v;;
+        --repo) REPO=$v;; --authorized-root) AUTHORIZED=$v;; --authorized-brain-root) AUTHORIZED_BRAIN=$v;; --tracking) TRACKING=$v;;
         --revision) REVISION=$v;; --at) DATE=$v;; --main-branch) MAIN=$v;;
         --parent) PARENTS="$PARENTS $v";; --since) SINCE=$v;; --affected) AFFECTED=$v;;
         --show-parent-hashes) HASHFILE=$v;; --event) EVENT=$v;; --detail) DETAIL=$v;; --branch) BRANCH=$v;; --report-type) REPORTTYPE=$v;; --select) SELECT=$v;;
@@ -132,11 +136,15 @@ done
 REPO=$(abs "$REPO")
 [ -z "$BRAIN" ] || BRAIN=$(abs "$BRAIN")
 [ -z "$AUTHORIZED" ] || AUTHORIZED=$(abs "$AUTHORIZED")
+[ -z "$AUTHORIZED_BRAIN" ] || AUTHORIZED_BRAIN=$(abs "$AUTHORIZED_BRAIN")
 tick=$(printf '\140')
 case "$family" in
 init)
   need brain "$BRAIN"
-  case "$TRACKING" in ignored|tracked) :;; *) die 'tracking must be ignored or tracked';; esac
+  case "$TRACKING" in ignored|tracked|external) :;; *) die 'tracking must be ignored, tracked or external';; esac
+  if [ "$TRACKING" = external ]; then
+    case "$BRAIN" in "$REPO"|"$REPO"/*) die "external Brain must be outside the checkout";; esac
+  fi
   tmp=$(mktemp -d);trap 'rm -rf "$tmp"' 0 HUP INT TERM
   index=$BRAIN/00_index.md
   if [ -f "$index" ]; then cp "$index" "$tmp/index"
@@ -188,6 +196,14 @@ init)
       die 'Git metadata unavailable'
     excluded=$common/info/exclude
     guard "$excluded"
+  fi
+  if [ "$APPLY" = 1 ]; then
+    [ -f "$index" ] || guard "$index"
+    for name in USAGE.md README.md; do
+      target=$BRAIN/$name
+      if [ ! -e "$target" ] || cmp -s "$REFS/$name" "$target"; then guard "$target"; fi
+    done
+    [ -e "$policy" ] || guard "$policy"
   fi
   [ -f "$index" ] || put "$index" "$tmp/index"
   for name in USAGE.md README.md; do

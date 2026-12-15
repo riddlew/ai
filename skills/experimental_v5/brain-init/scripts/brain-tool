@@ -2,6 +2,10 @@
 # Runtime selection: Python > Node.js > POSIX shell. No installation required.
 set -eu
 ROOT=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
+if [ "${1:-}" = resolve ]; then
+  shift
+  exec sh "$ROOT/brain-resolve.sh" "$@"
+fi
 has_python() {
   command -v python3 >/dev/null 2>&1 &&
     python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))' >/dev/null 2>&1
@@ -19,6 +23,7 @@ case "${BRAIN_RUNTIME:-auto}" in
   python|node|sh) runtime=$BRAIN_RUNTIME;;
   *) echo "ERROR unsupported BRAIN_RUNTIME" >&2;exit 1;;
 esac
+run_runtime() {
 case "$runtime" in
   python)
     has_python || { echo 'ERROR Python 3.10+ unavailable' >&2;exit 1; }
@@ -28,3 +33,32 @@ case "$runtime" in
     exec node "$ROOT/brain-tool.mjs" "$@";;
   sh) exec sh "$ROOT/brain-tool.sh" "$@";;
 esac
+}
+# Serialize mechanical mutations across all runtimes. Read-only previews never lock.
+family=${1:-}
+case "$family" in doc|record|git) :;; *) run_runtime "$@"; exit $?;; esac
+brain= authorized= authorized_brain= apply=0 pending=0 prev=
+for arg in "$@"; do
+  case "$prev" in
+    --brain) brain=$arg;; --authorized-root) authorized=$arg;; --authorized-brain-root) authorized_brain=$arg;;
+  esac
+  prev=
+  case "$arg" in --brain|--authorized-root|--authorized-brain-root) prev=$arg;; --apply) apply=1;; --pending) pending=1;; esac
+done
+if [ "$apply" != 1 ] || { [ "$family" = git ] && [ "$pending" != 1 ]; }; then run_runtime "$@"; exit $?; fi
+# Let the runtime report missing/invalid paths without creating a lock.
+if [ -z "$brain" ] || [ -z "$authorized" ] || [ ! -d "$brain" ]; then run_runtime "$@"; exit $?; fi
+brain=$(CDPATH= cd -- "$brain" && pwd -P)
+allowed=0
+for candidate in "$authorized" "$authorized_brain"; do
+  [ -n "$candidate" ] && [ -d "$candidate" ] || continue
+  root=$(CDPATH= cd -- "$candidate" && pwd -P)
+  case "$brain" in "$root"|"$root"/*) allowed=1;; esac
+done
+if [ "$allowed" != 1 ]; then echo "ERROR outside authorized write root: $brain" >&2; exit 1; fi
+lock=$brain/.brain-write-lock
+if ! mkdir "$lock" 2>/dev/null; then echo "ERROR concurrent Brain writer or stale lock: $lock; inspect before retrying" >&2; exit 1; fi
+trap 'rmdir "$lock"' 0
+trap 'exit 1' HUP INT TERM
+# Run in a subshell so the runtime exec does not bypass cleanup.
+(run_runtime "$@")
