@@ -119,9 +119,14 @@ The distinction is **what you're trying to resolve**:
 
 They're complementary, not necessarily sequential.
 
+**Learn before specifying when evidence matters.** `brain-brainstorm` automatically screens for consequential empirical uncertainty. It may suggest a time-boxed experiment after inspecting existing evidence; you can decline or authorize a new disposable prototype, and the skill records actual results, limitations and how they affect the decision in the brief. No production code changes or automatic implementation are authorized. Context rehearsal remains read-only; no additional command, model handoff or document stage is required.
+
+For example, when deciding between two buffering strategies, agree which latency, throughput or resource tradeoffs matter. If existing evidence cannot distinguish them, compare a bounded benchmark on representative workloads in an authorized scratch environment, review the outcome and settle the design together; then plan or implement from the brief. Skip experiments if the choice is already supported by sufficient evidence.
+
 | Situation | Use | Default model | Default effort |
 |---|---|---|---|
 | Exploring several possible architectures | `brain-brainstorm` | **Opus** | `high` |
+| Designing a bounded experiment or interpreting uncertain results | `brain-brainstorm` | **Opus** | `high` (`xhigh` for difficult or high-risk evidence) |
 | Deciding component ownership or design patterns | `brain-brainstorm` | **Opus** | `high` |
 | Clarifying ambiguous requirements or behavior | `brain-brainstorm` | **Opus** | `high` |
 | Understanding dependencies across several modules for an implementation | `brain-write-plans` | **Opus** | `high` |
