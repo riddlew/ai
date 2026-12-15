@@ -19,8 +19,12 @@ depends_on: []
 ## Scope and non-goals
 ## Known constraints and established decisions
 ## Success criteria
-## Open decisions
+## Verification expectations
+## Relevant source and Brain references
+## Open decisions and deferred details
 ```
+
+The brief is the default durable output of completed feature brainstorming and must stand alone as a handoff to a fresh implementation session. Record agreed requirements and concrete observable success, failure and boundary criteria; include unchanged behavior and exclusions, binding design choices and concise rationale, applicable ADRs, constraints, settled testing expectations (expected outcomes, levels/techniques and important gaps), and verified source paths/symbols with inspected revision when available. Separate tentative implementation ideas, nonblocking deferred details and unresolved consequential decisions. State when no blocking decisions remain. Keep this proportional: do not manufacture requirements, duplicate an ADR, assign specification requirement IDs, write speculative code-level plans, or add approval metadata. No new document type is needed.
 
 ## 02 — Specification (`02-specifications/<slug>.md`)
 

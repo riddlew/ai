@@ -8,7 +8,7 @@ Within `.brain/features/NNN-<stub>/`:
 
 | Level | Directory | Owns / answers |
 |---|---|---|
-| 1 — Brief | `01-brief/` | Why, desired outcome, scope, success |
+| 1 — Brief | `01-brief/` | Why, agreed behavior, scope, success, established design/verification expectations; durable brainstorm handoff |
 | 2 — Specifications | `02-specifications/` | What behavior and contracts must hold |
 | 3 — Components | `03-components/` | Which functional pieces collectively satisfy the specifications |
 | 4 — Implementation Plans | `04-implementation-plans/` | How to realize each component in the inspected codebase |
@@ -89,7 +89,7 @@ Brain authors follow `brain-init/references/compact-writing.md` for new and mate
 
 ## Proportionality
 
-Do not generate filler documents or insist on passing through all five folders. For a small, settled change, direct implementation is valid. For a modest feature, spec → implementation plan → task can be valid. If a level is omitted, links point to the actual governing documents rather than fabricated placeholders. Avoid decomposition into individual lines of code; tasks should be coherent, independently verifiable actions.
+Do not generate filler documents or insist on passing through all five folders. Completed feature brainstorming produces the existing brief by default, unless documentation is explicitly declined or writing is not authorized. A brief can be the sole governing feature document for direct implementation in a fresh session; specifications, components, plans and tasks remain optional. Its success criteria and verification expectations guide implementation without inventing specification IDs. For a small, settled change that did not require brainstorming, direct implementation without any documents is valid. For a modest feature, spec → implementation plan → task can be valid. If a level is omitted, links point to the actual governing documents rather than fabricated placeholders. Avoid decomposition into individual lines of code; tasks should be coherent, independently verifiable actions.
 
 ## Structural validation (initial implementation)
 
