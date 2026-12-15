@@ -5,7 +5,7 @@ description: Turn settled feature decisions into the smallest useful set of spec
 
 # Write Plans
 
-Produce **implementation-ready planning artifacts**, not a mandatory pipeline. Use established decisions from the conversation, `brain-brainstorm`, applicable ADRs, the Brain and authoritative sources. Never invent requirements, silently change consequential ownership/architecture, or treat planning as authorization to edit production code. `brain-brainstorm` still owns briefs; `brain-implement` and `brain-pair-program` own `execution.md`.
+Produce **implementation-ready planning artifacts**, not a mandatory pipeline. Use established decisions from the conversation, the active feature's saved `01-brief/brief.md` (including in a fresh session after `brain-brainstorm`), applicable ADRs, the Brain and authoritative sources. Never invent requirements, silently change consequential ownership/architecture, or treat planning as authorization to edit production code. `brain-brainstorm` still owns briefs; `brain-implement` and `brain-pair-program` own `execution.md`.
 
 ## Workflow
 
