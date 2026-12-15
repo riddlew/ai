@@ -68,6 +68,39 @@ class DocumentAuthoringContract(unittest.TestCase):
                 self.assertIn("validate", source.lower())
                 self.assertIn("references/", source)
 
+    def test_completed_brainstorm_brief_is_default_and_persisted(self):
+        brainstorm = read("brain-brainstorm/SKILL.md")
+        details = read("brain-brainstorm/references/brainstorm-details.md")
+        for phrase in ("Complete the feature brief by default", "without requiring a separate write-up request",
+                       "explicitly declines documentation", "Brain writing is not authorized",
+                       "Write the complete actual file", "preserving its stable ID",
+                       "verify the saved contents", "copy-ready handoff",
+                       "Next: /brain-implement NNN-<stub>"):
+            self.assertIn(phrase, brainstorm)
+        self.assertIn("No separate write-up request is required", details)
+        self.assertIn("Do not create a second handoff file", details)
+        self.assertIn("Do not automatically invoke `brain-update`", brainstorm)
+        self.assertIn("Do not treat a question, tentative idea, pause or silence as completion", brainstorm)
+
+    def test_brief_only_handoff_does_not_force_plans_or_reopen_decisions(self):
+        implement = read("brain-implement/SKILL.md")
+        navigator = read("brain-next/SKILL.md")
+        contract = read("brain-init/references/feature-document-contract.md")
+        for phrase in ("read its `01-brief/brief.md` when present",
+                       "even when no downstream documents exist",
+                       "brief's established requirements, success criteria",
+                       "Recheck source references",
+                       "Do not rely on the prior chat, reopen settled choices",
+                       "blocking open decisions",
+                       "without generating optional plans or tasks",
+                       "Automatic skill invocation is not authorization to modify code"):
+            self.assertIn(phrase, implement)
+        self.assertIn("missing downstream folders are not a gap by themselves", navigator)
+        self.assertIn("A brief can be the sole governing feature document", contract)
+        self.assertIn("direct implementation without any documents is valid", contract)
+        self.assertIn("## Verification expectations",
+                      read("brain-init/references/feature-document-templates.md"))
+
     def test_original_scenarios_and_step_numbering_survive(self):
         usage = read("brain-init/references/USAGE.md")
         for i in range(1, 8):

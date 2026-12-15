@@ -24,7 +24,7 @@ The prompts, file names, code examples, review findings, and test results are **
 
 **Model and effort labels** below are main-session recommendations, not automatic switches or mandatory requirements. Use `medium` for routine synchronization/documentation, `high` for design, implementation and review, and `xhigh` for especially difficult or high-risk reasoning, as described in the README. Delegated subagents follow `CLAUDE.local.md` role assignments; these effort labels do not override them.
 
-**Typical session split:** Keep brainstorming and planning together on Opus `high` (or `xhigh` for complex design). If you explicitly need a pre-handoff `brain-update`, keep Opus and lower effort to `medium`; otherwise skip it. Start a fresh Sonnet `high` implementation session from saved documents. Use a fresh Sonnet `high` or Opus `xhigh` review session for substantial changes when independent review is useful; ordinary self-review can stay in the implementation session. Explicitly invoke `brain-update` at `medium` when durable knowledge needs synchronization. Avoid switching models solely for a short step in a long session because a model switch can invalidate the prompt cache. Small settled changes can stay in a single Sonnet session.
+**Typical session split:** Keep brainstorming and planning together on Opus `high` (or `xhigh` for complex design). If you explicitly need a pre-handoff `brain-update`, keep Opus and lower effort to `medium`; otherwise skip it. Start a fresh Sonnet `high` implementation session from the saved feature brief alone when no further planning is useful, or from the brief and any additional governing documents. Use a fresh Sonnet `high` or Opus `xhigh` review session for substantial changes when independent review is useful; ordinary self-review can stay in the implementation session. Explicitly invoke `brain-update` at `medium` when durable knowledge needs synchronization. Avoid switching models solely for a short step in a long session because a model switch can invalidate the prompt cache. Small settled changes can stay in a single Sonnet session.
 
 ## Prepare a better engineering prompt (optional)
 
@@ -156,7 +156,19 @@ For a complete traceability example including ADR references, negative-path requ
 
 ## Hierarchical feature workflow
 
-**Default workflow:** `brain-brainstorm` (when needed) → **`brain-implement` or `brain-pair-program`**. Specifications and implementation plans are optional and remain thorough when chosen. Use `brain-write-plans` optionally for specifications, separate responsibility coverage, code-level design and tasks; use it for complex dependencies, delegation or handoffs. Simple functional boundaries can live in specifications and coherent ordered increments in implementation plans. Existing affected documents can be reconciled by one `brain-write-plans` invocation; new document levels remain optional. Both implementation skills share `execution.md` and preserve its review base, history and pending approvals. See `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md`.
+**Default workflow:** `brain-brainstorm` (when needed) → **`brain-implement` or `brain-pair-program`**. Specifications and implementation plans are optional and remain thorough when chosen. Use `brain-write-plans` optionally for specifications, separate responsibility coverage, code-level design and tasks; use it for complex dependencies or delegation that benefits from those artifacts, not merely to transfer context to a new chat. Simple functional boundaries can live in specifications and coherent ordered increments in implementation plans. Existing affected documents can be reconciled by one `brain-write-plans` invocation; new document levels remain optional. Both implementation skills share `execution.md` and preserve its review base, history and pending approvals. See `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md`.
+
+### Brief-only handoff between Opus and Sonnet
+
+**Opus (high):** Start `/brain-brainstorm Add a heartbeat timestamp to the status response`. Settle the expected behavior, affected ownership, preserved behavior, and regression coverage. When the direction is complete, the skill writes the actual `.brain/features/NNN-<stub>/01-brief/brief.md` in the resolved Brain by default, unless you decline documentation or writing is unauthorized. It reports the saved path and exact next command.
+
+**Sonnet (high), fresh chat:** Assuming the actual allocated feature is `007-heartbeat-timestamp`, enter:
+
+```text
+/brain-implement 007-heartbeat-timestamp
+```
+
+Sonnet reads the brief, applicable ADRs and project knowledge, verifies the current worktree's source and tests, and implements against the established success criteria and test expectations. No specification, implementation plan, tasks, `brain-update`, copied chat transcript or additional document approval is needed. Collaboration and delegation rules are unchanged. If consequential decisions remain open, resolve those first; use `brain-write-plans` only when more detailed artifacts materially help. If no Brain is available or a write is denied, use the self-contained handoff from the brainstorm reply instead of pretending a file exists. Direct implementation without brainstorming remains valid.
 
 ## Pair programming with AI-led, developer-led or Learning Mode
 
