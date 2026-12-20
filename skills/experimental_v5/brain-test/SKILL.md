@@ -1,6 +1,6 @@
 ---
 name: brain-test
-description: Collaboratively plan application test coverage, write and run authorized tests, and assess test effectiveness using risk-proportionate verification and mutation testing. Use for feature test strategy, test-suite improvements, regression coverage, or independent test assessment; not for testing AI skill behavior.
+description: Collaboratively plan application test coverage, write and run authorized tests, verify implementations against requirements, and assess test effectiveness. Use for feature test strategy, regression coverage, mutation testing, independent verification or repository-wide test audits. Use brain-test-skill for AI skill behavior.
 argument-hint: "[plan | implement | run | assess] [scope]"
 ---
 
@@ -31,10 +31,14 @@ Treat testing as engineering design, not a byproduct of implementation. Use the 
 
 ## 3. Assess test effectiveness
 
+Use `assess` for **focused verification** of a feature or change, or for a **repository-wide audit** when requested. Keep inline assessments scoped to the caller. Read the matching section of `references/testing-details.md`. Check the actual revision against established requirements and agreed tests, disclose self-review, and prioritize audit recommendations by risk and value. Neither scope authorizes execution, edits or delegation on its own.
+
 - Trace requirements/examples and risk scenarios to actual test names, assertions and observed results. Evaluate missing cases, weak or tautological assertions, excessive mocking, implementation coupling, nondeterminism, cleanup, and regression risks. Separate coverage of executed lines/branches from coverage of required behavior.
 - For meaningful decision logic, boundaries or high-risk behavior, **consider targeted mutation testing** and explain whether and when to run it. Use configured mutation tooling on affected scope when safe/authorized; do not install tools or perform broad expensive runs automatically. If unavailable, consider isolated targeted negative controls as limited evidence, not a full mutation score. See the reference for baseline, isolation, survivor triage and cleanup. No temporary production mutations in the active working tree for read-only assessment.
 - Report concrete gaps and their impact, including killed/survived/equivalent or unresolved mutants, timeouts and untested scope where applicable. A survivor is a candidate gap, not proof of a bug; investigate before recommending a test. No arbitrary universal coverage or mutation threshold. Never change tests or production code during an assessment without a separate scoped edit request.
 - Report covered/uncovered/unverifiable behavior and passed/failed/not run/blocked checks with actual commands, revision, scope, results, and limitations. Essential unverified behavior remains open; do not certify completion from plans, green counts or static review alone. Return evidence to the calling skill for existing `execution.md` or review report when applicable.
+
+For failed checks in `run`, `implement` or `assess`, distinguish production defects, test defects, environmental failures and unresolved causes. For triage and actionable findings use **Failure classification and findings** in `references/testing-details.md`. Leave verification incomplete while required checks are failing or unexecuted.
 
 **Read on demand:** `${CLAUDE_SKILL_DIR}/references/testing-details.md` for detailed technique selection, collaborative scenario table, mutation workflow, execution cadence, and quality criteria. Follow the shared project policy and existing producer ownership; do not invoke `brain-update` automatically. `brain-test-skill` remains separate for testing AI skills.
 

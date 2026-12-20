@@ -57,7 +57,7 @@ The bundled `CLAUDE.local.md` holds the current Brain decision authority and loa
 
 `brain-review-architecture`, `brain-review-security`, and `brain-review-merge-request` read the shared finding format and review-storage rules from `${CLAUDE_SKILL_DIR}/../brain-review-code/references/findings.md` and `${CLAUDE_SKILL_DIR}/../brain-review-code/references/report-storage.md`, so install them together with `brain-review-code`. Likewise, `brain-init` uses `brain-update`'s root-file rules and templates, so install the two together.
 
-Install `brain-test` alongside brainstorming, planning, implementation, pairing and code review skills; they use it inline for application testing. `brain-test-skill` remains for testing agent/skill behavior.
+Install `brain-test` alongside brainstorming, planning, implementation, pairing and code review skills for inline application testing. It uses the shared finding format from `brain-review-code` and `brain-diagnose` for deeper failure investigation. `brain-test-skill` remains for testing agent/skill behavior.
 
 Skills labeled **manual** use `disable-model-invocation: true` and must be explicitly invoked (for example, `/brain-review-merge-request`). Other skills may be selected when relevant, and can also be invoked explicitly.
 
@@ -157,6 +157,7 @@ For example, a request to extend communication in an existing `Session` does not
 | Test implementation | **Sonnet** | `high` | Write behavior-focused tests and perform TDD in authorized increments. |
 | Mutation analysis | **Sonnet** | `high` | Investigate surviving mutants, distinguish equivalent mutants, strengthen warranted assertions. |
 | Independent test quality assessment | **Opus** | `high` / `xhigh` | Use xhigh for high-risk or ambiguous coverage; fresh session for independent review. |
+| Repository-wide test audit | **Opus** | `high` / `xhigh` | Prioritize gaps and suite reliability issues. Use xhigh for ambiguous failures across systems. |
 | Routine test execution | **Sonnet** | `medium` | Run known commands, inspect results, report limitations; raise effort for difficult failures. |
 
 These are main-session starting points, not automatic switches or subagent assignments. Keep Opus for collaborative test design in the planning chat and Sonnet for test implementation and mutation analysis in the implementation chat; use an independent review session when warranted. Do not change models just for a routine test run inside a longer session.
@@ -202,6 +203,8 @@ Invoke `/brain-write-prompt <rough request or existing prompt>` before brainstor
 For nontrivial features, `brain-brainstorm` calls `brain-test` planning inline to discuss behavior, scenarios, suitable test levels, techniques and gaps. `brain-write-plans` records the strategy in existing verification sections when useful. `brain-implement` and `brain-pair-program` use it for test-first increments, baseline/regression checks and effectiveness assessment. `brain-review-code` assesses actual test coverage and assertion quality, considering scoped mutation testing for meaningful logic and high-risk behavior. A small settled bug still goes directly to implementation with a focused regression test. No separate mandatory testing stage, per-test approval, or new document hierarchy.
 
 Standalone examples: `/brain-test plan messaging`, `/brain-test assess messaging`, `/brain-test implement messaging` (explicitly authorized test-only edits), `/brain-test run messaging` (authorized checks). Assessment remains read-only for code/tests; adding infrastructure or production changes needs separate authority. Mutation testing is risk-based, not a universal score gate. See the USAGE guide for concrete scenarios and the testing activity model/effort recommendations above.
+
+Use `/brain-test assess messaging` to verify the implementation against agreed behavior and coverage. Use a fresh session for independent verification. Use `/brain-test assess repository` to prioritize high-risk gaps, recurring failures and slow tests using available evidence. Neither assessment grants permission to execute tests or make changes.
 
 ## Compacting existing Brain documentation
 

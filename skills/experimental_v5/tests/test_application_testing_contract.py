@@ -25,8 +25,40 @@ class ApplicationTestingContract(unittest.TestCase):
                        "smoke", "regression", "load", "stress", "soak", "security",
                        "hardware", "property-based", "fuzz", "fault injection",
                        "golden-vector", "state-transition", "characterization",
-                       "differential", "equivalence", "boundary value"):
+                       "differential", "equivalence", "boundary value",
+                       "accessibility", "architecture testing", "exploratory testing"):
             self.assertIn(phrase, details.lower())
+
+    def _testing_section(self, title):
+        details = read("brain-test/references/testing-details.md")
+        heading = f"### {title}\n"
+        self.assertIn(heading, details)
+        return details.partition(heading)[2].partition("\n##")[0]
+
+    def test_assess_distinguishes_focused_verification_from_a_suite_audit(self):
+        skill = read("brain-test/SKILL.md")
+        self.assertIn("focused verification", skill.lower())
+        self.assertIn("repository-wide audit", skill.lower())
+        self.assertIn("Neither scope authorizes execution, edits or delegation", skill)
+        focused = self._testing_section("Focused verification")
+        for term in ("agreed test strategy", "developer-reported", "fresh session",
+                     "explicit opt-in", "self-review", "authorized"):
+            self.assertIn(term, focused)
+        audit = self._testing_section("Repository-wide audit")
+        for term in ("CI history", "slow tests", "recurring flakes", "infrastructure",
+                     "high-risk", "sampled", "risk and value"):
+            self.assertIn(term, audit)
+
+    def test_failure_triage_and_shared_findings(self):
+        title = "Failure classification and findings"
+        self.assertIn(title, read("brain-test/SKILL.md"))
+        triage = self._testing_section(title)
+        for term in ("production defect", "test defect", "environmental failure",
+                     "unresolved", "brain-diagnose", "reproduction steps"):
+            self.assertIn(term, triage)
+        shared = "../brain-review-code/references/findings.md"
+        self.assertIn("${CLAUDE_SKILL_DIR}/" + shared, triage)
+        self.assertTrue((ROOT / "brain-test" / shared).is_file())
 
     def test_mutation_safety_and_truthful_results(self):
         skill = read("brain-test/SKILL.md")
@@ -64,12 +96,14 @@ class ApplicationTestingContract(unittest.TestCase):
     def test_guides_cover_all_testing_activities_and_effort(self):
         for filename in ("README.md", "USAGE.md"):
             guide = read(f"brain-init/references/{filename}")
+            self.assertIn("/brain-test assess repository", guide)
             expected = (
                 ("Collaborative test planning", "Opus", "`high`"),
                 ("Complex test strategy", "Opus", "`xhigh`"),
                 ("Test implementation", "Sonnet", "`high`"),
                 ("Mutation analysis", "Sonnet", "`high`"),
                 ("Independent test quality assessment", "Opus", "`high` / `xhigh`"),
+                ("Repository-wide test audit", "Opus", "`high` / `xhigh`"),
                 ("Routine test execution", "Sonnet", "`medium`"),
             )
             for activity, model, effort in expected:
