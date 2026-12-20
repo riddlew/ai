@@ -15,6 +15,8 @@ Treat testing as engineering design, not a byproduct of implementation. Use the 
 - Planning and assessment are read-only with respect to application code, tests and existing documents. Run existing checks only when authorized and safe; planning does not authorize running project code, writing tests, changing production code or modifying infrastructure. Standalone test edits require an explicit request; they authorize only scoped test code/fixtures, not production fixes. During implementation, the caller owns production edits and the red-green cycle. Preserve developer-led and Learning Mode authorship: no agent code/test edits in those modes.
 - Do not install dependencies, alter CI/infrastructure, run costly/destructive/shared-environment tests, use production data, stage, commit or push without applicable explicit authorization. Never route around write restrictions, modify user changes or conceal unavailable checks. The skill owns no feature documents or progress ledger.
 
+**When independence helps.** For complex or high-impact changes, recommend independent test planning if design assumptions could hide missing scenarios, or independent verification if the implementation and its tests could share the same error. Name the specific question and risk, such as two endpoints agreeing on the wrong wire format. Suggest a fresh session with the governing contract. Delegation requires explicit opt-in. Keep working inline within authority and distinguish recommendations from checks already required by the user or project. Only required checks block completion on that basis.
+
 ## 1. Plan coverage before implementation
 
 1. Identify affected behavior, requirements/examples (qualified IDs when available), invariants, preserved behavior, boundaries, real dependencies, failure modes and risk. Inventory existing coverage and identify gaps. Classify known facts, assumptions and unresolved decisions.
@@ -28,6 +30,8 @@ Treat testing as engineering design, not a byproduct of implementation. Use the 
 - Write tests at stable observable boundaries using independent expected results from authoritative requirements, literal golden vectors, worked examples or an independent oracle. Prefer real project-owned components together; fake genuine external boundaries, not internals for convenience. Control clocks, randomness and concurrency; isolate fixtures and clean up only owned artifacts.
 - For new or changed behavior, use test-first **red-green** with the caller: prove red fails for the intended missing behavior, then the smallest authorized production change by its owner, then green and affected regression checks. For a pre-existing behavior or test-only coverage improvement, do not manufacture a red; use a meaningful negative control or mutation when warranted. Never infer that compilation, test discovery or static inspection proves runtime behavior.
 - Run planned checks at the appropriate cadence: focused tests during increments, relevant cross-boundary and regression checks before completion, expensive checks at the agreed CI/nightly/release boundary. Verify commands, outcomes and limitations, not just exit codes or coverage percentages. Respect the caller's existing review checkpoints, no additional approval ritual.
+
+When code, requirements, tests or environments change after verification, apply **Evidence after changes** in `references/testing-details.md` before relying on earlier results.
 
 ## 3. Assess test effectiveness
 

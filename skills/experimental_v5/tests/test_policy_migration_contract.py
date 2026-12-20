@@ -55,6 +55,20 @@ class PolicyMigration(unittest.TestCase):
             self.assertIn("brain-tool resolve", policy.read_text())
             self.assertIn("Project brain: /tmp/existing-brain", policy.read_text())
 
+    def test_pre_handoff_policy_preserves_location_and_custom_instructions(self):
+        old = (ROOT / "brain-init/references/legacy-CLAUDE.local.pre-handoff.md").read_text()
+        suffix = "Project brain: /tmp/shared brain\n\n## Project-specific instructions\nKeep this.\n"
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            policy = root / "CLAUDE.local.md"
+            policy.write_text(old + suffix)
+            self.assertIn("PREVIEW", run(policy).stdout)
+            self.assertEqual(old + suffix, policy.read_text())
+            result = run(policy, "--apply", "--authorized-root", root)
+            self.assertEqual(0, result.returncode, result.stderr)
+            self.assertEqual(CANONICAL + suffix, policy.read_text())
+            self.assertIn("CURRENT", run(policy).stdout)
+
     def test_separate_custom_instructions_survive(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
