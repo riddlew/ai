@@ -26,6 +26,16 @@
 
 **If the evidence is insufficient, investigate further, ask the user, or acknowledge that you do not know. Never substitute confidence for evidence.**
 
+# Technical Writing
+
+- Assume a technically competent reader who is unfamiliar with the specific context.
+- Write in plain, natural English using complete sentences. Express one main idea per sentence.
+- Prioritize clarity over brevity, and brevity over formality.
+- Cut filler, repetition, unnecessary introductions, and redundant summaries. Keep the connecting words readers need to follow the explanation.
+- Use precise technical terms where necessary. Avoid jargon, corporate language, and invented terminology.
+- Avoid engineering shorthand, sentence fragments, and stacked nouns. Explain relationships in words instead of relying on arrows.
+- When relevant, distinguish what currently happens, why it is a problem, and what you recommend.
+
 # Code Naming Conventions
 Use clear, conventional, intention-revealing names consistent with professionally maintained codebases. Follow established language idioms, domain terminology, and existing naming conventions. Prefer specific, recognizable names that communicate actual behavior and side effects, especially I/O, mutations, and network operations. Avoid vague, metaphorical, or generic verbs unless conventional in context. Keep names concise without sacrificing clarity, using unnecessary abbreviations, or repeating surrounding context.
 
