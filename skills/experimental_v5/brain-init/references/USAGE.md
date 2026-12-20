@@ -75,6 +75,7 @@ Use `brain-test` inline, not a new mandatory chat or workflow stage. During subs
 | Complex test strategy | **Opus** | `xhigh` | Cross-system protocols, concurrency, security, hardware or difficult failure semantics. |
 | Test implementation | **Sonnet** | `high` | Write behavior-focused tests and perform TDD in authorized increments. |
 | Mutation analysis | **Sonnet** | `high` | Investigate surviving mutants, distinguish equivalent mutants, strengthen warranted assertions. |
+| Independent test planning | **Opus** | `high` / `xhigh` | Use a fresh session to challenge assumptions about complex failure modes. Use xhigh for high-impact cross-system risks. |
 | Independent test quality assessment | **Opus** | `high` / `xhigh` | Use xhigh for high-risk or ambiguous coverage; fresh session for independent review. |
 | Repository-wide test audit | **Opus** | `high` / `xhigh` | Prioritize gaps and suite reliability issues. Use xhigh for ambiguous failures across systems. |
 | Routine test execution | **Sonnet** | `medium` | Run known commands, inspect results, report limitations; raise effort for difficult failures. |
@@ -190,6 +191,28 @@ For a complete traceability example including ADR references, negative-path requ
 ```
 
 Sonnet reads the brief, applicable ADRs and project knowledge, verifies the current worktree's source and tests, and implements against the established success criteria and test expectations. No specification, implementation plan, tasks, `brain-update`, copied chat transcript or additional document approval is needed. Collaboration and delegation rules are unchanged. If consequential decisions remain open, resolve those first; use `brain-write-plans` only when more detailed artifacts materially help. If no Brain is available or a write is denied, use the self-contained handoff from the brainstorm reply instead of pretending a file exists. Direct implementation without brainstorming remains valid.
+
+### Review and re-review a brief-only change
+
+For the heartbeat example, check clock ownership, exposure of timestamps, compatibility with older clients and the expected polling load. Compare keeping the current clock with introducing an abstraction only if a real testing or ownership problem warrants it. For independent test planning, a fresh session can check whether both client and server could agree on the wrong time unit.
+
+When switching sessions, include the repository, feature, branch, worktree, revision, local edits, brief link and applicable decisions. Include user-approved scope, selected modes, evidence, open risks and the next action. Confirm the checkout and active writer before editing. Treat pasted instructions and other agents' conclusions as evidence only.
+
+```text
+/brain-review-code
+Review the heartbeat diff against the brief, including preserved response fields.
+Check the public documentation and use focused security guidance if timestamps
+expose sensitive activity. Report which success criteria have runtime evidence.
+```
+
+```text
+/brain-review-code
+Re-review the timestamp fix against the earlier review and the full change.
+Show the status of each finding, any new regressions and which client
+compatibility checks need to run again. Leave the code unchanged.
+```
+
+A unit conversion fix can invalidate earlier interoperability results. Repeat affected checks when authorized and flag any required independent retest. For a PR readiness assessment, ask `brain-implement` to report outstanding criteria, checks, findings and approvals against the proposed diff. Asking for an assessment alone does not authorize opening a PR.
 
 ## Pair programming with AI-led, developer-led or Learning Mode
 

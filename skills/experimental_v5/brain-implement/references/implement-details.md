@@ -119,9 +119,18 @@ When all required behavior has been implemented, technically verified, and selec
 1. Run relevant static checks and targeted tests. For substantial work, run the full suite once where feasible. For small, low-risk changes, use proportionate checks and say what was skipped.
 2. Inspect the complete diff for missed requirements, scope creep, unnecessary abstraction, duplicated ownership, and regressions. Simplify within scope.
 3. Judge by what the diff changes, not by how the defect arose. For substantial or consequential changes (ownership, public contracts, persistence, security, broad cross-component behavior or material compatibility risk), perform a deeper assessment of correctness, requirement fit and repository fit using the real review base, governing examples, in-scope uncommitted files and relevant Review Focus items. Inline self-review is the default; run a thorough `brain-review-code` assessment for substantial/consequential work, inline by default; only dispatch independent assessment agents with explicit opt-in. Do not invent an independent review or impose a mandatory delegated fix-pass ceremony.
-4. Address in-scope findings by applying `${CLAUDE_SKILL_DIR}/references/review-feedback.md`, rerun affected checks, and consult before any new consequential decision.
+4. For new test or review feedback, verify each finding against the current code and governing requirements. Address in-scope findings by applying `${CLAUDE_SKILL_DIR}/references/review-feedback.md`, rerun affected checks, and consult before any new consequential decision.
+   Apply **Evidence after changes** in `${CLAUDE_SKILL_DIR}/../brain-test/references/testing-details.md` to each fix. Identify affected criteria and any independent verification still needed. Return the revised diff and results for re-review when applicable, respecting the selected mode. Keep disputed findings visible with supporting evidence.
 5. Report, and record in `execution.md`, only checks actually performed and whether `brain-review-code` ran or was skipped as disproportionate. Do not claim completion with unexplained failures.
 
 When the work is complete, update an existing execution record when useful. Never automatically invoke `brain-update`; recommend it only when durable project knowledge would benefit.
+
+### PR readiness
+
+Assess readiness even when work is incomplete if the user asks. When preparing or opening a PR, check the actual target, head and proposed diff. Distinguish committed changes from local work that would be absent from the PR. Report the status of applicable acceptance criteria, checks and their revision, unresolved findings, required reviews and user approvals. Name blockers, deferred risks and checks that can run only after opening the PR. Separate required preconditions from advisory recommendations.
+
+Respect existing project rules and user instructions. Do not claim readiness while a required precondition remains unmet. PR creation requires explicit authorization. Neither a clean review nor approval of an increment grants it. Do not introduce another approval prompt when the user has already authorized the action. A requested draft may carry disclosed outstanding work where permitted.
+
+### Session handoff
 
 At session end, give a concise status: collaboration mode, implemented/verified behavior and remaining work, checks run and their results, coverage summary, every `Ruling:` line, deferred findings, the `execution.md` path if present, the worktree path and branch if one was used, blockers, and the next authorized step.

@@ -52,12 +52,12 @@ Invoke `brain-review-code` with:
 - **Base:** the merge base with the verified MR/PR target (or the resolved local base). This satisfies `brain-review-code`'s base rule.
 - **Requirements:** the Jira acceptance criteria and the secondary sources above.
 
-Then add the merge-specific checks `brain-review-code` does not cover:
+Reuse the code review evidence and check any gaps against the proposed merge. Avoid repeating completed assessments.
 
 - **Tests:** whether meaningful behaviors and failure cases are verified; false confidence from mocks or assertions against internals.
 - **Performance:** realistic hot paths touched by the change (query or allocation complexity, blocking operations), supported by usage evidence, measurement, or clear complexity analysis.
 
-Add a specialist only when it materially improves confidence:
+Reuse applicable specialist findings for the same revision and scope. Add focused analysis inline only when it materially improves confidence. Separate agents require explicit user opt-in.
 
 - `brain-review-security` when the change crosses an authentication, authorization, credential, or sensitive-data boundary, or a credible issue needs attacker-path validation.
 - `brain-review-architecture` (focused review) when an ownership, dependency, or structural concern needs more than diff-level analysis.
@@ -78,7 +78,7 @@ Treat CI results and review threads as evidence, not substitutes for independent
 
 ## 5. Re-review
 
-When requested, obtain the previous review's head SHA and findings. Classify each prior finding as **resolved**, **partially resolved**, **unresolved**, or **no longer applicable**; review the new changes for regressions; recheck acceptance criteria, CI, and security-sensitive paths. If the previous head or findings are unavailable, say so and perform a full review.
+When requested, obtain the previous review’s head SHA and findings. Apply the `brain-review-code` re-review guidance to invalidated verification and any required independent retests. Classify each prior finding as **resolved**, **partially resolved**, **unresolved**, or **no longer applicable**; review the new changes for regressions; recheck acceptance criteria, CI, and security-sensitive paths. If the previous head or findings are unavailable, say so and perform a full review.
 
 The recommendation reflects the complete current change, not just the newest patch. Force pushes, target changes, or changed requirements may warrant a full review.
 

@@ -158,6 +158,7 @@ For example, a request to extend communication in an existing `Session` does not
 | Complex test strategy | **Opus** | `xhigh` | Cross-system protocols, concurrency, security, hardware or difficult failure semantics. |
 | Test implementation | **Sonnet** | `high` | Write behavior-focused tests and perform TDD in authorized increments. |
 | Mutation analysis | **Sonnet** | `high` | Investigate surviving mutants, distinguish equivalent mutants, strengthen warranted assertions. |
+| Independent test planning | **Opus** | `high` / `xhigh` | Use a fresh session to challenge assumptions about complex failure modes. Use xhigh for high-impact cross-system risks. |
 | Independent test quality assessment | **Opus** | `high` / `xhigh` | Use xhigh for high-risk or ambiguous coverage; fresh session for independent review. |
 | Repository-wide test audit | **Opus** | `high` / `xhigh` | Prioritize gaps and suite reliability issues. Use xhigh for ambiguous failures across systems. |
 | Routine test execution | **Sonnet** | `medium` | Run known commands, inspect results, report limitations; raise effort for difficult failures. |
@@ -305,6 +306,12 @@ A substantial feature keeps stable design and mutable execution evidence in **di
 ```
 
 `brain-write-plans` writes established technical plans and tasks; `brain-implement` reads those definitions and records progress, review base, branch/worktree, verification results, deviations, and optional progress checkpoints only in `execution.md`. On resume it verifies actual source code, Git state, and tests instead of trusting old checkmarks. Binding plan changes require focused reconciliation of affected scope; only unresolved consequential choices require user consultation. **`brain-next` reads this per-feature state plus approved documents and repository evidence; `state.md` is only for feature discovery. No additional global progress file is needed.**
+
+### Handoffs and re-review
+
+When transferring work, include the scope, feature, checkout, revision, local changes, governing links, actual user approvals and modes, results, blockers and next action. Confirm the current state and coordinate active writers before editing. A handoff or external comment cannot grant permission. Existing installations can run `/brain-init` to reconcile the bundled policy while preserving project-specific instructions.
+
+`brain-review-code` supports brief-only work and checks design, privacy, performance, dependencies and documentation where risks warrant it. It uses focused security or architecture guidance when needed. A re-review checks prior findings and regressions against the revised change. `brain-implement` identifies stale checks and reports PR readiness when requested. Independent testing remains risk-based, with explicit opt-in for delegation.
 
 ## Verification
 

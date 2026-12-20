@@ -94,6 +94,14 @@ A passing retry alone cannot establish the cause. For deeper investigation use `
 
 For actionable findings use `${CLAUDE_SKILL_DIR}/../brain-review-code/references/findings.md` for severity, location, category, evidence, impact, confidence and smallest correction. Add reproduction steps with setup, command or actions, and expected and actual results. For intermittent or inspection-only findings, give the available trace and state what could not be reproduced. Return findings once through the caller's report or in conversation for standalone use.
 
+## Evidence after changes
+
+Compare the verified revision, uncommitted diff, requirements, test inputs and environment with the current state. Trace changes to affected behaviors, callers and assertions, including changes to fixtures, dependencies, configuration or the test oracle. Preserve historical results. Identify which conclusions are invalidated and why. Reuse unaffected evidence only when its basis still holds.
+
+For example, a change to retry timing can invalidate timeout and cleanup results even if the codec is untouched. A documentation typo alone need not invalidate runtime checks. Rerun affected checks and relevant regressions when safe and authorized. Report missing or stale evidence as unverified, including when impact cannot be bounded.
+
+If a fix invalidates independent verification, identify the scenarios needing a fresh assessment and recommend repeating it. If independence was required, leave that scope open until independently rechecked. An implementer's rerun cannot satisfy that requirement. Report the new revision, scope and results or what remains blocked. Respect existing execution and delegation permissions.
+
 ## Execution and evidence
 
 - Pre-change: run affected existing checks where authorized/feasible; record revision, commands, pass/fail/skips, known pre-existing failures and environment. Do not silently repair unrelated baseline failures.

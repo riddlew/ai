@@ -27,6 +27,16 @@ When a consequential decision arises:
 If the current architecture genuinely cannot support a requirement safely or correctly, explain why and propose a change; do not quietly force a poor fit. If a user-approved direction presents a concrete safety or correctness problem, surface it instead of silently substituting another design.
 
 
+## Design tradeoffs and operating constraints
+
+Use these questions where the change affects a boundary or creates a material risk. Start with the current design and compare the smallest viable alternative.
+
+- **Domain-driven design (DDD)** helps when terms, responsibilities or invariants differ across boundaries. Identify who owns the rule and what must remain consistent. Check whether moving it would duplicate policy or leak another domain's representation.
+- **SOLID and design patterns** help evaluate concrete pressures such as unrelated reasons to change, broken substitutability or callers that depend on unused capabilities. Compare a direct implementation with a pattern only when a real variation point exists. Weigh reduced coupling against extra interfaces, indirection and migration cost. Keep the simpler design when the benefit is speculative.
+- **Operating constraints** include security and privacy (who can act, what data leaves the boundary, logging and retention), performance and resource limits (expected load, latency, memory, queues and connections), and operational needs (rollout, observability, recovery and rollback). Inspect real workloads, configuration, existing guarantees and relevant incidents before proposing changes.
+
+For each material constraint, identify the observable outcome and how to check it. Resolve consequential unknowns with the user. Never invent targets. Carry settled constraints and verification expectations into the existing brief or applicable planning artifact when authorized. During review, cite the specific rule, failure path or demonstrated cost behind a finding. A principle's name alone establishes no defect.
+
 ## Implementation and review discipline
 
 - Prefer the smallest coherent solution satisfying **current** requirements. Do not optimize for speculative flexibility or abstract design ideals.
