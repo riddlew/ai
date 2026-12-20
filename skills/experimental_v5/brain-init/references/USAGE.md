@@ -76,11 +76,12 @@ Use `brain-test` inline, not a new mandatory chat or workflow stage. During subs
 | Test implementation | **Sonnet** | `high` | Write behavior-focused tests and perform TDD in authorized increments. |
 | Mutation analysis | **Sonnet** | `high` | Investigate surviving mutants, distinguish equivalent mutants, strengthen warranted assertions. |
 | Independent test quality assessment | **Opus** | `high` / `xhigh` | Use xhigh for high-risk or ambiguous coverage; fresh session for independent review. |
+| Repository-wide test audit | **Opus** | `high` / `xhigh` | Prioritize gaps and suite reliability issues. Use xhigh for ambiguous failures across systems. |
 | Routine test execution | **Sonnet** | `medium` | Run known commands, inspect results, report limitations; raise effort for difficult failures. |
 
 Keep planning activities in the current Opus chat, then implement and analyze scoped mutations in the Sonnet implementation chat. Routine execution does not justify switching models mid-session; lower effort if appropriate. For independent test quality assessment, start a fresh Opus chat with governing documents, actual diff, tests and recorded evidence; use `xhigh` for high-risk cases. Model/effort recommendations do not override delegation or authoring policy.
 
-**Standalone prompts** (each is optional; scope to the relevant feature):
+**Optional standalone prompts**
 
 ```text
 /brain-test plan messaging
@@ -100,6 +101,21 @@ and regression cases. Do not change production code. Report observed test result
 Review existing assertions, requirement coverage and test boundaries. Consider targeted
 mutation testing using configured tooling in an authorized isolated environment;
 report material survivors, equivalent/unresolved mutants and limitations. No code edits.
+```
+
+```text
+/brain-test assess messaging
+In this fresh session, verify the current diff against the agreed framing requirements
+and test strategy. I authorize rerunning the existing local framing tests. Distinguish
+your results from earlier reports. For failures, give the likely cause if supported,
+severity, location, reproduction steps and evidence. Leave unverified criteria open.
+```
+
+```text
+/brain-test assess repository
+Audit the suite using existing tests, CI logs and timings only. Do not run tests or
+edit files. Identify untested critical paths, slow jobs, unreliable fixtures and
+recurring flakes. Report what you sampled and rank improvements by risk and value.
 ```
 
 ```text

@@ -36,6 +36,8 @@ Ask the user about material unknowns (e.g. whether loss/reconnect, backward comp
 | Soak | Long-running reliability, resource leaks, queues or connection exhaustion |
 | Security | Authorization, input validation, injection, trust boundaries, isolation and secrets handling |
 | Hardware | Real-device behavior, drivers, transports and platform support |
+| Accessibility | Check keyboard navigation, focus order, accessible names and assistive technology behavior on affected journeys. Record which interactions were checked manually and what automated scans cannot establish. |
+| Architecture testing | Enforce agreed dependency directions, module boundaries or layering rules with existing build or static checks. Cite the governing decision before treating a dependency as a violation. |
 
 Use the lowest level that faithfully exercises the risk; prefer an additional higher-level test only when it proves a boundary that lower-level tests cannot. Do not substitute mocks for the real boundary being verified. Load/stress/soak need an agreed workload, data size, environment, duration, resource/latency/throughput thresholds, warmup and measurement method; do not invent performance requirements or run against production. Distinguish simulated device/transport behavior from real hardware evidence.
 
@@ -50,6 +52,7 @@ Use the lowest level that faithfully exercises the risk; prefer an additional hi
 - **State-transition testing:** allowed/disallowed transitions, lifecycle and repeated/idempotent operations; deterministic concurrency barriers where possible, not sleep-based assumptions.
 - **Characterization testing:** document intended existing observable behavior before a refactor; distinguish known defects from behavior explicitly preserved.
 - **Differential testing:** compare against independent authoritative implementations or oracles; investigate disagreement rather than assuming a reference is infallible.
+- **Exploratory testing** targets uncertain interactions and failure paths. Timebox a specific question, record the setup, actions and observations, and propose a repeatable regression case for confirmed defects.
 - **Mutation testing:** challenge test sensitivity to plausible incorrect behavior; see next section.
 
 Review assertions: they must fail for the relevant wrong behavior, not just assert no exception, an implementation-generated expectation, an incidental call count, or mock output. Assert required failure semantics, preserved effects and prohibited side effects. Avoid private methods and unnecessary abstractions introduced solely for test convenience. Prefer real collaborators with fakes at genuine external boundaries. Keep tests small, named for behavior, readable, independent, deterministic and repeatable; use safe synthetic/approved test data and fixture cleanup. Diagnose flakes and report them; do not hide them by blind retries. Check test discovery, skipped tests, runner exit codes and actual assertion results. Coverage percentages are indicators, never sufficient proof. Consider line/branch, behavior/requirements, boundary and mutation coverage together.
@@ -61,6 +64,35 @@ Review assertions: they must fail for the relevant wrong behavior, not just asse
 3. Examine outcomes: killed (relevant assertion detects mutation), survived (candidate gap), no coverage, equivalent (no observable semantic difference, justify), timeout/error/unresolved. Do not count infrastructure failures, compiler failures or timeouts as meaningful kills. If a tool groups outcomes differently, report its actual classification and the limitations of any computed score. Record tested target, configuration, command, baseline, counts, exclusions and material survivors.
 4. For a non-equivalent survivor, derive a discriminating test from requirements; e.g. if `temperature > 100` is mutated to `temperature >= 100`, assert the required false result exactly at 100. If only assessment is authorized, recommend the test rather than writing it. If test edits are authorized, add or strengthen only the warranted test and rerun baseline and scoped mutation; ensure original behavior stays green. Do not change production behavior or weaken existing assertions to increase a score.
 5. If tooling is unavailable, a controlled single negative control in an authorized disposable copy can demonstrate sensitivity to a particular plausible defect. Label it as a manual negative control, not automated mutation coverage. If neither can run safely, identify the unverified risk and recommendation. No universal score target; honor project-agreed thresholds, explain exclusions, and never require full-suite mutation on every increment.
+
+## Assessment scope
+
+### Focused verification
+
+Identify the target revision, comparison base and relevant uncommitted changes. Derive expected behavior from the established request, acceptance criteria and agreed test strategy where available. Check each in-scope criterion against the actual implementation, test assertions and observed results. Flag missing scenarios and checks that pass despite the wrong behavior. Separate unmet requirements from behavior that could not be verified.
+
+Treat developer-reported results as leads. Inspect the underlying evidence for the same revision and configuration. When safe and authorized, rerun the relevant existing checks and distinguish those observations from prior results. Disclose stale evidence, skipped checks and any limits on runtime verification. For independent verification use a fresh session or a separate reviewer with explicit opt-in for delegation. Label an implementer's own assessment as self-review, even after a clean rerun.
+
+### Repository-wide audit
+
+Map critical workflows and high-risk components to suites, test discovery, fixtures and CI jobs. Start with available CI history, timings, skip lists and failure logs. Inspect representative assertions and mocks, especially where a critical path has no effective check. State what was sampled, omitted or unavailable. A broad scope gives no permission to run a full suite.
+
+Look for slow tests on the critical path, recurring flakes, retries that hide failures, shared state, and unreliable test infrastructure. Cite comparable runs or timings before claiming a trend. Separate measured costs from suspected causes. Rank improvements by risk and value, weighing impact, likelihood, feedback time saved and effort. For each priority, name the smallest useful change and how to verify its effect.
+
+### Failure classification and findings
+
+Compare expected and actual behavior under the same conditions as the baseline where possible. Record whether the failure predates the change separately from its cause. Classify each failure using evidence.
+
+| Cause | Distinguishing evidence |
+|---|---|
+| production defect | A valid scenario violates an established requirement in a working environment. |
+| test defect | An incorrect expectation, fixture or harness explains the failure against the governing contract. |
+| environmental failure | A missing prerequisite or runner failure prevents a valid check. Record the blocked behavior. |
+| unresolved | Evidence cannot distinguish causes. State the competing explanations and the smallest safe check that could separate them. |
+
+A passing retry alone cannot establish the cause. For deeper investigation use `brain-diagnose` within the existing authorization, without granting repair or write access. Keep unconfirmed causes in limitations.
+
+For actionable findings use `${CLAUDE_SKILL_DIR}/../brain-review-code/references/findings.md` for severity, location, category, evidence, impact, confidence and smallest correction. Add reproduction steps with setup, command or actions, and expected and actual results. For intermittent or inspection-only findings, give the available trace and state what could not be reproduced. Return findings once through the caller's report or in conversation for standalone use.
 
 ## Execution and evidence
 

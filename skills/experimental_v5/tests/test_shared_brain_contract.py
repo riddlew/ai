@@ -44,7 +44,9 @@ class SharedBrainContract(unittest.TestCase):
         self.assertEqual(str(self.primary), values["PRIMARY_ROOT"])
 
     def test_discover_shared_from_both_worktrees_and_nested_directory(self):
-        self.assertEqual(2, self.resolve(self.feature).returncode)
+        missing = self.resolve(self.feature)
+        self.assertEqual(2, missing.returncode, missing.stderr)
+        self.assertEqual("NO_BRAIN\n", missing.stdout, missing.stderr)
         self.assert_resolved(self.resolve(self.primary, "--layout", "shared"),
                              self.brain, self.primary)
         self.brain.mkdir()
@@ -54,6 +56,15 @@ class SharedBrainContract(unittest.TestCase):
         for runtime in ("python", "node", "sh"):
             for cwd, root in ((self.primary, self.primary), (nested, self.feature)):
                 self.assert_resolved(self.resolve(cwd, runtime=runtime), self.brain, root)
+
+    def test_non_sibling_worktree_does_not_enable_parent_discovery(self):
+        self.brain.mkdir()
+        (self.brain / "00_index.md").touch()
+        git(self.primary, "worktree", "move", str(self.feature),
+            str(self.workspace.parent / "elsewhere"))
+        result = self.resolve(self.primary)
+        self.assertEqual(2, result.returncode, result.stderr)
+        self.assertEqual("NO_BRAIN\n", result.stdout, result.stderr)
 
     def test_conflicts_and_broken_saved_paths_fail_closed(self):
         self.brain.mkdir()

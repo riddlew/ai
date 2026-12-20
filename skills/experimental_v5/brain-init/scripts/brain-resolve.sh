@@ -68,13 +68,11 @@ else
   # Only infer a parent Brain for a proven sibling layout, or an explicit
   # shared-layout request. Never adopt an arbitrary ancestor's Brain.
   sibling=$(printf '%s\n' "$worktrees" | while IFS= read -r line; do
-    case "$line" in
-      'worktree '*)
-        checkout=$(printf '%s\n' "$line" | cut -c 10-)
-        if [ "$checkout" != "$primary" ] && [ "$(dirname "$checkout")" = "$workspace" ]; then
-          printf 'yes\n'; break
-        fi;;
-    esac
+    checkout=${line#worktree }
+    [ "$checkout" != "$line" ] || continue
+    if [ "$checkout" != "$primary" ] && [ "$(dirname "$checkout")" = "$workspace" ]; then
+      printf 'yes\n'; break
+    fi
   done)
   if [ -n "$configured" ]; then accept "$configured"; fi
   if [ "$sibling" = yes ] || [ "$layout" = shared ]; then accept "$shared"; fi
