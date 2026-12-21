@@ -27,6 +27,7 @@ Main branch: main
 ```
 
 Omit example rows on creation. Use actual tracking mode and branch. Add `Last scanned: <full main SHA>` after incremental disposition. Add `Unresolved: <topic or evidence reference>` only for open gaps. Replace `Last synced: unverified` with `Last synced: <full main SHA> (<date>)` only after full audit. Preserve legacy headers. Index global constraints, topical entry points, directories and accepted ADRs. Never list every ticket or track progress here.
+Keep reports in their existing producer-owned locations such as `reviews/architecture/01-<slug>/review.md`. Link only when needed.
 
 ## `pending/<branch>.md`
 
