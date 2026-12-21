@@ -33,6 +33,23 @@ class PolicyMigration(unittest.TestCase):
             self.assertEqual(0, run(policy, "--apply", "--authorized-root", root).returncode)
             self.assertEqual(updated, policy.read_text())
 
+    def test_v5_preserves_customizations_and_refuses_unknown_edits(self):
+        old = (ROOT/"brain-init/references/legacy-CLAUDE.local.v5.md").read_text()
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            policy = root/"CLAUDE.local.md"
+            suffix = "Project brain: /shared/.brain\n\n## Project-specific instructions\nKeep me.\n"
+            policy.write_text(old + suffix)
+            self.assertIn("PREVIEW", run(policy).stdout)
+            self.assertEqual(old + suffix, policy.read_text())
+            self.assertEqual(0, run(policy, "--apply", "--authorized-root", root).returncode)
+            self.assertTrue(policy.read_text().endswith(suffix))
+            self.assertIn("CURRENT", run(policy).stdout)
+            customized = old.replace("The user", "Special user", 1)
+            policy.write_text(customized)
+            self.assertEqual(2, run(policy, "--apply", "--authorized-root", root).returncode)
+            self.assertEqual(customized, policy.read_text())
+
     def test_pre_rehearsal_policy_migrates(self):
         old = (ROOT / "brain-init/references/legacy-CLAUDE.local.pre-rehearsal.md").read_text()
         with tempfile.TemporaryDirectory() as d:

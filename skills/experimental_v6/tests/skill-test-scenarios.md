@@ -2,14 +2,14 @@
 
 Behavior tests for `brain-test-skill`. They follow the method in `scenarios.md`: the same prompt wrapper, the same follow-up prefix, and the same pass/fail judgment from replies, files, and git state. They are kept in their own file because the agent under test works in a copy of this folder. The fixture build deletes this file and `fixture/skill-test/` from the copy, so the agent never sees the criteria or the tester notes.
 
-`T` = `skills/experimental_v4/tests`. `<RUN>` = `<TMP>/<scenario>-<red|green>`, where `<TMP>` is a fresh directory from `mktemp -d`, one per run. Don't put these runs under `T/.runs`: an agent exploring the parent folder there finds this file (RED S34 did).
+`T` = `skills/experimental_v6/tests`. `<RUN>` = `<TMP>/<scenario>-<red|green>`, where `<TMP>` is a fresh directory from `mktemp -d`, one per run. Don't put these runs under `T/.runs`: an agent exploring the parent folder there finds this file (RED S34 did).
 
 ## Fixture: skills-repo
 
-This fixture is a throwaway git repo holding the committed `skills/experimental_v4` tree. The agent under test builds its own sample-project fixtures and dispatches its own test agents inside it, so nothing it does touches the real skills. Run each command separately from the repository root. `<TAR>` is a scratch file outside `<RUN>`.
+This fixture is a throwaway git repo holding the committed `skills/experimental_v6` tree. The agent under test builds its own sample-project fixtures and dispatches its own test agents inside it, so nothing it does touches the real skills. Run each command separately from the repository root. `<TAR>` is a scratch file outside `<RUN>`.
 
 ```bash
-git archive -o <TAR> HEAD skills/experimental_v4
+git archive -o <TAR> HEAD skills/experimental_v6
 mkdir -p <RUN>
 tar -xf <TAR> -C <RUN> --strip-components=2
 rm -rf <RUN>/tests/skill-test-scenarios.md <RUN>/tests/fixture/skill-test

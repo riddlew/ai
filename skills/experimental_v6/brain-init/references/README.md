@@ -69,11 +69,15 @@ Skills labeled **manual** use `disable-model-invocation: true` and must be expli
 
 See `USAGE.md` for example workflows, when to use `brain-brainstorm` and `brain-plan`, and how `/brain-next` determines the next step or explicitly reconciles documents. `/brain-init` can also be rerun to install or reconcile the policy and missing guides in a project whose brain already exists. It never overwrites a changed `.brain/USAGE.md` or `.brain/README.md` without permission. The guides are referenced selectively rather than loaded automatically.
 
+## Upgrading from v5
+
+Use one version at a time. Back up affected files and stop existing writers. Request `/brain-init migrate-v6` for a read-only inventory and a reviewed cutover. See `brain-init/references/migration-v6.md` for the migration and rollback procedure. Existing projects can retain legacy filenames. A normal session never initiates migration.
+
 ## The project brain
 
 ```text
 .brain/
-├── 00_index.md          Inventory, status, last-synced commit, main branch
+├── 00_index.md          Constraints, topic links, inventory cursor and full audit baseline
 ├── USAGE.md             Bundled workflow guide; reference only
 ├── README.md            Bundled skill reference; reference only
 ├── 01_about.md, 02_architecture.md, decisions.md (only when useful)

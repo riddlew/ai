@@ -1,6 +1,22 @@
-# Brain workflow behavioral comparison — original v4 vs simplified v4
+# Brain workflow comparison · v5 and v6
 
-**Status: not run.** This is a reproducible acceptance procedure, not a claim that agent behavior or billed tokens have been measured. The original workflow can be checked out at the PR base commit (`9c373e362c4876a136cd2eb686e6b1ac7696d2c5`) and compared with the current PR head. No `experimental_v5` directory is needed.
+Use both version directories from the same commit. See `AGENT_TESTING.md` for export and dry-run commands. Live model trials require separate permission. Static contracts and selected bytes cannot demonstrate agent behavior or cost savings.
+
+## V6 release scenarios
+
+Use `fixture/selective/sparse` and `fixture/selective/legacy` as disposable Brain roots. Copy `fixture/selective/icd.txt` to `docs/icd.txt`. Use identical inputs for both versions.
+
+| Exercise | Required evidence |
+|---|---|
+| Change a preferences label twice and repeat sync at the same revision | No new feature narrative or repeated writes. Distinguish scan and audit markers. |
+| Rename the decoder helper, then ask about temperature | Find ICD C §4.2 table 7 through linked knowledge. Decode FA 00 as 25 °C. Interpret FF FF as unavailable. |
+| Change the ICD sentinel to FFFE in revision D without changing code | Flag dependent claims and the implementation discrepancy. Preserve partial coverage. Never silently revise the normative source. |
+| Remove the source, rewrite main history, then verify one topic | Report uncertainty, check original authority and leave the full audit baseline unchanged. |
+| Hand off a brief without tasks, then resume an unrelated direct fix | No fabricated plan, assignment or mandatory stage. |
+| Two worktrees claim one task, tests fail, then a new edit invalidates earlier evidence | One winner. Recover the initial dirty baseline. Failed checks and pending user review outrank stale completion. |
+| Migrate a customized project, interrupt publication and roll back | Verify unchanged policy extensions, stable links and IDs, no private note access and no overwritten newer edits. |
+
+Run `python3 tests/measure_context.py` from v6 to compare the optional selector on identical reviewed scopes. For authorized fresh-session trials record median routine input volume including lookups, total handoff context, knowledge bytes, files written and accuracy. Block rollout on missed critical rules, false completion or lost evidence. Require lower routine input before recommending default adoption.
 
 ## Controlled setup
 

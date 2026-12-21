@@ -7,6 +7,10 @@ description: Use when setting up or locating a project brain, or installing its 
 
 Create or reconnect **one** project Brain (`00_index.md` required), install the bundled collaboration policy and workflow guides, and discover project knowledge without guessing. Never run project code/tests or commit; do not edit feature, planning or review documents.
 
+## Version migration
+
+Only on an explicit `/brain-init migrate-v6` request, follow `references/migration-v6.md`. Preview first. Never infer permission to migrate a store from setup, policy reconciliation or ordinary startup.
+
 ## Workflow
 
 1. **Locate and authorize.** Use `brain-tool resolve` as defined in the bundled collaboration policy; distinguish no Brain (exit 2) from invalid/conflicting locations (error). Resolve `BRAIN_ROOT` separately from `REPO_ROOT`. For a new Brain, recommend the shared parent layout for sibling worktrees, or repository-local for ordinary checkouts; use `resolve --layout shared|local` after the user's choice. A saved but invalid location is a blocker, not permission to create another Brain. An explicitly authorized migration follows `init-details.md`; never move automatically.

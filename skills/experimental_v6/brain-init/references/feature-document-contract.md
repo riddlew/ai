@@ -98,8 +98,8 @@ Do not generate filler documents or insist on passing through all five folders. 
 Run from the repository root with Python 3.10+:
 
 ```bash
-python skills/experimental_v4/brain-init/scripts/validate_feature_docs.py .brain/features --check-coverage
-python -m unittest discover -s skills/experimental_v4/tests -p 'test_feature_document_contract.py'
+python skills/experimental_v6/brain-init/scripts/validate_feature_docs.py .brain/features --check-coverage
+python -m unittest discover -s skills/experimental_v6/tests -p 'test_feature_document_contract.py'
 ```
 
 The validator checks required metadata, document kinds, stable IDs, parent level ordering, same-level dependencies, cycles, qualified requirement references and focused amendment/supersession integrity. A feature folder may be absent before the first feature is documented; do not require empty placeholder directories. With `--check-coverage`, a populated stage is checked for coverage of all applicable declared specification requirements; missing or intentionally excluded stages are not invented. Skipped stages are permitted. These are structural checks only; human/agent review remains necessary for semantic coverage and correctness. The tests are authored; runtime execution in a checked-out repository remains pending.

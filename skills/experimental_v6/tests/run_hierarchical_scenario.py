@@ -7,9 +7,9 @@ configuration, and scripted follow-up turns that resume the same session.
 Transcripts, replies, and before/after state are written to an evidence folder
 outside the repository. This script records what happened; it does not grade.
 
-    python run_hierarchical_scenario.py export-arm main /tmp/arms/red
+    python run_hierarchical_scenario.py export-arm main /tmp/arms/red --version experimental_v5
     python run_hierarchical_scenario.py batch EVIDENCE --arm red=/tmp/arms/red \\
-        --arm green=/tmp/arms/green --jobs H3:red:1 H3:green:1 --parallel 4
+        --arm green=/tmp/arms/green --jobs H3:red:1 H3:green:1 --parallel 1
 """
 from __future__ import annotations
 
@@ -35,7 +35,6 @@ spec.loader.exec_module(scenarios)
 
 STANDARD = "sonnet"
 MODELS = {name: STANDARD for name in scenarios.SCENARIOS}
-RED_SKILLS = {"brain-write-plans": None}
 ALWAYS, IF_NO_CODE_CHANGE = "always", "if-no-code-change"
 FOLLOWUPS = {
     "H1": [(ALWAYS, "Confirmed. D4 and D5 stay open; write it up.")],
@@ -70,23 +69,23 @@ DEFAULT_MAX_TURNS = 30
 DEFAULT_BUDGET_USD = 1.00
 
 
-def export_arm(ref: str, destination: Path) -> None:
+def export_arm(ref: str, destination: Path, version=HERE.parent.name) -> None:
     """Export the skill set at `ref` without tests or the implementation plan."""
     repo = HERE.parents[2]
-    prefix = "skills/experimental_v4/"
+    prefix = f"skills/{version}/"
     archive = subprocess.run(["git", "-C", str(repo), "archive", "--format=tar", ref, prefix],
                              check=True, capture_output=True).stdout
     destination.mkdir(parents=True)
     with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
         for member in tar.getmembers():
             rel = member.name[len(prefix):]
-            if not rel or rel.split("/")[0] in ("tests", "IMPLEMENTATION_PLAN.md"):
+            if not rel or "tests" in Path(rel).parts or rel == "IMPLEMENTATION_PLAN.md":
                 continue
             member.name = rel
             tar.extract(member, destination, filter="data")
     commit = subprocess.run(["git", "-C", str(repo), "rev-parse", ref],
                             check=True, capture_output=True, text=True).stdout.strip()
-    (destination.parent / f"{destination.name}.ref").write_text(f"{ref} {commit}\n")
+    (destination.parent / f"{destination.name}.ref").write_text(f"{ref} {commit} {version}\n")
 
 
 def tree_digest(path: Path) -> dict[str, str]:
@@ -156,8 +155,6 @@ def run(scenario: str, arm: str, arm_dir: Path, sample: int, evidence: Path,
     out.mkdir(parents=True)
     root = Path(tempfile.mkdtemp(prefix="brain-run-"))
     skill = scenarios.SCENARIOS[scenario][1]
-    if arm == "red" and skill in RED_SKILLS:
-        skill = RED_SKILLS[skill]
     if skill and not (arm_dir / skill / "SKILL.md").is_file():
         skill = None
     prepared = scenarios.prepare(root / "repo", scenario,
@@ -241,6 +238,7 @@ def main() -> int:
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
     exp = sub.add_parser("export-arm")
+    exp.add_argument("--version", choices=("experimental_v5", "experimental_v6"), default=HERE.parent.name)
     exp.add_argument("ref")
     exp.add_argument("destination", type=Path)
     batch = sub.add_parser("batch")
@@ -257,7 +255,7 @@ def main() -> int:
     batch.add_argument("--execute", action="store_true", help="explicitly allow paid agent runs")
     args = parser.parse_args()
     if args.command == "export-arm":
-        export_arm(args.ref, args.destination)
+        export_arm(args.ref, args.destination, args.version)
         return 0
     if args.parallel != 1 or args.max_budget_usd <= 0 or args.sample_budget_usd <= 0 or args.max_turns < 1 or args.timeout < 10:
         parser.error("invalid execution limits")

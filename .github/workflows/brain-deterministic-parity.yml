@@ -45,3 +45,9 @@ jobs:
       - name: Check shared board
         if: matrix.version == 'experimental_v6'
         run: python -m unittest discover -s skills/experimental_v6/brain-board/tests -v
+      - name: Compare v5 and v6 context selection
+        if: matrix.version == 'experimental_v6'
+        run: |
+          for runtime in python node sh; do
+            BRAIN_RUNTIME="$runtime" python skills/experimental_v6/tests/measure_context.py
+          done
