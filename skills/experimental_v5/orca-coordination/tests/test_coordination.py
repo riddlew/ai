@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 import importlib.util
 from pathlib import Path
 import re
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -28,8 +29,12 @@ class SkillDocumentation(unittest.TestCase):
         self.assertIn("references/recovery.md", skill)
         recovery = (root / "references/recovery.md").read_text(encoding="utf-8")
         self.assertIn("rebuild", recovery)
-        readme = (root / "README.md").read_text(encoding="utf-8")
+
+    def test_readme_is_for_installation_and_testing(self):
+        readme = (SCRIPT.parents[1] / "README.md").read_text(encoding="utf-8")
         self.assertIn("unittest discover", readme)
+        self.assertNotRegex(readme, r"--(?:owner|status|stage|version|next|note|references)\b")
+        self.assertNotRegex(readme, r"(?i)\b(?:reopen|reassign|transfer the assignment)\b")
 
 
 class Coordination(unittest.TestCase):
@@ -50,6 +55,35 @@ class Coordination(unittest.TestCase):
     def create(self, key="042-retry", **kwargs):
         return self.call("create", key, "--title", "Retry | <safe>", "--owner", "developer",
                          "--stage", "development", "--next", "Check retry semantics", **kwargs)
+
+    def test_documented_transitions_work_from_skill_alone(self):
+        skill = (SCRIPT.parents[1] / "SKILL.md").read_text(encoding="utf-8")
+        commands = dict(re.findall(r"`(create|update|show) (ID[^`]*)`", skill))
+        options = dict(re.findall(r"^\| ([^|]+) \| `(--status [^`]*)`", skill, re.M))
+
+        def args(template, **values):
+            return [values.get(word, word) for word in shlex.split(template)]
+
+        self.call("create", *args(commands["create"], ID="retry", ROLE="developer",
+                                  STAGE="development"))
+        show = args(commands["show"], ID="retry")
+        route = [
+            ("Start or resume", "active", "developer", "development"),
+            ("Block", "blocked", "developer", "development"),
+            ("Hand off", "ready", "tester", "verification"),
+            ("Finish", "done", "tester", "complete"),
+            ("Reopen authorized work", "active", "developer", "development"),
+        ]
+        for version, (action, status, owner, stage) in enumerate(route, 1):
+            with self.subTest(action=action):
+                self.assertIn(f"Version: {version}", self.call("show", *show))
+                self.call("update", *args(commands["update"], ID="retry", N=str(version)),
+                          *args(options[action], ROLE=owner, STAGE=stage))
+                ticket = self.call("show", *show)
+                self.assertIn(f"Status: {status}", ticket)
+                self.assertIn(f"Owner: {owner}", ticket)
+                self.assertIn(f"Stage: {stage}", ticket)
+                self.assertIn(f"Version: {version + 1}", ticket)
 
     def test_ticket_board_handoff_and_rebuild(self):
         self.create()
