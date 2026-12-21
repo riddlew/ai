@@ -5,7 +5,7 @@ This optional skill gives an Orca team a shared Markdown board. Each assignment 
 ## Installation
 
 1. Install Python 3.10 or newer on macOS or Linux. The helper uses only the standard library.
-2. Copy the entire `orca-coordination/` directory into a skills directory available to each participating bot. For Claude Code, `~/.claude/skills/orca-coordination/` makes the skill available across worktrees for that user.
+2. Copy the sibling `brain-board/` and `orca-coordination/` directories into a skills directory available to each participating bot. For Claude Code, `~/.claude/skills/orca-coordination/` makes the skill available across worktrees for that user.
 3. Choose one existing project directory on a local filesystem that supports advisory locking and atomic file replacement. All participants need access under the same user account. Separate local disks and synced copies cannot provide a shared lock.
 4. Give the team the absolute project path and authorize access to its `.orca/` directory. For example, if your checkouts are `/work/printer/main` and `/work/printer/feature-a`, use `/work/printer`. This keeps the board outside both checkouts.
 
