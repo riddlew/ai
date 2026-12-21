@@ -335,14 +335,23 @@ git)
     put "$target" "$tmp"
     exit 0
   fi
-  printf 'BRANCH %s\n' "$(git -C "$REPO" branch --show-current)"
-  printf 'HEAD %s\n' "$(git -C "$REPO" rev-parse HEAD)"
-  git -C "$REPO" status --porcelain --untracked-files=all -- . ':(exclude).brain/.notes/**' | sed 's/^/STATUS /'
-  git -C "$REPO" diff --cached --name-status -- . ':(exclude).brain/.notes/**' | sed 's/^/STAGED /'
-  git -C "$REPO" diff --name-status -- . ':(exclude).brain/.notes/**' | sed 's/^/UNSTAGED /'
+  branch=$(git -C "$REPO" branch --show-current) || die 'unknown branch'
+  head=$(git -C "$REPO" rev-parse HEAD) || die 'missing HEAD'
+  printf 'BRANCH %s\nHEAD %s\n' "$branch" "$head"
+  inventory=$(mktemp) || die 'cannot create inventory'
+  trap 'rm -f "$inventory"' 0
+  inventory_rows() {
+    label=$1
+    shift
+    git -C "$REPO" "$@" -- . ':(exclude).brain/.notes/**' ':(exclude).brain/board/**' >"$inventory" || die 'incomplete Git inventory'
+    sed "s/^/$label /" "$inventory"
+  }
+  inventory_rows STATUS status --porcelain --untracked-files=all
+  inventory_rows STAGED diff --cached --name-status
+  inventory_rows UNSTAGED diff --name-status
   if [ -n "$SINCE" ]; then
-    git -C "$REPO" cat-file -e "$SINCE^{commit}" || die 'invalid revision'
-    git -C "$REPO" diff --name-status "$SINCE" HEAD -- . ':(exclude).brain/.notes/**' | sed 's/^/COMMITTED /'
+    git -C "$REPO" merge-base --is-ancestor "$SINCE" HEAD || die 'scan base missing or divergent'
+    inventory_rows COMMITTED diff --find-renames --name-status "$SINCE" HEAD
   fi
   ;;
 record)

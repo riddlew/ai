@@ -41,10 +41,19 @@ class SelectiveUpdate(unittest.TestCase):
                 git('add', 'new')
                 (repo/'new').write_text('changed again')
                 (repo/'extra').touch()
+                (brain/'board').mkdir()
+                (brain/'board/board.md').touch()
+                git('add', '-f', '.brain/board/board.md')
                 report = cli('git', '--repo', repo, '--since', base)
+                self.assertNotIn('board.md', report)
                 for word in ('COMMITTED', 'old', 'new', 'STAGED', 'UNSTAGED', 'extra'):
                     self.assertIn(word, report)
                 self.assertEqual(index, (brain/'00_index.md').read_bytes())
+                # A commit object outside this branch is not a usable scan baseline.
+                detached = git('commit-tree', '-m', 'unrelated', 'HEAD^{tree}')
+                refused = subprocess.run(['sh', TOOL, 'git', '--repo', repo, '--since', detached],
+                                         cwd=repo, capture_output=True, env=dict(os.environ, BRAIN_RUNTIME=rt))
+                self.assertNotEqual(0, refused.returncode)
 
     def test_scope_and_cursor_rules(self):
         skill = (ROOT/'brain-update/SKILL.md').read_text()

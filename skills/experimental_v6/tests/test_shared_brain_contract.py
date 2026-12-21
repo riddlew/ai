@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -56,6 +57,26 @@ class SharedBrainContract(unittest.TestCase):
         for runtime in ("python", "node", "sh"):
             for cwd, root in ((self.primary, self.primary), (nested, self.feature)):
                 self.assert_resolved(self.resolve(cwd, runtime=runtime), self.brain, root)
+
+    def test_cli_and_orca_use_the_same_resolved_store(self):
+        self.brain.mkdir()
+        (self.brain / "00_index.md").write_text("# Brain")
+        for repo, skill in [(self.primary, "brain-board"), (self.feature, "orca-coordination")]:
+            result = self.resolve(repo)
+            self.assert_resolved(result, self.brain, repo)
+            brain = dict(row.split("=", 1) for row in result.stdout.splitlines())["BRAIN_ROOT"]
+            command = [sys.executable, TOOL.parents[2]/skill/"scripts/coordinate.py", "--brain", brain]
+            if repo == self.primary:
+                command.extend(["--authorized-root", brain, "--apply", "create", "one",
+                                "--owner", "developer", "--stage", "development",
+                                "--title", "Change", "--next", "Check", "--worktree", str(repo)])
+            else:
+                command.extend(["show", "one"])
+            output = subprocess.check_output(command, cwd=repo, text=True)
+            if repo == self.feature:
+                self.assertIn("Worktree: " + str(self.primary), output)
+            self.assertFalse((repo / ".brain").exists())
+            self.assertFalse((repo / ".orca").exists())
 
     def test_non_sibling_worktree_does_not_enable_parent_discovery(self):
         self.brain.mkdir()

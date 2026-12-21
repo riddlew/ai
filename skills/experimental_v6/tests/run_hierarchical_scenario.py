@@ -156,7 +156,7 @@ def run(scenario: str, arm: str, arm_dir: Path, sample: int, evidence: Path,
     root = Path(tempfile.mkdtemp(prefix="brain-run-"))
     skill = scenarios.SCENARIOS[scenario][1]
     if skill and not (arm_dir / skill / "SKILL.md").is_file():
-        skill = None
+        raise ValueError(f"{arm} is missing the requested skill: {skill}")
     prepared = scenarios.prepare(root / "repo", scenario,
                                  policy=arm_dir / "brain-init" / "references" / "CLAUDE.local.md",
                                  skills_dir=arm_dir)

@@ -65,7 +65,11 @@ class PlanningConsolidationContract(unittest.TestCase):
         for expected in ("REQ-001", "SPEC-001#REQ-001", "TASK-001", "parents", "depends_on"):
             self.assertIn(expected, details + template)
         self.assertGreaterEqual(prepare.count("brain-write-plans"), 5)
-        self.assertIn("brain-write-plans", read("tests/run_hierarchical_scenario.py"))
+        runner = read("tests/run_hierarchical_scenario.py")
+        self.assertIn("skill = scenarios.SCENARIOS[scenario][1]", runner)
+        self.assertIn("missing the requested skill", runner)
+        self.assertNotIn("RED_SKILLS", runner)
+        self.assertIn('choices=("experimental_v5", "experimental_v6")', runner)
 
     def test_catalog_and_upgrading_guides(self):
         readme = read("brain-init/references/README.md")

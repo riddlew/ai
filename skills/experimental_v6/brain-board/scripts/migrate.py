@@ -84,7 +84,8 @@ def install(folder, data):
 def migrate(args):
     root, project, backup = args.brain, args.project, args.backup
     for path in (root, project, backup):
-        require(path.is_absolute() and path == path.resolve(), "use resolved absolute paths")
+        require(path.is_absolute() and ".notes" not in path.parts and path == path.resolve(),
+                "use resolved absolute paths outside private notes")
     target, legacy = root / "board", project / ".orca"
     marker = legacy / "MIGRATED"
     index = root / "00_index.md"
@@ -109,7 +110,13 @@ def migrate(args):
     saved = {**source, "manifest.json": raw}
     if backup.exists():
         require(backup.is_dir(), "invalid backup")
-        require({p.name for p in backup.iterdir()} == set(saved), "backup conflict")
+        contents = {p.name for p in backup.iterdir()}
+        retired = backup / "retired-board"
+        if args.rollback and "retired-board" in contents:
+            require(not target.exists() and not retired.is_symlink() and snapshot(retired) == output,
+                    "retired board conflict")
+            contents.remove("retired-board")
+        require(contents == set(saved), "backup conflict")
         for name, data in saved.items():
             path = backup / name
             require(not path.is_symlink() and path.is_file() and path.read_bytes() == data,
@@ -152,7 +159,8 @@ def main(argv=None):
     try:
         if args.apply:
             legacy = args.project / ".orca"
-            require(args.project.is_absolute() and args.project.resolve() == args.project
+            require(".notes" not in args.project.parts and args.project.is_absolute()
+                    and args.project.resolve() == args.project
                     and legacy.is_dir() and not legacy.is_symlink(), "unsafe legacy root")
             with board.project_lock(legacy):
                 result = migrate(args)

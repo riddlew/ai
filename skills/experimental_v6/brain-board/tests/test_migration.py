@@ -63,6 +63,19 @@ class Migration(unittest.TestCase):
         self.orca('update', 'wire', '--version', '2', '--note', 'restored')
         self.assertEqual('private', (self.brain/'.notes/secret.md').read_text())
 
+    def test_feature_link_and_resolution_state_are_preserved(self):
+        link = "features/001-wire/05-tasks/TASK-001-decoder.md"
+        task = self.brain / link
+        task.parent.mkdir(parents=True)
+        task.write_text("---\nid: TASK-001\nkind: task\n---\n# Decoder\n")
+        before = task.read_bytes()
+        self.args.extend(["--link", "wire=" + link])
+        token = self.call()["token"]
+        self.call("--apply", token)
+        self.assertIn(link, (self.board / "items/wire.md").read_text())
+        self.assertEqual(before, task.read_bytes())
+        self.assertEqual("Check review pending.", (self.brain / "state.md").read_text())
+
     def test_stop_on_ambiguous_or_modified_destination(self):
         token = self.call()['token']
         self.board.mkdir()

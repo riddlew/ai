@@ -215,9 +215,16 @@ def mutate(args, root, tasks, board, shared, preview):
     tickets = inventory(tasks, shared)
     if args.command != "rebuild":
         path = tasks / f"{args.id}.md"
+        if shared and args.command == "update" and args.link and args.id in tickets:
+            previous = tickets[args.id]["link"]
+            if previous and identity(previous) != identity(args.link):
+                raise ValueError("cannot redirect an assignment to different work")
         data, content = change(args, path, shared)
         if shared:
             check_link(root, data["link"])
+            if data["link"] and data["status"] == "done" and args.link:
+                if args.link != tickets[args.id]["link"]:
+                    raise ValueError("verify a changed link before completion")
         tickets[args.id] = data
     if shared:
         seen = set()
@@ -248,6 +255,8 @@ def run(args):
     if not root.is_absolute() or not root.is_dir() or root.is_symlink():
         raise ValueError("expected an existing absolute root directory")
     root = root.resolve()
+    if ".notes" in root.parts:
+        raise ValueError("private location")
     if shared and ((root/"00_index.md").is_symlink() or not (root/"00_index.md").is_file()):
         raise ValueError("missing or unsafe Brain index")
     folder = root / ("board" if shared else ".orca")
@@ -272,12 +281,12 @@ def run(args):
     if shared:
         if not args.apply:
             return mutate(args, root, tasks, board, shared, True)
-        if not args.authorized_root or args.authorized_root.resolve() != root:
+        if not args.authorized_root or not args.authorized_root.is_absolute() or args.authorized_root.resolve() != root:
             raise ValueError("--apply requires --authorized-root matching the resolved Brain")
     if args.command == "create":
         folder.mkdir(mode=0o700, exist_ok=True)
     with project_lock(folder):
-        if (folder/"MIGRATED").exists() or (folder/"MIGRATING").exists():
+        if (folder/"MIGRATED").exists() or (folder/"MIGRATED").is_symlink():
             raise ValueError("store retired or migration in progress")
         mutate(args, root, tasks, board, shared, False)
 
@@ -290,7 +299,9 @@ def main(argv=None, legacy=False):
         group.add_argument("--root", type=Path)
     parser.add_argument("--authorized-root", type=Path)
     parser.add_argument("--apply", action="store_true")
-    shared = "--brain" in (sys.argv[1:] if argv is None else argv) or not legacy
+    shared = not legacy or any(
+        option == "--brain" or option.startswith("--brain=")
+        for option in (sys.argv[1:] if argv is None else argv))
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("rebuild")
     for command in ("show", "create", "update"):

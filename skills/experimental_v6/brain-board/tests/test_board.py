@@ -107,3 +107,13 @@ class SharedBoard(unittest.TestCase):
         (self.brain/other).write_bytes((self.brain/self.task).read_bytes())
         self.call('create', 'second', *self.start[2:-1], other)
         self.assertIn('items/second.md', self.board.read_text())
+        self.call('update', 'first', '--version', '1', '--link', other, ok=False)
+
+    def test_linked_research_remains_a_separate_decision(self):
+        ticket = self.brain/'planning/wire/001-order.md'
+        ticket.parent.mkdir(parents=True)
+        ticket.write_text('status: unresolved')
+        self.call(*self.start[:-1], 'planning/wire/001-order.md')
+        self.call('update', 'decode', '--version', '1', '--status', 'done',
+                  '--note', 'Compared wire traces', '--next', 'User decision')
+        self.assertEqual(ticket.read_text(), 'status: unresolved')
