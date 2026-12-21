@@ -1,7 +1,7 @@
 ---
 name: brain-update
 disable-model-invocation: true
-argument-hint: "[ingest <source> | verify <topic> | audit]"
+argument-hint: "[ingest <source> | verify <topic> | audit | prune]"
 description: Manually synchronize durable project knowledge, established decisions, source maps and ADR indexes only when explicitly invoked by the user.
 ---
 
@@ -9,11 +9,13 @@ description: Manually synchronize durable project knowledge, established decisio
 
 **Run only on explicit user invocation; no other Brain skill invokes this automatically.** Keep the **single shared Brain** accurate and attributable to the proper main branch. This skill owns root project knowledge, `sources/`, `knowledge/`, and indexes—including ADR index entries—not producer-authored ADR, feature, execution, planning, diagnosis or review files.
 
-**Always:** Exclude `.brain/.notes/` from all discovery, indexing, imports, and synchronization. Never read it unless the user explicitly requests specific notes, and never modify its contents. Read facts from current source and Git evidence; requirements from established authoritative documents. **Never run the project's code/tests/build, dispatch subagents, or stage/commit/push.** Write only inside the authorized Brain. Never turn unapproved recommendations into decisions or silently edit normative producer-owned docs.
+**Always:** Exclude `.brain/.notes/` from all discovery, indexing, imports, and synchronization. Never read it unless the user explicitly requests specific notes, and never modify its contents. Read facts from current source and Git evidence; requirements from established authoritative documents. **Never run the project's code/tests/build, dispatch subagents, or stage/commit/push.** Write only inside the authorized Brain, except for a separately authorized external backup during pruning. Never turn unapproved recommendations into decisions or silently edit normative producer-owned docs.
 
 ## 1. Resolve and protect the Brain
 
 Locate a valid `00_index.md` Brain with the central `brain-tool resolve` procedure in `CLAUDE.local.md`; use `BRAIN_ROOT` for documents and `REPO_ROOT` for Git/source evidence. Stop on invalid/conflicting locations. If missing, stop and request `/brain-init`. Use the index's `Main branch:`, checking Git if missing. **Write access.** Follow `CLAUDE.local.md` §Worktrees and brain writes. If a required write is denied or outside the session's authorized boundaries, report it and **never route around the restriction**.
+
+**Only for `/brain-update prune`**, follow `references/prune.md` after resolution, then stop. Preview redundant, obsolete and easily rediscovered knowledge on main. Require explicit user approval of the exact changes and a verified backup before editing. Never prune during sync, audit or migration. Never advance either checkpoint during pruning.
 
 ## 2. Keep branches isolated
 
