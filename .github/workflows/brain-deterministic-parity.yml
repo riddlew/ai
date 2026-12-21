@@ -5,11 +5,13 @@ on:
     paths:
       - "skills/experimental_v4/**"
       - "skills/experimental_v5/**"
+      - "skills/experimental_v6/**"
       - ".github/workflows/brain-deterministic-parity.yml"
   pull_request:
     paths:
       - "skills/experimental_v4/**"
       - "skills/experimental_v5/**"
+      - "skills/experimental_v6/**"
       - ".github/workflows/brain-deterministic-parity.yml"
   workflow_dispatch:
 permissions:
@@ -20,7 +22,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
-        version: [experimental_v4, experimental_v5]
+        version: [experimental_v4, experimental_v5, experimental_v6]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
@@ -37,3 +39,15 @@ jobs:
         run: python -m unittest discover -s skills/${{ matrix.version }}/tests -p 'test_*_contract.py' -v
       - name: Validate existing feature fixture
         run: python skills/${{ matrix.version }}/brain-init/scripts/validate_feature_docs.py skills/${{ matrix.version }}/tests/fixture/hierarchical-brain/.brain/features --check-coverage
+      - name: Check Orca compatibility
+        if: matrix.version != 'experimental_v4'
+        run: python -m unittest discover -s skills/${{ matrix.version }}/orca-coordination/tests -v
+      - name: Check shared board
+        if: matrix.version == 'experimental_v6'
+        run: python -m unittest discover -s skills/experimental_v6/brain-board/tests -v
+      - name: Compare v5 and v6 context selection
+        if: matrix.version == 'experimental_v6'
+        run: |
+          for runtime in python node sh; do
+            BRAIN_RUNTIME="$runtime" python skills/experimental_v6/tests/measure_context.py
+          done
