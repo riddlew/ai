@@ -6,11 +6,13 @@ on:
     paths:
       - "skills/experimental_v4/**"
       - "skills/experimental_v5/**"
+      - "skills/experimental_v6/**"
       - ".github/workflows/brain-static-contracts.yml"
   pull_request:
     paths:
       - "skills/experimental_v4/**"
       - "skills/experimental_v5/**"
+      - "skills/experimental_v6/**"
       - ".github/workflows/brain-static-contracts.yml"
   workflow_dispatch:
 
@@ -22,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [experimental_v4, experimental_v5]
+        version: [experimental_v4, experimental_v5, experimental_v6]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -39,3 +41,9 @@ jobs:
           python skills/${{ matrix.version }}/brain-init/scripts/validate_feature_docs.py
           skills/${{ matrix.version }}/tests/fixture/hierarchical-brain/.brain/features
           --check-coverage
+      - name: Check Orca compatibility
+        if: matrix.version != 'experimental_v4'
+        run: python -m unittest discover -s skills/${{ matrix.version }}/orca-coordination/tests -v
+      - name: Check shared board
+        if: matrix.version == 'experimental_v6'
+        run: python -m unittest discover -s skills/experimental_v6/brain-board/tests -v
