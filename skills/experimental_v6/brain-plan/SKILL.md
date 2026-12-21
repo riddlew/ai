@@ -22,4 +22,6 @@ Use for substantial uncertainty requiring **multi-session decision/investigation
 
 **Writing:** Follow `${CLAUDE_SKILL_DIR}/../brain-init/references/compact-writing.md` when recording Brain facts: concise, evidence-complete entries without duplicated narrative. Do not reformat unrelated existing files solely for style.
 
+Keep questions, dependencies, resolution and rationale here. An authorized `brain-board` assignment links to its planning ticket and owns assignment state. Completed research cannot approve a decision.
+
 **Recommended next step:** End the final user-facing reply with one concise, evidence-based next action, naming the appropriate skill or command when useful. If blocked, identify the missing information, prerequisite, or consequential decision instead of advancing; if complete, say no further action is needed. A recommendation is not authorization to execute another step. Keep it outside copy-ready deliverables.

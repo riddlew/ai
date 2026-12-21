@@ -43,7 +43,7 @@ Exclude tentative ideas, experiment observations and unresolved choices from bin
 
 Do not invent a specification or choose among conflicting ones. Ask only when ambiguity prevents a faithful review. If no reliable basis exists, skip Requirement fit and say why.
 
-Also read applicable repository guidance, tooling configuration, `.brain/glossary.md`, `.brain/03_architecture.md`, and relevant ADRs in `.brain/adrs/`. Do not report properties that automated tooling already guarantees.
+Also read applicable repository guidance, tooling configuration, `.brain/glossary.md`, `.brain/02_architecture.md` (legacy `03_architecture.md`), and relevant ADRs in `.brain/adrs/`. Do not report properties that automated tooling already guarantees.
 
 ## 3. Choose the execution mode
 

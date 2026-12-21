@@ -14,7 +14,7 @@ All writes preview by default. After confirming the Brain path and **authorized*
 | `doc` | `--kind execution|planning-index|planning-ticket|diagnosis|review`; optional record; review requires `--report-type architecture|code|merge-request|security` |
 | `validate` | `validate --brain <brain> [--check-coverage]`, `--affected ID`; legacy `--show-parent-hashes <file>` is optional compatibility information, not a document approval requirement; reports only, no writes |
 | `git` | `git --repo <repo> [--since SHA]` lists changes; `git --brain <brain> --pending --branch <branch> --at YYYY-MM-DD` creates an empty pending scaffold, not branch facts |
-| `record` | `record --brain <brain> --feature <stub-or-numbered-name> --event <slug> --detail <one-line fact>` appends a unique factual execution checkpoint |
+| `record` | `record --brain <brain> --feature <stub-or-numbered-name> --event <slug> --detail <one-line fact>` appends a unique factual execution checkpoint tied to the reviewed revision and diff. Keep current assignment state on the board |
 | `context` | `context --brain <brain> [--branch <branch>] [--feature <stub-or-numbered-name>] [--hashes] [--estimate]` lists paths, sizes, legacy metadata where present, fingerprints and approximate token volume; `--select <relative-path>` reads an explicitly chosen Brain document without traversing outside it |
 | `brain-context` | `sh <installed-brain-init>/scripts/brain-context plan --brain <brain> --branch <branch> [--feature <stub-or-numbered-name>] [--path <source-path>]` provides an **optional** READ-list candidate discovery tool for feature work; `map --brain <brain>` generates an all-global reviewed scope-map starter. See `safe-context-loading.md`. |
 

@@ -135,11 +135,9 @@ Workspace: <path / main checkout>
 Collaboration mode: collaborative
 Execution mode: inline
 
-## Task status
-- TASK-001: pending | in progress | verified done | blocked
+Pre-existing local changes: <verified baseline before edits>
+Detailed evidence: <revision and diff scope, optional board item ID>
 
-## Current focus
-## Blockers and open decisions
 ## Design deviations
 ## Verification evidence (command, outcome, revision)
 ## Rulings and deferred issues

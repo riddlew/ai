@@ -24,4 +24,6 @@ Review a **bounded change set** for **Correctness**, **Requirement fit**, and **
 
 Do not change reviewed code or introduce a consequential redesign as a review finding without consulting the user. For **evidenced repeated workflow friction**, rather than ordinary defects, optionally suggest `/brain-retro <feature>` with the reason; **never invoke it** or make it a review gate.
 
+Return findings and outstanding review checkpoints tied to the reviewed revision and diff. A read-only participant reports to the owner. Only a separately authorized coordinator updates `brain-board`. Preserve report defaults.
+
 **Recommended next step:** End the final user-facing reply with one concise, evidence-based next action, naming the appropriate skill or command when useful. If blocked, identify the missing information, prerequisite, or consequential decision instead of advancing; if complete, say no further action is needed. A recommendation is not authorization to execute another step. Keep it outside copy-ready deliverables.

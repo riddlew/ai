@@ -22,4 +22,6 @@ For material design or operational risks, apply **Design tradeoffs and operating
 
 **Contracts:** `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md` and its `feature-document-templates.md`; the CLI safeguards are in `${CLAUDE_SKILL_DIR}/../brain-init/references/deterministic-tooling.md`. **Read on demand:** `${CLAUDE_SKILL_DIR}/references/planning-details.md` for artifact-specific quality and reconciliation; `${CLAUDE_SKILL_DIR}/references/blueprint-template.md` for a full implementation-plan example. **Writing:** Follow `${CLAUDE_SKILL_DIR}/../brain-init/references/compact-writing.md` without rewriting unrelated existing files.
 
+Keep definitions, acceptance criteria and dependencies in `05-tasks/`. Never create assignments merely because a plan exists. When coordination is requested, `brain-board` links the actual numbered task path.
+
 **Recommended next step:** End the final user-facing reply with one concise, evidence-based next action, naming the appropriate skill or command when useful. If blocked, identify the missing information, prerequisite, or consequential decision instead of advancing; if complete, say no further action is needed. A recommendation is not authorization to execute another step. Keep it outside copy-ready deliverables.

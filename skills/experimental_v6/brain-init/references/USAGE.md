@@ -1,5 +1,11 @@
 # Brain Skills — Usage Guide
 
+## V6 examples
+
+**Solo session.** Change a preferences label directly. Run appropriate checks. Skip the board and knowledge update. For a protocol change use `/brain-update ingest docs/controller.pdf` to capture applicable ICD fields and exceptions, then `/brain-update verify temperature` to check the current decoder against the original. `/brain-update` selects durable impacts. Request `/brain-update audit` to check all maintained knowledge, including indirect drift. Sonnet at medium effort suits routine checks. Use Opus at high effort for ambiguous source conflicts.
+
+**Unattended work.** Authorize coordination and the intended collaboration mode separately. Have the owner use `/brain-board create decode` for an assignment linked to `features/001-wire/05-tasks/TASK-001-decode.md`. Use the active session or Sonnet at medium effort. The developer records revision, dirty changes and verification, then transfers ownership. In Orca send a native handoff and confirm delivery. The tester reads `/brain-board show decode` and checks the actual diff. A failed test goes back to development. The Lead checks the overview on handoff or completion. CLI sessions can resume the same item without a Lead. An unresolved human checkpoint remains blocking.
+
 ## Applying the simplified Brain workflow
 
 Feature documents live in `.brain/features/NNN-<stub>/` (e.g. `001-http-refactor/`). Use a feature stub in a new-feature command; the first document creation allocates the next number. Later commands accept the full name or unique stub. All saved paths and links use the full numbered directory. Unnumbered feature directories are unsupported; no migration or renumbering is performed.
@@ -1488,7 +1494,7 @@ Identify unresolved consequential details, then coordinate only the affected doc
 
 **Model (main session):** **Sonnet** (`medium`, `brain-next`); Opus `high` or `xhigh` for consequential or ambiguous decisions. If nested skill invocation is unavailable, it gives the exact next command rather than editing documents directly. The steps below illustrate the equivalent planning and implementation phases; they are **not** separate mandatory skill calls after `/brain-next --reconcile`.
 
-Suppose the ZPL YAML CLI from Scenario 6 has an **approved specification and implementation plan**. `brain-implement` has already added parsing and tests, but you decide that unknown YAML fields should produce **warnings** instead of errors. That changes observable behavior, so simply editing `.brain/09_user_decisions.md`, discussing it in chat, or modifying implementation code is **not enough**: the owning feature documents and affected approvals must be reconciled.
+Suppose the ZPL YAML CLI from Scenario 6 has an **approved specification and implementation plan**. `brain-implement` has already added parsing and tests, but you decide that unknown YAML fields should produce **warnings** instead of errors. That changes observable behavior, so simply editing `.brain/decisions.md`, discussing it in chat, or modifying implementation code is **not enough**: the owning feature documents and affected approvals must be reconciled.
 
 **Choose the smallest revision path:**
 
@@ -1585,7 +1591,7 @@ A separately **user-invoked** `brain-update` may synchronize shared root knowled
 
 **Model (main session):** **Sonnet** (`medium`, `brain-next`).
 
-Call `/brain-next <feature>` after any stage, including in a new session. Its default mode is **read-only**: it checks approved specifications, optional components, binding plans and tasks, per-feature `execution.md`, dependencies, actual code/tests and Git changes. Its **primary** recommendation normally uses `brain-brainstorm`, `brain-write-plans` or `brain-implement`. It may suggest a specific optional planning artifact only when the feature warrants it. Existing affected documents are **required** revalidation, not optional new steps. `.brain/state.md` only helps find the feature, not track a global current increment. If multiple features match, it asks.
+Call `/brain-next <feature>` after any stage, including in a new session. Its default mode is **read-only**: it checks approved specifications, optional components, binding plans and tasks, per-feature `execution.md`, dependencies, actual code/tests and Git changes. Its **primary** recommendation normally uses `brain-brainstorm`, `brain-write-plans` or `brain-implement`. It may suggest a specific optional planning artifact only when the feature warrants it. Existing affected documents are **required** revalidation, not optional new steps. Current board items and the branch help locate active work. Legacy `state.md` is a discovery hint only. If multiple features match, it asks.
 
 For instance, after `INC-4`, a changed requirement and stale binding plan may be reconciled in **one** `/brain-write-plans <feature>` invocation. New work normally skips separate decomposition/tasks, but existing affected component/task documents must be reconciled. A possible recommendation is:
 

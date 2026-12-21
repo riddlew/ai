@@ -13,9 +13,11 @@ Within `.brain/features/NNN-<stub>/`:
 | 3 — Components | `03-components/` | Which functional pieces collectively satisfy the specifications |
 | 4 — Implementation Plans | `04-implementation-plans/` | How to realize each component in the inspected codebase |
 | 5 — Tasks | `05-tasks/` | Which concrete, verifiable actions carry out the plans |
-| Execution (outside levels) | `execution.md` | Actual progress, evidence, review, blockers, and deviations |
+| Execution (outside levels) | `execution.md` | Review base, evidence, rulings, checkpoints and deviations |
 
-Other project brain material retains its purpose: root knowledge documents and `state.md`; durable architectural decisions under `adrs/`; cross-session unresolved planning in `planning/`; reviews, source maps, branch pending changes, and domain knowledge. They are **not additional composition levels**.
+Other project brain material retains its purpose: root knowledge documents and optional `board/items/` linked by numbered feature and task ID; durable architectural decisions under `adrs/`; cross-session unresolved planning in `planning/`; reviews, source maps, branch pending changes, and domain knowledge. They are **not additional composition levels**.
+
+Live status belongs to the linked item. Never replicate task definitions or use a status change to amend dependencies.
 
 ## Feature identity and allocation
 
@@ -62,7 +64,7 @@ A review should be able to trace a verified task back through its plan, componen
 
 ## Authority, amendments, and updates
 
-- Brief/specification: user-established intent and observable behavior are normative. Applicable ADRs, `09_user_decisions.md` and explicitly designated authoritative sources govern their respective contracts.
+- Brief/specification: user-established intent and observable behavior are normative. Applicable ADRs, `decisions.md` and explicitly designated authoritative sources govern their respective contracts.
 - Component: functional decomposition and requirement coverage, not permission to introduce architecture or new behavior.
 - Implementation plan: established technical design; binding choices come from the user's settled decisions. Clearly label illustrative signatures and implementation details.
 - Task: executable work derived from applicable plans/requirements; a task may be used directly when higher-level documents do not exist.

@@ -17,4 +17,6 @@ Find the cause of a real symptom with **minimal discriminating evidence**, then 
 
 **Read when needed:** `${CLAUDE_SKILL_DIR}/references/diagnose-details.md` for complete evidence templates, flaky-failure methodology, causal tracing and defense-in-depth; also see `tracing.md`, `flaky-failures.md`, `defense-in-depth.md`.
 
+Return reproduction evidence and unresolved causes to the assignment owner. A read-only participant reports to the owner. Only a separately authorized coordinator updates `brain-board`. Preserve report defaults.
+
 **Recommended next step:** End the final user-facing reply with one concise, evidence-based next action, naming the appropriate skill or command when useful. If blocked, identify the missing information, prerequisite, or consequential decision instead of advancing; if complete, say no further action is needed. A recommendation is not authorization to execute another step. Keep it outside copy-ready deliverables.

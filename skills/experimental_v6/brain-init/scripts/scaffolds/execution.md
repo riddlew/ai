@@ -8,11 +8,8 @@ Collaboration mode: collaborative
 Workspace: (verify authorized workspace)
 Execution mode: inline
 
-## Work Items
-
-## Current Focus
-
-## Blockers and Open Decisions
+Pre-existing local changes: <verified baseline before edits>
+Detailed evidence: <revision and diff scope, optional board item ID>
 
 ## Design Deviations
 

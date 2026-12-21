@@ -21,7 +21,7 @@ If the request names specific code, use focused review. Do not run both modes au
 
 ## Shared evidence rules
 
-Establish the user's goal, known use cases, relevant owners and interfaces, constraints, and non-goals. Read `.brain/glossary.md`, `.brain/03_architecture.md`, and relevant ADRs in `.brain/adrs/`; treat an existing ADR as intentional unless current evidence supports reconsidering it.
+Establish the user's goal, known use cases, relevant owners and interfaces, constraints, and non-goals. Read `.brain/glossary.md`, `.brain/02_architecture.md` (legacy `03_architecture.md`), and relevant ADRs in `.brain/adrs/`; treat an existing ADR as intentional unless current evidence supports reconsidering it.
 
 Inspect code, tests, callers, dependencies, configuration, and change history only to the depth required. Separate verified facts, established choices, hypotheses, and unresolved decisions. Do not infer domain contexts from the number of modules or services.
 

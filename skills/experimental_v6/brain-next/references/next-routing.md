@@ -8,14 +8,14 @@ Feature identifiers are full `NNN-<stub>` names or unique stubs. Resolve against
 
 | Evidence | Use | Limitation |
 |---|---|---|
-| `.brain/state.md` and `00_index.md` | Discover features, links, high-level project status | Owned by `brain-update`; potentially stale; never a global active-increment pointer |
+| `board/items/`, branch and feature directories | Find candidates, owner and next action | Verify the item against its task and current worktree. Legacy `state.md` provides discovery hints only before migration. |
 | `01-brief/`, `02-specifications/` | Scope, established requirements and acceptance examples | Check governing decisions and unresolved questions |
 | `03-components/`, `04-implementation-plans/`, `05-tasks/` | Optional coverage, binding design, executable tasks and `depends_on` | Check requirement IDs, `parents` and amendments; historical approval metadata is inert |
-| `features/NNN-<stub>/execution.md` | Per-feature increments, review base, verification, blockers and current focus | `brain-implement` owns it; must verify against actual Git/code/tests |
+| `features/NNN-<stub>/execution.md` | Review base, checkpoints, rulings and verification evidence | Implementation and pairing share this history. Verify against Git, code and tests. |
 | Git, code, diffs, tests | What is present and verified in the current branch/worktree | Facts about implementation, not authority to rewrite requirements |
 | `pending/<branch>.md` / `planning/` | Current branch facts and longer-running investigation | Do not promote other branches' pending work into this feature |
 
-**Feature selection:** explicit feature or existing task/increment wins. Resolve an increment identifier (e.g. `INC-4`) to actual work and its parent feature; do not create or infer missing IDs. Otherwise consult current conversation/branch/`state.md`. If two features are plausible, ask which rather than assume a global working state. Never traverse `.brain/.notes/` without explicit request.
+**Feature selection:** explicit feature or existing task/increment wins. Resolve an increment identifier (e.g. `INC-4`) to actual work and its parent feature; do not create or infer missing IDs. Otherwise consult current conversation, open items, branch and feature directories. If two features are plausible, ask which rather than assume a global working state. Never traverse `.brain/.notes/` without explicit request.
 
 ## Default workflow and optional depth
 
@@ -38,7 +38,7 @@ Neither optional skill is a routine gate. An **existing** component or task whos
 7. **Ready work:** after verifying established governing decisions, actual Git/test state and `depends_on`, recommend `/brain-implement <real-unblocked-id>` (or `/brain-pair-program <real-unblocked-id>` when that implementation workflow was explicitly chosen). If `INC-4.5` is recorded, unblocked and prioritized, it can come before `INC-5`. Never invent either ID or order solely by numbers. If several independent increments are ready and no priority is established, disclose the tie and ask.
 8. **After verified completion:** recommend risk-proportionate `brain-review-code`, explicit `brain-update` only when the user wants durable knowledge synchronized, or no further action. If repeated failed fixes, redundant investigation or confusing instructions are evidenced, optionally suggest `/brain-retro <feature>` with a concrete reason, **never invoke it**. Ordinary review findings alone are insufficient.
 
-**Conflict handling:** a pending collaborative/guided user code-review checkpoint blocks the next implementation increment, but not unrelated progress. An outdated `execution.md`, stale `state.md`, an unresolved conflict between governing decisions or surprising uncommitted code is a verification blocker, not a reason to guess completion. Check source and authoritative documents and choose the earliest genuinely actionable stage.
+**Conflict handling:** a pending collaborative/guided user code-review checkpoint blocks the next implementation increment, but not unrelated progress. An outdated `execution.md`, a stale board claim, an unresolved conflict between governing decisions or surprising uncommitted code is a verification blocker, not a reason to guess completion. Check source and authoritative documents and choose the earliest genuinely actionable stage.
 
 ## INC-4 → INC-4.5 → INC-5 example (illustrative identifiers)
 

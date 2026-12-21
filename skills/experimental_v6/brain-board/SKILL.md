@@ -27,3 +27,5 @@ Record `--branch`, `--worktree`, `--revision` and relevant uncommitted changes i
 Use one item per independent assignment. Do not maintain parallel feature and task status. Determine feature progress from actual tasks, dependencies and linked evidence. Flag partial coverage. Update on meaningful checkpoints, blockers, transfers or completion. Avoid polling and transcripts.
 
 Before starting, verify ownership, worktree, current diff and governing documents. Never infer completion from files or commits. In Orca, use the native handoff after saving, send root, ID, version and essential changes, and verify receipt. An update never activates another agent. Solo sessions resume directly. For unavailable helpers, stale evidence or write failures see `references/recovery.md`.
+
+**Recommended next step:** In the final user-facing reply name the next owner and action. If blocked, identify the blocker, and if complete, state the result. A recommendation is not authorization. Keep it outside copy-ready deliverables.

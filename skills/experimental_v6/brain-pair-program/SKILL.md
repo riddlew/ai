@@ -33,4 +33,6 @@ Use as an **alternative** to `brain-implement` when the user wants to shape the 
 
 **Read on demand:** `${CLAUDE_SKILL_DIR}/references/pair-program-details.md` for Spring Boot example, mode switches and checkpoint patterns; `${CLAUDE_SKILL_DIR}/../brain-implement/references/todo-template.md` and `implement-details.md` for shared history; `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md` for optional document structure and ownership.
 
+Use `brain-board` for authorized shared assignments only. Keep the selected pair mode and original review base across handoffs. Never treat an assignment as consent to switch authorship.
+
 **Recommended next step:** End the final user-facing reply with one concise, evidence-based next action, naming the appropriate skill or command when useful. If blocked, identify the missing information, prerequisite, or consequential decision instead of advancing; if complete, say no further action is needed. A recommendation is not authorization to execute another step. Keep it outside copy-ready deliverables.

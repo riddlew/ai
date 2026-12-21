@@ -47,11 +47,11 @@ If a consequential choice is unresolved, consult before acting on it and continu
 
 ## 2. Track execution progress separately from design
 
-When feature work genuinely requires cross-session continuity, optionally track mutable progress in `.brain/features/NNN-<stub>/execution.md`. Never use `04-implementation-plans/` as an execution status store and do not rewrite governing plans to match code. For a small direct task without persistent feature documents, execution tracking is optional.
+When feature work genuinely requires cross-session continuity, optionally record review and verification history in `.brain/features/NNN-<stub>/execution.md`. Never use `04-implementation-plans/` as an execution status store and do not rewrite governing plans to match code. For a small direct task without persistent feature documents, execution tracking is optional.
 
 Read applicable `05-tasks/` documents and dependencies, `04-implementation-plans/`, component definitions, specs and ADRs when present. Choose the next authorized behavior slice; no task file is required. Resolve genuinely conflicting authoritative decisions, not historical status metadata.
 
-If the execution record exists, reuse it and preserve its review base, branch, verified history and deviations. Otherwise create from `${CLAUDE_SKILL_DIR}/references/todo-template.md`, retaining the full initial review base before the first code edit. If that write is denied or outside the session's authorized boundaries, follow `CLAUDE.local.md` §Worktrees and brain writes. Add one tracked work item per task, or a small coherent behavioral increment if proceeding directly without tasks. Run the execution coverage check in `${CLAUDE_SKILL_DIR}/references/impl-plan-review.md` before first edits when work items are created or structurally changed. Maintain the original review base throughout the feature.
+If the execution record exists, reuse it and preserve its review base, branch, verified history and deviations. Otherwise, if detailed evidence is needed and writing is authorized, create from `${CLAUDE_SKILL_DIR}/references/todo-template.md`, retaining the full initial review base before the first code edit. If that write is denied or outside the session's authorized boundaries, follow `CLAUDE.local.md` §Worktrees and brain writes. Map tasks to behavioral increments for coverage. Only independently assigned work needs separate board items. Run the execution coverage check in `${CLAUDE_SKILL_DIR}/references/impl-plan-review.md` before first edits when work items are created or structurally changed. Maintain the original review base throughout the feature.
 
 Do not reset verified entries; a checked item is not proof. Mark behavior complete only with real implementation and verification evidence. Keep `execution.md` separate from normative plans and tasks.
 
@@ -106,9 +106,9 @@ When behavior is verified and, in collaborative/guided mode, the user has accept
 
 **Concise execution records:** Follow `${CLAUDE_SKILL_DIR}/../brain-init/references/compact-writing.md` for new and revised `execution.md` entries. Record one evidence-complete entry per material decision or verification run; include date, work ID, source/basis, command, observed result and revision when available. Avoid repeating prior session summaries, but **never merge distinct historical runs or erase actual evidence**. Keep the original review base and established design boundaries.
 
-Update `execution.md` after verified progress, when blockers change, and before ending a session, not after every edit. Keep unresolved user choices visible and do not proceed through blocked work.
+For board-tracked work, keep the current blocker and next action on the item. Link detailed evidence in `execution.md` when needed. For untracked work preserve the actionable checkpoint in the optional record or handoff. Never proceed through blocked work.
 
-For genuine multi-session work, record current progress, verified results, remaining behavior and blockers in the existing optional `execution.md` before ending. For a small completed direct change, no progress file is required. Never automatically invoke `brain-update`; the user can request durable project-knowledge synchronization separately.
+For a direct change no progress file is required. Never automatically invoke `brain-update`. The user can request synchronization separately.
 
 ## 7. Finish
 

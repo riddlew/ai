@@ -1,6 +1,6 @@
 # Execution coverage review
 
-This review applies when `brain-implement` first creates or structurally changes the work items in `.brain/features/<feature-slug>/execution.md`, **before production code edits**. It does not run on every resume, status change, or review fix-pass item. A design review does not replace this coverage review when execution work items are created.
+This review applies when `brain-implement` first creates or structurally changes the set of behavioral increments, whether tracked or informal, **before production code edits**. It does not run on every resume, status change, or review fix-pass item. A design review does not replace this coverage review when execution work items are created.
 
 ## Order
 
@@ -9,7 +9,7 @@ This review applies when `brain-implement` first creates or structurally changes
 3. Verify coverage and `Review Focus` below.
 4. Run builder review with the task set and plans as sources; when unavailable, identify weaker self-review.
 5. Default to inline execution without a mode prompt. Subagents require explicit opt-in; preserve the true review base, workspace and authorized boundaries.
-6. If working in a separate worktree, carry forward the complete `execution.md` and all referenced approved feature documents without overwriting project-specific changes; preserve `Review base`.
+6. In a separate worktree use the same resolved Brain and existing evidence. Preserve `Review base`. Never copy records into another checkout.
 
 ## Coverage check
 

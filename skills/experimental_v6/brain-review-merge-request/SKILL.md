@@ -18,4 +18,6 @@ Review a specific PR/MR or local branch **read-only**. Do not edit code, push, c
 
 **Read when needed:** `${CLAUDE_SKILL_DIR}/references/mr-review-details.md` for remote CI/review thread evidence, specialized subreviews, local temporary worktree cleanup, coverage and complete report structure. A temporary worktree must be cleaned up; reviewed files remain unchanged.
 
+Return findings and outstanding review checkpoints tied to the reviewed revision and diff. A read-only participant reports to the owner. Only a separately authorized coordinator updates `brain-board`. Preserve report defaults.
+
 **Recommended next step:** End the final user-facing reply with one concise, evidence-based next action, naming the appropriate skill or command when useful. If blocked, identify the missing information, prerequisite, or consequential decision instead of advancing; if complete, say no further action is needed. A recommendation is not authorization to execute another step. Keep it outside copy-ready deliverables.

@@ -46,4 +46,6 @@ For failed checks in `run`, `implement` or `assess`, distinguish production defe
 
 **Read on demand:** `${CLAUDE_SKILL_DIR}/references/testing-details.md` for detailed technique selection, collaborative scenario table, mutation workflow, execution cadence, and quality criteria. Follow the shared project policy and existing producer ownership; do not invoke `brain-update` automatically. `brain-test-skill` remains separate for testing AI skills.
 
+Return actual checks, failures and unavailable verification tied to the tested revision and local changes. A read-only participant reports to the owner. Only a separately authorized coordinator updates `brain-board`. Preserve report defaults.
+
 **Recommended next step:** End the final user-facing reply with one concise, evidence-based next action, naming the appropriate skill or command when useful. If blocked, identify the missing information, prerequisite, or consequential decision instead of advancing; if complete, say no further action is needed. A recommendation is not authorization to execute another step. Keep it outside copy-ready deliverables.
