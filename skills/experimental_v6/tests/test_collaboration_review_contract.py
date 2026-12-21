@@ -81,14 +81,14 @@ class CollaborationReviewContract(unittest.TestCase):
         self.assertIn("Git, code, diffs, tests", routing)
         self.assertIn("read-only", next_skill.lower())
 
-    def test_manual_sync_keeps_full_root_consistency(self):
+    def test_manual_sync_reserves_full_consistency_for_audit(self):
         update = read("brain-update/SKILL.md")
         detail = read("brain-update/references/update-details.md")
         policy = read("brain-init/references/CLAUDE.local.md")
         self.assertIn("disable-model-invocation: true", update)
-        self.assertIn("Read every project-knowledge root file", update)
-        self.assertIn("Read **every project-knowledge root file and index**", detail)
-        self.assertIn("reads every project-knowledge root file", policy)
+        self.assertIn("/brain-update audit", update)
+        self.assertIn("Read every maintained knowledge root", detail)
+        self.assertIn("selective by default", policy)
         self.assertIn("no other Brain skill invokes this automatically", update)
 
 

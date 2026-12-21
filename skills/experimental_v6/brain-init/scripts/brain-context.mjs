@@ -8,7 +8,7 @@ import {featureNames,featureStub,resolveFeature} from './brain-feature.mjs';
 
 const VERSION='# brain-context-map v1';
 const EXCLUDED=new Set(['README.md','USAGE.md']);
-const MANDATORY=new Set(['00_index.md','01_about.md','02_features.md','03_architecture.md','09_user_decisions.md','open_questions.md','state.md','glossary.md']);
+const MANDATORY=new Set(['00_index.md','decisions.md','09_user_decisions.md']);
 const slug=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const supported=/^[A-Za-z0-9_./ -]+$/;
 function fail(message){throw Error(message)}
@@ -24,7 +24,7 @@ function blob(value){
 }
 function walk(folder,base,docs){
  for(const ent of fs.readdirSync(folder,{withFileTypes:true}).sort((a,b)=>a.name.localeCompare(b.name,'en'))){
-  if(folder===base&&ent.name==='.notes')continue;
+  if(folder===base&&['.notes','board'].includes(ent.name))continue;
   const p=path.join(folder,ent.name),rel=path.relative(base,p).split(path.sep).join('/');
   if(ent.isSymbolicLink())fail('unsafe Brain document: '+rel);
   if(ent.isDirectory()){walk(p,base,docs);continue}

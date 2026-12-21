@@ -27,8 +27,9 @@ The command returns MODE (selective or full), REASON, ordered READ paths relativ
 
 When they exist, the following are always selected in selective mode:
 
-- 00_index.md, 01_about.md, 02_features.md, 03_architecture.md
-- 09_user_decisions.md, open_questions.md, state.md, glossary.md
+- 00_index.md and both current and legacy decision files (decisions.md and 09_user_decisions.md).
+
+Other roots follow reviewed scopes. The planner omits board data, private notes and installed guides. A stale map requires broader inspection.
 
 The planner selects the active branch's pending file, not other branches' pending files, plus the entire selected feature folder (brief, specs, components, approved plans, tasks, execution evidence), and explicitly scoped ADR/source-map/technical-knowledge documents. It follows document-path and filename references in both directions, conservatively including multiple same-named candidates when ambiguous; purely navigational index/state links do not automatically load every listed document. It also checks Brain text for exact source-path and feature-path mentions.
 

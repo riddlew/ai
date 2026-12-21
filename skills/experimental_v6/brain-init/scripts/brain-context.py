@@ -18,9 +18,7 @@ from brain_feature import feature_names, feature_stub, resolve_feature
 VERSION = "# brain-context-map v1"
 EXCLUDED_ROOT = {"README.md", "USAGE.md"}
 CATALOGS = {"00_index.md", "state.md"}
-MANDATORY = {"00_index.md", "01_about.md", "02_features.md",
-             "03_architecture.md", "09_user_decisions.md",
-             "open_questions.md", "state.md", "glossary.md"}
+MANDATORY = {"00_index.md", "decisions.md", "09_user_decisions.md"}
 FEATURE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 PATH = re.compile(r"[A-Za-z0-9_./ -]+\Z")
 
@@ -52,7 +50,7 @@ def inventory(brain: Path) -> dict[str, bytes]:
     for folder, directories, filenames in os.walk(brain, followlinks=False):
         current = Path(folder)
         if current == brain:
-            directories[:] = [name for name in directories if name != ".notes"]
+            directories[:] = [name for name in directories if name not in {".notes", "board"}]
         for name in directories + filenames:
             node = current / name
             if node.is_symlink():

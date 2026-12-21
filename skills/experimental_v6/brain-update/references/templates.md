@@ -7,16 +7,16 @@ Adapt the content to the project. Keep the header lines of `00_index.md` exact; 
 ```markdown
 # Project Brain Index
 
-Last synced: <40-character commit sha> (<YYYY-MM-DD>)
+Last synced: unverified
+Initialized at: <full commit> (<date>)
 Git: ignored
 Main branch: main
 
-## Root files
+## Constraints and topics
 
 | File | Purpose | Status |
 |---|---|---|
-| `01_about.md` | What the project is and who uses it | current |
-| `06_ux_interface.md` | — | not applicable: <reason> |
+| knowledge/wire/temperature.md | Thermal field and sentinel | partial |
 
 ## Documents
 
@@ -24,23 +24,9 @@ Main branch: main
 |---|---|---|
 | `USAGE.md` | Brain Skills workflow examples and selection guide | reference |
 | `README.md` | Brain Skills catalog and installation reference | reference |
-| `features/NNN-<stub>/01-brief/brief.md` | Desired outcome and success criteria | draft / approved / needs-revision |
-| `features/NNN-<stub>/02-specifications/<name>.md` | Normative behavior and examples | draft / approved / needs-revision |
-| `features/NNN-<stub>/03-components/<name>.md` | Functional decomposition and coverage | draft / approved / needs-revision |
-| `adrs/0001-<slug>.md` | <one line> | accepted / superseded |
-| `features/NNN-<stub>/04-implementation-plans/<name>.md` | Codebase-aware technical design | draft / approved / needs-revision |
-| `features/NNN-<stub>/05-tasks/<name>.md` | Executable implementation task | draft / approved / needs-revision |
-| `features/NNN-<stub>/execution.md` | Observed progress and verification | in progress / blocked / done |
-| `planning/<feature>/` | <one line> | active / done |
-| `diagnoses/01-<slug>.md` | <one line> | recorded |
-| `reviews/architecture/01-<slug>/review.md` | <one line> | recorded |
-| `docs/adr/0002-<slug>.md` | Left in place at the user's request | accepted |
-| `pending/<branch>.md` | Changes waiting for `<branch>` to merge | pending |
-| `sources/<source-slug>.md` | Source map, exact references, and coverage for an authoritative document | indexed / partial / stale |
-| `knowledge/<domain>/<topic>.md` | Detailed technical knowledge with source references | current / partial / stale |
 ```
 
-`Git:` is `ignored` or `tracked`. `Main branch:` names the branch the root files describe.
+Omit example rows on creation. Use actual tracking mode and branch. Add `Last scanned: <full main SHA>` after incremental disposition. Add `Unresolved: <topic or evidence reference>` only for open gaps. Replace `Last synced: unverified` with `Last synced: <full main SHA> (<date>)` only after full audit. Preserve legacy headers. Index global constraints, topical entry points, directories and accepted ADRs. Never list every ticket or track progress here.
 
 ## `pending/<branch>.md`
 
@@ -55,14 +41,11 @@ Updated: <40-character branch HEAD sha> (<YYYY-MM-DD>)
 
 Apply these to the root files when the branch merges, after checking each against the merged code.
 
-## 02_features.md
+## <affected topic path>
 
-- **Add:** <what the branch adds>. Source: `features/NNN-<stub>/02-specifications/<name>.md`.
-- **Change:** <old description> → <new description>.
-
-## 04_data_model.md
-
-- **Remove:** <what the branch removes>.
+- **Add:** <constraint and reason>. Source: <exact reference>.
+- **Change:** <previous and current obligation>.
+- **Remove:** <obsolete claim and evidence>.
 ```
 
 ## Technical knowledge document (optional)
@@ -145,6 +128,8 @@ Keep documents topic-specific. Include only applicable sections; use precise ref
 <Important invariants, edge cases, version limits, and common mistakes.>
 
 ## Current implementation (if verified)
+
+Verified at: <full commit and source revision, or unverified>
 - <Code path and observed behavior, or "not yet implemented".>
 
 ## Uncertainty and verification
@@ -157,7 +142,7 @@ The original source remains authoritative. Do not copy entire documents, invent 
 
 Use `brain-init/references/compact-writing.md` for project root facts, decisions, source summaries, indexes and ADRs. Prefer concise clauses, stable paths and a table for repeated fields; retain user rationale and source/verification scope, do not silently replace normative requirements with summaries.
 
-## `09_user_decisions.md` entry
+## `decisions.md` entry
 
 ```markdown
 - **<YYYY-MM-DD> — <Decision, stated as chosen>.** <Rationale the user gave, or "No rationale given.">
@@ -178,21 +163,6 @@ When the project has several domains, use one section and table per domain.
 
 ```markdown
 - **<Question?>** <Why it matters.> Blocks: <what, or "nothing yet">. Raised <YYYY-MM-DD>.
-```
-
-## `spikes.md` entry
-
-```markdown
-- <Assumption> — unverified — <why it matters>.
-- <Assumption> — deferred — <risk note>.
-```
-
-## `state.md`
-
-```markdown
-| Feature | Status | Links |
-|---|---|---|
-| <Feature> | planned / in progress / done | `features/NNN-<stub>/02-specifications/<name>.md`, `features/NNN-<stub>/execution.md` |
 ```
 
 ## ADR

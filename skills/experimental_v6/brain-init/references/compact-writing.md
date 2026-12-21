@@ -24,3 +24,7 @@ Check whether ignored text is illustrative. If it is binding plan content, consu
 `- **INC-7 · 2026-11-20 · verified, awaiting user review:** \`test_yaml_warning.py -q\` PASS at `<revision>` (E3).`
 
 Never merge independent later test runs or approvals into this checkpoint.
+
+## Selecting durable knowledge at initialization and synchronization
+
+Retain a fact when omitting it risks a materially wrong future decision or repeated expensive discovery. Capture applicability, consequence, evidence and a pointer to the authority. Keep significant trade-offs, rejected alternatives with rationale, compatibility constraints, hardware quirks and hard-won failure causes. Skip obvious code, routine features, inventories and copied specifications. Correct stale entries even when nothing new qualifies. This selection rule does not permit dropping material facts during compaction, distillation or migration.

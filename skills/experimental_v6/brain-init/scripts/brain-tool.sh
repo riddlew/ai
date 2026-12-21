@@ -152,8 +152,8 @@ init)
     [ -n "$REVISION" ] || REVISION=$(git -C "$REPO" rev-parse HEAD) || die 'Git HEAD unavailable'
     [ -n "$DATE" ] || DATE=$(date -u '+%Y-%m-%d')
     {
-      printf '# Project Brain Index\n\nLast synced: %s (%s)\nGit: %s\nMain branch: %s\n\n' "$REVISION" "$DATE" "$TRACKING" "$MAIN"
-      printf '## Root files\n\n| File | Purpose | Status |\n|---|---|---|\n\n## Documents\n\n| Path | Purpose | Status |\n|---|---|---|\n'
+      printf '# Project Brain Index\n\nLast synced: unverified\nInitialized at: %s (%s)\nGit: %s\nMain branch: %s\n\n' "$REVISION" "$DATE" "$TRACKING" "$MAIN"
+      printf '## Constraints and topics\n\n| File | Purpose | Status |\n|---|---|---|\n\n## Documents\n\n| Path | Purpose | Status |\n|---|---|---|\n'
       printf '| %sUSAGE.md%s | Brain Skills workflow examples and selection guide | reference |\n' "$tick" "$tick"
       printf '| %sREADME.md%s | Brain Skills catalog and installation reference | reference |\n' "$tick" "$tick"
     } > "$tmp/index"

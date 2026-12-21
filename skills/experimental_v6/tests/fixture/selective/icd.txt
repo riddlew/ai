@@ -1,0 +1,1 @@
+ICD C §4.2 table 7: bytes 4–5, unsigned little-endian, tenths °C. Raw 0xFFFF means unavailable.

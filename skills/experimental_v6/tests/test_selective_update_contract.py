@@ -1,0 +1,55 @@
+"""All runtime backends must agree on sparse initialization and Git inventory."""
+from pathlib import Path
+import os
+import subprocess
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+TOOL = ROOT / 'brain-init/scripts/brain-tool'
+
+
+class SelectiveUpdate(unittest.TestCase):
+    def test_inventory_and_initialization(self):
+        for rt in ('python', 'node', 'sh'):
+            with self.subTest(rt=rt), tempfile.TemporaryDirectory() as directory:
+                repo = Path(directory)
+                brain = repo/'.brain'
+
+                def git(*args):
+                    return subprocess.check_output(
+                        ['git', '-c', 'user.name=fixture', '-c', 'user.email=t@example.org', *args],
+                        cwd=repo, text=True).strip()
+
+                def cli(*args):
+                    return subprocess.check_output(['sh', TOOL, *args], cwd=repo,
+                                                   env=dict(os.environ, BRAIN_RUNTIME=rt), text=True)
+                git('init', '-q', '-b', 'main')
+                (repo/'old').write_text('decoder')
+                git('add', 'old')
+                git('commit', '-qm', 'before')
+                base = git('rev-parse', 'HEAD')
+                cli('init', '--repo', repo, '--brain', brain, '--tracking', 'ignored',
+                    '--apply', '--authorized-root', repo)
+                index = (brain/'00_index.md').read_bytes()
+                self.assertIn(b'Last synced: unverified', index)
+                self.assertEqual({p.name for p in brain.glob('*.md')},
+                                 {'00_index.md', 'USAGE.md', 'README.md'})
+                git('mv', 'old', 'new')
+                git('commit', '-qm', 'move decoder')
+                (repo/'new').write_text('changed')
+                git('add', 'new')
+                (repo/'new').write_text('changed again')
+                (repo/'extra').touch()
+                report = cli('git', '--repo', repo, '--since', base)
+                for word in ('COMMITTED', 'old', 'new', 'STAGED', 'UNSTAGED', 'extra'):
+                    self.assertIn(word, report)
+                self.assertEqual(index, (brain/'00_index.md').read_bytes())
+
+    def test_scope_and_cursor_rules(self):
+        skill = (ROOT/'brain-update/SKILL.md').read_text()
+        for text in ('ingest <source>', 'verify <topic>', 'audit', 'Last scanned',
+                     'No durable engineering knowledge', 'unresolved', 'ancestor',
+                     'never advance', 'Last synced', 'no other Brain skill'):
+            self.assertIn(text, skill)
+        self.assertNotIn('Update `state.md`', skill)

@@ -147,8 +147,8 @@ def init(options: dict) -> None:
         main = str(options.get("main-branch") or "main")
         index = (
             "# Project Brain Index\n\n"
-            f"Last synced: {sha} ({date})\nGit: {mode}\nMain branch: {main}\n\n"
-            "## Root files\n\n| File | Purpose | Status |\n|---|---|---|\n\n"
+            f"Last synced: unverified\nInitialized at: {sha} ({date})\nGit: {mode}\nMain branch: {main}\n\n"
+            "## Constraints and topics\n\n| File | Purpose | Status |\n|---|---|---|\n\n"
             "## Documents\n\n| Path | Purpose | Status |\n|---|---|---|\n"
         )
     guide_rows = [

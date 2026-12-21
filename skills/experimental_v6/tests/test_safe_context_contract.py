@@ -40,6 +40,9 @@ class SafeContextContract(unittest.TestCase):
             "03_architecture.md": "# Architecture\n",
             "09_user_decisions.md": "# Decisions\n",
             "state.md": "# State\n",
+            "board/items/ignore.md": "# Private work assignment\n",
+            "decisions.md": "# User decisions\n",
+            "02_features.md": "# Old list\n",
             "open_questions.md": "# Questions\n",
             "10_gateway.md": "# Payments\nSee knowledge/payments/rules.md.\n",
             "11_search.md": "# Search\nUnrelated search indexing.\n",
@@ -66,7 +69,7 @@ class SafeContextContract(unittest.TestCase):
                 cols[1:3] = ["scoped", "path:src/payments/"]
             elif name == "11_search.md":
                 cols[1:3] = ["scoped", "path:src/search/"]
-            elif name == "09_user_decisions.md":
+            elif name in {"09_user_decisions.md", "02_features.md", "state.md", "decisions.md"}:
                 cols[1:3] = ["scoped", "feature:search"]
             elif name.startswith(("knowledge/", "sources/")):
                 cols[1:3] = ["scoped", "feature:billing"]
@@ -95,7 +98,7 @@ class SafeContextContract(unittest.TestCase):
         self.assertEqual((mode, reason), ("selective", "mapped-and-linked"))
         required = {
             "00_index.md", "03_architecture.md", "09_user_decisions.md",
-            "open_questions.md", "state.md", "10_gateway.md",
+            "open_questions.md", "decisions.md", "10_gateway.md",
             "knowledge/payments/rules.md", "knowledge/payments/checks.md",
             "knowledge/payments/validation.md",
             "sources/payment-api.md",
@@ -105,6 +108,7 @@ class SafeContextContract(unittest.TestCase):
         self.assertTrue(required.issubset(files), required - files)
         self.assertNotIn("11_search.md", files)
         self.assertNotIn("README.md", files)
+        self.assertTrue(files.isdisjoint({"board/items/ignore.md", "state.md", "02_features.md"}))
 
     def test_pending_is_branch_specific(self):
         mode, _, files = self.selected("--feature", "payments",
@@ -134,8 +138,8 @@ class SafeContextContract(unittest.TestCase):
         self.assertIn("read more", policy.lower())
         self.assertIn("active feature", implement.lower())
         self.assertIn("read", implement.lower())
-        self.assertIn("Read every project-knowledge root file", update)
-        self.assertIn("not to skip root knowledge", update)
+        self.assertIn("/brain-update audit", update)
+        self.assertIn("Last scanned", update)
         self.assertIn("optional", guidance)
         self.assertIn("original sources", guidance.lower())
 

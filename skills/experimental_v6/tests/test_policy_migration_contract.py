@@ -42,7 +42,7 @@ class PolicyMigration(unittest.TestCase):
             self.assertEqual(0, run(policy).returncode)
             self.assertEqual(old + "Project brain: /tmp/existing-brain\n", policy.read_text())
             self.assertEqual(0, run(policy, "--apply", "--authorized-root", root).returncode)
-            self.assertIn("Automatic context rehearsal (v5)", policy.read_text())
+            self.assertIn("Automatic context rehearsal (v6)", policy.read_text())
             self.assertEqual(1, policy.read_text().count("Project brain: /tmp/existing-brain"))
 
     def test_pre_shared_policy_migrates(self):

@@ -41,7 +41,7 @@ class ContextRehearsalContract(unittest.TestCase):
         for name in ("brain-test", "brain-review-code", "brain-pair-program"):
             self.assertIn("automatic read-only context rehearsal", read(name + "/SKILL.md").lower())
         update = read("brain-update/SKILL.md")
-        self.assertIn("Read every project-knowledge root file", update)
+        self.assertIn("/brain-update audit", update)
         self.assertIn("dispatch subagents", update)
         self.assertIn("original sources", read("brain-init/references/safe-context-loading.md").lower())
 

@@ -18,6 +18,7 @@ LEGACY = ROOT / "references" / "legacy-CLAUDE.local.v4.md"
 PRE_REHEARSAL = ROOT / "references" / "legacy-CLAUDE.local.pre-rehearsal.md"
 PRE_SHARED = ROOT / "references" / "legacy-CLAUDE.local.pre-shared.md"
 PRE_HANDOFF = ROOT / "references" / "legacy-CLAUDE.local.pre-handoff.md"
+V5 = ROOT / "references" / "legacy-CLAUDE.local.v5.md"
 SAVED = re.compile(r"(?m)^Project brain:[^\r\n]*\r?\n?")
 CUSTOM_HEAD = re.compile(r"^\n*(?:##? (?:Project-specific instructions|Local project instructions|Project customizations|Custom project instructions)\b)", re.I)
 
@@ -38,7 +39,7 @@ def proposal(original, current, legacy, pre_rehearsal=None, pre_shared=None, pre
     historic, _ = separate_saved(legacy)
     # Only a known, unmodified managed policy can be replaced automatically.
     # Unknown instructions *inside* managed sections are not reliably separable.
-    known_policies = [canonical, historic]
+    known_policies = [canonical, historic, separate_saved(V5.read_text(encoding="utf-8"))[0]]
     for previous in (pre_rehearsal, pre_shared, pre_handoff):
         if previous is not None:
             known_policies.append(separate_saved(previous)[0])

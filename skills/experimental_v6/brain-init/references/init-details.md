@@ -72,16 +72,8 @@ Take these steps in order.
 2. **Confirm storage layout, then tracking.** For an external Brain use `Git: external` and skip Brain tracking/exclusion. For a repository-local Brain ask whether `.brain` should be tracked in git, saying the default is **not tracked**: local to this machine. Recommend the default unless told otherwise. If the answer is no or no preference, ensure `.brain/` appears once in `info/exclude` under `git rev-parse --git-common-dir`. If yes, leave `.brain` visible to git. Either way, you never commit.
 3. **Establish the canonical feature-document structure.** New features use `.brain/features/NNN-<stub>/01-brief/` through `05-tasks/`, with a separate `execution.md`, according to `${CLAUDE_SKILL_DIR}/references/feature-document-contract.md`. Do not generate empty feature folders as placeholders. The contract, templates, and structural validator at `${CLAUDE_SKILL_DIR}/scripts/validate_feature_docs.py` ship with this skill and are referenced by producer skills. The validator must remain installed alongside `brain-init`. Do not move, import, or translate legacy feature documents: this revision is a clean break. Keep existing general project knowledge and applicable ADRs in their established root locations.
 
-4. **Interview the user. This step is required.** Never fill it from defaults, recommendations, or guesses. Ask one question per message about what the code cannot show:
-   - purpose;
-   - users;
-   - goals, non-goals, and priorities;
-   - planned features;
-   - domain terms the code doesn't define;
-   - decisions already made.
-
-   Keep asking until every applicable root file can be written without guessing. When the user doesn't know, record the question in `open_questions.md` and move on. Never ask process questions this skill answers: the file layout, where something is recorded, or how `.brain` is ignored.
-5. **Write the brain.** Create the applicable root files (`brain-update` §4) from the templates. Register `features/` in the index when feature documents exist; create feature subdirectories lazily when a producer first writes one. Leave out a root file that doesn't apply, and list it in `00_index.md` as "not applicable: <reason>"; never write a placeholder file. Record decisions the user already made in `09_user_decisions.md`, with an ADR only when one qualifies (`brain-update` §5). Planned integrations whose behavior is unverified (file formats, SDKs, OS APIs) go in `spikes.md`. Set `Last synced` to the full 40-character `HEAD` sha, and `Main branch:` to the main branch.
+4. Ask only about material gaps in purpose, constraints and decisions. Group related questions. Capture consequential unknowns in `open_questions.md` only when they affect future work.
+5. **Write the brain.** Start with `00_index.md`. Include global constraints and links to useful topics or directories. Use `01_about.md` and `02_architecture.md` only for non-obvious context. Create `decisions.md`, `glossary.md` and topic files only when justified. Preserve existing names on legacy projects. Skip file inventories, speculative feature lists, status tables and empty categories. Apply the selective rule in `compact-writing.md`. An initialization SHA never certifies a full audit.
 5a. **Install the workflow guides (§0a).** Copy the bundled `USAGE.md` and `README.md` into the brain and register them in `00_index.md`. The guides are not part of the root project-knowledge read.
 6. **Report** what you created and the canonical feature-document conventions, then list the open questions and unverified assumptions.
 
