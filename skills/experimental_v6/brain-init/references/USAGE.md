@@ -10,6 +10,18 @@
 
 Suppose a device ICD says the heartbeat timestamp counts seconds since startup and zero is valid. A new serializer class is easy to rediscover. The zero rule qualifies because treating it as invalid could drop the first message. Check existing documentation, decisions and topics first. If `knowledge/wire/heartbeat.md` already explains the rule, link it. If the ICD also says firmware before 3.2 uses a different epoch, and that exception is missing, flag just that candidate with its ICD revision and section in the existing brief. No separate document or automatic update is needed.
 
+### Clean up an existing Brain
+
+Run `/brain-update prune` on the main branch after upgrading or when older notes get in the way. The first pass writes nothing. For example, a review of `02_features.md` might propose these changes.
+
+| Existing entry | Proposed change | Reason |
+|---|---|---|
+| The serializer lives in `HeartbeatSerializer.cs`. | Remove this inventory entry. | It is accurate and easy to find in code. |
+| Two sections describe the timestamp format. | Keep one explanation in `knowledge/wire/heartbeat.md` and link it from the overview. | Both describe the same field, but only one mentions the firmware exception. |
+| Zero is a valid timestamp. | Keep the rule and its ICD revision and section. | Rejecting zero would drop the first message. |
+
+Review the diff, estimated savings and unresolved questions. You can decline, request a smaller preview or approve the exact edits and a new private backup location outside both the repository and the Brain. The backup is verified before editing. If the inputs change, review a fresh preview. Routine updates never run this cleanup. Use `/brain-compact` to shorten prose without retiring facts.
+
 ### Check a changed implementation
 
 Suppose `knowledge/wire/heartbeat.md` cites `src/HeartbeatSerializer.cs`. After a change to that file, invoke `/brain-update`. The inventory reports the pair automatically.
