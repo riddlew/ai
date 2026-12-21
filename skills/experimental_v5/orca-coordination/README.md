@@ -1,10 +1,16 @@
-# Operating the shared board
+# Orca coordination
+
+Each assignment has a Markdown ticket in `.orca/tasks/`. The helper rebuilds `.orca/board.md` after each ticket change. It runs locally without calling a model or sending messages to other bots.
+
+[SKILL.md](SKILL.md) contains the operating instructions for bots. This guide covers installation, examples and local testing.
 
 ## Setup
 
 Copy the entire `orca-coordination` directory into the skills directory available to each participating agent. For Claude Code, use `~/.claude/skills/orca-coordination/` for user-wide access or the corresponding project skills directory in each checkout. Use Python 3.10+ on macOS or Linux. The script needs only the standard library. It does not require Git, a background service, or a Brain installation.
 
 Choose one existing directory on a local filesystem shared by the bots under the same user account. Use the absolute project parent, for example `/work/printer` containing `main/`, `feature-a/` and optionally `.brain/`. Grant access to `/work/printer/.orca/` for coordination only. Use an authorized project root outside the checkouts to avoid committing operational state. The script does not modify Git ignores, source files or Brain artifacts. Separate computers with different local disks cannot share this board. Avoid sync folders and filesystems without reliable local advisory locking and atomic rename.
+
+## Create a ticket
 
 The first authorized `create` initializes the directory. There is no separate setup command. All bots must use the same root and script. The examples assume the user has authorized ticket maintenance. Substitute the actual installed path and root.
 
@@ -20,7 +26,7 @@ python3 "$TOOL" --root "$PROJECT_ROOT" create 042-retry \
 
 ## Read and update
 
-Read `board.md` directly for the overview. It links to individual Markdown tickets. The default ticket view shows its header and three latest activity entries. Add `--history` to recover older feedback. Reading a ticket never creates state.
+Read `.orca/board.md` directly for the overview. It links to individual Markdown tickets. The default ticket view shows its header and three latest activity entries. Add `--history` to recover older feedback. Reading a ticket never creates state.
 
 ```sh
 cat "$PROJECT_ROOT/.orca/board.md"
@@ -65,16 +71,10 @@ python3 "$TOOL" --root "$PROJECT_ROOT" update 042-retry --version 9 \
 
 Completion sets the stage to `complete`. To reopen authorized work, supply the new stage, status, owner and next action together. Completed tickets remain visible at the end of the board.
 
-## Recovery
+## Troubleshooting
 
-All writers use the same advisory lock. Leave `.orca/.lock` in place even when idle. The OS releases the lock on process exit. Each successful mutation regenerates `.orca/board.md` from the tickets. The two file replacements are individually atomic. An interruption between them can leave the board behind.
+See [Recovery](references/recovery.md) for stale versions, interrupted updates and failed handoffs.
 
-- For a stale version, read the current ticket, reconcile ownership and incorporate intervening changes. Never blindly retry with an incremented version.
-- If a write fails, check whether the ticket was saved before repeating anything. If the ticket is current, run the authorized repair below. It does not change tickets or dispatch agents.
-- If a ticket is malformed, a path is symlinked or the board is unmanaged, stop and report it. Preserve the files and recover from a known good copy with authorization.
-
-```sh
-python3 "$TOOL" --root "$PROJECT_ROOT" rebuild
-```
+## Tests
 
 Run the regression tests from the skill directory with `python3 -m unittest discover -s tests -v`. They use disposable directories.

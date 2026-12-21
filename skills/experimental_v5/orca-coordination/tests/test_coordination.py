@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 import importlib.util
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -9,6 +10,26 @@ import unittest
 from unittest.mock import patch
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "coordinate.py"
+
+
+class SkillDocumentation(unittest.TestCase):
+    def test_routine_commands_need_only_the_entrypoint(self):
+        root = SCRIPT.parents[1]
+        skill = (root / "SKILL.md").read_text(encoding="utf-8")
+        for command in ("create", "show", "update"):
+            help_text = subprocess.check_output(
+                [sys.executable, str(SCRIPT), "--root", str(root), command, "--help"],
+                text=True)
+            self.assertIn(command + " ID", skill)
+            for option in set(re.findall(r"--[a-z-]+", help_text)) - {"--help"}:
+                self.assertIn(option, skill)
+        self.assertNotIn("usage.md", skill)
+        self.assertNotIn("README.md", skill)
+        self.assertIn("references/recovery.md", skill)
+        recovery = (root / "references/recovery.md").read_text(encoding="utf-8")
+        self.assertIn("rebuild", recovery)
+        readme = (root / "README.md").read_text(encoding="utf-8")
+        self.assertIn("unittest discover", readme)
 
 
 class Coordination(unittest.TestCase):
