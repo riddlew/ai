@@ -85,9 +85,12 @@ def render_ticket(key, data, history, note):
 
 
 def render_board(tickets, shared=False):
+    columns = ["Ticket"]
+    if shared:
+        columns.extend(["Feature", "Task"])
+    columns.extend(["Title", "Stage", "Owner", "Status", "Next action", "Blocker", "Version"])
     lines = [BOARD_MARKER if shared else MARKER, "# Engineering board", "",
-             "| Ticket | Title | Stage | Owner | Status | Next action | Blocker | Version |",
-             "|---|---|---|---|---|---|---|---|"]
+             "| " + " | ".join(columns) + " |", "|---" * len(columns) + "|"]
 
     def order(key):
         data = tickets[key]
@@ -98,6 +101,12 @@ def render_board(tickets, shared=False):
             continue
         folder = "items" if shared else "tasks"
         row = [f"[{key}]({folder}/{key}.md)"]
+        if shared:
+            link = tickets[key]["link"]
+            feature, task = identity(link) if link else ("—", None)
+            if feature.startswith("planning/"):
+                feature, task = "—", f"{feature}/{task}"
+            row.extend([feature, task or "—"])
         for field in ("title", "stage", "owner", "status", "next", "blocker", "version"):
             row.append(html.escape(tickets[key][field], quote=False).replace("|", "&#124;"))
         lines.append("| " + " | ".join(row) + " |")

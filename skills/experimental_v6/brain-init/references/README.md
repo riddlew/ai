@@ -52,7 +52,7 @@ project/
         ├── brain-review-security/
         ├── brain-test/                  # SKILL.md + references/testing-details.md
         ├── brain-test-skill/            # SKILL.md + references/scenario-format.md
-        ├── brain-update/                # SKILL.md + references/templates.md
+        ├── brain-update/                # SKILL.md + references/ + scripts/
 ```
 
 The bundled `CLAUDE.local.md` holds the current Brain decision authority and loading policy, so the project's own `CLAUDE.md` stays about the project. When upgrading an older Brain installation, `/brain-init` **replaces obsolete Brain-managed policy sections as a unit** with the new bundled policy while retaining the saved Brain location and unrelated project instructions. It previews ambiguous customizations for user approval rather than overwriting them silently; the deterministic CLI alone does not migrate an existing customized policy. `/brain-init` installs it from `${CLAUDE_SKILL_DIR}/../brain-init/references/CLAUDE.local.md` and preserves project-specific instructions when merging into an existing file; it asks before resolving conflicting instructions. It excludes an untracked file locally through Git's `info/exclude` (a tracked file remains tracked), and also saves a `Project brain:` line there when you specify an external brain. Claude Code loads it from the working directory and every folder above it, so worktrees inside the checkout, such as `.claude/worktrees/`, use it too. Keep `brain-init/references/CLAUDE.local.md` in sync when changing the policy. Keep `brain-init/references/USAGE.md` and `brain-init/references/README.md` in sync with the distribution guides when updating their content.
@@ -110,6 +110,10 @@ The five numbered feature folders remain stable; completed feature brainstorming
 **Git and worktrees:** Repository-local `.brain/` is untracked by default, using the repository's local `info/exclude`. For sibling worktrees, shared parent storage is recommended; `/brain-init` can create it directly or migrate existing storage on explicit request. An external Brain requires independently authorized access; its location alone does not grant write permission. `brain-update` keeps main-branch project facts separate from pending feature-branch changes under `pending/`.
 
 **Authoritative sources:** Designated protocol or external specification documents remain authoritative. `brain-update` indexes them under `sources/` and organizes verified topic details under `knowledge/`; those summaries do not override original requirements.
+
+**What to keep.** Apply the six conditions in `compact-writing.md` and check for existing coverage first. Brainstorming can flag reusable knowledge in a brief. Only an explicit update promotes it to project knowledge. The Git inventory automatically flags citations to changed code for verification. See the heartbeat example in `USAGE.md`.
+
+**Board overview.** The generated Feature and Task columns come from an item’s existing link. Standalone assignments need neither a feature nor a task. Use `rebuild` to refresh a previously generated overview without changing any assignments.
 
 ## Collaboration rules
 

@@ -51,6 +51,8 @@ Apply these to the root files when the branch merges, after checking each agains
 
 ## Technical knowledge document (optional)
 
+Cite relevant implementation files by exact repository-relative path in backticks, such as `src/HeartbeatSerializer.cs`. The Git inventory uses these references to flag possible drift. Prefer a few governing paths over a complete file list.
+
 Use when a subsystem or API needs durable detail beyond the root overview. Include only applicable sections; avoid function-by-function code duplication.
 
 ```markdown

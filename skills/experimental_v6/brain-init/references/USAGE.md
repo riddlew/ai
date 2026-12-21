@@ -6,6 +6,32 @@
 
 **Unattended work.** Authorize coordination and the intended collaboration mode separately. Have the owner use `/brain-board create decode` for an assignment linked to `features/001-wire/05-tasks/TASK-001-decode.md`. Use the active session or Sonnet at medium effort. The developer records revision, dirty changes and verification, then transfers ownership. In Orca send a native handoff and confirm delivery. The tester reads `/brain-board show decode` and checks the actual diff. A failed test goes back to development. The Lead checks the overview on handoff or completion. CLI sessions can resume the same item without a Lead. An unresolved human checkpoint remains blocking.
 
+### Decide what to keep during brainstorming
+
+Suppose a device ICD says the heartbeat timestamp counts seconds since startup and zero is valid. A new serializer class is easy to rediscover. The zero rule qualifies because treating it as invalid could drop the first message. Check existing documentation, decisions and topics first. If `knowledge/wire/heartbeat.md` already explains the rule, link it. If the ICD also says firmware before 3.2 uses a different epoch, and that exception is missing, flag just that candidate with its ICD revision and section in the existing brief. No separate document or automatic update is needed.
+
+### Check a changed implementation
+
+Suppose `knowledge/wire/heartbeat.md` cites `src/HeartbeatSerializer.cs`. After a change to that file, invoke `/brain-update`. The inventory reports the pair automatically.
+
+```text
+RECHECK    knowledge/wire/heartbeat.md    src/HeartbeatSerializer.cs
+```
+
+Inspect the diff and the governing ICD. If a rename left behavior unchanged, repair the reference. If the code now rejects zero, preserve the requirement and report the defect. A change to an unrelated label can leave the knowledge files untouched. Use `/brain-update verify heartbeat` for a focused check or `/brain-update audit` for broader coverage.
+
+### Read the shared overview
+
+An assignment linked to `features/042-reconnection/05-tasks/TASK-001-retry.md` shows both IDs. Linking only to `features/043-authentication` works without a task. These are illustrative rows from the generated overview.
+
+| Ticket | Feature | Task | Title | Stage | Owner | Status | Next action | Blocker | Version |
+|---|---|---|---|---|---|---|---|---|---|
+| auth | 043-authentication | — | Clarify timeout | design | architect | ready | Check constraints | | 1 |
+| retry | 042-reconnection | TASK-001 | Retry reconnect | verification | tester | active | Run disconnect tests | | 3 |
+| triage | — | — | Investigate startup | review | reviewer | ready | Read trace | | 2 |
+
+The owner updates the item once at handoff. The helper refreshes the overview without editing any feature documents. Use `/brain-board rebuild` to update the layout of an existing board.
+
 ## Applying the simplified Brain workflow
 
 Feature documents live in `.brain/features/NNN-<stub>/` (e.g. `001-http-refactor/`). Use a feature stub in a new-feature command; the first document creation allocates the next number. Later commands accept the full name or unique stub. All saved paths and links use the full numbered directory. Unnumbered feature directories are unsupported; no migration or renumbering is performed.

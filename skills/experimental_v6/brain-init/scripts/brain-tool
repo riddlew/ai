@@ -45,6 +45,29 @@ for arg in "$@"; do
   prev=
   case "$arg" in --brain|--authorized-root|--authorized-brain-root) prev=$arg;; --apply) apply=1;; --pending) pending=1;; esac
 done
+# Share the same read-only path matching across all Git inventory backends.
+if [ "$family" = git ] && [ "$pending" != 1 ] && [ -n "$brain" ]; then
+  tmp=$(mktemp -d)
+  tmp=$(CDPATH= cd -- "$tmp" && pwd -P)
+  trap 'rm -rf "$tmp"' 0
+  (run_runtime "$@") > "$tmp/changes"
+  CDPATH= cd -- "$brain"
+  if [ ! -f 00_index.md ] || [ -L 00_index.md ]; then
+    echo 'ERROR missing or unsafe Brain index' >&2
+    exit 1
+  fi
+  cat "$tmp/changes"
+  grep -Eq '^(COMMITTED|STAGED|UNSTAGED) |^STATUS \?\? ' "$tmp/changes" || exit 0
+  export LC_ALL=C
+  # Prune everything except root knowledge, topics and source maps.
+  find . -name .notes -prune -o \
+    \( -type d ! -name . ! -path './knowledge' ! -path './knowledge/*' \
+       ! -path './sources' ! -path './sources/*' \) -prune -o \
+    -type f -name '*.md' ! -path './README.md' ! -path './USAGE.md' ! -path './state.md' \
+    -exec awk -f "$ROOT/brain-impact.awk" "$tmp/changes" {} + > "$tmp/matches"
+  sort -u "$tmp/matches"
+  exit 0
+fi
 if [ "$apply" != 1 ] || { [ "$family" = git ] && [ "$pending" != 1 ]; }; then run_runtime "$@"; exit $?; fi
 # Let the runtime report missing/invalid paths without creating a lock.
 if [ -z "$brain" ] || [ -z "$authorized" ] || [ ! -d "$brain" ]; then run_runtime "$@"; exit $?; fi

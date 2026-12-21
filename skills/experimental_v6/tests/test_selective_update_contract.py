@@ -55,6 +55,23 @@ class SelectiveUpdate(unittest.TestCase):
                                          cwd=repo, capture_output=True, env=dict(os.environ, BRAIN_RUNTIME=rt))
                 self.assertNotEqual(0, refused.returncode)
 
+    def test_selection_and_brainstorm_handoff(self):
+        policy = (ROOT/'brain-init/references/compact-writing.md').read_text()
+        selection = policy.split('## Selecting durable knowledge', 1)[1]
+        self.assertEqual(len([s for s in selection.splitlines() if s.startswith('- ')]), 6)
+        for term in ('required behavior', 'trade-off', 'rediscover', 'serious defect',
+                     'multiple components', 'external authority', 'Before adding', 'link'):
+            self.assertIn(term, selection)
+        for name in ('brain-update', 'brain-init', 'brain-brainstorm'):
+            skill = (ROOT/name/'SKILL.md').read_text()
+            self.assertIn('Selecting durable knowledge', skill)
+        brainstorm = (ROOT/'brain-brainstorm/SKILL.md').read_text()
+        for term in ('candidate', 'existing brief', 'Do not automatically invoke `brain-update`'):
+            self.assertIn(term, brainstorm)
+        usage = (ROOT/'brain-init/references/USAGE.md').read_text()
+        for term in ('RECHECK', 'TASK-001', 'HeartbeatSerializer.cs', 'candidate'):
+            self.assertIn(term, usage)
+
     def test_scope_and_cursor_rules(self):
         skill = (ROOT/'brain-update/SKILL.md').read_text()
         for text in ('ingest <source>', 'verify <topic>', 'audit', 'Last scanned',

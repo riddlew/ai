@@ -2,9 +2,13 @@
 
 ## Incremental review
 
-Use `sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-tool" git --repo "$REPO_ROOT" --since <full-sha>`. Confirm the repository, branch, revision and uncommitted work. Require a full commit ID and check `git merge-base --is-ancestor <sha> HEAD`. Missing history, unverified initialization, rebases, interrupted scans and inventory errors are gaps. Never infer clean state from a failed command.
+Use `sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-tool" git --repo "$REPO_ROOT" --brain "$BRAIN_ROOT" --since <full-sha>`. Confirm the repository, branch, revision and uncommitted work. Require a full commit ID and check `git merge-base --is-ancestor <sha> HEAD`. Missing history, unverified initialization, rebases, interrupted scans and inventory errors are gaps. Never infer clean state from a failed command.
 
 On main, use the last valid scan cursor for default review. A prior full audit may seed the scan. With no valid base, examine maintained knowledge broadly against current main and flag unverifiable history. Never use an initialization SHA or unrelated branch as verified evidence. For a targeted import or verification inspect only necessary evidence and leave global markers alone.
+
+The inventory automatically pairs changed paths with direct references in knowledge roots, `knowledge/` and `sources/`. Each tab-separated `RECHECK` row identifies a Brain document and a changed repository path. Inspect the matching statement against the applicable original and the actual diff. Follow source maps to their dependents. A filename without a directory may match several files. Confirm which one applies. Keep a claim unchanged when only an implementation detail moved, repairing its locator if necessary.
+
+Treat `MANUAL` rows as unresolved Git paths. Inspect the original names using NUL-delimited Git output. Never use a partial or failed inventory to advance either cursor. When a valid baseline is missing, omit `--since` for local edits and inspect committed knowledge broadly. Zero matches cannot rule out indirect changes or uncited knowledge.
 
 Check both sides of renames and deletions. Search by paths, domain terms, interface IDs, callers, configuration and dependencies across current and legacy roots, ADRs, topic and source files. Include new decisions, external inputs and unresolved references even at unchanged HEAD. Inspect real diffs for candidates and high-risk uncertain changes. Broaden sparse results before dismissing them. Avoid dumping unrelated diffs. Report uncertainty when the impact cannot be bounded.
 

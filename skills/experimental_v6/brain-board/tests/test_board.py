@@ -99,6 +99,25 @@ class SharedBoard(unittest.TestCase):
         self.call('update', 'decode', '--version', '1', '--status', 'done',
                   '--note', 'gone', '--next', 'None', ok=False)
 
+    def test_overview_derives_columns_from_saved_links(self):
+        self.call(*self.start)
+        self.call('create', 'feature', *self.start[2:-1], 'features/001-wire')
+        self.call('create', 'solo', *self.start[2:-2])
+        planning = self.brain/'planning/device/007-limits.md'
+        planning.parent.mkdir(parents=True)
+        planning.write_text('status: unresolved')
+        self.call('create', 'research', *self.start[2:-1], 'planning/device/007-limits.md')
+        overview = self.board.read_text()
+        self.assertIn('| Ticket | Feature | Task | Title |', overview)
+        self.assertIn('[decode](items/decode.md) | 001-wire | TASK-001 |', overview)
+        self.assertIn('[feature](items/feature.md) | 001-wire | — |', overview)
+        self.assertIn('[solo](items/solo.md) | — | — |', overview)
+        self.assertIn('[research](items/research.md) | — | planning/device/007 |', overview)
+        self.call('rebuild')
+        self.assertEqual(overview, self.board.read_text())
+        self.call('update', 'solo', '--version', '1', '--title', 'Fix | now')
+        self.assertIn('— | — | Fix &#124; now', self.board.read_text())
+
     def test_taskless_and_scoped_tasks(self):
         self.call(*self.start[:-2])
         self.call('create', 'first', *self.start[2:])

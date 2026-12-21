@@ -25,6 +25,17 @@ Check whether ignored text is illustrative. If it is binding plan content, consu
 
 Never merge independent later test runs or approvals into this checkpoint.
 
-## Selecting durable knowledge at initialization and synchronization
+## Selecting durable knowledge
 
-Retain a fact when omitting it risks a materially wrong future decision or repeated expensive discovery. Capture applicability, consequence, evidence and a pointer to the authority. Keep significant trade-offs, rejected alternatives with rationale, compatibility constraints, hardware quirks and hard-won failure causes. Skip obvious code, routine features, inventories and copied specifications. Correct stale entries even when nothing new qualifies. This selection rule does not permit dropping material facts during compaction, distillation or migration.
+A candidate must meet at least one condition.
+
+- It establishes required behavior the implementation alone cannot establish.
+- It explains a consequential decision, trade-off or rejected approach.
+- It would be expensive to rediscover repeatedly.
+- Misunderstanding it could cause a serious defect.
+- It constrains multiple components or future features.
+- It captures an applicable obligation or exception from an important external authority.
+
+Before adding a fact, check the relevant project documentation, decisions, ADRs, source maps and existing topics for equivalent coverage. If a current source already explains it adequately, link to the exact location only where a pointer helps. If coverage is partial, add only the missing constraint, applicability, consequence and evidence. Report conflicting authorities and preserve unresolved discrepancies. Never copy an existing explanation or create a parallel record.
+
+Skip routine features, code inventories and obvious implementation details. Correct stale entries even when no new fact qualifies. Preserve material facts during compaction, distillation and migration.

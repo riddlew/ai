@@ -10,7 +10,7 @@ Start read-only. Use the single absolute `BRAIN_ROOT` from `brain-tool resolve`.
 
 Run `python3 "${CLAUDE_SKILL_DIR}/scripts/coordinate.py" --brain "$BRAIN_ROOT"` followed by one command. Mutations preview by default. After checking scope, add `--apply --authorized-root "$BRAIN_ROOT"` **before** the command. Never edit items or the generated overview manually.
 
-- `show ID` reads current fields and the latest three events. Use `--history` only for older evidence. Read `board/board.md` for open assignments. Confirm the selected item before acting.
+- `show ID` reads current fields and the latest three events. Use `--history` only for older evidence. Read `board/board.md` for open assignments. Feature and Task come from `--link`. Planning tickets show their effort and number under Task. A dash means no corresponding link. Confirm the selected item before acting.
 - `create ID --title "Objective" --owner ROLE --stage STAGE --next "Action"` creates ready work. Use lowercase IDs with digits, hyphens or underscores (1–96 characters). Use `--link` with the exact Brain-relative numbered feature directory, `05-tasks/TASK-NNN-slug.md` path under that feature or `planning/effort/NNN-slug.md`. Omit for standalone work. Link existing requirements instead of copying them.
 - `update ID --version N` uses the version just read. Supply only changed fields or a `--note`. Owners can be humans or roles. Use `--worker` for an individual. Stages are `intake`, `design`, `development`, `verification`, `review`, `pr` and `complete`. Skip unnecessary stages.
 

@@ -73,6 +73,7 @@ class Migration(unittest.TestCase):
         token = self.call()["token"]
         self.call("--apply", token)
         self.assertIn(link, (self.board / "items/wire.md").read_text())
+        self.assertIn("| 001-wire | TASK-001 |", (self.board / "board.md").read_text())
         self.assertEqual(before, task.read_bytes())
         self.assertEqual("Check review pending.", (self.brain / "state.md").read_text())
 
