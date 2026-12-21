@@ -118,6 +118,15 @@ def read_only(*paths: Path) -> list[str]:
     return sorted(rules)
 
 
+def sample_tokens(turns):
+    """Sum each turn's final result once. Missing counters stay unknown."""
+    totals = {}
+    for key in ("input_tokens", "output_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"):
+        values = [(turn.get("usage") or {}).get(key) for turn in turns]
+        totals[key] = sum(values) if values and all(type(v) is int and v >= 0 for v in values) else None
+    return totals
+
+
 def claude(prompt: str, run_dir: Path, model: str, extra: list[str], log: Path,
            readable: list[str], budget: float = DEFAULT_BUDGET_USD,
            turns: int = DEFAULT_MAX_TURNS, timeout: int = TURN_TIMEOUT,
@@ -144,6 +153,7 @@ def claude(prompt: str, run_dir: Path, model: str, extra: list[str], log: Path,
     return {"exit": process.returncode, "stderr": process.stderr[-2000:],
             "seconds": round(time.time() - started), "session_id": result.get("session_id"),
             "cost_usd": result.get("total_cost_usd"), "reply": result.get("result", ""),
+            "usage": result.get("usage"),
             "is_error": result.get("is_error"), "num_turns": result.get("num_turns")}
 
 
@@ -228,6 +238,7 @@ def run(scenario: str, arm: str, arm_dir: Path, sample: int, evidence: Path,
     meta["digest_before"] = {n: tree_digest(out / "before" / n) for n in brains}
     meta["digest_after"] = {n: tree_digest(out / "after" / n) for n in brains}
     meta["arm_digest_after"] = hashlib.sha1(json.dumps(tree_digest(arm_dir)).encode()).hexdigest()
+    meta["tokens"] = sample_tokens(meta["turns"])
     meta["cost_usd"] = sum(t.get("cost_usd") or 0 for t in meta["turns"])
     (out / "meta.json").write_text(json.dumps(meta, indent=2))
     return out
@@ -281,7 +292,9 @@ def main() -> int:
                            for word in ("limit", "budget", "quota")) for t in meta["turns"]):
                     limited.append(spec)
                 return f"{spec} ERROR in a turn: void, rerun ({out.name})"
-            return f"{spec} done ${meta['cost_usd']:.2f} turns={len(meta['turns'])}"
+            counts = " ".join(f"{key}={value if value is not None else 'unknown'}"
+                              for key, value in meta["tokens"].items())
+            return f"{spec} done ${meta['cost_usd']:.2f} turns={len(meta['turns'])} {counts}"
         except Exception as exc:  # keep the batch going; report the failure
             return f"{spec} ERROR {type(exc).__name__}: {exc}"
 

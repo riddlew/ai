@@ -5,8 +5,7 @@ Open only for the conditional modes identified in the current primary skill. Thi
 
 # Code Review
 
-**Mechanical review preparation:** Use `sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-tool" git` to collect a factual Git change inventory when appropriate. If a durable report is requested, use `doc new --kind review --report-type code` for safe numbering; reviews and findings remain your responsibility. See `${CLAUDE_SKILL_DIR}/../brain-init/references/deterministic-tooling.md` for the command contract, preview/authorization safeguards, and runtime fallbacks.
-
+For a local inventory from the verified merge base to HEAD, use `sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-tool" git --repo "$REPO_ROOT" --since "$BASE_SHA"`. Discard partial output on failure. Inspect actual diffs separately.
 
 **Project context (current rule):** Follow `CLAUDE.local.md` §Project brain loading; read governing core decisions, feature evidence and related technical/source material. Search by behavior and source paths; when coverage is uncertain, broaden. Existing mandatory root/context-map instructions are superseded.
 

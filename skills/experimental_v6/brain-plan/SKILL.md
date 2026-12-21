@@ -11,11 +11,11 @@ Use for substantial uncertainty requiring **multi-session decision/investigation
 
 1. Read current decisions, active project architecture and source facts. Establish the objective, prerequisites and consequential unknowns. If all can be resolved in one session, do not create planning documents.
 2. Survey the full decision space breadth-first, including dependencies, evidence to investigate and possible bounded prototypes. Define only real tickets: `decision`, `research`, `prototype`, or prerequisite `task`—never implementation of the objective.
-3. Scaffold a concise index and numbered tickets via `brain-tool doc new --kind planning-index|planning-ticket` when justified. Each ticket has one actionable question, dependencies, evidence, status and final rationale. Never treat assumptions as established decisions.
+3. For multi-session planning, set `FEATURE` to the planning stub. Preview a missing index with `sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-tool" doc new --brain "$BRAIN_ROOT" --feature "$FEATURE" --kind planning-index`. For each new ticket use its slug in `sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-tool" doc new --brain "$BRAIN_ROOT" --feature "$FEATURE" --kind planning-ticket --slug "$SLUG"`. After checking scope, rerun authorized writes with `--apply --authorized-root "$BRAIN_ROOT"`. Use the actual path. Each ticket has one actionable question, dependencies, evidence, status and final rationale. Never treat assumptions as established decisions.
 4. Resolve **unblocked** tickets in prerequisite order. Research facts independently; consult user for consequential choices. Default to one non-research ticket per session unless the user requests more. Persist evidence and update the index; stop on blocked decisions.
 5. Preserve the existing planning record on resumption, reconcile source changes, and send settled feature intent to `brain-brainstorm` or `brain-write-plans`. `brain-write-plans` owns optional feature specifications, designs and executable tasks. Do not invoke `brain-update` automatically; the user may request a separate knowledge sync.
 
-**Read on demand:** `${CLAUDE_SKILL_DIR}/references/plan-details.md` for ticket schema, status transitions, explicit dependency grammar, planning-index format, scope exclusions and continuation/replan rules; `../brain-init/references/deterministic-tooling.md` for CLI safeguards.
+**Read on demand:** `${CLAUDE_SKILL_DIR}/references/plan-details.md` for ticket schema, status transitions, explicit dependency grammar, planning-index format, scope exclusions and continuation/replan rules.
 
 **Plan, do not implement.** Planning or a prototype does not authorize product code changes or consequential architecture decisions.
 

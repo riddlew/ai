@@ -5,9 +5,6 @@
 
 # Brain Init
 
-**Mechanical setup:** After resolving the authorized brain location and tracking choice, preview and use `sh "${CLAUDE_SKILL_DIR}/scripts/brain-tool" init` for directory/index creation, bundled guide copying, an absent policy, and local Git exclusions. Pass `--save-location` when the selected Brain path should be recorded in `CLAUDE.local.md`; the script preserves existing project-specific instructions and refuses a conflicting saved location. Do not widen authorized write scope for an external Brain; if an existing index or customized policy needs reconciliation, preserve it and follow this skill's review rules. See `${CLAUDE_SKILL_DIR}/references/deterministic-tooling.md`.
-
-
 Sets up a project's `.brain/`, or connects the project to an existing one. For new feature work, use the five-level structure described in `${CLAUDE_SKILL_DIR}/references/feature-document-contract.md` and the matching templates in `${CLAUDE_SKILL_DIR}/references/feature-document-templates.md`. No legacy feature-document migration or compatibility is required. Installs the shared `CLAUDE.local.md` policy and the bundled workflow guides (`USAGE.md` and `README.md`) without replacing project-specific instructions. `brain-update` maintains the brain afterward. For what goes where, read §4 (root files) and §5 (ADRs) of `${CLAUDE_SKILL_DIR}/../brain-update/SKILL.md`; read the file, don't invoke that skill. The templates are in `${CLAUDE_SKILL_DIR}/../brain-update/references/templates.md`. Follow `CLAUDE.local.md` for decision authority.
 
 **Always:**
@@ -58,7 +55,7 @@ A brain is a folder that has `00_index.md`: the folder a `Project brain:` line o
 
 **No path.** Run the central resolver defined in the collaboration policy. A valid selection is reused; errors stop the invocation. Exit 2 permits first-run setup only after checking the index's intended main branch (origin/HEAD, then local main/master, otherwise ask). First-run knowledge must come from a checkout of that branch, not detached HEAD or feature code.
 
-**Where the first run creates it.** Recommend shared storage for sibling worktrees; ask before creating it. Use `brain-tool resolve --repo <checkout> --layout shared|local` to propose the location. For a new external Brain, use `brain-tool init --repo <primary checkout> --brain <chosen path> --tracking external --save-location`, after confirming the main branch and the actual write boundaries. No need to create a repository-local Brain first.
+**Where the first run creates it.** Ask before creating shared storage for sibling worktrees. Use the resolve and init commands in `SKILL.md` from the primary checkout. For external storage confirm the main branch and both write boundaries, set `TRACKING=external` and append `--save-location`. No repository-local Brain is needed first.
 
 **Write access.** Follow `${CLAUDE_SKILL_DIR}/references/CLAUDE.local.md` §Worktrees and brain writes. If creating or writing the brain is denied or outside the session's authorized boundaries, stop, say what could not be written, and ask how to proceed; never route around the restriction or create the brain anywhere else.
 

@@ -1,4 +1,6 @@
-# Deterministic Brain tooling
+# Brain CLI troubleshooting
+
+Use the command in the active skill first. Consult this reference only for failures or unusual options. On failure discard partial output. Stop on denied access or conflicting locations. For a competing writer, re-read the documents before retrying. Never bypass a lock.
 
 Use the bundled CLI for mechanical operations; AI still owns project facts, requirements, design, semantic coverage, consequential decisions and code reviews; document approval statuses are obsolete. This reference applies to experimental_v6 Brain skills.
 

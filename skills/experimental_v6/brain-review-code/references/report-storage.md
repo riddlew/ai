@@ -4,6 +4,8 @@ Shared by `brain-review-architecture`, `brain-review-code`, `brain-review-merge-
 
 ## Layout
 
+Set `TYPE` as specified by the active review skill and `SLUG` to a short scope name. Preview `sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-tool" doc new --brain "$BRAIN_ROOT" --feature "$SLUG" --kind review --report-type "$TYPE"`. After checking scope, rerun authorized writes with `--apply --authorized-root "$BRAIN_ROOT"`. Use the actual path. On contention re-read before retrying. For failures see `../brain-init/references/deterministic-tooling.md`.
+
 Save each review in its own folder:
 
 ```text

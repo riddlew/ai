@@ -29,7 +29,7 @@ These paths are relative to `.brain/features/NNN-<stub>/`. Preserve existing nam
 
 ## Review and revision
 
-1. Validate the **written content**, not just a successful scaffold. Run `brain-tool validate` and the shared `validate_feature_docs.py` with coverage checks where applicable, respecting authorized roots and preview/apply rules.
+1. Validate the **written content**, not just a successful scaffold. Use the validation command in `SKILL.md` with coverage checks where applicable. Run it once per completed batch.
 2. Check semantic completeness separately: every in-scope requirement covered by the levels actually written (or explicitly excluded), no unsupported requirement or architecture decision, important error paths and invariants preserved, tests/evidence traceable to expected outcomes, and dependency ordering justified.
 3. On an existing-document change, preserve stable IDs and unrelated material. Identify impacted descendants, then update only those affected **within the same requested planning/reconciliation scope**. Use a focused amendment/supersession for durable changed binding decisions, not routine editorial corrections. No per-document user approval or `brain-update` handoff.
 4. For substantial/high-risk artifacts, consider the bounded builder-readiness checklist in `${CLAUDE_SKILL_DIR}/../brain-review-code/references/builder-review.md`; inline self-review is default and an independent subagent requires explicit opt-in.

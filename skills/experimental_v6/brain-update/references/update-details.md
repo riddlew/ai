@@ -2,7 +2,7 @@
 
 ## Incremental review
 
-Use `sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-tool" git --repo "$REPO_ROOT" --brain "$BRAIN_ROOT" --since <full-sha>`. Confirm the repository, branch, revision and uncommitted work. Require a full commit ID and check `git merge-base --is-ancestor <sha> HEAD`. Missing history, unverified initialization, rebases, interrupted scans and inventory errors are gaps. Never infer clean state from a failed command.
+Use the inventory command in `SKILL.md`. Discard partial output on failure. Confirm the repository, branch, revision and uncommitted work. Require a full commit ID and check `git merge-base --is-ancestor <sha> HEAD`. Missing history, unverified initialization, rebases, interrupted scans and inventory errors are gaps. Never infer clean state from a failed command.
 
 On main, use the last valid scan cursor for default review. A prior full audit may seed the scan. With no valid base, examine maintained knowledge broadly against current main and flag unverifiable history. Never use an initialization SHA or unrelated branch as verified evidence. For a targeted import or verification inspect only necessary evidence and leave global markers alone.
 
@@ -20,7 +20,7 @@ Read every maintained knowledge root, including legacy domain files, and follow 
 
 ## Branches and recovery
 
-On a feature branch use the merge base with main. Capture only qualifying changes in `pending/<branch>.md`. Replace slashes with `--` and check the original `Branch:` header to detect collisions. Distinguish provisional local edits from commits. Branch-only source revisions stay provisional too. Record genuine project-wide user decisions separately. Stop on detached HEAD or uncertain branch. Keep unrelated pending work isolated.
+On a feature branch use the merge base with main. Capture only qualifying changes in `pending/<branch>.md`. Replace slashes with `--` and check the original `Branch:` header to detect collisions. Distinguish provisional local edits from commits. Branch-only source revisions stay provisional too. Record genuine project-wide user decisions separately. Stop on detached HEAD or uncertain branch. Keep unrelated pending work isolated. For a missing file preview `sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-tool" git --repo "$REPO_ROOT" --brain "$BRAIN_ROOT" --pending --branch "$BRANCH" --at "$DATE"` with the current branch and YYYY-MM-DD date. After checking scope, rerun authorized writes with `--apply --authorized-root "$BRAIN_ROOT"`. Use the actual path.
 
 Reconcile only on main after user confirmation. Check each entry against the merged code. Keep unsupported or partially merged claims pending and report them. Never infer a merge or abandonment from a missing branch. Remove a pending file only when authorized and all entries are disposed of.
 

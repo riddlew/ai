@@ -5,9 +5,6 @@
 
 # Implement
 
-**Mechanical execution bookkeeping:** When a durable record is required, use `sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-tool" doc new --kind execution` to scaffold `execution.md` without inventing a review base, and `record --event ... --detail ...` for verified factual checkpoints. Fill in real source/review/verification facts and record actual evidence without an administrative approval ledger. See `${CLAUDE_SKILL_DIR}/../brain-init/references/deterministic-tooling.md` for the command contract, preview/authorization safeguards, and runtime fallbacks.
-
-
 **Project context (current rule):** Follow `CLAUDE.local.md` §Project brain loading; read core decisions, applicable feature plans, related technical documents and authoritative sources. Search by behavior and source paths, follow links and broaden when uncertain. The old mandatory context-map/full-root instruction is superseded.
 
 Implement an established task set, specification, brainstorming direction, or explicit direct request **without silently changing the user's intended code structure**. Small, clear changes need no specification or separate blueprint. Follow `CLAUDE.local.md` for decision authority and consultation.
