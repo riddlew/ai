@@ -111,9 +111,9 @@ class RunnerLimits(unittest.TestCase):
 
     def test_usage_counts_only_final_results_and_preserves_missing_data(self):
         def fake(command, stdout, **kwargs):
-            stdout.write('{"type":"assistant","usage":{"input_tokens":500}}\\n')
+            stdout.write('{"type":"assistant","usage":{"input_tokens":500}}\n')
             stdout.write('{"type":"result","usage":{"input_tokens":9,"output_tokens":2,'
-                         '"cache_creation_input_tokens":10,"cache_read_input_tokens":0}}\\n')
+                         '"cache_creation_input_tokens":10,"cache_read_input_tokens":0}}\n')
             return subprocess.CompletedProcess(command, 0, "", "")
 
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(runner.subprocess, "run", fake):
