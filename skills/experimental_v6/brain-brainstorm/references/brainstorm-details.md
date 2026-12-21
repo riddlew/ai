@@ -5,9 +5,6 @@
 
 # Brainstorm
 
-**Mechanical brief creation:** At the conclusion of feature brainstorming, unless documentation is explicitly declined or writing is unauthorized, use `sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-tool" doc new --kind brief` to allocate its path, stable ID and complete Markdown template. Supply the resolved Brain/feature and authorized root; preview before applying. You must populate the actual brief with established decisions, scope, success criteria and open questions; scaffolding alone is not the deliverable. See `${CLAUDE_SKILL_DIR}/../brain-init/references/deterministic-tooling.md` for the command contract, preview/authorization safeguards, and runtime fallbacks.
-
-
 **Project context (current rule):** Follow `CLAUDE.local.md` §Project brain loading; read core decisions, applicable feature plans, related technical documents and authoritative sources. Search by behavior and source paths, follow links and broaden when uncertain. The old mandatory context-map/full-root instruction is superseded.
 
 Help the user settle a sound direction. Investigate facts yourself, recommend, and let the user decide consequential choices (`CLAUDE.local.md`). Do not implement or change production code while brainstorming.

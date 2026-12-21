@@ -93,13 +93,8 @@ Brain authors follow `brain-init/references/compact-writing.md` for new and mate
 
 Do not generate filler documents or insist on passing through all five folders. Completed feature brainstorming produces the existing brief by default, unless documentation is explicitly declined or writing is not authorized. A brief can be the sole governing feature document for direct implementation in a fresh session; specifications, components, plans and tasks remain optional. Its success criteria and verification expectations guide implementation without inventing specification IDs. For a small, settled change that did not require brainstorming, direct implementation without any documents is valid. For a modest feature, spec → implementation plan → task can be valid. If a level is omitted, links point to the actual governing documents rather than fabricated placeholders. Avoid decomposition into individual lines of code; tasks should be coherent, independently verifiable actions.
 
-## Structural validation (initial implementation)
+## Structural validation
 
-Run from the repository root with Python 3.10+:
+Use the resolved Brain, including from a sibling worktree. Run `sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-tool" validate --brain "$BRAIN_ROOT"`. Append `--check-coverage` when checking populated downstream stages.
 
-```bash
-python skills/experimental_v6/brain-init/scripts/validate_feature_docs.py .brain/features --check-coverage
-python -m unittest discover -s skills/experimental_v6/tests -p 'test_feature_document_contract.py'
-```
-
-The validator checks required metadata, document kinds, stable IDs, parent level ordering, same-level dependencies, cycles, qualified requirement references and focused amendment/supersession integrity. A feature folder may be absent before the first feature is documented; do not require empty placeholder directories. With `--check-coverage`, a populated stage is checked for coverage of all applicable declared specification requirements; missing or intentionally excluded stages are not invented. Skipped stages are permitted. These are structural checks only; human/agent review remains necessary for semantic coverage and correctness. The tests are authored; runtime execution in a checked-out repository remains pending.
+The validator checks required metadata, document kinds, stable IDs, parent level ordering, same-level dependencies, cycles, qualified requirement references and focused amendment/supersession integrity. A feature folder may be absent before the first feature is documented; do not require empty placeholder directories. With `--check-coverage`, a populated stage is checked for coverage of all applicable declared specification requirements; missing or intentionally excluded stages are not invented. Skipped stages are permitted. These are structural checks only; human/agent review remains necessary for semantic coverage and correctness.

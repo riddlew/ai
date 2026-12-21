@@ -34,6 +34,21 @@ Arms are exported without `tests/` and `IMPLEMENTATION_PLAN.md`, and agents may 
 
 **Limitations:** the example app is in memory, not a TCP server. Scenario decisions are illustrative. A passing structural fixture does not show that StartMachine was implemented.
 
+## Compare command overhead within v6
+
+From the v6 directory run `python3 tests/measure_context.py --tooling-base "$BASE"` with the pre-change commit in `BASE`. This offline estimate counts UTF-8 bytes in each primary skill plus the feature contract for briefs and plans, report storage for saved code reviews, or the execution commands for recorded implementation and pairing. It shows both historical cases because the old skill could skip the CLI guide. Common policy, project files, generated documents, optional examples and tool traffic are excluded. These sizes cannot establish session savings.
+
+For actual usage, export the same v6 version at each commit. This example only rehearses the batch.
+
+```sh
+W=$(mktemp -d)
+python3 tests/run_hierarchical_scenario.py export-arm "$BASE" "$W/before"
+python3 tests/run_hierarchical_scenario.py export-arm HEAD "$W/after"
+python3 tests/run_hierarchical_scenario.py batch "$W/evidence" --arm before="$W/before" --arm after="$W/after" --jobs H1:before:1 H1:after:1
+```
+
+Follow the usage safeguards below before any paid trial. Compare matching successful samples with the same model, settings and prompts. H1 creates a brief, H3 writes components and H10A checks branch updates. Inspect the transcripts for guide reads and retries. Grade the outputs before comparing usage. Each `meta.json` records the final result's `usage` per turn and sample totals under `tokens`. Compare input, output, cache writes and cache reads separately. Missing counters stay unknown. A shorter failed run or a single cache hit cannot establish a saving.
+
 ## Usage safeguards
 
 The batch runner is now a **dry run by default**. A paid agent session requires the explicit `--execute` flag. It runs exactly one Sonnet session at a time, with no nested subagents, 30 tool steps per message (`--max-turns` caps steps within a message, not follow-up messages; recorded runs used 11–25), five minutes per message, an estimated $1 per invocation, and a $2 per-sample estimated ceiling for scripted follow-ups. Limits are not guarantees about your five-hour subscription quota. Start with only one GREEN scenario; inspect recorded evidence before authorizing any more runs. Avoid full RED/GREEN batches until important regressions justify that cost.

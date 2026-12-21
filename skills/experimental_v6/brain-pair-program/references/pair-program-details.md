@@ -60,7 +60,7 @@ Execution mode: inline
 - INC-2: user established a material decision on <date>; next dependency: HTTP adapter
 ```
 
-If switching modes, log actor, date and scope; don't retroactively relabel earlier source authors. If switching between `brain-implement` and `brain-pair-program`, inspect the **same** pending checkpoint and real changes before resuming. Never reset review base or mark unapproved work done. Use the shared `brain-tool doc new --kind execution` / `record` operations when authorized; don't bypass workspace restrictions. After owner changes, use `brain-update` **only on explicit user invocation** for durable knowledge; never to reapprove feature docs.
+If switching modes, log actor, date and scope; don't retroactively relabel earlier source authors. If switching between `brain-implement` and `brain-pair-program`, inspect the **same** pending checkpoint and real changes before resuming. Never reset review base or mark unapproved work done. Use the shared execution commands only when authorized. After owner changes, use `brain-update` **only on explicit user invocation** for durable knowledge; never to reapprove feature docs.
 
 ## Verification and handoff
 

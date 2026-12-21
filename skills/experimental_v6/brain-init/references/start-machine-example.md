@@ -109,7 +109,7 @@ BRF-001
 Check real parent links, qualified requirement references and example coverage using:
 
 ```bash
-python "${CLAUDE_SKILL_DIR}/../brain-init/scripts/validate_feature_docs.py" .brain/features --check-coverage
+sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-tool" validate --brain "$BRAIN_ROOT" --check-coverage
 ```
 
 When the user changes an established eligibility rule, revise the governing spec and reconcile affected components, plans and tasks only. Use focused amendments for meaningful supersession when warranted. No document approval state or parent-hash reapproval is necessary.

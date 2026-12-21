@@ -6,6 +6,10 @@
 
 **Unattended work.** Authorize coordination and the intended collaboration mode separately. Have the owner use `/brain-board create decode` for an assignment linked to `features/001-wire/05-tasks/TASK-001-decode.md`. Use the active session or Sonnet at medium effort. The developer records revision, dirty changes and verification, then transfers ownership. In Orca send a native handoff and confirm delivery. The tester reads `/brain-board show decode` and checks the actual diff. A failed test goes back to development. The Lead checks the overview on handoff or completion. CLI sessions can resume the same item without a Lead. An unresolved human checkpoint remains blocking.
 
+### Create or revise a brief
+
+After you settle a feature in `/brain-brainstorm`, Claude previews the numbered path, creates the brief within the authorized Brain and fills in the generated Markdown. A later revision edits that file in place and keeps its ID. You do not need to run `brain-tool` yourself. A preview reserves no number, so use the saved path for handoff.
+
 ### Decide what to keep during brainstorming
 
 Suppose a device ICD says the heartbeat timestamp counts seconds since startup and zero is valid. A new serializer class is easy to rediscover. The zero rule qualifies because treating it as invalid could drop the first message. Check existing documentation, decisions and topics first. If `knowledge/wire/heartbeat.md` already explains the rule, link it. If the ICD also says firmware before 3.2 uses a different epoch, and that exception is missing, flag just that candidate with its ICD revision and section in the existing brief. No separate document or automatic update is needed.
