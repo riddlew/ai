@@ -1,0 +1,87 @@
+#!/bin/sh
+# Runtime selection: Python > Node.js > POSIX shell. No installation required.
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
+if [ "${1:-}" = resolve ]; then
+  shift
+  exec sh "$ROOT/brain-resolve.sh" "$@"
+fi
+has_python() {
+  command -v python3 >/dev/null 2>&1 &&
+    python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))' >/dev/null 2>&1
+}
+has_node() {
+  command -v node >/dev/null 2>&1 &&
+    node -e 'process.exit(Number(process.versions.node.split(".")[0]) < 18 ? 1 : 0)' >/dev/null 2>&1
+}
+case "${BRAIN_RUNTIME:-auto}" in
+  auto)
+    if has_python; then runtime=python
+    elif has_node; then runtime=node
+    else runtime=sh
+    fi;;
+  python|node|sh) runtime=$BRAIN_RUNTIME;;
+  *) echo "ERROR unsupported BRAIN_RUNTIME" >&2;exit 1;;
+esac
+run_runtime() {
+case "$runtime" in
+  python)
+    has_python || { echo 'ERROR Python 3.10+ unavailable' >&2;exit 1; }
+    exec python3 "$ROOT/brain-tool.py" "$@";;
+  node)
+    has_node || { echo 'ERROR Node.js 18+ unavailable' >&2;exit 1; }
+    exec node "$ROOT/brain-tool.mjs" "$@";;
+  sh) exec sh "$ROOT/brain-tool.sh" "$@";;
+esac
+}
+# Serialize mechanical mutations across all runtimes. Read-only previews never lock.
+family=${1:-}
+case "$family" in doc|record|git) :;; *) run_runtime "$@"; exit $?;; esac
+brain= authorized= authorized_brain= apply=0 pending=0 prev=
+for arg in "$@"; do
+  case "$prev" in
+    --brain) brain=$arg;; --authorized-root) authorized=$arg;; --authorized-brain-root) authorized_brain=$arg;;
+  esac
+  prev=
+  case "$arg" in --brain|--authorized-root|--authorized-brain-root) prev=$arg;; --apply) apply=1;; --pending) pending=1;; esac
+done
+# Share the same read-only path matching across all Git inventory backends.
+if [ "$family" = git ] && [ "$pending" != 1 ] && [ -n "$brain" ]; then
+  tmp=$(mktemp -d)
+  tmp=$(CDPATH= cd -- "$tmp" && pwd -P)
+  trap 'rm -rf "$tmp"' 0
+  (run_runtime "$@") > "$tmp/changes"
+  CDPATH= cd -- "$brain"
+  if [ ! -f 00_index.md ] || [ -L 00_index.md ]; then
+    echo 'ERROR missing or unsafe Brain index' >&2
+    exit 1
+  fi
+  cat "$tmp/changes"
+  grep -Eq '^(COMMITTED|STAGED|UNSTAGED) |^STATUS \?\? ' "$tmp/changes" || exit 0
+  export LC_ALL=C
+  # Prune everything except root knowledge, topics and source maps.
+  find . -name .notes -prune -o \
+    \( -type d ! -name . ! -path './knowledge' ! -path './knowledge/*' \
+       ! -path './sources' ! -path './sources/*' \) -prune -o \
+    -type f -name '*.md' ! -path './README.md' ! -path './USAGE.md' ! -path './state.md' \
+    -exec awk -f "$ROOT/brain-impact.awk" "$tmp/changes" {} + > "$tmp/matches"
+  sort -u "$tmp/matches"
+  exit 0
+fi
+if [ "$apply" != 1 ] || { [ "$family" = git ] && [ "$pending" != 1 ]; }; then run_runtime "$@"; exit $?; fi
+# Let the runtime report missing/invalid paths without creating a lock.
+if [ -z "$brain" ] || [ -z "$authorized" ] || [ ! -d "$brain" ]; then run_runtime "$@"; exit $?; fi
+brain=$(CDPATH= cd -- "$brain" && pwd -P)
+allowed=0
+for candidate in "$authorized" "$authorized_brain"; do
+  [ -n "$candidate" ] && [ -d "$candidate" ] || continue
+  root=$(CDPATH= cd -- "$candidate" && pwd -P)
+  case "$brain" in "$root"|"$root"/*) allowed=1;; esac
+done
+if [ "$allowed" != 1 ]; then echo "ERROR outside authorized write root: $brain" >&2; exit 1; fi
+lock=$brain/.brain-write-lock
+if ! mkdir "$lock" 2>/dev/null; then echo "ERROR concurrent Brain writer or stale lock: $lock; inspect before retrying" >&2; exit 1; fi
+trap 'rmdir "$lock"' 0
+trap 'exit 1' HUP INT TERM
+# Run in a subshell so the runtime exec does not bypass cleanup.
+(run_runtime "$@")
