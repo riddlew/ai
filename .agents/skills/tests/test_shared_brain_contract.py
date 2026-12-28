@@ -121,6 +121,27 @@ class SharedBrainContract(unittest.TestCase):
                 self.assert_resolved(self.resolve(self.feature), external, self.feature)
                 self.assertNotIn(".brain/", (self.primary / ".git/info/exclude").read_text())
 
+    def test_init_keeps_project_instructions_and_personal_override_separate(self):
+        templates = TOOL.parents[3]
+        project = (templates / "AGENTS.example.md").read_text()
+        personal = (templates / "AGENTS.override.example.md").read_text()
+        policy = self.primary / "AGENTS.md"
+        override = self.primary / "AGENTS.override.md"
+        override.write_text(personal)
+        for runtime in ("python", "node", "sh"):
+            with self.subTest(runtime=runtime):
+                policy.write_text(project)
+                external = self.workspace / ("external-" + runtime)
+                external.mkdir()
+                result = invoke(runtime, "init", "--repo", self.primary, "--brain", external,
+                                "--tracking", "external", "--main-branch", "trunk",
+                                "--save-location", "--apply", "--authorized-root", self.primary,
+                                "--authorized-brain-root", external)
+                self.assertEqual(0, result.returncode, result.stderr)
+                self.assertIn(project, policy.read_text())
+                self.assertIn(f"Project brain: {external}", policy.read_text())
+                self.assertEqual(personal, override.read_text())
+
     def test_mechanical_lock_blocks_every_runtime_without_mutation(self):
         self.brain.mkdir()
         (self.brain / "00_index.md").touch()

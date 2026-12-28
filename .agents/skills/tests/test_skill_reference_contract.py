@@ -29,6 +29,24 @@ class SkillReferenceContract(unittest.TestCase):
                 self.assertNotIn("$ARGUMENTS", body)
                 self.assertNotIn(".claude/", body)
 
+    def test_codex_instruction_templates(self):
+        templates = ROOT.parent
+        readme = (templates.parent / "README.md").read_text()
+        for name, destination in (
+            ("AGENTS.global.md", "~/.codex/AGENTS.md"),
+            ("AGENTS.example.md", "AGENTS.md"),
+            ("AGENTS.override.example.md", "AGENTS.override.md"),
+        ):
+            with self.subTest(template=name):
+                body = (templates / name).read_text()
+                self.assertIn(destination, body.splitlines()[0])
+                self.assertIn(f"](.agents/{name})", readme)
+                self.assertNotIn("CLAUDE.md", body)
+                self.assertNotIn("AGENTS.local.md", body)
+        override = (templates / "AGENTS.override.example.md").read_text()
+        self.assertRegex(override, r"(?i)read .*`AGENTS\.md`")
+        self.assertNotIn("Project brain:", override)
+
     def test_init_policy_replacement_contract(self):
         skill = (ROOT / "brain-init/SKILL.md").read_text()
         details = (ROOT / "brain-init/references/init-details.md").read_text()

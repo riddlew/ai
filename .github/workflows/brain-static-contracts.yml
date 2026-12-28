@@ -6,11 +6,13 @@ on:
     paths:
       - ".claude/skills/**"
       - ".agents/skills/**"
+      - ".agents/AGENTS.*.md"
       - ".github/workflows/brain-static-contracts.yml"
   pull_request:
     paths:
       - ".claude/skills/**"
       - ".agents/skills/**"
+      - ".agents/AGENTS.*.md"
       - ".github/workflows/brain-static-contracts.yml"
   workflow_dispatch:
 

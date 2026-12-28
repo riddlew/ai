@@ -2,6 +2,14 @@
 
 In Codex, type `$` to select an installed skill and supply its arguments in the prompt. For example, `$brain-review-code compare my branch with main`. Model labels refer to available capabilities. Standard is your default coding model, Advanced is your strongest reasoning model and Lightweight is a lower-cost discovery model. Use supported effort settings and real model IDs.
 
+## Codex instruction templates
+
+For personal defaults, copy `.agents/AGENTS.global.md` to `~/.codex/AGENTS.md` (or `$CODEX_HOME/AGENTS.md`). For shared project guidance, copy `.agents/AGENTS.example.md` to the checkout root as `AGENTS.md`. Customize the examples before use. Merge with existing files to preserve instructions, the Brain policy and any saved `Project brain:` location.
+
+For private preferences in one checkout, add `/AGENTS.override.md` to the file shown by `git rev-parse --git-path info/exclude` and copy `.agents/AGENTS.override.example.md` to that checkout’s root as `AGENTS.override.md`. Check that the destination is untracked first. Each worktree needs its own copy if you want those preferences there.
+
+Codex automatically loads only the override when both files exist in the same directory. The template asks Codex to read the shared file explicitly. Keep that instruction when customizing. `$brain-init` maintains the policy and saved location in `AGENTS.md` and leaves the override alone. Start a fresh session after changes.
+
 ## V6 examples
 
 **Solo session.** Change a preferences label directly. Run appropriate checks. Skip the board and knowledge update. For a protocol change use `$brain-update ingest docs/controller.pdf` to capture applicable ICD fields and exceptions, then `$brain-update verify temperature` to check the current decoder against the original. `$brain-update` selects durable impacts. Request `$brain-update audit` to check all maintained knowledge, including indirect drift. Standard at medium effort suits routine checks. Use Advanced at high effort for ambiguous source conflicts.

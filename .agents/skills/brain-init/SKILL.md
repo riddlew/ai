@@ -17,6 +17,8 @@ Only on an explicit `$brain-init migrate-v6` request, follow `references/migrati
 
 1. **Locate and authorize.** Run `sh "${SKILL_DIR}/scripts/brain-tool" resolve --repo .` in the checkout under the bundled policy. Use the returned paths as quoted values. Never evaluate output as shell code. Distinguish no Brain (exit 2) from invalid/conflicting locations (error). Resolve `BRAIN_ROOT` separately from `REPO_ROOT`. For a new Brain, recommend the shared parent layout for sibling worktrees, or repository-local for ordinary checkouts; append `--layout "$LAYOUT"` after the user chooses `shared` or `local`. A saved but invalid location is a blocker, not permission to create another Brain. An explicitly authorized migration follows `init-details.md`; never move automatically.
 
+**Project instructions.** If a checkout-root `AGENTS.override.md` takes precedence, report it and read the root `AGENTS.md` explicitly if present. Keep the policy and saved location in `AGENTS.md`. Never edit the override.
+
 **Write access.** Follow `AGENTS.md` §Worktrees and brain writes. If a required write is denied or outside the session's authorized boundaries, stop and report it; never route around the restriction or copy the Brain elsewhere.
 
 
