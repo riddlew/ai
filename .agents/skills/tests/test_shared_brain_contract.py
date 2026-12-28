@@ -122,7 +122,7 @@ class SharedBrainContract(unittest.TestCase):
                 self.assertNotIn(".brain/", (self.primary / ".git/info/exclude").read_text())
 
     def test_init_keeps_project_instructions_and_personal_override_separate(self):
-        templates = TOOL.parents[3]
+        templates = TOOL.parents[4] / ".codex"
         project = (templates / "AGENTS.example.md").read_text()
         personal = (templates / "AGENTS.override.example.md").read_text()
         policy = self.primary / "AGENTS.md"

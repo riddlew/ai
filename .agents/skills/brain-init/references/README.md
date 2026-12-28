@@ -22,7 +22,7 @@ For new feature work the canonical document structure is `.brain/features/NNN-<s
 
 ## Install
 
-The optional instruction templates ship in the source repository’s `.agents/` directory alongside `skills/`. See “Codex instruction templates” in `USAGE.md` for destinations. The skills work without the templates.
+The optional instruction templates ship in the source repository’s `.codex/` directory. See “Codex instruction templates” in `USAGE.md` for destinations. The skills work without the templates.
 
 Install the skill folders together under `.agents/skills/` in the project or `~/.agents/skills/` for personal use. Select a skill with `$` in Codex. Then run `$brain-init`. **When upgrading, remove the retired `brain-write-spec/`, `brain-decompose-feature/`, `brain-design-implementation/` and `brain-write-tasks/` directories** after installing `brain-write-plans/`. Remove any older `brain-blueprint/`, `brain-decompose/`, or `brain-write-tickets/` aliases too, so retired skills do not remain installed. Existing feature documents in `.brain/features/` keep their paths and IDs. It installs or merges `AGENTS.md`, and copies its bundled `USAGE.md` and `README.md` into the selected project brain (normally `.brain/`). These guides are installed from `brain-init/references/`, with the following layout:
 
