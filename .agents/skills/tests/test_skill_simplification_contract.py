@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = sorted([*ROOT.glob("brain-*/SKILL.md"), ROOT / "write-human/SKILL.md"])
-POLICY = ROOT / "brain-init/references/CLAUDE.local.md"
+POLICY = ROOT / "brain-init/references/brain-policy.md"
 
 
 class SimplificationContract(unittest.TestCase):
@@ -94,8 +94,8 @@ class SimplificationContract(unittest.TestCase):
                   "brain-update", "brain-write-prompt", "write-human"}
         for name in sorted(automatically_invocable | manual):
             with self.subTest(skill=name):
-                header = (ROOT / name / "SKILL.md").read_text().split("\n---\n", 1)[0]
-                self.assertEqual(name in manual, "disable-model-invocation: true" in header)
+                metadata = (ROOT / name / "agents/openai.yaml").read_text()
+                self.assertEqual(name in manual, "allow_implicit_invocation: false" in metadata)
         implement = (ROOT / "brain-implement/SKILL.md").read_text()
         self.assertIn("Automatic skill invocation is not authorization", implement)
         self.assertIn("only on an explicit implementation request", implement)
@@ -118,9 +118,9 @@ class SimplificationContract(unittest.TestCase):
         heading = "## Model tiers and recommended models and effort\n"
         self.assertEqual(1, readme.count(heading))
         section = readme.split(heading, 1)[1].split("\n## ", 1)[0]
-        entries = re.findall(r"^\| `([^`]+)` \| \*\*(Sonnet|Opus)\*\* \| `(medium|high|xhigh)` \|", section, re.M)
+        entries = re.findall(r"^\| `([^`]+)` \| \*\*(Standard|Advanced)\*\* \| `(medium|high|xhigh)` \|", section, re.M)
         names = [name for name, _, _ in entries]
-        self.assertIn(f"**{len(SKILLS)} Claude Code skills**", readme)
+        self.assertIn(f"**{len(SKILLS)} Codex skills**", readme)
         self.assertEqual(len(SKILLS), len(names))
         self.assertEqual(len(names), len(set(names)), "Each skill must appear exactly once")
         self.assertEqual({skill.parent.name for skill in SKILLS}, set(names))
@@ -129,7 +129,7 @@ class SimplificationContract(unittest.TestCase):
         readme = (ROOT / "brain-init/references/README.md").read_text(encoding="utf-8")
         section = readme.split("## Model tiers and recommended models and effort\n", 1)[1].split("\n## ", 1)[0]
         tiers = {name: (model, effort) for name, model, effort in re.findall(
-            r"^\| `([^`]+)` \| \*\*(Sonnet|Opus)\*\* \| `(medium|high|xhigh)` \|", section, re.M)}
+            r"^\| `([^`]+)` \| \*\*(Standard|Advanced)\*\* \| `(medium|high|xhigh)` \|", section, re.M)}
         usage = (ROOT / "brain-init/references/USAGE.md").read_text(encoding="utf-8")
         steps = re.findall(r"(?m)^## Step \d+:.*$", usage)
         self.assertEqual(26, len(steps), "Documented steps must remain model-annotated")
@@ -149,7 +149,7 @@ class SimplificationContract(unittest.TestCase):
         for annotation in annotations:
             if "No skill-specific tier for reviewing source material" in annotation:
                 continue
-            entries = re.findall(r"\*\*(Sonnet|Opus)\*\* \(`(medium|high|xhigh)`, `([a-z][a-z0-9-]+)`\)", annotation)
+            entries = re.findall(r"\*\*(Standard|Advanced)\*\* \(`(medium|high|xhigh)`, `([a-z][a-z0-9-]+)`\)", annotation)
             self.assertTrue(entries, f"Missing model/effort/skill annotation: {annotation}")
             for tier, effort, skill in entries:
                 with self.subTest(skill=skill, tier=tier, effort=effort):
@@ -180,7 +180,7 @@ class SimplificationContract(unittest.TestCase):
         for path in (
             ROOT / "brain-init/references/README.md",
             ROOT / "brain-init/references/USAGE.md",
-            ROOT / "brain-init/references/CLAUDE.local.md",
+            ROOT / "brain-init/references/brain-policy.md",
             ROOT / "brain-init/references/feature-document-contract.md",
         ):
             content = path.read_text(encoding="utf-8")
@@ -220,7 +220,7 @@ class SimplificationContract(unittest.TestCase):
         self.assertIn("requires an explicit user request", skill.lower())
         self.assertIn("Default mode is read-only", skill)
         self.assertIn("without a plan", routing.lower() if "without a plan" in routing.lower() else skill.lower())
-        self.assertEqual(1, skill.split("\n---\n", 1)[0].count("disable-model-invocation: true"))
+        self.assertEqual(1, skill.count("Use only on explicit user request."))
 
     def test_single_reconciliation_routes_owners_without_approval_loops(self):
         primary = (ROOT / "brain-next/SKILL.md").read_text()
@@ -238,7 +238,7 @@ class SimplificationContract(unittest.TestCase):
     def test_next_skill_is_read_only_by_default_and_routes_optional_revisions(self):
         skill = (ROOT / "brain-next/SKILL.md").read_text()
         details = (ROOT / "brain-next/references/next-routing.md").read_text()
-        for term in ("name: brain-next", "disable-model-invocation: true",
+        for term in ("name: brain-next", "Use only on explicit user request.",
                      "Default mode is read-only", "brain-brainstorm", "brain-implement",
                      "brain-write-plans", "brain-update", "brain-diagnose", "brain-review-code"):
             self.assertIn(term.lower(), skill.lower())
@@ -258,7 +258,7 @@ class SimplificationContract(unittest.TestCase):
     def test_compact_skill_preview_ownership_and_information_preservation(self):
         skill = (ROOT / "brain-compact/SKILL.md").read_text().lower()
         details = (ROOT / "brain-compact/references/compact-details.md").read_text().lower()
-        for term in ("disable-model-invocation: true", "--preview-only",
+        for term in ("use only on explicit user request.", "--preview-only",
                      "does not write producer-owned files", "explicit user approval",
                      ".brain/.notes/", "brain-write-plans", "brain-update",
                      "no safe reduction"):
@@ -277,7 +277,7 @@ class SimplificationContract(unittest.TestCase):
         update = (ROOT / "brain-update/SKILL.md").read_text(encoding="utf-8")
         readme = (ROOT / "brain-init/references/README.md").read_text(encoding="utf-8")
         usage = (ROOT / "brain-init/references/USAGE.md").read_text(encoding="utf-8")
-        for required in ("name: brain-retro", "disable-model-invocation: true",
+        for required in ("name: brain-retro", "Use only on explicit user request.",
                          "explicitly invoked", "read-only", "never", "at most 1–3",
                          "No justified workflow change", ".brain/.notes/",
                          "brain-update", "brain-review-code", "Recommended next step:"):
@@ -286,14 +286,14 @@ class SimplificationContract(unittest.TestCase):
                          "past chat transcripts", "user"):
             self.assertIn(required.lower(), details.lower())
         for caller in (next_skill, routing, implement, review):
-            self.assertIn("/brain-retro", caller)
+            self.assertIn("$brain-retro", caller)
             self.assertIn("optional", caller.lower())
             self.assertIn("never", caller.lower())
         self.assertNotIn("brain-retro", update)
-        self.assertIn("| `brain-retro` | **Sonnet**", readme)
+        self.assertIn("| `brain-retro` | **Standard**", readme)
         self.assertIn("`brain-retro` **(manual)**", readme)
         self.assertIn("## Review workflow friction with brain-retro", usage)
-        self.assertIn("**Opus**", usage)
+        self.assertIn("**Advanced**", usage)
 
     def test_pair_program_preserves_existing_modes_and_checkpoints(self):
         skill = (ROOT / "brain-pair-program/SKILL.md").read_text().lower()

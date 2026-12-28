@@ -1,6 +1,6 @@
 # Planning quality and selective artifact guidance
 
-This reference is **on demand**, not a required sequence. The primary `brain-write-plans` skill, `CLAUDE.local.md`, the feature-document contract and established user decisions take precedence. Work from already settled scope; investigate discoverable facts instead of repeatedly interviewing the user.
+This reference is **on demand**, not a required sequence. The primary `brain-write-plans` skill, `AGENTS.md`, the feature-document contract and established user decisions take precedence. Work from already settled scope; investigate discoverable facts instead of repeatedly interviewing the user.
 
 ## Choosing artifacts
 
@@ -32,7 +32,7 @@ These paths are relative to `.brain/features/NNN-<stub>/`. Preserve existing nam
 1. Validate the **written content**, not just a successful scaffold. Use the validation command in `SKILL.md` with coverage checks where applicable. Run it once per completed batch.
 2. Check semantic completeness separately: every in-scope requirement covered by the levels actually written (or explicitly excluded), no unsupported requirement or architecture decision, important error paths and invariants preserved, tests/evidence traceable to expected outcomes, and dependency ordering justified.
 3. On an existing-document change, preserve stable IDs and unrelated material. Identify impacted descendants, then update only those affected **within the same requested planning/reconciliation scope**. Use a focused amendment/supersession for durable changed binding decisions, not routine editorial corrections. No per-document user approval or `brain-update` handoff.
-4. For substantial/high-risk artifacts, consider the bounded builder-readiness checklist in `${CLAUDE_SKILL_DIR}/../brain-review-code/references/builder-review.md`; inline self-review is default and an independent subagent requires explicit opt-in.
+4. For substantial/high-risk artifacts, consider the bounded builder-readiness checklist in `${SKILL_DIR}/../brain-review-code/references/builder-review.md`; inline self-review is default and an independent subagent requires explicit opt-in.
 5. Never use spec, plan or task approval as permission to edit production code. `brain-implement` requires a separate explicit request and honors its collaborative/guided/autonomous review checkpoints.
 
 For an explicitly requested **documentation reconciliation**, one `brain-write-plans` invocation may update multiple affected levels in governing order; do not spawn the retired stage-specific skills or rewrite unaffected files.

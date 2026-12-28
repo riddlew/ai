@@ -5,9 +5,9 @@
 
 # Brainstorm
 
-**Project context (current rule):** Follow `CLAUDE.local.md` §Project brain loading; read core decisions, applicable feature plans, related technical documents and authoritative sources. Search by behavior and source paths, follow links and broaden when uncertain. The old mandatory context-map/full-root instruction is superseded.
+**Project context (current rule):** Follow `AGENTS.md` §Project brain loading; read core decisions, applicable feature plans, related technical documents and authoritative sources. Search by behavior and source paths, follow links and broaden when uncertain. The old mandatory context-map/full-root instruction is superseded.
 
-Help the user settle a sound direction. Investigate facts yourself, recommend, and let the user decide consequential choices (`CLAUDE.local.md`). Do not implement or change production code while brainstorming.
+Help the user settle a sound direction. Investigate facts yourself, recommend, and let the user decide consequential choices (`AGENTS.md`). Do not implement or change production code while brainstorming.
 
 ## 1. Map the decision space
 
@@ -52,7 +52,7 @@ Use current code and tests (`file:line`) to establish existing behavior. Preserv
 
 ### User-directed implementation design
 
-Give the user room to describe **how they want the code to work**: ownership, patterns to use or avoid, existing classes to extend, data flow, and important signatures or method outlines. Ask for these preferences when they materially affect the proposed architecture, but never require the user to specify details they do not care about. Start with the user's preferred design; assess it against actual code, requirements, correctness, and maintenance cost, and explain concrete concerns instead of silently replacing it. Distinguish **binding established preferences** from tentative ideas and illustrative examples. More detailed code design may be explored later through `/brain-write-plans`.
+Give the user room to describe **how they want the code to work**: ownership, patterns to use or avoid, existing classes to extend, data flow, and important signatures or method outlines. Ask for these preferences when they materially affect the proposed architecture, but never require the user to specify details they do not care about. Start with the user's preferred design; assess it against actual code, requirements, correctness, and maintenance cost, and explain concrete concerns instead of silently replacing it. Distinguish **binding established preferences** from tentative ideas and illustrative examples. More detailed code design may be explored later through `$brain-write-plans`.
 
 ## 3. Investigate facts yourself
 
@@ -72,11 +72,11 @@ Use this within Investigate rows, or to inform a consequential User decision bef
 
 For each **User decision** whose dependencies are resolved:
 
-1. Load the lens for each area the decision touches, from `${CLAUDE_SKILL_DIR}/lenses/`:
-   - `${CLAUDE_SKILL_DIR}/lenses/architecture.md` — ownership, lifecycle, dependency direction, reversibility
-   - `${CLAUDE_SKILL_DIR}/lenses/data.md` — schema, migration, consistency, idempotency
-   - `${CLAUDE_SKILL_DIR}/lenses/contracts.md` — API versioning, error contracts, compatibility
-   - `${CLAUDE_SKILL_DIR}/lenses/failure.md` — retries, partial failure, concurrency
+1. Load the lens for each area the decision touches, from `${SKILL_DIR}/lenses/`:
+   - `${SKILL_DIR}/lenses/architecture.md` — ownership, lifecycle, dependency direction, reversibility
+   - `${SKILL_DIR}/lenses/data.md` — schema, migration, consistency, idempotency
+   - `${SKILL_DIR}/lenses/contracts.md` — API versioning, error contracts, compatibility
+   - `${SKILL_DIR}/lenses/failure.md` — retries, partial failure, concurrency
 
    Load none when no lens fits.
 2. State the forces: the requirements and constraints any option must satisfy, and the evidence the lens directs you to gather.
@@ -115,7 +115,7 @@ When the next **User decision** you will ask is about something the user will lo
 - Make the offer a message of its own, with nothing else in it: "This might be easier if I show you. Want me to open a browser tab with some mockups?" Other ready questions wait a turn.
 - Offer it only if `node --version` works.
 - Start nothing and write nothing before the user accepts. If they decline, stay in text and don't offer again unless they raise it.
-- If they accept, read `${CLAUDE_SKILL_DIR}/references/visual-companion.md` and follow it.
+- If they accept, read `${SKILL_DIR}/references/visual-companion.md` and follow it.
 - Record what they choose in the decision table, like any other answer.
 - Stop the server when the browser is no longer needed, and at the latest when you confirm the direction (§7).
 
@@ -164,4 +164,4 @@ Ask the user to confirm the direction, including each **Unchanged** and **Assump
 
 Once the user has established the feature direction and is concluding the brainstorming, write the brief by default at `.brain/features/NNN-<stub>/01-brief/brief.md` using the complete template in `feature-document-templates.md`. No separate write-up request is required. Preserve the objective, motivation, agreed behavior, in-scope and unchanged behavior, non-goals, observable success/failure criteria, binding design preferences and rationale, constraints, source evidence (paths/symbols and inspected revision when available), settled testing expectations and unresolved consequential decisions. Keep proposed ideas distinct from established decisions; do not invent missing requirements. Keep stable `BRF-<NNN>` IDs on revision. Do not create an empty placeholder or require a separate approval transition. An explicitly declined document, ordinary exploratory discussion, or direct implementation without brainstorming does not require a brief. If a Brain is absent or writes are not authorized, provide a self-contained handoff in conversation and report that the file was not saved; never bypass write boundaries. Evaluate any established architectural decision against `../brain-init/references/adr-authoring.md`: write one ADR when warranted and authorized, or link an existing ADR. Do not duplicate a decision in another ADR, or create an accepted record for a pending user decision. If written, report its path and reference it in the brief when present; leave root indexing to `brain-update`.
 
-The verified saved brief is the durable handoff to `brain-write-plans` or directly to `brain-implement`, including a fresh session using another model. Return its actual path and `Next: /brain-implement <actual-numbered-feature>` for a settled feature with no useful additional planning. If substantive planning would reduce risk, recommend `/brain-write-plans <actual-numbered-feature>` with the concrete reason; if a consequential decision remains unresolved, identify the blocker rather than recommending implementation of the affected scope. Do not invent a numbered feature if no file was saved. Advancing to the next requested skill uses established decisions without a new approval prompt. Do not create a second handoff file or duplicate normative text. Do not automatically invoke `brain-update`.
+The verified saved brief is the durable handoff to `brain-write-plans` or directly to `brain-implement`, including a fresh session using another model. Return its actual path and `Next: $brain-implement <actual-numbered-feature>` for a settled feature with no useful additional planning. If substantive planning would reduce risk, recommend `$brain-write-plans <actual-numbered-feature>` with the concrete reason; if a consequential decision remains unresolved, identify the blocker rather than recommending implementation of the affected scope. Do not invent a numbered feature if no file was saved. Advancing to the next requested skill uses established decisions without a new approval prompt. Do not create a second handoff file or duplicate normative text. Do not automatically invoke `brain-update`.

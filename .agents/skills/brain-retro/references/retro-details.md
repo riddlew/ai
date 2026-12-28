@@ -7,13 +7,13 @@ This reference is conditional; load for a complex retrospective or when assessin
 - Start with the user's observed friction and the relevant currently visible session context. Check whether an existing `.brain/features/<slug>/execution.md` actually records repeated failed checks, stalled approvals, design revisions or expensive context recovery.
 - Inspect relevant Git/diffs, observed tool errors and review findings when those clarify whether a process problem repeated. Read the particular skill/policy passage that might have caused it before suggesting a rule change.
 - Never imply access to past chat transcripts, model internal reasoning, unrecorded subagent actions, token accounting or timings. An absent record means `unverified`, not that the event did not occur. Ask for a concrete excerpt if essential; otherwise state the limit.
-- Respect `CLAUDE.local.md`'s `.brain/.notes/` exclusion and bounded project-context rules. Review evidence only; do not execute code or change files.
+- Respect `AGENTS.md`'s `.brain/.notes/` exclusion and bounded project-context rules. Review evidence only; do not execute code or change files.
 
 ## Distinguish types of problem
 
 | Finding | Appropriate outcome |
 |---|---|
-| Project architecture or code fact missing from shared knowledge | Suggest `/brain-update` with the specific missing fact; retro does **not** synchronize it |
+| Project architecture or code fact missing from shared knowledge | Suggest `$brain-update` with the specific missing fact; retro does **not** synchronize it |
 | Approved requirement not found or contradictory | Identify the governing document and owning skill; no silent rewrite or approval |
 | Skill instructions caused repeated, avoidable wrong steps | Suggest the narrowest wording/decision-rule change plus a regression/behavior test |
 | Same preventable bug repeatedly escaped tests | Suggest a focused automated check without turning retro into code review |

@@ -5,9 +5,9 @@ Open only for the conditional modes identified in the current primary skill. Thi
 
 # Security Review
 
-**Project context (current rule):** Follow `CLAUDE.local.md` §Project brain loading; read governing core decisions, feature evidence and related technical/source material. Search by behavior and source paths; when coverage is uncertain, broaden. Existing mandatory root/context-map instructions are superseded.
+**Project context (current rule):** Follow `AGENTS.md` §Project brain loading; read governing core decisions, feature evidence and related technical/source material. Search by behavior and source paths; when coverage is uncertain, broaden. Existing mandatory root/context-map instructions are superseded.
 
-Evaluate credible threats to a **bounded, real system**. Follow `CLAUDE.local.md`. This is a focused security assessment, not a general code review (`brain-review-code` owns that) and not permission to modify code, permissions, credentials, configuration, or deployed systems.
+Evaluate credible threats to a **bounded, real system**. Follow `AGENTS.md`. This is a focused security assessment, not a general code review (`brain-review-code` owns that) and not permission to modify code, permissions, credentials, configuration, or deployed systems.
 
 Use it when security is an explicit concern or a change materially affects authentication, authorization, tenant isolation, secret handling, untrusted input, or sensitive-data flow, not as a mandatory stage for low-risk edits.
 
@@ -72,7 +72,7 @@ For each confirmed vulnerability or credible material risk, propose the **smalle
 
 Order findings by **practical risk**: plausible impact weighed against attacker prerequisites and reachability, not theoretical worst case. Severity is a reasoned project assessment, not a CVSS score unless one was calculated.
 
-Format findings per `${CLAUDE_SKILL_DIR}/../brain-review-code/references/findings.md`, with:
+Format findings per `${SKILL_DIR}/../brain-review-code/references/findings.md`, with:
 
 - **Category:** Confirmed vulnerability | Credible unverified risk
 - **Evidence and failure scenario:** include the actor, prerequisites, and reachability; distinguish observation from inference.
@@ -84,7 +84,7 @@ List assumptions and missing evidence separately, not as findings. Also include 
 
 Deliver the review in the conversation. Write a durable report only when the user requests one or a workflow needs it for continuation.
 
-Follow `${CLAUDE_SKILL_DIR}/../brain-review-code/references/report-storage.md` when saving: each report goes in `.brain/reviews/security/<NN>-<short-slug>/review.md`, never directly in the parent folder. Recheck relevant prior findings for repeat reviews. Redact sensitive values; include sources, scope limits, and the assessment date when claims are version-dependent. The report records evidence at the time of inspection; later fixes belong in the implementation plan (`.brain/impl_plans/`) or a new review.
+Follow `${SKILL_DIR}/../brain-review-code/references/report-storage.md` when saving: each report goes in `.brain/reviews/security/<NN>-<short-slug>/review.md`, never directly in the parent folder. Recheck relevant prior findings for repeat reviews. Redact sensitive values; include sources, scope limits, and the assessment date when claims are version-dependent. The report records evidence at the time of inspection; later fixes belong in the implementation plan (`.brain/impl_plans/`) or a new review.
 
 When you save a durable report, it is the only review-owned file you write unless supporting artifacts were explicitly requested. Never automatically invoke `brain-update`; the user can explicitly request knowledge sync if useful.
 

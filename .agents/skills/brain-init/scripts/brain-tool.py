@@ -174,14 +174,14 @@ def init(options: dict) -> None:
             print("REVIEW index guide registration (existing index differs)")
         else:
             items.insert(0, (existing, index))
-    policy = repo / "CLAUDE.local.md"
+    policy = repo / "AGENTS.md"
     policy_append = None
-    bundled_policy = (REFS / "CLAUDE.local.md").read_text()
+    bundled_policy = (REFS / "brain-policy.md").read_text()
     saved_location = f"Project brain: {brain}"
     if policy.exists():
         existing_policy = policy.read_text()
         if existing_policy != bundled_policy:
-            print("REVIEW existing CLAUDE.local.md; preserve custom policy")
+            print("REVIEW existing AGENTS.md; preserve custom policy")
         if options.get("save-location"):
             present = re.findall(r"(?m)^Project brain:.*$", existing_policy)
             if len(present) > 1 or (present and present[0] != saved_location):
@@ -205,9 +205,9 @@ def init(options: dict) -> None:
     if mode == "ignored" and brain == repo / ".brain" and not git_succeeds(
             "check-ignore", "-q", "--", ".brain/"):
         exclude_entries.append(".brain/")
-    if not git_succeeds("ls-files", "--error-unmatch", "--", "CLAUDE.local.md") and not git_succeeds(
-            "check-ignore", "-q", "--", "CLAUDE.local.md"):
-        exclude_entries.append("CLAUDE.local.md")
+    if not policy.exists() and not git_succeeds("ls-files", "--error-unmatch", "--", "AGENTS.md") and not git_succeeds(
+            "check-ignore", "-q", "--", "AGENTS.md"):
+        exclude_entries.append("/AGENTS.md")
     exclusion = None
     if exclude_entries and options.get("apply"):
         common = path(git(repo, "rev-parse", "--path-format=absolute", "--git-common-dir"))

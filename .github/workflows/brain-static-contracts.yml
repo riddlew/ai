@@ -2,17 +2,15 @@ name: Brain static contracts
 
 on:
   push:
-    branches: [feature/hierarchical-brain]
+    branches: [main]
     paths:
-      - "skills/experimental_v4/**"
-      - "skills/experimental_v5/**"
-      - "skills/experimental_v6/**"
+      - ".claude/skills/**"
+      - ".agents/skills/**"
       - ".github/workflows/brain-static-contracts.yml"
   pull_request:
     paths:
-      - "skills/experimental_v4/**"
-      - "skills/experimental_v5/**"
-      - "skills/experimental_v6/**"
+      - ".claude/skills/**"
+      - ".agents/skills/**"
       - ".github/workflows/brain-static-contracts.yml"
   workflow_dispatch:
 
@@ -24,26 +22,27 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [experimental_v4, experimental_v5, experimental_v6]
+        provider: [".agents", ".claude"]
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ matrix.provider }}/skills
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Compile validator and contract tests
-        run: python -m compileall -q skills/${{ matrix.version }}/brain-init/scripts skills/${{ matrix.version }}/tests
-      - name: Run Python static contract tests
-        run: python -m unittest discover -s skills/${{ matrix.version }}/tests -p 'test_*_contract.py' -v
-      - name: Validate StartMachine feature fixture
-        run: >
-          python skills/${{ matrix.version }}/brain-init/scripts/validate_feature_docs.py
-          skills/${{ matrix.version }}/tests/fixture/hierarchical-brain/.brain/features
-          --check-coverage
-      - name: Check Orca compatibility
-        if: matrix.version != 'experimental_v4'
-        run: python -m unittest discover -s skills/${{ matrix.version }}/orca-coordination/tests -v
-      - name: Check shared board
-        if: matrix.version == 'experimental_v6'
-        run: python -m unittest discover -s skills/experimental_v6/brain-board/tests -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compile scripts and tests
+        run: python -m compileall -q brain-init/scripts tests
+      - name: Run contract tests
+        run: python -m unittest discover -s tests -p 'test_*_contract.py' -v
+      - name: Validate the StartMachine fixture
+        run: python brain-init/scripts/validate_feature_docs.py tests/fixture/hierarchical-brain/.brain/features --check-coverage
+      - name: Test coordination
+        run: |
+          python -m unittest discover -s orca-coordination/tests -v
+          python -m unittest discover -s brain-board/tests -v

@@ -13,9 +13,9 @@ class ExplainChangesContract(unittest.TestCase):
         content = SKILL.read_text(encoding="utf-8")
         self.assertTrue(content.startswith("---\nname: brain-explain-changes\n"))
         frontmatter = content.split("\n---\n", 1)[0]
-        self.assertNotIn("disable-model-invocation: true", frontmatter)
-        self.assertIn("argument-hint:", frontmatter)
-        self.assertIn("$ARGUMENTS", content)
+        self.assertNotIn("Use only on explicit user request.", content)
+        self.assertIn("Usage: `$brain-explain-changes ", content)
+        self.assertIn("the user’s request", content)
 
     def test_scopes_actual_changes_and_application_execution(self):
         content = SKILL.read_text(encoding="utf-8")
@@ -99,8 +99,8 @@ class ExplainChangesContract(unittest.TestCase):
     def test_skill_appears_in_installed_guides(self):
         readme = (ROOT / "brain-init" / "references" / "README.md").read_text(encoding="utf-8")
         usage = (ROOT / "brain-init" / "references" / "USAGE.md").read_text(encoding="utf-8")
-        self.assertIn("/brain-explain-changes", readme)
-        self.assertIn("/brain-explain-changes", usage)
+        self.assertIn("$brain-explain-changes", readme)
+        self.assertIn("$brain-explain-changes", usage)
         self.assertIn("final cumulative diff", readme)
         self.assertIn("branch feature/order-cancellation", usage)
 

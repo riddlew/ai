@@ -1,0 +1,4 @@
+interface:
+  display_name: Brain Review Security
+  short_description: Assess a change for concrete security risks
+  default_prompt: Use $brain-review-security to assess a change for concrete security risks.

@@ -1,6 +1,6 @@
 """Regression checks for complete Brain document production and Markdown format.
 
-Static contracts, not live Claude behavioral evidence. Tool creation is exercised
+Static contracts, not live Codex behavioral evidence. Tool creation is exercised
 separately by test_deterministic_tool_contract across Python/Node/POSIX shell.
 """
 from pathlib import Path
@@ -75,7 +75,7 @@ class DocumentAuthoringContract(unittest.TestCase):
                        "explicitly declines documentation", "Brain writing is not authorized",
                        "Write the complete actual file", "preserving its stable ID",
                        "verify the saved contents", "copy-ready handoff",
-                       "Next: /brain-implement NNN-<stub>"):
+                       "Next: $brain-implement NNN-<stub>"):
             self.assertIn(phrase, brainstorm)
         self.assertIn("No separate write-up request is required", details)
         self.assertIn("Do not create a second handoff file", details)
@@ -115,7 +115,7 @@ class DocumentAuthoringContract(unittest.TestCase):
     def test_manual_sync_keeps_high_risk_source_guidance(self):
         update = read("brain-update/SKILL.md")
         details = read("brain-update/references/update-details.md")
-        self.assertIn("disable-model-invocation: true", update)
+        self.assertIn("Use only on explicit user request.", update)
         for word in ("endianness", "section", "source", "stale",
                      "pending", "provenance", "technical"):
             self.assertIn(word, details.lower())

@@ -129,7 +129,7 @@ class SafeContextContract(unittest.TestCase):
         self.assertIn("pending/feature--payments.md", files)
 
     def test_policy_and_implement_skill_load_planned_context(self):
-        policy = (ROOT / "brain-init/references/CLAUDE.local.md").read_text()
+        policy = (ROOT / "brain-init/references/brain-policy.md").read_text()
         implement = (ROOT / "brain-implement/SKILL.md").read_text()
         update = (ROOT / "brain-update/SKILL.md").read_text()
         guidance = (ROOT / "brain-init/references/safe-context-loading.md").read_text()
@@ -138,7 +138,7 @@ class SafeContextContract(unittest.TestCase):
         self.assertIn("read more", policy.lower())
         self.assertIn("active feature", implement.lower())
         self.assertIn("read", implement.lower())
-        self.assertIn("/brain-update audit", update)
+        self.assertIn("$brain-update audit", update)
         self.assertIn("Last scanned", update)
         self.assertIn("optional", guidance)
         self.assertIn("original sources", guidance.lower())

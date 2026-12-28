@@ -1,0 +1,6 @@
+interface:
+  display_name: Brain Distill Content
+  short_description: Condense technical text without losing meaning
+  default_prompt: Use $brain-distill-content to condense technical text without losing meaning.
+policy:
+  allow_implicit_invocation: false

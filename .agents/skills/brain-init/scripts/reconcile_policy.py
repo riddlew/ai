@@ -13,12 +13,12 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-CURRENT = ROOT / "references" / "CLAUDE.local.md"
-LEGACY = ROOT / "references" / "legacy-CLAUDE.local.v4.md"
-PRE_REHEARSAL = ROOT / "references" / "legacy-CLAUDE.local.pre-rehearsal.md"
-PRE_SHARED = ROOT / "references" / "legacy-CLAUDE.local.pre-shared.md"
-PRE_HANDOFF = ROOT / "references" / "legacy-CLAUDE.local.pre-handoff.md"
-V5 = ROOT / "references" / "legacy-CLAUDE.local.v5.md"
+CURRENT = ROOT / "references" / "brain-policy.md"
+LEGACY = ROOT / "references" / "legacy-policy.v4.md"
+PRE_REHEARSAL = ROOT / "references" / "legacy-policy.pre-rehearsal.md"
+PRE_SHARED = ROOT / "references" / "legacy-policy.pre-shared.md"
+PRE_HANDOFF = ROOT / "references" / "legacy-policy.pre-handoff.md"
+V5 = ROOT / "references" / "legacy-policy.v5.md"
 SAVED = re.compile(r"(?m)^Project brain:[^\r\n]*\r?\n?")
 CUSTOM_HEAD = re.compile(r"^\n*(?:##? (?:Project-specific instructions|Local project instructions|Project customizations|Custom project instructions)\b)", re.I)
 
@@ -84,7 +84,7 @@ def main():
     if not args.apply:
         print("PREVIEW: proposed Brain-managed policy replacement (no writes)")
         sys.stdout.writelines(difflib.unified_diff(old.splitlines(True), new.splitlines(True),
-            fromfile="installed CLAUDE.local.md", tofile="current bundled policy"))
+            fromfile="installed AGENTS.md", tofile="current bundled policy"))
         return 0
     if args.authorized_root is None:
         parser.error("--apply requires --authorized-root")

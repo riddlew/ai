@@ -1,0 +1,4 @@
+interface:
+  display_name: Brain Review Code
+  short_description: Review changes against requirements and code
+  default_prompt: Use $brain-review-code to review changes against requirements and code.

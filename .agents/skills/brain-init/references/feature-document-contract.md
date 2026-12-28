@@ -95,6 +95,6 @@ Do not generate filler documents or insist on passing through all five folders. 
 
 ## Structural validation
 
-Use the resolved Brain, including from a sibling worktree. Run `sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-tool" validate --brain "$BRAIN_ROOT"`. Append `--check-coverage` when checking populated downstream stages.
+Use the resolved Brain, including from a sibling worktree. Run `sh "${SKILL_DIR}/../brain-init/scripts/brain-tool" validate --brain "$BRAIN_ROOT"`. Append `--check-coverage` when checking populated downstream stages.
 
 The validator checks required metadata, document kinds, stable IDs, parent level ordering, same-level dependencies, cycles, qualified requirement references and focused amendment/supersession integrity. A feature folder may be absent before the first feature is documented; do not require empty placeholder directories. With `--check-coverage`, a populated stage is checked for coverage of all applicable declared specification requirements; missing or intentionally excluded stages are not invented. Skipped stages are permitted. These are structural checks only; human/agent review remains necessary for semantic coverage and correctness.

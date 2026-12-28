@@ -44,7 +44,7 @@ Detailed evidence: <revision and diff scope, optional board item ID>
 
 Keep live state on the board when used. Without a board, include the next actionable checkpoint for resumption.
 
-- Follow `${CLAUDE_SKILL_DIR}/../brain-init/references/compact-writing.md` for concise facts, stable references and complete execution evidence; never collapse distinct rulings, test runs, approvals or checkpoints.
+- Follow `${SKILL_DIR}/../brain-init/references/compact-writing.md` for concise facts, stable references and complete execution evidence; never collapse distinct rulings, test runs, approvals or checkpoints.
 - With `brain-pair-program`, record the explicitly selected pair mode and any dated, user-approved switch; only the user edits application source/tests in developer-led or Learning Mode. Both implementation skills append to the same history and preserve pending reviews. Informal coding/review conversations need no feature record or fabricated plan/task ID.
 - Retain the original review base, branch, collaboration mode, workspace, and execution mode across sessions; reconcile stale facts from Git and actual code, not historical text alone.
 - Do not report a task complete until relevant evidence is observed and, in collaborative/guided mode, the user approved the increment. Verification without approval remains pending review.

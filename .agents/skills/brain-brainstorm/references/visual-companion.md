@@ -1,6 +1,6 @@
 # Visual companion
 
-A browser tab that shows mockups and side-by-side options while a decision is discussed in the terminal. The scripts are in `${CLAUDE_SKILL_DIR}/scripts/` (`${CLAUDE_SKILL_DIR}` is the folder holding this skill's `SKILL.md`). They need Node.js and make no network request beyond localhost. Adapted from the superpowers `brainstorming` visual companion; see `${CLAUDE_SKILL_DIR}/scripts/README.md`.
+A browser tab that shows mockups and side-by-side options while a decision is discussed in the terminal. The scripts are in `${SKILL_DIR}/scripts/` (`${SKILL_DIR}` is the folder holding this skill's `SKILL.md`). They need Node.js and make no network request beyond localhost. Adapted from the superpowers `brainstorming` visual companion; see `${SKILL_DIR}/scripts/README.md`.
 
 ## Use it per question
 
@@ -16,7 +16,7 @@ A question about a UI topic isn't automatically visual. "Should the settings pag
 Start it only after the user accepts.
 
 ```bash
-bash "${CLAUDE_SKILL_DIR}/scripts/start-server.sh" --open
+bash "${SKILL_DIR}/scripts/start-server.sh" --open
 ```
 
 The script backgrounds the server and prints one line of JSON:
@@ -77,7 +77,7 @@ Classes the frame provides:
 - **Wireframe parts:** `.mock-nav`, `.mock-sidebar`, `.mock-content`, `.mock-button`, `.mock-input`, `.placeholder`.
 - **Text:** `h2` titles, `h3` headings, `.subtitle`, `.section`, `.label`.
 
-See `${CLAUDE_SKILL_DIR}/scripts/frame-template.html` for the full CSS.
+See `${SKILL_DIR}/scripts/frame-template.html` for the full CSS.
 
 Design tips:
 
@@ -91,7 +91,7 @@ Design tips:
 When the user is done with the browser, or the direction is confirmed:
 
 ```bash
-bash "${CLAUDE_SKILL_DIR}/scripts/stop-server.sh" "<session_dir>"
+bash "${SKILL_DIR}/scripts/stop-server.sh" "<session_dir>"
 ```
 
 `<session_dir>` is the parent of `screen_dir`. The script stops the server and deletes the temp session directory. If it reports `stale_pid` or `not_running`, check that you passed the parent of `screen_dir`; if the server had already exited, delete that directory yourself.

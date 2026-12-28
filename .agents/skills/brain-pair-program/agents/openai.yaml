@@ -1,0 +1,4 @@
+interface:
+  display_name: Brain Pair Program
+  short_description: Pair on code with explicit authorship choices
+  default_prompt: Use $brain-pair-program to pair on code with explicit authorship choices.

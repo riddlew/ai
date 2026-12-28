@@ -9,13 +9,13 @@ This skill **rewrites**; it does not produce new content or summarize away uniqu
 Every invocation requires **two explicit settings**: `voice` and `mode`. Neither has a default.
 
 ```text
-/write-human voice=general mode=preserve
-/write-human voice=swe mode=flexible
-/write-human voice=swe+educator mode=preserve
-/write-human voice=educator+swe mode=flexible
-/write-human voice=legal+technical-writer mode=preserve
-/write-human voice=custom:"clear and slightly playful" mode=preserve
-/write-human voice=swe+custom:"direct and conversational" mode=flexible
+$write-human voice=general mode=preserve
+$write-human voice=swe mode=flexible
+$write-human voice=swe+educator mode=preserve
+$write-human voice=educator+swe mode=flexible
+$write-human voice=legal+technical-writer mode=preserve
+$write-human voice=custom:"clear and slightly playful" mode=preserve
+$write-human voice=swe+custom:"direct and conversational" mode=flexible
 ```
 
 Supply text or a path with the command, or identify the source in the same conversation. If voice, mode, source, or a custom description is missing, the skill asks rather than assuming. `software-engineer` is an alias for `swe`. Source file paths are **read-only** unless you explicitly request an in-place edit.

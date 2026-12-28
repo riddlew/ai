@@ -5,9 +5,9 @@ Open only for the conditional modes identified in the current primary skill. Thi
 
 # Review Merge Request
 
-**Project context (current rule):** Follow `CLAUDE.local.md` §Project brain loading; read governing core decisions, feature evidence and related technical/source material. Search by behavior and source paths; when coverage is uncertain, broaden. Existing mandatory root/context-map instructions are superseded.
+**Project context (current rule):** Follow `AGENTS.md` §Project brain loading; read governing core decisions, feature evidence and related technical/source material. Search by behavior and source paths; when coverage is uncertain, broaden. Existing mandatory root/context-map instructions are superseded.
 
-Produce one advisory assessment of the **current proposed change**. The analysis comes from `brain-review-code`; this skill owns the inputs, acceptance-criteria coverage, merge-specific checks, and the recommendation. Follow `CLAUDE.local.md`.
+Produce one advisory assessment of the **current proposed change**. The analysis comes from `brain-review-code`; this skill owns the inputs, acceptance-criteria coverage, merge-specific checks, and the recommendation. Follow `AGENTS.md`.
 
 ## Read-only
 
@@ -81,7 +81,7 @@ The recommendation reflects the complete current change, not just the newest pat
 
 ## 6. Report
 
-Format findings per `${CLAUDE_SKILL_DIR}/../brain-review-code/references/findings.md`, in descending severity, with:
+Format findings per `${SKILL_DIR}/../brain-review-code/references/findings.md`, in descending severity, with:
 
 - **Category:** Correctness | Requirements | Architecture | Maintainability | Security | Tests | Performance
 - **Location** at the current head SHA, preferably on changed lines. For a problem outside changed lines, explain how the change exposes or worsens it.
@@ -98,4 +98,4 @@ If no material findings are supported, state: **No material issues found within 
 
 ## 7. Optional durable report
 
-Deliver findings in the conversation by default. When the user requests a saved review or the invoking workflow explicitly needs a durable record, follow `${CLAUDE_SKILL_DIR}/../brain-review-code/references/report-storage.md` and write `.brain/reviews/merge-request/<NN>-<short-slug>/review.md`. Include the target/source refs and reviewed head SHA, requirements coverage, findings, CI and verification limits, prior-review dispositions when applicable, and advisory recommendation. For a re-review, also check matching saved reports as well as platform review threads; verify prior findings against the current head. Do not edit existing documentation or previous reports. The new report is the only review-owned file written unless supporting artifacts were explicitly requested; invoke `brain-update` to index it. Report the saved path, or explain why it could not be saved.
+Deliver findings in the conversation by default. When the user requests a saved review or the invoking workflow explicitly needs a durable record, follow `${SKILL_DIR}/../brain-review-code/references/report-storage.md` and write `.brain/reviews/merge-request/<NN>-<short-slug>/review.md`. Include the target/source refs and reviewed head SHA, requirements coverage, findings, CI and verification limits, prior-review dispositions when applicable, and advisory recommendation. For a re-review, also check matching saved reports as well as platform review threads; verify prior findings against the current head. Do not edit existing documentation or previous reports. The new report is the only review-owned file written unless supporting artifacts were explicitly requested; invoke `brain-update` to index it. Report the saved path, or explain why it could not be saved.

@@ -11,7 +11,7 @@ Run `show ID` and check ownership, revision and intervening changes. Use `--hist
 The helper replaces the ticket first and the board second. Each replacement is atomic, but an interruption can leave the board behind. Run `show ID` to check what was saved. If the ticket is current, run the following only with coordination write permission.
 
 ```sh
-python3 "${CLAUDE_SKILL_DIR}/scripts/coordinate.py" --root "$PROJECT_ROOT" rebuild
+python3 "${SKILL_DIR}/scripts/coordinate.py" --root "$PROJECT_ROOT" rebuild
 ```
 
 Verify the board against the ticket. Rebuilding preserves tickets and sends no messages. If the ticket change is missing, reconcile it first. Leave `.orca/.lock` in place. The OS releases the advisory lock when the process exits.

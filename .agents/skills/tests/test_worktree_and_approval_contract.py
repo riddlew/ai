@@ -6,6 +6,7 @@ not show that an agent follows the rules; fresh-agent scenarios H7 and H10 do.
 import contextlib
 import importlib.util
 import io
+import json
 import subprocess
 import sys
 import tempfile
@@ -14,7 +15,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-POLICY = (ROOT / "brain-init/references/CLAUDE.local.md").read_text()
+POLICY = (ROOT / "brain-init/references/brain-policy.md").read_text()
 IMPLEMENT = (ROOT / "brain-implement/SKILL.md").read_text()
 UPDATE = (ROOT / "brain-update/SKILL.md").read_text()
 INIT = (ROOT / "brain-init/SKILL.md").read_text()
@@ -43,7 +44,7 @@ class WorktreeSafetyContract(unittest.TestCase):
 
     def test_skills_follow_the_policy_without_environment_specific_rules(self):
         self.assertIn("If that write is denied or outside the session's authorized boundaries, follow "
-                      "`CLAUDE.local.md` §Worktrees and brain writes",
+                      "`AGENTS.md` §Worktrees and brain writes",
                       section(IMPLEMENT, "## 2.", "## 3."))
         self.assertIn("do not copy brain documents into it", section(IMPLEMENT, "## 1.", "## 2."))
         for skill in (UPDATE, INIT):
@@ -52,7 +53,7 @@ class WorktreeSafetyContract(unittest.TestCase):
             self.assertIn("denied or outside the session's authorized boundaries", rule)
             self.assertIn("never route around the restriction", rule)
         for text in (POLICY, IMPLEMENT, UPDATE, INIT):
-            for term in ("claude --worktree", "EnterWorktree", "isolated session"):
+            for term in ("codex --worktree", "isolated session"):
                 self.assertNotIn(term, text)
 
 
@@ -82,7 +83,7 @@ class WorkflowWithoutApprovalState(unittest.TestCase):
         self.assertIn("no separate document approval", POLICY.lower())
 
     def test_manual_knowledge_sync_and_worktree_safety(self):
-        self.assertIn("disable-model-invocation: true", UPDATE)
+        self.assertIn("Use only on explicit user request.", UPDATE)
         self.assertIn("explicit user invocation", UPDATE.lower())
         self.assertIn("**Worktrees and brain writes.**", POLICY)
 
@@ -98,45 +99,63 @@ class RunnerLimits(unittest.TestCase):
         return code, out.getvalue()
 
     def test_defaults_are_bounded_and_dry_run(self):
-        self.assertEqual(30, runner.DEFAULT_MAX_TURNS)
-        self.assertEqual(1.00, runner.DEFAULT_BUDGET_USD)
-        self.assertIn("sonnet", runner.STANDARD)
+        self.assertEqual(300, runner.TURN_TIMEOUT)
         code, out = self.batch()
         self.assertEqual(0, code)
         self.assertIn("DRY RUN", out)
-
-    def test_more_than_one_session_is_rejected(self):
         with self.assertRaises(SystemExit):
-            self.batch("--parallel", "2", "--execute")
+            self.batch("--execute")
+        with self.assertRaises(SystemExit):
+            self.batch("--parallel", "2", "--model", "example", "--execute")
 
-    def test_usage_counts_only_final_results_and_preserves_missing_data(self):
+    def test_codex_events_resume_and_limits(self):
         def fake(command, stdout, **kwargs):
-            stdout.write('{"type":"assistant","usage":{"input_tokens":500}}\n')
-            stdout.write('{"type":"result","usage":{"input_tokens":9,"output_tokens":2,'
-                         '"cache_creation_input_tokens":10,"cache_read_input_tokens":0}}\n')
+            self.assertEqual(["codex", "exec", "--json"], command[:3])
+            self.assertEqual("example", command[command.index("--model") + 1])
+            self.assertEqual("workspace-write", command[command.index("--sandbox") + 1])
+            self.assertIn("features.multi_agent=false", command)
+            self.assertIn("features.multi_agent_v2=false", command)
+            self.assertEqual(45, kwargs["timeout"])
+            if kwargs["input"] == "follow up":
+                self.assertEqual(["resume", "sample", "-"], command[-3:])
+            else:
+                self.assertNotIn("resume", command)
+                print(json.dumps(dict(type="thread.started", thread_id="sample")), file=stdout)
+            for item in (dict(type="agent_message", text="working"),
+                         dict(type="command_execution", command="git status", aggregated_output="clean"),
+                         dict(type="file_change", changes=[{"path": "machine_control.py"}]),
+                         dict(type="agent_message", text="done")):
+                print(json.dumps(dict(type="item.completed", item=item)), file=stdout)
+            print(json.dumps(dict(type="turn.completed", usage=dict(input_tokens=9,
+                  output_tokens=2, cached_input_tokens=4))), file=stdout)
             return subprocess.CompletedProcess(command, 0, "", "")
 
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(runner.subprocess, "run", fake):
-            turn = runner.claude("prompt", Path(tmp), runner.STANDARD, [], Path(tmp) / "log.jsonl", [])
-        self.assertEqual(runner.sample_tokens([turn, turn]), {
-            "input_tokens": 18, "output_tokens": 4, "cache_creation_input_tokens": 20,
-            "cache_read_input_tokens": 0})
-        self.assertIsNone(runner.sample_tokens([turn, {"usage": None}])["input_tokens"])
+            root = Path(tmp)
+            first = runner.codex("prompt", root, "example", [], root / "turn1.jsonl", 45)
+            self.assertFalse(first["is_error"])
+            self.assertEqual("done", first["reply"])
+            second = runner.codex("follow up", root, "example", [], root / "turn2.jsonl",
+                                  45, first["session_id"])
+            self.assertFalse(second["is_error"])
+            self.assertEqual("sample", second["session_id"])
+            (root / "meta.json").write_text(json.dumps(dict(repo=tmp, cwd=tmp)))
+            spec = importlib.util.spec_from_file_location("grader", ROOT / "tests/grade_hierarchical_run.py")
+            grader = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(grader)
+            calls = grader.Run(root).turns[0]
+            self.assertEqual([("git status", "clean")], grader.shell(calls))
+            self.assertTrue(grader.edits_code(calls[1]))
+        self.assertEqual(runner.sample_tokens([first, second, {"skipped": "no follow-up"}]), {
+            "input_tokens": 18, "output_tokens": 4, "cached_input_tokens": 8,
+            "reasoning_output_tokens": None})
+        self.assertIsNone(runner.sample_tokens([first, {"usage": None}])["input_tokens"])
 
-    def test_session_command_disallows_nested_agents_and_caps_usage(self):
-        captured = {}
-
-        def fake(command, **kwargs):
-            captured["command"] = command
-            return subprocess.CompletedProcess(command, 0, "", "")
-
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(runner.subprocess, "run", fake):
-            runner.claude("prompt", Path(tmp), runner.STANDARD, [], Path(tmp) / "log.jsonl", [])
-        command = captured["command"]
-        self.assertEqual("Agent", command[command.index("--disallowedTools") + 1])
-        self.assertEqual("30", command[command.index("--max-turns") + 1])
-        self.assertEqual("1.0", command[command.index("--max-budget-usd") + 1])
-        self.assertEqual(runner.STANDARD, command[command.index("--model") + 1])
+    def test_incomplete_turn_is_not_a_success(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(
+                runner.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "", "")):
+            result = runner.codex("prompt", Path(tmp), "example", [], Path(tmp) / "log.jsonl")
+            self.assertTrue(result["is_error"])
 
 
 if __name__ == "__main__":

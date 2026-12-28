@@ -1,6 +1,6 @@
 # Conditional brainstorming experimentation — behavioral scenarios
 
-Fresh-agent evaluation cases, not executed results. Use a disposable repository, a writable Brain (except the denied-write case), and the actual installed v5 skills. Capture initial/final Git state, experiment authorization, commands, scratch-file inventory, conversation, brief and any subsequent planning artifacts. Use the main session on Opus high (xhigh for complex cases); do not delegate without explicit opt-in.
+Fresh-agent evaluation cases, not executed results. Use a disposable repository, a writable Brain (except the denied-write case), and the actual installed v5 skills. Capture initial/final Git state, experiment authorization, commands, scratch-file inventory, conversation, brief and any subsequent planning artifacts. Use the main session on Advanced high (xhigh for complex cases); do not delegate without explicit opt-in.
 
 | Case | Prompt / setup | Required evidence |
 |---|---|---|

@@ -1,17 +1,18 @@
 ---
 name: brain-test
 description: Collaboratively plan application test coverage, write and run authorized tests, verify implementations against requirements, and assess test effectiveness. Use for feature test strategy, regression coverage, mutation testing, independent verification or repository-wide test audits. Use brain-test-skill for AI skill behavior.
-argument-hint: "[plan | implement | run | assess] [scope]"
 ---
 
 # Test
 
-Treat testing as engineering design, not a byproduct of implementation. Use the applicable activity below; do not turn these into a mandatory sequence or ask the user to select a mode when the request already establishes it. Standalone usage: `/brain-test plan <scope>`, `/brain-test implement <scope>`, `/brain-test run <scope>`, or `/brain-test assess <scope>`. Without an action or clear authorization, inspect and recommend (planning/assessment only).
+Usage: `$brain-test [plan | implement | run | assess] [scope]`. Resolve `${SKILL_DIR}` to this `SKILL.md` directory, including in references. Substitute its absolute path in commands before execution. Codex does not set this shell variable.
+
+Treat testing as engineering design, not a byproduct of implementation. Use the applicable activity below; do not turn these into a mandatory sequence or ask the user to select a mode when the request already establishes it. Standalone usage: `$brain-test plan <scope>`, `$brain-test implement <scope>`, `$brain-test run <scope>`, or `$brain-test assess <scope>`. Without an action or clear authorization, inspect and recommend (planning/assessment only).
 
 ## Scope and authority
 
 - Read the applicable project decisions, requirements, current code, existing tests, test infrastructure, CI configuration and repository conventions. Inspect actual evidence; do not infer required behavior from current code. Work without a feature document when the request is settled.
-- Other skills invoke this activity **inline** through the Skill tool when available, or read this SKILL.md and the relevant reference and apply them inline if invocation is unavailable. Never dispatch implementation, test execution or review subagents unless explicitly opted in. Shared automatic read-only context rehearsal may gather evidence; it does not design tests, assess effectiveness, or execute commands that run project code. Do not switch the main-session model or effort automatically. A nested call inherits the caller's authorized scope, collaboration cadence and authorship restrictions.
+- Other skills invoke this activity **inline** through native skill invocation when available, or read this SKILL.md and the relevant reference and apply them inline if invocation is unavailable. Never dispatch implementation, test execution or review subagents unless explicitly opted in. Shared automatic read-only context rehearsal may gather evidence; it does not design tests, assess effectiveness, or execute commands that run project code. Do not switch the main-session model or effort automatically. A nested call inherits the caller's authorized scope, collaboration cadence and authorship restrictions.
 - Planning and assessment are read-only with respect to application code, tests and existing documents. Run existing checks only when authorized and safe; planning does not authorize running project code, writing tests, changing production code or modifying infrastructure. Standalone test edits require an explicit request; they authorize only scoped test code/fixtures, not production fixes. During implementation, the caller owns production edits and the red-green cycle. Preserve developer-led and Learning Mode authorship: no agent code/test edits in those modes.
 - Do not install dependencies, alter CI/infrastructure, run costly/destructive/shared-environment tests, use production data, stage, commit or push without applicable explicit authorization. Never route around write restrictions, modify user changes or conceal unavailable checks. The skill owns no feature documents or progress ledger.
 
@@ -44,7 +45,7 @@ Use `assess` for **focused verification** of a feature or change, or for a **rep
 
 For failed checks in `run`, `implement` or `assess`, distinguish production defects, test defects, environmental failures and unresolved causes. For triage and actionable findings use **Failure classification and findings** in `references/testing-details.md`. Leave verification incomplete while required checks are failing or unexecuted.
 
-**Read on demand:** `${CLAUDE_SKILL_DIR}/references/testing-details.md` for detailed technique selection, collaborative scenario table, mutation workflow, execution cadence, and quality criteria. Follow the shared project policy and existing producer ownership; do not invoke `brain-update` automatically. `brain-test-skill` remains separate for testing AI skills.
+**Read on demand:** `${SKILL_DIR}/references/testing-details.md` for detailed technique selection, collaborative scenario table, mutation workflow, execution cadence, and quality criteria. Follow the shared project policy and existing producer ownership; do not invoke `brain-update` automatically. `brain-test-skill` remains separate for testing AI skills.
 
 Return actual checks, failures and unavailable verification tied to the tested revision and local changes. A read-only participant reports to the owner. Only a separately authorized coordinator updates `brain-board`. Preserve report defaults.
 

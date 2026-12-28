@@ -54,14 +54,14 @@ class ADRAuthorshipContract(unittest.TestCase):
         details = read("brain-update/references/update-details.md")
         self.assertIn("Run only on explicit user invocation", update)
         self.assertIn("Do not create or revise ADR bodies", update)
-        self.assertIn("indexes ADRs but does not author", read("brain-init/references/CLAUDE.local.md"))
+        self.assertIn("indexes ADRs but does not author", read("brain-init/references/brain-policy.md"))
         self.assertIn("Never create a new ADR", details)
         self.assertIn("mark the **index row**", details)
         self.assertIn("09_user_decisions.md", details)
         self.assertNotIn("significant hard-to-reverse alternatives as ADRs", update)
 
     def test_shared_policy_and_feature_contract_preserve_owners(self):
-        policy = read("brain-init/references/CLAUDE.local.md")
+        policy = read("brain-init/references/brain-policy.md")
         feature = read("brain-init/references/feature-document-contract.md")
         self.assertIn("both may author `.brain/adrs/`", policy.lower())
         self.assertIn("| `.brain/adrs/` | `brain-brainstorm` or `brain-write-plans`", feature)

@@ -1,0 +1,6 @@
+interface:
+  display_name: Brain Retro
+  short_description: Identify evidence-backed workflow improvements
+  default_prompt: Use $brain-retro to identify evidence-backed workflow improvements.
+policy:
+  allow_implicit_invocation: false

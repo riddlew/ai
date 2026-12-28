@@ -47,7 +47,7 @@ class PlanningConsolidationContract(unittest.TestCase):
 
     def test_path_contract_ownership_and_router(self):
         contract = read("brain-init/references/feature-document-contract.md")
-        policy = read("brain-init/references/CLAUDE.local.md")
+        policy = read("brain-init/references/brain-policy.md")
         next_skill = read("brain-next/SKILL.md")
         for path in LEVELS:
             self.assertIn(path, contract)
@@ -69,12 +69,12 @@ class PlanningConsolidationContract(unittest.TestCase):
         self.assertIn("skill = scenarios.SCENARIOS[scenario][1]", runner)
         self.assertIn("missing the requested skill", runner)
         self.assertNotIn("RED_SKILLS", runner)
-        self.assertIn('choices=("experimental_v5", "experimental_v6")', runner)
+        self.assertIn('prefix = ".agents/skills/"', runner)
 
     def test_catalog_and_upgrading_guides(self):
         readme = read("brain-init/references/README.md")
         usage = read("brain-init/references/USAGE.md")
-        self.assertEqual(1, len(re.findall(r"^\| `brain-write-plans` \| \*\*Opus\*\* \|", readme, re.M)))
+        self.assertEqual(1, len(re.findall(r"^\| `brain-write-plans` \| \*\*Advanced\*\* \|", readme, re.M)))
         self.assertEqual(1, len(re.findall(r"^\| `brain-write-plans` \| Adaptively|^\| `brain-write-plans` \| Produces", readme, re.M)))
         for name in RETIRED:
             self.assertIn(name + "/", readme, "upgrade guidance should name the retired folder")

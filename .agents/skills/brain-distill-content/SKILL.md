@@ -1,11 +1,11 @@
 ---
 name: brain-distill-content
 description: Remove verbosity and redundancy from AI-generated documentation, MR descriptions, RFCs, and technical text while preserving all material information and technical accuracy.
-argument-hint: "[file paths or text]"
-disable-model-invocation: true
 ---
 
 # Distill — High-Signal Technical Reading
+
+Use only on explicit user request. Usage: `$brain-distill-content [file paths or text]`. Resolve `${SKILL_DIR}` to this `SKILL.md` directory, including in references. Substitute its absolute path in commands before execution. Codex does not set this shell variable.
 
 Turn specified technical text into a concise, information-dense version. **Remove words, not material information.** Completeness and correctness outrank brevity.
 
@@ -18,6 +18,6 @@ Turn specified technical text into a concise, information-dense version. **Remov
 5. Maintain source boundaries/traceability, preserve contradictory facts as unresolved, and mark uncertainties rather than inventing missing detail. No unrequested code review, opinions or implementation.
 6. Deliver readable, appropriately structured distilled content with materially important original facts and qualifications intact. Note meaningful losses/ambiguities or partial coverage.
 
-**Read when needed:** `${CLAUDE_SKILL_DIR}/references/distill-details.md` for specialized formatting, completeness rubric, long multi-source processing or examples.
+**Read when needed:** `${SKILL_DIR}/references/distill-details.md` for specialized formatting, completeness rubric, long multi-source processing or examples.
 
 **Recommended next step:** End the final user-facing reply with one concise, evidence-based next action, naming the appropriate skill or command when useful. If blocked, identify the missing information, prerequisite, or approval instead of advancing; if complete, say no further action is needed. A recommendation is not authorization to execute another step. Keep it outside copy-ready deliverables.

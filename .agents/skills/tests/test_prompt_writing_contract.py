@@ -11,9 +11,9 @@ class PromptWritingContract(unittest.TestCase):
     def test_entrypoint_is_manual_read_only_and_non_executing(self):
         text = (SKILL / "SKILL.md").read_text()
         header = text.split("\n---\n", 1)[0]
-        for value in ("name: brain-write-prompt", "disable-model-invocation: true",
-                      'argument-hint: "[rough request or existing prompt]"'):
-            self.assertIn(value, header)
+        for value in ("name: brain-write-prompt", "Use only on explicit user request.",
+                      "`$brain-write-prompt [rough request or existing prompt]`"):
+            self.assertIn(value, text)
         for value in ("Never invoke the target skill", "edit files", "stage, commit, push",
                       "not authorization to execute it now", "Never save preferences",
                       "private `.brain/.notes/` boundary", "Do not dispatch subagents"):
@@ -89,9 +89,9 @@ class PromptWritingContract(unittest.TestCase):
     def test_guides_and_optional_target_routing(self):
         readme = (ROOT / "brain-init/references/README.md").read_text()
         usage = (ROOT / "brain-init/references/USAGE.md").read_text()
-        self.assertIn("| `brain-write-prompt` | **Sonnet** | `high` |".replace("\\", ""), readme)
+        self.assertIn("| `brain-write-prompt` | **Standard** | `high` |".replace("\\", ""), readme)
         self.assertIn("`brain-write-prompt` **(manual)**".replace("\\", ""), readme)
-        self.assertIn("**Sonnet** (`high`, `brain-write-prompt`)".replace("\\", ""), usage)
+        self.assertIn("**Standard** (`high`, `brain-write-prompt`)".replace("\\", ""), usage)
         for name in ("brain-brainstorm", "brain-write-plans", "brain-test", "brain-implement"):
             self.assertNotIn("brain-write-prompt", (ROOT / name / "SKILL.md").read_text())
         guidance = (SKILL / "references/scenario-guidance.md").read_text()

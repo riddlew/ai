@@ -53,7 +53,7 @@ class ReviewStorageContract(unittest.TestCase):
 
     def test_architecture_continuity_and_persistence(self):
         architecture = (ROOT / "brain-review-architecture/SKILL.md").read_text()
-        policy = (ROOT / "brain-init/references/CLAUDE.local.md").read_text()
+        policy = (ROOT / "brain-init/references/brain-policy.md").read_text()
         for phrase in ("coverage summary", "still supported", "resolved", "no longer applicable", "unverified", "by default"):
             self.assertIn(phrase, architecture)
         self.assertIn("standalone `brain-review-architecture` saves a baseline by default", policy.lower())

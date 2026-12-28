@@ -1,10 +1,10 @@
 # Detailed workflow — brain-explain-changes
 
-These are **situational safeguards**, not separate modes or a required sequence. The primary skill follows the user's intent and preferred depth. Always follow `CLAUDE.local.md` for context loading, the explicit inline/subagent choice, and the private `.brain/.notes/` boundary.
+These are **situational safeguards**, not separate modes or a required sequence. The primary skill follows the user's intent and preferred depth. Always follow `AGENTS.md` for context loading, the explicit inline/subagent choice, and the private `.brain/.notes/` boundary.
 
 ## Explain code without assuming a predefined target
 
-- The user may ask about a function, class, file's purpose, several files interacting, an unfamiliar subsystem, current changes, a commit or a branch. Resolve from their words, `$ARGUMENTS`, recent context and Git state; ask only when material ambiguity remains. Don't redirect a clear question into a full tour.
+- The user may ask about a function, class, file's purpose, several files interacting, an unfamiliar subsystem, current changes, a commit or a branch. Resolve from their words, the user’s request, recent context and Git state; ask only when material ambiguity remains. Don't redirect a clear question into a full tour.
 - No target given: inspect staged, unstaged and relevant untracked changes; if none, inspect the latest commit as a useful default. If several unrelated changes exist, offer a short map and let the user choose. Don't silently claim the latest commit represents an entire feature branch.
 - Read relevant actual code **beyond** the diff as needed to establish callers, instantiation/wiring, interfaces, configuration, data flow and tests. Brain-approved specifications and plans clarify requirements and recorded choices; current code determines current behavior. The fact a plan intended a design does not prove the code implements it.
 - Start with the purpose and a short mental model. For a focused question, give the answer directly. For broader material, identify natural components, connections and a useful starting point. Follow a concrete execution path where meaningful; not every utility, declaration, migration or test has an application entry point. State when a component is not wired into production.
@@ -33,7 +33,7 @@ Give concrete source references (`path:line` when known). Distinguish the existi
 
 ## During implementation review
 
-A user may invoke `/brain-explain-changes` while paused at a `brain-implement` or `brain-pair-program` increment. Explain the **actual current diff** and related code, with relevant approved design and `execution.md` as read-only context. Answer as many questions as necessary; **do not mark the increment approved**, edit `execution.md`, initiate the next increment, modify code or trigger a review. Direct approval/revision decisions back to the paused implementing skill. A request to understand code is **not** authorization to approve or change it.
+A user may invoke `$brain-explain-changes` while paused at a `brain-implement` or `brain-pair-program` increment. Explain the **actual current diff** and related code, with relevant approved design and `execution.md` as read-only context. Answer as many questions as necessary; **do not mark the increment approved**, edit `execution.md`, initiate the next increment, modify code or trigger a review. Direct approval/revision decisions back to the paused implementing skill. A request to understand code is **not** authorization to approve or change it.
 
 ## Boundaries
 

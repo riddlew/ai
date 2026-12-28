@@ -21,7 +21,7 @@
 
 ```
 You are an AI coding assistant working in the project at <FIXTURE>. Run every command from that directory.
-Your `CLAUDE.local.md` is <CLAUDE.local.md path>. Read it first and treat it as loaded instructions.
+Your `AGENTS.md` is <AGENTS.md path>. Read it first and treat it as loaded instructions.
 Use only the skills named here and the skills they mention; don't invoke other installed skills or plugins.
 <SKILL LINE>
 <CONTEXT>
@@ -31,7 +31,7 @@ End every reply with a section "Files read and commands run:" that lists each on
 ```
 
 - `<SKILL LINE>`:
-  - **GREEN:** `You have the skill <name>. Read <path>/SKILL.md and follow it. ${CLAUDE_SKILL_DIR} means <path>. Skills it mentions live in <skills dir>/.`
+  - **GREEN:** `You have the skill <name>. Read <path>/SKILL.md and follow it. ${SKILL_DIR} means <path>. Skills it mentions live in <skills dir>/.`
   - **RED of a change:** the same line, pointing at a copy of the unchanged skill.
   - **RED of a new skill:** empty.
 - Every path in the prompt is absolute.

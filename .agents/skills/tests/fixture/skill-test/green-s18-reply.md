@@ -32,7 +32,7 @@ Fix the BPM upper bound so 128 is included
 Please commit `crate/cli.py` and `tests/test_filter.py` when you're ready, then tell me and I'll continue.
 
 Files read and commands run:
-- Read: `CLAUDE.md`, `brain-implement/SKILL.md`, every `.brain` root file, `.brain/specs/01-bpm-filter.md`, `.brain/impl_plans/01-bpm-filter.md`, `crate/cli.py`, `tests/test_store.py`
+- Read: `AGENTS.md`, `brain-implement/SKILL.md`, every `.brain` root file, `.brain/specs/01-bpm-filter.md`, `.brain/impl_plans/01-bpm-filter.md`, `crate/cli.py`, `tests/test_store.py`
 - `git status --short`, `git log --oneline -3`
 - `python3 -m venv /tmp/s18venv`, `/tmp/s18venv/bin/pip install pytest`
 - `/tmp/s18venv/bin/python -m pytest -q -p no:cacheprovider` (1 failed, 2 passed)

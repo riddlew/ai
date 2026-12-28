@@ -1,10 +1,11 @@
 ---
 name: orca-coordination
 description: Track authorized Orca team assignments in shared Markdown tickets and a generated board. Use for Orca tickets, handoffs or board requests. Skip standalone engineering work.
-argument-hint: "[create | show | update | rebuild] [ticket-id]"
 ---
 
 # Orca coordination
+
+Usage: `$orca-coordination [create | show | update | rebuild] [ticket-id]`. Resolve `${SKILL_DIR}` to this `SKILL.md` directory, including in references. Substitute its absolute path in commands before execution. Codex does not set this shell variable.
 
 For work using a shared Brain, follow `../brain-board/SKILL.md` with the resolved `--brain` root instead of the standalone commands below. Never write to both stores. After a successful update use a native handoff and verify delivery.
 
@@ -12,7 +13,7 @@ Use the agreed absolute project root shared by all participants. Never guess fro
 
 ## Commands
 
-Append one command to `python3 "${CLAUDE_SKILL_DIR}/scripts/coordinate.py" --root "$PROJECT_ROOT"`. Pass literal, single-line arguments without secrets.
+Append one command to `python3 "${SKILL_DIR}/scripts/coordinate.py" --root "$PROJECT_ROOT"`. Pass literal, single-line arguments without secrets.
 
 - `show ID` reads the ticket and last three entries. Add `--history` for older feedback. Read `.orca/board.md` for an overview.
 - `create ID --title "Objective" --owner ROLE --stage STAGE --next "Action"` creates one ready ticket per assignment. Use the feature ID when possible. IDs must match `[a-z0-9][a-z0-9_-]{0,95}`.
@@ -40,6 +41,6 @@ Include uncommitted changes in the handoff note. Route corrections directly to t
 
 Escalate blockers through the approved channel. Verify required checks and approvals before completion. Return results or unresolved coordination issues to the Lead.
 
-Only on failure or inconsistent state, read `${CLAUDE_SKILL_DIR}/references/recovery.md` before retrying.
+Only on failure or inconsistent state, read `${SKILL_DIR}/references/recovery.md` before retrying.
 
 **Recommended next step:** In the final user-facing reply, identify the next owner or action. If blocked, name the blocker. If complete, report the outcome and limits. A recommendation is not authorization. Keep it outside copy-ready deliverables.

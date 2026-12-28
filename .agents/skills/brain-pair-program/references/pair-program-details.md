@@ -4,18 +4,18 @@ Use this when implementation modes or checkpoint behavior need more detail. **Pr
 
 | Choice | Modes | Controls |
 |---|---|---|
-| Pair programming | **AI-led (recommended)**, **developer-led**, or **Learning Mode** | Who edits code and whether Claude proposes implementation first |
+| Pair programming | **AI-led (recommended)**, **developer-led**, or **Learning Mode** | Who edits code and whether Codex proposes implementation first |
 | Execution | **Inline (recommended)** or **subagents** | Who carries out implementation/review (context rehearsal is separate) |
 
-Ask once for the pair-programming mode when unspecified and wait. Inline execution defaults automatically; implementation and review subagents require explicit opt-in; automatic read-only context rehearsal is separate and respects authorship. Record the chosen pair mode when continuity warrants it. In developer-led Claude may read code, propose snippets, inspect actual diffs, and perform authorized non-editing checks; it must not write application code, tests or database migrations. Updating the authorized `execution.md` record is permitted. In Learning Mode the user proposes and implements first; Claude mentors without automatically revealing code. Read `learning-mode.md` when selected. Explicitly confirm a switch before Claude takes over edits; subagents do not change authorship or waive consequential user decisions.
+Ask once for the pair-programming mode when unspecified and wait. Inline execution defaults automatically; implementation and review subagents require explicit opt-in; automatic read-only context rehearsal is separate and respects authorship. Record the chosen pair mode when continuity warrants it. In developer-led Codex may read code, propose snippets, inspect actual diffs, and perform authorized non-editing checks; it must not write application code, tests or database migrations. Updating the authorized `execution.md` record is permitted. In Learning Mode the user proposes and implements first; Codex mentors without automatically revealing code. Read `learning-mode.md` when selected. Explicitly confirm a switch before Codex takes over edits; subagents do not change authorship or waive consequential user decisions.
 
 ## Informal coding and review without a plan
 
 When asked to pair on an informal change, design question, debugging problem or work-in-progress review, start with the user's objective, actual files and repository conventions. **A spec, implementation plan, tasks or feature execution record is not required when none exists.** Do not create placeholder documents or IDs simply to use the skill. Read and honor existing established requirements and design decisions if present; new consequential choices still require user decisions, but a substantial change does not require a separate blueprint solely to begin authorized work.
 
-- **AI-led:** Only an explicit implementation request authorizes Claude to edit. Feedback or review requests alone are read-only. For authorized edits, keep the existing bounded changes, diff/test evidence and user checkpoints.
-- **Developer-led:** Claude suggests code, while the user writes it. Review the user's real work and preserve the usual implementation checkpoints.
-- **Learning Mode:** The user proposes, implements and debugs first. Claude mentors and reviews, without automatically revealing solution code or editing files.
+- **AI-led:** Only an explicit implementation request authorizes Codex to edit. Feedback or review requests alone are read-only. For authorized edits, keep the existing bounded changes, diff/test evidence and user checkpoints.
+- **Developer-led:** Codex suggests code, while the user writes it. Review the user's real work and preserve the usual implementation checkpoints.
+- **Learning Mode:** The user proposes, implements and debugs first. Codex mentors and reviews, without automatically revealing solution code or editing files.
 - **Review-only:** Answer a question about the user's current code, or provide evidence-backed suggestions, without forcing an implementation outline, task sequence, or artificial approval. Distinguish advice from an authorization to edit.
 
 If an existing feature `execution.md` is present, preserve its original review base and any verified history and open decisions. **No execution record is required** for an informal conversation; keep working context in the session. For genuine multi-session feature work needing tracking, reuse the standard `execution.md` without inventing governing plans or tasks.

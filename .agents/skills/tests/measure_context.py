@@ -6,11 +6,10 @@ import subprocess
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-VERSIONS = HERE.parents[1]
 
 
-def measure(version, brain):
-    tool = VERSIONS / version / "brain-init/scripts/brain-context"
+def measure(brain):
+    tool = HERE.parent / "brain-init/scripts/brain-context"
 
     def run(action, *args):
         return subprocess.check_output(
@@ -34,7 +33,7 @@ def measure(version, brain):
             assert "ui.md" in files and "sources/icd.md" not in files
         assert "09_user_decisions.md" in files
         size = sum((brain / name).stat().st_size for name in files)
-        print(version, area, len(files), "files", size, "bytes")
+        print("Codex", area, len(files), "files", size, "bytes")
 
 
 def tooling(base):
@@ -73,5 +72,4 @@ if __name__ == "__main__":
         brain = Path(tmp)/".brain"
         shutil.copytree(HERE/"fixture/selective/legacy", brain)
         (brain/"ui.md").write_text("Labels use sentence case.\n")
-        for version in ("experimental_v5", "experimental_v6"):
-            measure(version, brain)
+        measure(brain)

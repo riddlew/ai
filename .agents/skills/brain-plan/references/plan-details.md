@@ -5,9 +5,9 @@
 
 # Plan Feature
 
-**Project context (current rule):** Follow `CLAUDE.local.md` §Project brain loading; read core decisions, applicable feature plans, related technical documents and authoritative sources. Search by behavior and source paths, follow links and broaden when uncertain. The old mandatory context-map/full-root instruction is superseded.
+**Project context (current rule):** Follow `AGENTS.md` §Project brain loading; read core decisions, applicable feature plans, related technical documents and authoritative sources. Search by behavior and source paths, follow links and broaden when uncertain. The old mandatory context-map/full-root instruction is superseded.
 
-Track planning state for substantial or uncertain efforts across sessions. This skill owns planning scope, planning tickets and their dependencies, and cross-session continuation. It delegates interactive decisions to `brain-brainstorm` and executable implementation decomposition to `brain-write-plans` after approved functional and technical design. Planning tickets remain bounded investigations or decisions, not implementation tasks. Follow `CLAUDE.local.md` for decision authority.
+Track planning state for substantial or uncertain efforts across sessions. This skill owns planning scope, planning tickets and their dependencies, and cross-session continuation. It delegates interactive decisions to `brain-brainstorm` and executable implementation decomposition to `brain-write-plans` after approved functional and technical design. Planning tickets remain bounded investigations or decisions, not implementation tasks. Follow `AGENTS.md` for decision authority.
 
 ## Boundaries
 

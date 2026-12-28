@@ -92,7 +92,7 @@ Compare expected and actual behavior under the same conditions as the baseline w
 
 A passing retry alone cannot establish the cause. For deeper investigation use `brain-diagnose` within the existing authorization, without granting repair or write access. Keep unconfirmed causes in limitations.
 
-For actionable findings use `${CLAUDE_SKILL_DIR}/../brain-review-code/references/findings.md` for severity, location, category, evidence, impact, confidence and smallest correction. Add reproduction steps with setup, command or actions, and expected and actual results. For intermittent or inspection-only findings, give the available trace and state what could not be reproduced. Return findings once through the caller's report or in conversation for standalone use.
+For actionable findings use `${SKILL_DIR}/../brain-review-code/references/findings.md` for severity, location, category, evidence, impact, confidence and smallest correction. Add reproduction steps with setup, command or actions, and expected and actual results. For intermittent or inspection-only findings, give the available trace and state what could not be reproduced. Return findings once through the caller's report or in conversation for standalone use.
 
 ## Evidence after changes
 

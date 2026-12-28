@@ -5,9 +5,9 @@ Open only for the conditional modes identified in the current primary skill. Thi
 
 # Diagnose
 
-**Project context (current rule):** Follow `CLAUDE.local.md` §Project brain loading; read governing core decisions, feature evidence and related technical/source material. Search by behavior and source paths; when coverage is uncertain, broaden. Existing mandatory root/context-map instructions are superseded.
+**Project context (current rule):** Follow `AGENTS.md` §Project brain loading; read governing core decisions, feature evidence and related technical/source material. Search by behavior and source paths; when coverage is uncertain, broaden. Existing mandatory root/context-map instructions are superseded.
 
-Find the cause of a failure before choosing a correction. Follow `CLAUDE.local.md` for decisions requiring consultation.
+Find the cause of a failure before choosing a correction. Follow `AGENTS.md` for decisions requiring consultation.
 
 Diagnosis is not authorization to repair. When the user asks for diagnosis only, note `git status` first and change no source code. When the user authorizes a fix, routine bounded repair is authorized; consequential scope, behavior, or architectural changes still need a decision.
 
@@ -22,9 +22,9 @@ Establish the smallest repeatable reproduction available. For intermittent or pr
 Gather logs, failing paths, recent changes, dependency behavior, configuration, tests, and runtime observations. Separate facts from inferences.
 
 Use when they fit:
-- **Failure crosses components, or the error is deep in a call chain:** follow `${CLAUDE_SKILL_DIR}/references/tracing.md`. Identify the bad value's origin; when a fix is authorized, fix it there. In diagnosis-only mode, temporary instrumentation needs the user's OK.
+- **Failure crosses components, or the error is deep in a call chain:** follow `${SKILL_DIR}/references/tracing.md`. Identify the bad value's origin; when a fix is authorized, fix it there. In diagnosis-only mode, temporary instrumentation needs the user's OK.
 - **A similar path works:** list every difference between it and the failing path before forming a hypothesis.
-- **Flaky or suite-only failure:** follow `${CLAUDE_SKILL_DIR}/references/flaky-failures.md`.
+- **Flaky or suite-only failure:** follow `${SKILL_DIR}/references/flaky-failures.md`.
 
 While material uncertainty remains, keep a leading hypothesis and credible alternatives, each with supporting and weakening evidence and the observation that would distinguish it. Do not manufacture weak alternatives when one cause is directly proven.
 
@@ -58,7 +58,7 @@ After a verified fix, record the cause, correction and verification in the conve
 
 ## 5. Report
 
-Report in the conversation: symptom, cause and confidence, the applied or proposed fix, the number of fix attempts, and verification. In diagnosis-only mode, confirm `git status` is unchanged from before the run. Add `Optional hardening (not applied):` (checks beyond the fix) only when the bad value crossed layers before failing; describe the option per `${CLAUDE_SKILL_DIR}/references/defense-in-depth.md`. Never apply it unasked.
+Report in the conversation: symptom, cause and confidence, the applied or proposed fix, the number of fix attempts, and verification. In diagnosis-only mode, confirm `git status` is unchanged from before the run. Add `Optional hardening (not applied):` (checks beyond the fix) only when the bad value crossed layers before failing; describe the option per `${SKILL_DIR}/references/defense-in-depth.md`. Never apply it unasked.
 
 If the cause is environmental, timing, or external rather than a code defect, say what was investigated. Any proposed handling (a retry, a timeout, an error message, extra logging) needs the same consultation as any behavior change.
 

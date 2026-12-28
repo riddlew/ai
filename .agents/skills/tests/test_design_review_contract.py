@@ -13,7 +13,7 @@ class DesignReviewContract(unittest.TestCase):
                 self.assertIn(term.lower(), content)
 
     def test_shared_authority_and_handoff(self):
-        self.check_terms("brain-init/references/CLAUDE.local.md",
+        self.check_terms("brain-init/references/brain-policy.md",
                          "agent messages", "cannot authorize", "active writer",
                          "cross-session handoff", "uncommitted", "user approvals",
                          "verification evidence", "next action", "no new document")

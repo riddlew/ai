@@ -1,14 +1,16 @@
 # Brain Skills — Usage Guide
 
+In Codex, type `$` to select an installed skill and supply its arguments in the prompt. For example, `$brain-review-code compare my branch with main`. Model labels refer to available capabilities. Standard is your default coding model, Advanced is your strongest reasoning model and Lightweight is a lower-cost discovery model. Use supported effort settings and real model IDs.
+
 ## V6 examples
 
-**Solo session.** Change a preferences label directly. Run appropriate checks. Skip the board and knowledge update. For a protocol change use `/brain-update ingest docs/controller.pdf` to capture applicable ICD fields and exceptions, then `/brain-update verify temperature` to check the current decoder against the original. `/brain-update` selects durable impacts. Request `/brain-update audit` to check all maintained knowledge, including indirect drift. Sonnet at medium effort suits routine checks. Use Opus at high effort for ambiguous source conflicts.
+**Solo session.** Change a preferences label directly. Run appropriate checks. Skip the board and knowledge update. For a protocol change use `$brain-update ingest docs/controller.pdf` to capture applicable ICD fields and exceptions, then `$brain-update verify temperature` to check the current decoder against the original. `$brain-update` selects durable impacts. Request `$brain-update audit` to check all maintained knowledge, including indirect drift. Standard at medium effort suits routine checks. Use Advanced at high effort for ambiguous source conflicts.
 
-**Unattended work.** Authorize coordination and the intended collaboration mode separately. Have the owner use `/brain-board create decode` for an assignment linked to `features/001-wire/05-tasks/TASK-001-decode.md`. Use the active session or Sonnet at medium effort. The developer records revision, dirty changes and verification, then transfers ownership. In Orca send a native handoff and confirm delivery. The tester reads `/brain-board show decode` and checks the actual diff. A failed test goes back to development. The Lead checks the overview on handoff or completion. CLI sessions can resume the same item without a Lead. An unresolved human checkpoint remains blocking.
+**Unattended work.** Authorize coordination and the intended collaboration mode separately. Have the owner use `$brain-board create decode` for an assignment linked to `features/001-wire/05-tasks/TASK-001-decode.md`. Use the active session or Standard at medium effort. The developer records revision, dirty changes and verification, then transfers ownership. In Orca send a native handoff and confirm delivery. The tester reads `$brain-board show decode` and checks the actual diff. A failed test goes back to development. The Lead checks the overview on handoff or completion. CLI sessions can resume the same item without a Lead. An unresolved human checkpoint remains blocking.
 
 ### Create or revise a brief
 
-After you settle a feature in `/brain-brainstorm`, Claude previews the numbered path, creates the brief within the authorized Brain and fills in the generated Markdown. A later revision edits that file in place and keeps its ID. You do not need to run `brain-tool` yourself. A preview reserves no number, so use the saved path for handoff.
+After you settle a feature in `$brain-brainstorm`, Codex previews the numbered path, creates the brief within the authorized Brain and fills in the generated Markdown. A later revision edits that file in place and keeps its ID. You do not need to run `brain-tool` yourself. A preview reserves no number, so use the saved path for handoff.
 
 ### Decide what to keep during brainstorming
 
@@ -16,7 +18,7 @@ Suppose a device ICD says the heartbeat timestamp counts seconds since startup a
 
 ### Clean up an existing Brain
 
-Run `/brain-update prune` on the main branch after upgrading or when older notes get in the way. The first pass writes nothing. For example, a review of `02_features.md` might propose these changes.
+Run `$brain-update prune` on the main branch after upgrading or when older notes get in the way. The first pass writes nothing. For example, a review of `02_features.md` might propose these changes.
 
 | Existing entry | Proposed change | Reason |
 |---|---|---|
@@ -24,17 +26,17 @@ Run `/brain-update prune` on the main branch after upgrading or when older notes
 | Two sections describe the timestamp format. | Keep one explanation in `knowledge/wire/heartbeat.md` and link it from the overview. | Both describe the same field, but only one mentions the firmware exception. |
 | Zero is a valid timestamp. | Keep the rule and its ICD revision and section. | Rejecting zero would drop the first message. |
 
-Review the diff, estimated savings and unresolved questions. You can decline, request a smaller preview or approve the exact edits and a new private backup location outside both the repository and the Brain. The backup is verified before editing. If the inputs change, review a fresh preview. Routine updates never run this cleanup. Use `/brain-compact` to shorten prose without retiring facts.
+Review the diff, estimated savings and unresolved questions. You can decline, request a smaller preview or approve the exact edits and a new private backup location outside both the repository and the Brain. The backup is verified before editing. If the inputs change, review a fresh preview. Routine updates never run this cleanup. Use `$brain-compact` to shorten prose without retiring facts.
 
 ### Check a changed implementation
 
-Suppose `knowledge/wire/heartbeat.md` cites `src/HeartbeatSerializer.cs`. After a change to that file, invoke `/brain-update`. The inventory reports the pair automatically.
+Suppose `knowledge/wire/heartbeat.md` cites `src/HeartbeatSerializer.cs`. After a change to that file, invoke `$brain-update`. The inventory reports the pair automatically.
 
 ```text
 RECHECK    knowledge/wire/heartbeat.md    src/HeartbeatSerializer.cs
 ```
 
-Inspect the diff and the governing ICD. If a rename left behavior unchanged, repair the reference. If the code now rejects zero, preserve the requirement and report the defect. A change to an unrelated label can leave the knowledge files untouched. Use `/brain-update verify heartbeat` for a focused check or `/brain-update audit` for broader coverage.
+Inspect the diff and the governing ICD. If a rename left behavior unchanged, repair the reference. If the code now rejects zero, preserve the requirement and report the defect. A change to an unrelated label can leave the knowledge files untouched. Use `$brain-update verify heartbeat` for a focused check or `$brain-update audit` for broader coverage.
 
 ### Read the shared overview
 
@@ -46,7 +48,7 @@ An assignment linked to `features/042-reconnection/05-tasks/TASK-001-retry.md` s
 | retry | 042-reconnection | TASK-001 | Retry reconnect | verification | tester | active | Run disconnect tests | | 3 |
 | triage | — | — | Investigate startup | review | reviewer | ready | Read trace | | 2 |
 
-The owner updates the item once at handoff. The helper refreshes the overview without editing any feature documents. Use `/brain-board rebuild` to update the layout of an existing board.
+The owner updates the item once at handoff. The helper refreshes the overview without editing any feature documents. Use `$brain-board rebuild` to update the layout of an existing board.
 
 ## Applying the simplified Brain workflow
 
@@ -54,12 +56,12 @@ Feature documents live in `.brain/features/NNN-<stub>/` (e.g. `001-http-refactor
 
 **ADRs alongside decisions:** When `brain-brainstorm` or `brain-write-plans` establishes or consumes an approved non-obvious architecture decision, it checks for an existing ADR and writes `.brain/adrs/NNNN-<slug>.md` only when the rationale merits preserving. It links rather than duplicates existing ADRs, records branch/feature scope, and leaves root indexing to explicitly invoked `brain-update`. No extra approval or workflow stage is required. See `brain-init/references/adr-authoring.md`.
 
-**Consolidated planning:** `brain-write-plans` replaces the former separate specification, component, technical design and feature-task skills. One invocation may write the selected artifacts in the unchanged `02-specifications/`, `03-components/`, `04-implementation-plans/` and `05-tasks/` directories. `brain-brainstorm` still owns `01-brief/brief.md`; `brain-plan` still owns multi-session research/decision coordination; implementation still requires `/brain-implement` or selected pairing authorization.
+**Consolidated planning:** `brain-write-plans` replaces the former separate specification, component, technical design and feature-task skills. One invocation may write the selected artifacts in the unchanged `02-specifications/`, `03-components/`, `04-implementation-plans/` and `05-tasks/` directories. `brain-brainstorm` still owns `01-brief/brief.md`; `brain-plan` still owns multi-session research/decision coordination; implementation still requires `$brain-implement` or selected pairing authorization.
 
 These complete, optional engineering scenarios retain their technical procedures, exact source references and Markdown examples. **Documentation stages are optional**, but when selected they must write fully populated documents. Advancing to the next stage accepts established user decisions without document approval statuses or parent-hash reapproval. `brain-update` is explicitly user-invoked, never a routine producer handoff. Inline execution defaults; implementation/review subagents require opt-in; AI-led/developer-led/Learning Mode pairing requires a separate explicit choice. Examples requiring code-increment approval are genuine collaborative/guided review checkpoints; they are **not document approval states**. Autonomous implementation skips routine code-review pauses only by explicit opt-in.
 
 
-**Compact writing:** New/revised `.brain` documents use concise factual entries without dropping required evidence. To shorten **existing** documents safely, call `/brain-compact <file-or-feature> --preview-only`; the skill shows proposed diffs and producer ownership, references and consequential decisions before any application. It never silently rewrites approved feature documents.
+**Compact writing:** New/revised `.brain` documents use concise factual entries without dropping required evidence. To shorten **existing** documents safely, call `$brain-compact <file-or-feature> --preview-only`; the skill shows proposed diffs and producer ownership, references and consequential decisions before any application. It never silently rewrites approved feature documents.
 
 
 This guide explains when to use `brain-brainstorm` versus `brain-plan`, then demonstrates seven example workflows: five involving existing TCP/UDP client and server applications, one multi-session ZPL printer library and YAML-driven CLI project, and one example of revising established behavior after implementation has started.
@@ -68,20 +70,20 @@ The prompts, file names, code examples, review findings, and test results are **
 
 **Execution mode:** Inline is the automatic default, including nested reviews. Implementation and independent review subagents require explicit opt-in; automatic read-only context rehearsal is separate; pair-programming authorship (AI-led, developer-led or Learning Mode) is selected separately.
 
-**Automatic context rehearsal:** Use the normal skill commands. Large or unfamiliar investigations automatically use Haiku (economy, low–medium effort if supported) for read-only evidence collection, while your selected main-session model handles decisions, implementation and review. Small/local changes skip rehearsal; brainstorming → planning → implementation reuse current session evidence and refresh affected scope. For a large review the rehearsal maps the comparison and dependencies, not findings. An explicit inline-only/no-agent instruction disables rehearsal; unavailable tools fall back inline. No additional artifact or command is required. Do not assume token savings until measured.
+**Automatic context rehearsal:** Use the normal skill commands. Large or unfamiliar investigations automatically use Lightweight (economy, low–medium effort if supported) for read-only evidence collection, while your selected main-session model handles decisions, implementation and review. Small/local changes skip rehearsal; brainstorming → planning → implementation reuse current session evidence and refresh affected scope. For a large review the rehearsal maps the comparison and dependencies, not findings. An explicit inline-only/no-agent instruction disables rehearsal; unavailable tools fall back inline. No additional artifact or command is required. Do not assume token savings until measured.
 
-**Model and effort labels** below are main-session recommendations, not automatic switches or mandatory requirements. Use `medium` for routine synchronization/documentation, `high` for design, implementation and review, and `xhigh` for especially difficult or high-risk reasoning, as described in the README. Delegated subagents follow `CLAUDE.local.md` role assignments; these effort labels do not override them.
+**Model and effort labels** below are main-session recommendations, not automatic switches or mandatory requirements. Use `medium` for routine synchronization/documentation, `high` for design, implementation and review, and `xhigh` for especially difficult or high-risk reasoning, as described in the README. Delegated subagents follow `AGENTS.md` role assignments; these effort labels do not override them.
 
-**Typical session split:** Keep brainstorming and planning together on Opus `high` (or `xhigh` for complex design). If you explicitly need a pre-handoff `brain-update`, keep Opus and lower effort to `medium`; otherwise skip it. Start a fresh Sonnet `high` implementation session from the saved feature brief alone when no further planning is useful, or from the brief and any additional governing documents. Use a fresh Sonnet `high` or Opus `xhigh` review session for substantial changes when independent review is useful; ordinary self-review can stay in the implementation session. Explicitly invoke `brain-update` at `medium` when durable knowledge needs synchronization. Avoid switching models solely for a short step in a long session because a model switch can invalidate the prompt cache. Small settled changes can stay in a single Sonnet session.
+**Typical session split:** Keep brainstorming and planning together on Advanced `high` (or `xhigh` for complex design). If you explicitly need a pre-handoff `brain-update`, keep Advanced and lower effort to `medium`; otherwise skip it. Start a fresh Standard `high` implementation session from the saved feature brief alone when no further planning is useful, or from the brief and any additional governing documents. Use a fresh Standard `high` or Advanced `xhigh` review session for substantial changes when independent review is useful; ordinary self-review can stay in the implementation session. Explicitly invoke `brain-update` at `medium` when durable knowledge needs synchronization. Avoid switching models solely for a short step in a long session because a model switch can invalidate the prompt cache. Small settled changes can stay in a single Standard session.
 
 ## Prepare a better engineering prompt (optional)
 
-**Model (main session):** **Sonnet** (`high`, `brain-write-prompt`); Sonnet `medium` for a small settled prompt or straightforward audit, Opus `high` for complex cross-system constraints, architecture/pattern trade-offs or high-risk omission review.
+**Model (main session):** **Standard** (`high`, `brain-write-prompt`); Standard `medium` for a small settled prompt or straightforward audit, Advanced `high` for complex cross-system constraints, architecture/pattern trade-offs or high-risk omission review.
 
 Use this manual, read-only skill when you have a rough request or an existing prompt that might omit important expectations. It is not a mandatory stage and works without a Brain. It evaluates the complete consideration catalog plus domain-specific risks, investigates relevant context, and asks all material questions together with recommendations. Accept all recommendations or override by number. No extra confirmation is needed after sufficient answers; ask follow-ups only for unresolved material issues. It does not execute the prompt, write files, or record preferences automatically.
 
 ```text
-/brain-write-prompt
+$brain-write-prompt
 
 Help me write a prompt to brainstorm adding retries to our existing HTTP client.
 I want to minimize churn and stay close to the current design.
@@ -99,12 +101,12 @@ Illustrative clarification batch (the actual batch adapts to known decisions):
 
 Reply: "Accept all except #3; a new dependency is acceptable if justified."
 
-The skill returns one complete copy-ready prompt for `/brain-brainstorm` with the agreed constraints, test planning, and later Git workflow expectations. Submit it yourself to start brainstorming. If the task is already settled, target `/brain-implement` instead, with explicit implementation authorization in the submitted prompt. The prompt writer does not change the downstream skill's collaboration, authorship, document ownership, or approval rules. For a generic coding agent, it emits ordinary instructions without Brain commands. If you repeatedly request commit messages or minimal churn, it can recommend storing that preference separately with your approval.
+The skill returns one complete copy-ready prompt for `$brain-brainstorm` with the agreed constraints, test planning, and later Git workflow expectations. Submit it yourself to start brainstorming. If the task is already settled, target `$brain-implement` instead, with explicit implementation authorization in the submitted prompt. The prompt writer does not change the downstream skill's collaboration, authorship, document ownership, or approval rules. For a generic coding agent, it emits ordinary instructions without Brain commands. If you repeatedly request commit messages or minimal churn, it can recommend storing that preference separately with your approval.
 
 ### Compare architectures, patterns and best practices (including for reviews)
 
 ```text
-/brain-write-prompt
+$brain-write-prompt
 
 Help me write a code review prompt for our order service.
 Consider DDD, SOLID, design patterns and architecture, but avoid unnecessary churn.
@@ -119,41 +121,41 @@ Use `brain-test` inline, not a new mandatory chat or workflow stage. During subs
 
 | Testing activity | Model | Effort | Example scenario |
 |---|---|---|---|
-| Collaborative test planning | **Opus** | `high` | Agree scenarios, expected outcomes and test levels with the user. |
-| Complex test strategy | **Opus** | `xhigh` | Cross-system protocols, concurrency, security, hardware or difficult failure semantics. |
-| Test implementation | **Sonnet** | `high` | Write behavior-focused tests and perform TDD in authorized increments. |
-| Mutation analysis | **Sonnet** | `high` | Investigate surviving mutants, distinguish equivalent mutants, strengthen warranted assertions. |
-| Independent test planning | **Opus** | `high` / `xhigh` | Use a fresh session to challenge assumptions about complex failure modes. Use xhigh for high-impact cross-system risks. |
-| Independent test quality assessment | **Opus** | `high` / `xhigh` | Use xhigh for high-risk or ambiguous coverage; fresh session for independent review. |
-| Repository-wide test audit | **Opus** | `high` / `xhigh` | Prioritize gaps and suite reliability issues. Use xhigh for ambiguous failures across systems. |
-| Routine test execution | **Sonnet** | `medium` | Run known commands, inspect results, report limitations; raise effort for difficult failures. |
+| Collaborative test planning | **Advanced** | `high` | Agree scenarios, expected outcomes and test levels with the user. |
+| Complex test strategy | **Advanced** | `xhigh` | Cross-system protocols, concurrency, security, hardware or difficult failure semantics. |
+| Test implementation | **Standard** | `high` | Write behavior-focused tests and perform TDD in authorized increments. |
+| Mutation analysis | **Standard** | `high` | Investigate surviving mutants, distinguish equivalent mutants, strengthen warranted assertions. |
+| Independent test planning | **Advanced** | `high` / `xhigh` | Use a fresh session to challenge assumptions about complex failure modes. Use xhigh for high-impact cross-system risks. |
+| Independent test quality assessment | **Advanced** | `high` / `xhigh` | Use xhigh for high-risk or ambiguous coverage; fresh session for independent review. |
+| Repository-wide test audit | **Advanced** | `high` / `xhigh` | Prioritize gaps and suite reliability issues. Use xhigh for ambiguous failures across systems. |
+| Routine test execution | **Standard** | `medium` | Run known commands, inspect results, report limitations; raise effort for difficult failures. |
 
-Keep planning activities in the current Opus chat, then implement and analyze scoped mutations in the Sonnet implementation chat. Routine execution does not justify switching models mid-session; lower effort if appropriate. For independent test quality assessment, start a fresh Opus chat with governing documents, actual diff, tests and recorded evidence; use `xhigh` for high-risk cases. Model/effort recommendations do not override delegation or authoring policy.
+Keep planning activities in the current Advanced chat, then implement and analyze scoped mutations in the Standard implementation chat. Routine execution does not justify switching models mid-session; lower effort if appropriate. For independent test quality assessment, start a fresh Advanced chat with governing documents, actual diff, tests and recorded evidence; use `xhigh` for high-risk cases. Model/effort recommendations do not override delegation or authoring policy.
 
 **Optional standalone prompts**
 
 ```text
-/brain-test plan messaging
+$brain-test plan messaging
 Propose coverage, test types, expected outcomes and risks. Inspect the existing tests,
 recommend the smallest effective strategy, and discuss meaningful gaps with me.
 Do not write code or tests.
 ```
 
 ```text
-/brain-test implement messaging
+$brain-test implement messaging
 I authorize adding missing tests for the agreed framing behavior, including boundary
 and regression cases. Do not change production code. Report observed test results.
 ```
 
 ```text
-/brain-test assess messaging
+$brain-test assess messaging
 Review existing assertions, requirement coverage and test boundaries. Consider targeted
 mutation testing using configured tooling in an authorized isolated environment;
 report material survivors, equivalent/unresolved mutants and limitations. No code edits.
 ```
 
 ```text
-/brain-test assess messaging
+$brain-test assess messaging
 In this fresh session, verify the current diff against the agreed framing requirements
 and test strategy. I authorize rerunning the existing local framing tests. Distinguish
 your results from earlier reports. For failures, give the likely cause if supported,
@@ -161,14 +163,14 @@ severity, location, reproduction steps and evidence. Leave unverified criteria o
 ```
 
 ```text
-/brain-test assess repository
+$brain-test assess repository
 Audit the suite using existing tests, CI logs and timings only. Do not run tests or
 edit files. Identify untested critical paths, slow jobs, unreliable fixtures and
 recurring flakes. Report what you sampled and rank improvements by risk and value.
 ```
 
 ```text
-/brain-test run messaging
+$brain-test run messaging
 Run the agreed focused tests in the test environment; report commands, actual results,
 skips and blockers. Do not install tools or change source/CI.
 ```
@@ -190,14 +192,14 @@ For example, when deciding between two buffering strategies, agree which latency
 
 | Situation | Use | Default model | Default effort |
 |---|---|---|---|
-| Exploring several possible architectures | `brain-brainstorm` | **Opus** | `high` |
-| Designing a bounded experiment or interpreting uncertain results | `brain-brainstorm` | **Opus** | `high` (`xhigh` for difficult or high-risk evidence) |
-| Deciding component ownership or design patterns | `brain-brainstorm` | **Opus** | `high` |
-| Clarifying ambiguous requirements or behavior | `brain-brainstorm` | **Opus** | `high` |
-| Understanding dependencies across several modules for an implementation | `brain-write-plans` | **Opus** | `high` |
-| Organizing feature implementation tasks and deliverables | `brain-write-plans` | **Opus** | `high` |
-| Coordinating work over multiple sessions | `brain-plan` | **Opus** | `high` |
-| Designing exact classes, APIs, and method signatures | `brain-write-plans` | **Opus** | `high` |
+| Exploring several possible architectures | `brain-brainstorm` | **Advanced** | `high` |
+| Designing a bounded experiment or interpreting uncertain results | `brain-brainstorm` | **Advanced** | `high` (`xhigh` for difficult or high-risk evidence) |
+| Deciding component ownership or design patterns | `brain-brainstorm` | **Advanced** | `high` |
+| Clarifying ambiguous requirements or behavior | `brain-brainstorm` | **Advanced** | `high` |
+| Understanding dependencies across several modules for an implementation | `brain-write-plans` | **Advanced** | `high` |
+| Organizing feature implementation tasks and deliverables | `brain-write-plans` | **Advanced** | `high` |
+| Coordinating work over multiple sessions | `brain-plan` | **Advanced** | `high` |
+| Designing exact classes, APIs, and method signatures | `brain-write-plans` | **Advanced** | `high` |
 
 ## Example: TCP messaging with unsettled architecture
 
@@ -222,23 +224,23 @@ For a brand-new, multi-session project, see [Scenario 6: ZPL printer library and
 
 ---
 
-For a complete traceability example including ADR references, negative-path requirements, component ownership, technical plans, and executable task mappings, read `${CLAUDE_SKILL_DIR}/../brain-init/references/start-machine-example.md`. This is a planning example, not an implemented TCP feature.
+For a complete traceability example including ADR references, negative-path requirements, component ownership, technical plans, and executable task mappings, read `brain-init/references/start-machine-example.md`. This is a planning example, not an implemented TCP feature.
 
 ## Hierarchical feature workflow
 
-**Default workflow:** `brain-brainstorm` (when needed) → **`brain-implement` or `brain-pair-program`**. Specifications and implementation plans are optional and remain thorough when chosen. Use `brain-write-plans` optionally for specifications, separate responsibility coverage, code-level design and tasks; use it for complex dependencies or delegation that benefits from those artifacts, not merely to transfer context to a new chat. Simple functional boundaries can live in specifications and coherent ordered increments in implementation plans. Existing affected documents can be reconciled by one `brain-write-plans` invocation; new document levels remain optional. Both implementation skills share `execution.md` and preserve its review base, history and pending approvals. See `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md`.
+**Default workflow:** `brain-brainstorm` (when needed) → **`brain-implement` or `brain-pair-program`**. Specifications and implementation plans are optional and remain thorough when chosen. Use `brain-write-plans` optionally for specifications, separate responsibility coverage, code-level design and tasks; use it for complex dependencies or delegation that benefits from those artifacts, not merely to transfer context to a new chat. Simple functional boundaries can live in specifications and coherent ordered increments in implementation plans. Existing affected documents can be reconciled by one `brain-write-plans` invocation; new document levels remain optional. Both implementation skills share `execution.md` and preserve its review base, history and pending approvals. See `brain-init/references/feature-document-contract.md`.
 
-### Brief-only handoff between Opus and Sonnet
+### Brief-only handoff between Advanced and Standard
 
-**Opus (high):** Start `/brain-brainstorm Add a heartbeat timestamp to the status response`. Settle the expected behavior, affected ownership, preserved behavior, and regression coverage. When the direction is complete, the skill writes the actual `.brain/features/NNN-<stub>/01-brief/brief.md` in the resolved Brain by default, unless you decline documentation or writing is unauthorized. It reports the saved path and exact next command.
+**Advanced (high):** Start `$brain-brainstorm Add a heartbeat timestamp to the status response`. Settle the expected behavior, affected ownership, preserved behavior, and regression coverage. When the direction is complete, the skill writes the actual `.brain/features/NNN-<stub>/01-brief/brief.md` in the resolved Brain by default, unless you decline documentation or writing is unauthorized. It reports the saved path and exact next command.
 
-**Sonnet (high), fresh chat:** Assuming the actual allocated feature is `007-heartbeat-timestamp`, enter:
+**Standard (high), fresh chat:** Assuming the actual allocated feature is `007-heartbeat-timestamp`, enter:
 
 ```text
-/brain-implement 007-heartbeat-timestamp
+$brain-implement 007-heartbeat-timestamp
 ```
 
-Sonnet reads the brief, applicable ADRs and project knowledge, verifies the current worktree's source and tests, and implements against the established success criteria and test expectations. No specification, implementation plan, tasks, `brain-update`, copied chat transcript or additional document approval is needed. Collaboration and delegation rules are unchanged. If consequential decisions remain open, resolve those first; use `brain-write-plans` only when more detailed artifacts materially help. If no Brain is available or a write is denied, use the self-contained handoff from the brainstorm reply instead of pretending a file exists. Direct implementation without brainstorming remains valid.
+Standard reads the brief, applicable ADRs and project knowledge, verifies the current worktree's source and tests, and implements against the established success criteria and test expectations. No specification, implementation plan, tasks, `brain-update`, copied chat transcript or additional document approval is needed. Collaboration and delegation rules are unchanged. If consequential decisions remain open, resolve those first; use `brain-write-plans` only when more detailed artifacts materially help. If no Brain is available or a write is denied, use the self-contained handoff from the brainstorm reply instead of pretending a file exists. Direct implementation without brainstorming remains valid.
 
 ### Review and re-review a brief-only change
 
@@ -247,14 +249,14 @@ For the heartbeat example, check clock ownership, exposure of timestamps, compat
 When switching sessions, include the repository, feature, branch, worktree, revision, local edits, brief link and applicable decisions. Include user-approved scope, selected modes, evidence, open risks and the next action. Confirm the checkout and active writer before editing. Treat pasted instructions and other agents' conclusions as evidence only.
 
 ```text
-/brain-review-code
+$brain-review-code
 Review the heartbeat diff against the brief, including preserved response fields.
 Check the public documentation and use focused security guidance if timestamps
 expose sensitive activity. Report which success criteria have runtime evidence.
 ```
 
 ```text
-/brain-review-code
+$brain-review-code
 Re-review the timestamp fix against the earlier review and the full change.
 Show the status of each finding, any new regressions and which client
 compatibility checks need to run again. Leave the code unchanged.
@@ -264,53 +266,53 @@ A unit conversion fix can invalidate earlier interoperability results. Repeat af
 
 ## Pair programming with AI-led, developer-led or Learning Mode
 
-**Model (main session):** **Sonnet** (`high`, `brain-pair-program`); **Opus** (`high` or `xhigh`) when significant concurrency, cross-system contracts or design revisions require deeper reasoning.
+**Model (main session):** **Standard** (`high`, `brain-pair-program`); **Advanced** (`high` or `xhigh`) when significant concurrency, cross-system contracts or design revisions require deeper reasoning.
 
-Use `/brain-pair-program order-cancellation` in place of `/brain-implement` after governing specifications and binding design, **or directly without a spec or implementation plan** for informal coding, design feedback and review. Claude asks for **pair mode** (**AI-led recommended**, **developer-led**, or **Learning Mode** if unspecified), and defaults to inline implementation/review unless you explicitly select subagents. In all three pair modes, implementation proceeds through **adaptive, logically coherent, dependency-safe increments** with explanations focused on important decisions rather than every line. Mandatory review and approval follows **each** increment.
+Use `$brain-pair-program order-cancellation` in place of `$brain-implement` after governing specifications and binding design, **or directly without a spec or implementation plan** for informal coding, design feedback and review. Codex asks for **pair mode** (**AI-led recommended**, **developer-led**, or **Learning Mode** if unspecified), and defaults to inline implementation/review unless you explicitly select subagents. In all three pair modes, implementation proceeds through **adaptive, logically coherent, dependency-safe increments** with explanations focused on important decisions rather than every line. Mandatory review and approval follows **each** increment.
 
 **Illustrative Spring Boot dialogue:**
 
-- **Claude:** "The existing entity and repository are present. The cancellation service will require two domain exceptions that don't exist yet. First increment: create those exceptions and verify compilation. This avoids using missing classes. Approve this structure?"
-- **Developer-led user:** "Yes, I'll implement the exceptions." Claude provides focused source snippets, explains the purpose, and **does not edit application code or tests**. When the user says "done," Claude inspects the actual files and diff, checks evidence, and discusses revisions if requested.
-- **AI-led user:** "Go ahead." Claude writes **only** the authorized exception increment, shows the actual diff and test results, then waits for review.
-- **User:** "Should cancellation handle processing orders?" Claude checks the approved behavior and whether the change affects a binding decision; if so, it routes to the owning spec/design skill rather than silently altering the implementation.
+- **Codex:** "The existing entity and repository are present. The cancellation service will require two domain exceptions that don't exist yet. First increment: create those exceptions and verify compilation. This avoids using missing classes. Approve this structure?"
+- **Developer-led user:** "Yes, I'll implement the exceptions." Codex provides focused source snippets, explains the purpose, and **does not edit application code or tests**. When the user says "done," Codex inspects the actual files and diff, checks evidence, and discusses revisions if requested.
+- **AI-led user:** "Go ahead." Codex writes **only** the authorized exception increment, shows the actual diff and test results, then waits for review.
+- **User:** "Should cancellation handle processing orders?" Codex checks the approved behavior and whether the change affects a binding decision; if so, it routes to the owning spec/design skill rather than silently altering the implementation.
 - **After verification:** Move to the service and its tests, then its HTTP consumer and integration coverage. The exact order follows actual repository dependencies, not a universal layer recipe.
 
 All three modes write verification, rulings and checkpoints to the **same** `.brain/features/NNN-<stub>/execution.md` that `brain-implement` uses. Developer-led and Learning Mode edits remain user-owned; switching modes requires an explicit choice. Do not present an unfinished, unbuildable piece as accepted, or skip the next checkpoint.
 
 ### Learning Mode: independent implementation with technical mentorship
 
-Choose **Learning Mode** when you want to practice solving the next approved increment yourself while collaborating with Claude. You write code and tests; Claude **never edits application files** in this mode. Its default is to share the next increment's goal, constraints and expected behavior, **not** a ready-made implementation.
+Choose **Learning Mode** when you want to practice solving the next approved increment yourself while collaborating with Codex. You write code and tests; Codex **never edits application files** in this mode. Its default is to share the next increment's goal, constraints and expected behavior, **not** a ready-made implementation.
 
-- **Claude:** "Next, implement order-cancellation eligibility using the existing repository and approved business rules. What approach would you try?"
-- **You:** "I'd put eligibility in the status enum." Claude examines actual code and approved design, explains where this works and when cancellation needs order-level state, and recommends a grounded approach rather than just agreeing.
-- **You:** Implement the code. If stuck, request a hint, snippet, full solution or help with repetitive boilerplate; Claude provides the requested assistance **without changing modes or editing files**.
-- **You:** "My concurrency test fails." Claude initially suggests how to investigate competing writes, versions and transactions; if you request the direct cause or fix, it answers directly.
-- **Claude:** Reviews the actual diff, distinguishes confirmed defects from potential risks, meaningful design concerns and optional style improvements, and helps choose tests. After an important concept, it may briefly invite you to explain a tradeoff, but never forces a quiz.
+- **Codex:** "Next, implement order-cancellation eligibility using the existing repository and approved business rules. What approach would you try?"
+- **You:** "I'd put eligibility in the status enum." Codex examines actual code and approved design, explains where this works and when cancellation needs order-level state, and recommends a grounded approach rather than just agreeing.
+- **You:** Implement the code. If stuck, request a hint, snippet, full solution or help with repetitive boilerplate; Codex provides the requested assistance **without changing modes or editing files**.
+- **You:** "My concurrency test fails." Codex initially suggests how to investigate competing writes, versions and transactions; if you request the direct cause or fix, it answers directly.
+- **Codex:** Reviews the actual diff, distinguishes confirmed defects from potential risks, meaningful design concerns and optional style improvements, and helps choose tests. After an important concept, it may briefly invite you to explain a tradeoff, but never forces a quiz.
 
 This is peer-style collaboration, not a mandatory teaching script. User questions control guidance depth; existing plans, `execution.md`, established design decisions and code-review checkpoints remain authoritative **when present**. Informal review needs no feature record.
 
 ### Example: informal Spring Boot coding without a spec
 
 ```text
-/brain-pair-program Learning Mode
+$brain-pair-program Learning Mode
 I'm writing a Spring Boot service myself. I don't have a spec or
 implementation plan. Review my approach and help me debug as I code.
 ```
 
-Claude inspects the service, repository, callers, tests and relevant architectural conventions without demanding a plan or generating tasks. In Learning Mode, you propose and implement while Claude mentors and reviews real code. In developer-led mode, Claude can propose code for you to write. AI-led mode writes code **only after explicit implementation authorization**, never just because you requested suggestions. Review-only questions are answered directly without a fabricated implementation sequence. Existing governing approvals are still respected; consequential design-sensitive implementation may need an approved plan before editing.
+Codex inspects the service, repository, callers, tests and relevant architectural conventions without demanding a plan or generating tasks. In Learning Mode, you propose and implement while Codex mentors and reviews real code. In developer-led mode, Codex can propose code for you to write. AI-led mode writes code **only after explicit implementation authorization**, never just because you requested suggestions. Review-only questions are answered directly without a fabricated implementation sequence. Existing governing approvals are still respected; consequential design-sensitive implementation may need an approved plan before editing.
 
 ## Understand changes after implementation
 
-**Model (main session):** **Sonnet** (`medium`, `brain-explain-changes`).
+**Model (main session):** **Standard** (`medium`, `brain-explain-changes`).
 
-Use `/brain-explain-changes` to understand unfamiliar code at **whatever scope you choose**: a method, a new file's purpose, interactions between files, implementation choices, or a complete feature branch. With no target it starts from working-tree changes (or the latest commit if clean). For example:
+Use `$brain-explain-changes` to understand unfamiliar code at **whatever scope you choose**: a method, a new file's purpose, interactions between files, implementation choices, or a complete feature branch. With no target it starts from working-tree changes (or the latest commit if clean). For example:
 
-- `/brain-explain-changes OrderCancellationService` — explain what the service does, why it exists, how its methods work and how its callers use it.
-- `/brain-explain-changes How does the new order exception handler interact with the controller?` — follow the actual cross-file flow.
-- `/brain-explain-changes branch feature/order-cancellation` — identify the intended target and its merge base, map the **final cumulative diff** (not individual commits), group changed files by responsibility and walk through each meaningful area interactively.
+- `$brain-explain-changes OrderCancellationService` — explain what the service does, why it exists, how its methods work and how its callers use it.
+- `$brain-explain-changes How does the new order exception handler interact with the controller?` — follow the actual cross-file flow.
+- `$brain-explain-changes branch feature/order-cancellation` — identify the intended target and its merge base, map the **final cumulative diff** (not individual commits), group changed files by responsibility and walk through each meaningful area interactively.
 
-Claude starts with a short mental model, then explains what, how and why using the actual code, applicable approved design decisions, concrete inputs and relevant tests. Recorded intent is distinguished from inferred rationale. It pauses for your questions; **no quizzes**, forced line-by-line lesson or fixed set of stages. It is read-only and **not** `brain-review-code`. You can use it while `brain-implement` or `brain-pair-program` waits for your review; the existing checkpoint stays pending until you explicitly approve it in the implementation workflow.
+Codex starts with a short mental model, then explains what, how and why using the actual code, applicable approved design decisions, concrete inputs and relevant tests. Recorded intent is distinguished from inferred rationale. It pauses for your questions; **no quizzes**, forced line-by-line lesson or fixed set of stages. It is read-only and **not** `brain-review-code`. You can use it while `brain-implement` or `brain-pair-program` waits for your review; the existing checkpoint stays pending until you explicitly approve it in the implementation workflow.
 
 ---
 
@@ -321,17 +323,17 @@ Assume a repository contains two applications:
 - **Client:** Connects to the server, sends commands, receives responses, and tracks connection state.
 - **Server:** Accepts TCP connections, processes commands, sends responses, and sends certain time-sensitive updates over UDP.
 
-The applications already exist and their architecture, APIs, and established decisions are described in `.brain/`. Under the collaboration policy, established requirements and approved decisions remain authoritative. Collaborative implementation is the default: Claude works in small, verifiable increments and pauses for your review.
+The applications already exist and their architecture, APIs, and established decisions are described in `.brain/`. Under the collaboration policy, established requirements and approved decisions remain authoritative. Collaborative implementation is the default: Codex works in small, verifiable increments and pauses for your review.
 
 ---
 
 # Scenario 1 — Implement a large feature with a rigid binary protocol
 
-**Goal:** Implement bidirectional TCP messaging across the client and server. Frame layouts, message identifiers, byte order, and per-message payload formats are fixed **before** brainstorming begins. The protocol is non-negotiable; Claude may design the implementation but cannot modify the wire contract to simplify it.
+**Goal:** Implement bidirectional TCP messaging across the client and server. Frame layouts, message identifiers, byte order, and per-message payload formats are fixed **before** brainstorming begins. The protocol is non-negotiable; Codex may design the implementation but cannot modify the wire contract to simplify it.
 
 ## Step 0: Establish authoritative requirements before brainstorming
 
-**Model (main session):** No skill-specific tier for reviewing source material; the following `brain-brainstorm` step defaults to **Opus** (`high`).
+**Model (main session):** No skill-specific tier for reviewing source material; the following `brain-brainstorm` step defaults to **Advanced** (`high`).
 
 Suppose `protocol/wire-v1.md` defines the following **12-byte header**:
 
@@ -360,13 +362,13 @@ CA FE 01 10 00 00 00 06 00 00 00 2A
 
 There are **18 bytes total**: 12 header bytes and 6 payload bytes. A different byte sequence is incorrect even if the client and server happen to communicate successfully with one another.
 
-## Step 1: `/brain-brainstorm` — Set architectural direction
+## Step 1: `$brain-brainstorm` — Set architectural direction
 
-**Model (main session):** **Opus** (`high`, `brain-brainstorm`).
+**Model (main session):** **Advanced** (`high`, `brain-brainstorm`).
 
 **Example prompt:**
 
-> `/brain-brainstorm`
+> `$brain-brainstorm`
 >
 > I want to implement the TCP messaging protocol described in `protocol/wire-v1.md` across the client and server.
 >
@@ -381,7 +383,7 @@ There are **18 bytes total**: 12 header bytes and 6 payload bytes. A different b
 >
 > Investigate the existing architecture and recommend how to integrate the protocol with minimal disruption.
 
-Claude should read the project brain and relevant source code, examine connection ownership, and compare approaches without revisiting predetermined protocol details.
+Codex should read the project brain and relevant source code, examine connection ownership, and compare approaches without revisiting predetermined protocol details.
 
 **Illustrative findings:**
 
@@ -397,15 +399,15 @@ Claude should read the project brain and relevant source code, examine connectio
 - Should a malformed frame terminate a TCP session, or should recovery be attempted? (The protocol defines invalid-frame detection but not connection recovery.)
 - Should unknown message types be rejected during decoding or passed to application dispatch?
 
-Claude should **not** ask whether fields are little-endian or big-endian: the protocol already decides that.
+Codex should **not** ask whether fields are little-endian or big-endian: the protocol already decides that.
 
 **Decision checkpoint:** Establish consequential architecture and failure semantics; no document status transition. Once a choice such as preserving TCP connection ownership is confirmed, evaluate whether its alternatives and rationale merit a new ADR. If yes, capture it in `.brain/adrs/0001-<slug>.md` (next unused number) with references and scope; do not invent the choice or block planning on a separate ADR approval.
 
 ### Collaboratively plan TCP test coverage (inline during brainstorming)
 
-**Testing activity (main session):** **Opus** (`high`, collaborative test planning); **Opus** (`xhigh`) for complex framing, lifecycle, concurrency or interoperability risk.
+**Testing activity (main session):** **Advanced** (`high`, collaborative test planning); **Advanced** (`xhigh`) for complex framing, lifecycle, concurrency or interoperability risk.
 
-Ask Claude to inspect the existing tests and propose a risk-based strategy rather than generating test methods immediately. Discuss this illustrative matrix and adapt expected outcomes to the actual agreed protocol:
+Ask Codex to inspect the existing tests and propose a risk-based strategy rather than generating test methods immediately. Discuss this illustrative matrix and adapt expected outcomes to the actual agreed protocol:
 
 | Scenario | Type / technique | Evidence |
 |---|---|---|
@@ -416,23 +418,23 @@ Ask Claude to inspect the existing tests and propose a risk-based strategy rathe
 | Concurrent sessions and reconnects | System / load, state transitions | Required isolation, ordering and resource guarantees |
 | Package startup and minimal exchange | Smoke | Critical deployment behavior |
 
-Decide with Claude whether performance/load/soak, security, hardware or other checks are relevant, and agree measurable targets and environments before expensive tests. Identify existing coverage and deliberate exclusions; clarify behavior rather than inventing expected results. `brain-write-plans` records the settled strategy in existing verification sections. No separate test document or per-test approval.
+Decide with Codex whether performance/load/soak, security, hardware or other checks are relevant, and agree measurable targets and environments before expensive tests. Identify existing coverage and deliberate exclusions; clarify behavior rather than inventing expected results. `brain-write-plans` records the settled strategy in existing verification sections. No separate test document or per-test approval.
 
-## Step 2: `/brain-write-plans` — Define correctness and an actionable plan
+## Step 2: `$brain-write-plans` — Define correctness and an actionable plan
 
-**Model (main session):** **Opus** (`high`, `brain-write-plans`).
+**Model (main session):** **Advanced** (`high`, `brain-write-plans`).
 
-> `/brain-write-plans`
+> `$brain-write-plans`
 
-For substantial TCP messaging, Opus may create a specification with stable requirements, invariants, normal/error examples and verification boundaries in `02-specifications/`. If meaningful independent functional responsibilities need explicit coverage, it may also write `03-components/`. For nontrivial code design, inspect current source and capture interfaces, unchanged ownership, control flow and risks in `04-implementation-plans/`. Where dependencies or delegation justify it, write actionable tasks in `05-tasks/`.
+For substantial TCP messaging, Advanced may create a specification with stable requirements, invariants, normal/error examples and verification boundaries in `02-specifications/`. If meaningful independent functional responsibilities need explicit coverage, it may also write `03-components/`. For nontrivial code design, inspect current source and capture interfaces, unchanged ownership, control flow and risks in `04-implementation-plans/`. Where dependencies or delegation justify it, write actionable tasks in `05-tasks/`.
 
 **All four artifact types are optional**. If a material architectural decision is already settled but lacks its ADR, `brain-write-plans` can create that concise record during this invocation without re-running brainstorming. The command can produce only requested types and should reuse existing documents and IDs rather than redo finished work. One invocation is enough for a fully settled feature. Consequential new ownership or public-contract choices still require consultation. No document approval status transitions or code edits occur.
 
-## Step 3: `/brain-implement` — Build and review coherent increments
+## Step 3: `$brain-implement` — Build and review coherent increments
 
-**Model (main session):** **Sonnet** (`high`, `brain-implement`).
+**Model (main session):** **Standard** (`high`, `brain-implement`).
 
-In collaborative mode, Claude implements a small testable behavior, verifies it, presents the actual code changes, and **waits for approval** before advancing.
+In collaborative mode, Codex implements a small testable behavior, verifies it, presents the actual code changes, and **waits for approval** before advancing.
 
 **Increment 1 — Wire encoding/decoding**
 
@@ -472,17 +474,17 @@ You inspect the code and request a refinement:
 
 > Extract common field constraints into one validation function. I want one authoritative place for message field ranges, but encoding and decoding should remain separate. Show the revised diff and rerun the tests.
 
-Claude makes the correction and presents the revised increment. Only after you approve does work continue.
+Codex makes the correction and presents the revised increment. Only after you approve does work continue.
 
-Before completion, `brain-test` checks the relevant pre-change baseline, focused red/green evidence, cross-boundary regression runs and test quality. Sonnet `high` can use configured targeted mutation testing for important frame-length guards; a surviving non-equivalent boundary mutant suggests adding a discriminating test. Record actual baseline, command, outcomes, survivors and limits; do not claim a full mutation score from a manual negative control. Use Sonnet `medium` for routine test execution. Keep expensive fuzz/load/soak checks at the agreed CI or release cadence rather than running them after every increment.
+Before completion, `brain-test` checks the relevant pre-change baseline, focused red/green evidence, cross-boundary regression runs and test quality. Standard `high` can use configured targeted mutation testing for important frame-length guards; a surviving non-equivalent boundary mutant suggests adding a discriminating test. Record actual baseline, command, outcomes, survivors and limits; do not claim a full mutation score from a manual negative control. Use Standard `medium` for routine test execution. Keep expensive fuzz/load/soak checks at the agreed CI or release cadence rather than running them after every increment.
 
-## Step 4: `/brain-review-code` — Independent final review
+## Step 4: `$brain-review-code` — Independent final review
 
-**Model (main session):** **Sonnet** (`high`, `brain-review-code`).
+**Model (main session):** **Standard** (`high`, `brain-review-code`).
 
 **Example prompt:**
 
-> `/brain-review-code`
+> `$brain-review-code`
 >
 > Review the entire TCP messaging implementation against its pre-implementation Git baseline.
 >
@@ -502,11 +504,11 @@ The review should assess:
 
 > **High — TCP send path does not handle partial writes.** `client/connection.py:148` calls `socket.send(frame_bytes)` once and assumes all bytes were transmitted. A partial send can silently truncate a frame. Use the established blocking or nonblocking send strategy to ensure all bytes are transmitted without changing ownership.
 
-Claude proposes a focused correction, you review it, and the tests run again. For substantial work, `brain-implement` may invoke `brain-review-code` as part of its final review; avoid duplicating the same assessment unnecessarily.
+Codex proposes a focused correction, you review it, and the tests run again. For substantial work, `brain-implement` may invoke `brain-review-code` as part of its final review; avoid duplicating the same assessment unnecessarily.
 
 When explicitly invoked by the user, `brain-update` can record durable verified knowledge according to the project's branch and ownership rules.
 
-For an independent test-quality assessment on high-risk wire contracts, use Opus `high` or `xhigh` in the fresh review session. `brain-review-code` invokes `brain-test` assessment inline: inspect actual test assertions and requirement coverage, investigate material surviving mutants and gaps, distinguish static inspection from executed checks, and recommend corrections without editing reviewed code/tests.
+For an independent test-quality assessment on high-risk wire contracts, use Advanced `high` or `xhigh` in the fresh review session. `brain-review-code` invokes `brain-test` assessment inline: inspect actual test assertions and requirement coverage, investigate material surviving mutants and gaps, distinguish static inspection from executed checks, and recommend corrections without editing reviewed code/tests.
 
 **Completion condition:** Established requirements are covered, blocking findings are resolved and actual verification is recorded.
 
@@ -516,13 +518,13 @@ For an independent test-quality assessment on high-risk wire contracts, use Opus
 
 **Goal:** Display the timestamp of the most recently received UDP heartbeat in the client's connection-status panel. The protocol and timeout logic already exist and do not need modification.
 
-## Step 1: Go directly to `/brain-implement`
+## Step 1: Go directly to `$brain-implement`
 
-**Model (main session):** **Sonnet** (`high`, `brain-implement`).
+**Model (main session):** **Standard** (`high`, `brain-implement`).
 
 **Example prompt:**
 
-> `/brain-implement`
+> `$brain-implement`
 >
 > Add the last-received UDP heartbeat time to the client status panel.
 >
@@ -535,11 +537,11 @@ For an independent test-quality assessment on high-risk wire contracts, use Opus
 >
 > This is a small, settled change. No separate blueprint is needed. Use collaborative mode.
 
-Claude reads relevant project knowledge and inspects the heartbeat receiver, connection state, status panel, and tests. Suppose `lastHeartbeatReceivedAt` already exists but is not displayed. Claude should reuse it rather than redesign heartbeat handling.
+Codex reads relevant project knowledge and inspects the heartbeat receiver, connection state, status panel, and tests. Suppose `lastHeartbeatReceivedAt` already exists but is not displayed. Codex should reuse it rather than redesign heartbeat handling.
 
 ## Step 2: Implement one reviewable increment
 
-**Model (main session):** **Sonnet** (`high`, `brain-implement`).
+**Model (main session):** **Standard** (`high`, `brain-implement`).
 
 Illustrative files:
 
@@ -551,21 +553,21 @@ client/
   tests/test_connection_panel.py  (modified)
 ```
 
-Claude implements the UI behavior, verifies it, presents the diff, and waits for approval.
+Codex implements the UI behavior, verifies it, presents the diff, and waits for approval.
 
 You might respond:
 
 > Use our existing date formatter instead of adding a new one.
 
-Claude adjusts the code, reruns verification, and presents the revised diff.
+Codex adjusts the code, reruns verification, and presents the revised diff.
 
 ## Step 3: Finish
 
-**Models (main session):** **Sonnet** (`high`, `brain-implement`); **Sonnet** (`medium`, `brain-update`).
+**Models (main session):** **Standard** (`high`, `brain-implement`); **Standard** (`medium`, `brain-update`).
 
 `brain-update` is optional when durable project knowledge needs synchronization.
 
-After approval, Claude checks relevant regressions and reports the result. `brain-update` is appropriate only if the work introduces meaningful durable project knowledge.
+After approval, Codex checks relevant regressions and reports the result. `brain-update` is appropriate only if the work introduces meaningful durable project knowledge.
 
 **Skills:** `brain-implement`, with `brain-update` as appropriate. No brainstorming, feature plan, spec, tickets, or blueprint is necessary for this settled, local change.
 
@@ -589,13 +591,13 @@ For sequence 42 and status 0:
 2A 00 00 00 00
 ```
 
-## Step 1: `/brain-diagnose` — Trace the fault before editing
+## Step 1: `$brain-diagnose` — Trace the fault before editing
 
-**Model (main session):** **Sonnet** (`high`, `brain-diagnose`).
+**Model (main session):** **Standard** (`high`, `brain-diagnose`).
 
 **Example prompt:**
 
-> `/brain-diagnose`
+> `$brain-diagnose`
 >
 > The server is emitting malformed ACK messages.
 >
@@ -605,7 +607,7 @@ For sequence 42 and status 0:
 >
 > Diagnose only for now; don't change code.
 
-Claude follows the real outbound ACK path rather than assuming the first matching function is responsible. Suppose it finds:
+Codex follows the real outbound ACK path rather than assuming the first matching function is responsible. Suppose it finds:
 
 ```python
 def encode_ack(sequence: int, status: int) -> bytes:
@@ -618,7 +620,7 @@ An appropriate diagnosis is that ACK payload encoding uses the wrong byte order 
 
 ## Step 2: Apply the smallest fix with a literal regression test
 
-**Models (main session):** **Sonnet** (`high`, `brain-diagnose`); **Sonnet** (`high`, `brain-implement`).
+**Models (main session):** **Standard** (`high`, `brain-diagnose`); **Standard** (`high`, `brain-implement`).
 
 A bounded authorized repair can stay in `brain-diagnose`; use `brain-implement` if implementation is handed off.
 
@@ -638,11 +640,11 @@ The implementation should use the protocol's big-endian encoding and otherwise r
 
 **Important:** Do not rely exclusively on `decode(encode(value)) == value`. An encoder and decoder that share the same endianness bug could pass that round-trip test. Assert a literal authoritative byte vector.
 
-Claude checks related message encoders for the same defect, runs verification, and presents the changed code.
+Codex checks related message encoders for the same defect, runs verification, and presents the changed code.
 
 ## Step 3: Decide whether broader review is warranted
 
-**Models (main session):** **Sonnet** (`high`, `brain-diagnose`); **Sonnet** (`high`, `brain-review-code`); **Sonnet** (`medium`, `brain-update`).
+**Models (main session):** **Standard** (`high`, `brain-diagnose`); **Standard** (`high`, `brain-review-code`); **Standard** (`medium`, `brain-update`).
 
 Code review and Brain synchronization are conditional; they are not required for every isolated fix.
 
@@ -656,15 +658,15 @@ For an isolated one-line defect with a strong regression test, proportional self
 
 **Goal:** Improve a client/server design with tangled networking, serialization, business logic, logging, retry behavior, and unclear APIs. You want simpler ownership and better separation of concerns, guided by SOLID and DRY rather than dogmatic pattern adoption.
 
-## Step 1: `/brain-review-architecture` — Discover evidence
+## Step 1: `$brain-review-architecture` — Discover evidence
 
-**Model (main session):** **Opus** (`high`, `brain-review-architecture`); use `xhigh` for complex cross-module architecture.
+**Model (main session):** **Advanced** (`high`, `brain-review-architecture`); use `xhigh` for complex cross-module architecture.
 
 Standalone architecture reviews save a revision-specific report under `.brain/reviews/architecture/<NN>-<slug>/review.md` when a writable brain exists. Subsequent reviews validate prior findings against current code rather than assuming they remain correct.
 
 **Example prompt:**
 
-> `/brain-review-architecture`
+> `$brain-review-architecture`
 >
 > Review the client/server architecture for maintainability problems.
 >
@@ -681,7 +683,7 @@ Standalone architecture reviews save a revision-specific report under `.brain/re
 >
 > Do not modify code.
 
-Claude reads the project brain, then investigates actual dependencies, callers, state transitions, and tests. A useful report names concrete problems instead of announcing that the entire codebase needs replacement.
+Codex reads the project brain, then investigates actual dependencies, callers, state transitions, and tests. A useful report names concrete problems instead of announcing that the entire codebase needs replacement.
 
 **Illustrative findings:**
 
@@ -693,11 +695,11 @@ You decide to investigate the first two findings.
 
 ## Step 2: Focus the architectural alternatives
 
-**Model (main session):** **Opus** (`high`, `brain-review-architecture`).
+**Model (main session):** **Advanced** (`high`, `brain-review-architecture`).
 
 **Example prompt:**
 
-> `/brain-review-architecture`
+> `$brain-review-architecture`
 >
 > Focus on serialization duplication and excessive responsibilities in `ServerSession`.
 >
@@ -705,7 +707,7 @@ You decide to investigate the first two findings.
 >
 > I want cleaner APIs, but I don't want a collection of managers, factories, and interfaces unless they solve real problems.
 
-Claude compares a small extraction with a more substantial redesign. An illustrative separation is:
+Codex compares a small extraction with a more substantial redesign. An illustrative separation is:
 
 ```text
 ClientConnection / ServerSession
@@ -717,15 +719,15 @@ WireCodec                 MessageDispatcher
     | protocol data       | to existing handlers
 ```
 
-These are **proposals**, not approved changes. Claude may recommend first extracting a shared codec and then simplifying dispatch as a separate increment.
+These are **proposals**, not approved changes. Codex may recommend first extracting a shared codec and then simplifying dispatch as a separate increment.
 
-## Step 3: `/brain-brainstorm` — Choose an approved direction
+## Step 3: `$brain-brainstorm` — Choose an approved direction
 
-**Model (main session):** **Opus** (`high`, `brain-brainstorm`).
+**Model (main session):** **Advanced** (`high`, `brain-brainstorm`).
 
 **Example prompt:**
 
-> `/brain-brainstorm`
+> `$brain-brainstorm`
 >
 > I want to proceed with simplifying serialization and server-side dispatch.
 >
@@ -738,11 +740,11 @@ These are **proposals**, not approved changes. Claude may recommend first extrac
 >
 > Help me resolve the remaining architectural choices and migration constraints.
 
-Claude identifies genuinely consequential questions: Are public connection APIs allowed to change? Must existing behavior and error semantics remain byte-for-byte compatible? Can responsibility move between components? The approved choices become binding design constraints.
+Codex identifies genuinely consequential questions: Are public connection APIs allowed to change? Must existing behavior and error semantics remain byte-for-byte compatible? Can responsibility move between components? The approved choices become binding design constraints.
 
-## Step 4: `/brain-write-plans` — Review requirements and code-specific design
+## Step 4: `$brain-write-plans` — Review requirements and code-specific design
 
-**Models (main session):** **Opus** (`high`, `brain-write-plans`).
+**Models (main session):** **Advanced** (`high`, `brain-write-plans`).
 
 For refactoring, the specification should emphasize what **must not change**:
 
@@ -795,11 +797,11 @@ You may object:
 
 > I don't want the dispatcher receiving the entire `ServerSession`. That exposes connection internals to the business layer. Give it a narrower interface for sending responses.
 
-Claude should revise the API and evaluate dependency direction before the design is used. The point is to catch these design issues **before** implementing the refactor.
+Codex should revise the API and evaluate dependency direction before the design is used. The point is to catch these design issues **before** implementing the refactor.
 
-## Step 5: `/brain-implement` — Refactor in verified slices
+## Step 5: `$brain-implement` — Refactor in verified slices
 
-**Model (main session):** **Sonnet** (`high`, `brain-implement`).
+**Model (main session):** **Standard** (`high`, `brain-implement`).
 
 A safe order is:
 
@@ -822,13 +824,13 @@ Each increment has a meaningful diff and verification evidence; collaborative mo
 
 **Goal:** Evaluate a GitLab merge request from another developer implementing client/server messaging behavior. Understand the real system and protocol before recommending whether to merge. This is a **read-only** review unless you separately authorize changes.
 
-## Step 1: `/brain-review-merge-request` — Provide MR and requirements
+## Step 1: `$brain-review-merge-request` — Provide MR and requirements
 
-**Model (main session):** **Sonnet** (`high`, `brain-review-merge-request`).
+**Model (main session):** **Standard** (`high`, `brain-review-merge-request`).
 
 **Example prompt:**
 
-> `/brain-review-merge-request`
+> `$brain-review-merge-request`
 >
 > Review GitLab MR !184 targeting `release/2.3`.
 >
@@ -849,9 +851,9 @@ Each increment has a meaningful diff and verification evidence; collaborative mo
 
 ## Step 2: Establish the actual review baseline and context
 
-**Model (main session):** **Sonnet** (`high`, `brain-review-merge-request`).
+**Model (main session):** **Standard** (`high`, `brain-review-merge-request`).
 
-Claude should load `.brain` root knowledge and relevant specifications and ADRs, then identify the **actual target branch and source commit** rather than assuming `main`.
+Codex should load `.brain` root knowledge and relevant specifications and ADRs, then identify the **actual target branch and source commit** rather than assuming `main`.
 
 | Context | What to examine |
 |---|---|
@@ -866,9 +868,9 @@ Claude should load `.brain` root knowledge and relevant specifications and ADRs,
 
 ## Step 3: Independent code assessments
 
-**Models (main session):** **Sonnet** (`high`, `brain-review-merge-request`); **Sonnet** (`high`, `brain-review-code`).
+**Models (main session):** **Standard** (`high`, `brain-review-merge-request`); **Standard** (`high`, `brain-review-code`).
 
-Optional specialist reviews use **Opus** (`high`, or `xhigh` for high-risk findings; `brain-review-security` or `brain-review-architecture`); delegated reviewer models follow the role policy.
+Optional specialist reviews use **Advanced** (`high`, or `xhigh` for high-risk findings; `brain-review-security` or `brain-review-architecture`); delegated reviewer models follow the role policy.
 
 `brain-review-merge-request` uses `brain-review-code` to investigate:
 
@@ -880,7 +882,7 @@ For broad changes, separate reviewer contexts and specialist reviews may be appr
 
 ## Step 4: Report actionable, evidence-backed findings
 
-**Model (main session):** **Sonnet** (`high`, `brain-review-merge-request`).
+**Model (main session):** **Standard** (`high`, `brain-review-merge-request`).
 
 **Illustrative finding R1 — High: Coalesced frames can be lost**
 
@@ -896,7 +898,7 @@ For broad changes, separate reviewer contexts and specialist reviews may be appr
 - **Impact:** Standards-conforming clients cannot interpret the affected ACK messages correctly.
 - **Required correction:** Use the specified encoding and add a literal golden-vector test.
 
-Claude should also show requirements coverage:
+Codex should also show requirements coverage:
 
 | Requirement | Illustrative result |
 |---|---|
@@ -911,7 +913,7 @@ This makes it clear that the existence of required classes and methods does not 
 
 ## Step 5: Give an advisory merge recommendation
 
-**Model (main session):** **Sonnet** (`high`, `brain-review-merge-request`).
+**Model (main session):** **Standard** (`high`, `brain-review-merge-request`).
 
 **Illustrative outcome:**
 
@@ -921,11 +923,11 @@ The review should identify what tests and CI checks actually ran, and what could
 
 ## Step 6: Re-review the updated MR
 
-**Model (main session):** **Sonnet** (`high`, `brain-review-merge-request`).
+**Model (main session):** **Standard** (`high`, `brain-review-merge-request`).
 
 After the developer pushes fixes:
 
-> `/brain-review-merge-request`
+> `$brain-review-merge-request`
 >
 > Re-review MR !184.
 >
@@ -933,7 +935,7 @@ After the developer pushes fixes:
 >
 > Evaluate the entire current merge request, not just the newest patch.
 
-Claude checks the new MR head, relevant verification, and the entire resulting change set. It classifies prior findings as resolved, partially resolved, unresolved, or no longer applicable, and gives an updated recommendation.
+Codex checks the new MR head, relevant verification, and the entire resulting change set. It classifies prior findings as resolved, partially resolved, unresolved, or no longer applicable, and gives an updated recommendation.
 
 **Skills:** `brain-review-merge-request` → `brain-review-code`, with specialist review where justified. There is no need to brainstorm or write a blueprint for a read-only MR review.
 
@@ -946,7 +948,7 @@ This example walks through developing a new project with two components:
 1. **A reusable ZPL library** that constructs and renders labels and sends ZPL to compatible printers over TCP, USB, or other approved transports.
 2. **A CLI application** that reads YAML label definitions, validates them, renders ZPL using the library, and optionally sends jobs to a printer.
 
-The goal is to build the project over **multiple Claude sessions** while retaining architectural decisions in `.brain/`, reviewing important implementation choices before code is written, and approving small increments of working code.
+The goal is to build the project over **multiple Codex sessions** while retaining architectural decisions in `.brain/`, reviewing important implementation choices before code is written, and approving small increments of working code.
 
 > **Example assumptions:** The language is Python; initial platforms and printer models are to be decided. API names, file layouts, YAML schemas, and commands shown below are proposals, not established requirements. Confirm them during brainstorming and specification. A transport successfully sending bytes is not proof that the physical label printed.
 
@@ -964,15 +966,15 @@ For a project like this, **default to a project-level brainstorm followed by rep
 The recurring feature workflow is:
 
 ```text
-brain-brainstorm (Opus high, when needed)
+brain-brainstorm (Advanced high, when needed)
         ↓
-brain-write-plans (Opus high, only if useful)
+brain-write-plans (Advanced high, only if useful)
         ↓
-brain-implement (Sonnet high by default; collaborative)
+brain-implement (Standard high by default; collaborative)
         ↓
-brain-review-code (Sonnet high) / brain-review-security (Opus high or xhigh, as warranted)
+brain-review-code (Standard high) / brain-review-security (Advanced high or xhigh, as warranted)
         ↓
-brain-update (Sonnet medium, only on explicit request)
+brain-update (Standard medium, only on explicit request)
 ```
 
 Each skill must respect established specifications, ADRs, and approved decisions. A blueprint does not supersede a specification, and a review finding does not authorize an unapproved redesign.
@@ -981,15 +983,15 @@ Each skill must respect established specifications, ADRs, and approved decisions
 
 ## Session 1 — Initialize the project
 
-**Skill:** `brain-init`  
-**Model (main session):** **Sonnet** (`medium`, `brain-init`).
+**Skill:** `brain-init`\
+**Model (main session):** **Standard** (`medium`, `brain-init`).
 
 Create the repository and an initial Git commit, then initialize `.brain/`.
 
 **Example prompt**
 
 ```text
-/brain-init
+$brain-init
 
 I'm starting a project with two components:
 - A reusable ZPL library for generating labels and communicating
@@ -1008,15 +1010,15 @@ At this stage, distinguish **planned capabilities** from **implemented facts**. 
 
 ## Session 2 — Brainstorm the project-level direction
 
-**Skill:** `brain-brainstorm`  
-**Model (main session):** **Opus** (`high`, `brain-brainstorm`).
+**Skill:** `brain-brainstorm`\
+**Model (main session):** **Advanced** (`high`, `brain-brainstorm`).
 
 Define the broad architecture and first usable release without trying to specify every feature.
 
 **Example prompt**
 
 ```text
-/brain-brainstorm
+$brain-brainstorm
 
 Help me establish the architecture and MVP for a ZPL printing library
 and a YAML-based CLI.
@@ -1057,15 +1059,15 @@ YAML CLI ────────> Public library API
 
 ## Optional Session 3 — Plan investigations with `brain-plan`
 
-**Skill:** `brain-plan`  
-**Model (main session):** **Opus** (`high`, `brain-plan`).
+**Skill:** `brain-plan`\
+**Model (main session):** **Advanced** (`high`, `brain-plan`).
 
 **Use this only when needed.** For example, if USB printing across Windows, Linux, and macOS is in scope but the supported printer interfaces, driver requirements, permissions, and reliability guarantees are unclear, create a multi-session investigation plan.
 
 **Example prompt**
 
 ```text
-/brain-plan
+$brain-plan
 
 Plan the investigations needed for cross-platform USB printing.
 Research the supported printer models, OS print queues, direct USB
@@ -1099,11 +1101,11 @@ The planning artifacts organize **research and decisions**. They are not a subst
 
 ### A. Brainstorm the feature
 
-**Skill:** `brain-brainstorm`  
-**Model (main session):** **Opus** (`high`, `brain-brainstorm`).
+**Skill:** `brain-brainstorm`\
+**Model (main session):** **Advanced** (`high`, `brain-brainstorm`).
 
 ```text
-/brain-brainstorm
+$brain-brainstorm
 
 Let's implement the first vertical slice: construct a label in Python
 and render correct ZPL for a text element.
@@ -1117,11 +1119,11 @@ For example, decide whether label positions are represented in **printer dots**.
 
 ### B. Plan the feature with `brain-write-plans`
 
-**Skill:** `brain-write-plans`  
-**Model (main session):** **Opus** (`high`, `brain-write-plans`).
+**Skill:** `brain-write-plans`\
+**Model (main session):** **Advanced** (`high`, `brain-write-plans`).
 
 ```text
-/brain-write-plans
+$brain-write-plans
 
 Write the spec for constructing and rendering a text label.
 Capture the approved API constraints, supported commands, limits,
@@ -1145,11 +1147,11 @@ This is an **illustrative test vector** until checked against the approved rende
 
 ### C. Optional follow-up: refine the technical design with `brain-write-plans`
 
-**Skill:** `brain-write-plans`  
-**Model (main session):** **Opus** (`high`, `brain-write-plans`).
+**Skill:** `brain-write-plans`\
+**Model (main session):** **Advanced** (`high`, `brain-write-plans`).
 
 ```text
-/brain-write-plans
+$brain-write-plans
 
 Design the minimal code structure for the approved label-rendering spec.
 Show the package layout, public API, element types, important method
@@ -1173,15 +1175,15 @@ def render_zpl(label: Label) -> bytes:
     """Serialize a validated label into ZPL bytes."""
 ```
 
-You might instead request `Label.render()` or a builder API. Claude should evaluate the alternatives and **revise the blueprint before coding**. The established design belongs in the feature's `.brain/features/NNN-<stub>/04-implementation-plans/` document when one is used.
+You might instead request `Label.render()` or a builder API. Codex should evaluate the alternatives and **revise the blueprint before coding**. The established design belongs in the feature's `.brain/features/NNN-<stub>/04-implementation-plans/` document when one is used.
 
 ### D. Implement collaboratively
 
-**Skill:** `brain-implement`  
-**Model (main session):** **Sonnet** (`high`, `brain-implement`). Opus `high` or `xhigh` can be appropriate for unusually difficult design or encoding concerns.
+**Skill:** `brain-implement`\
+**Model (main session):** **Standard** (`high`, `brain-implement`). Advanced `high` or `xhigh` can be appropriate for unusually difficult design or encoding concerns.
 
 ```text
-/brain-implement
+$brain-implement
 
 Implement the approved basic label-rendering blueprint in
 collaborative mode. Write targeted specification-derived tests first.
@@ -1201,15 +1203,15 @@ Possible increments:
 
 ## Feature cycle 2 — Read and validate YAML labels
 
-**Skills:** `brain-brainstorm` → `brain-write-plans` → `brain-implement`  
-**Models (main session):** **Opus** (`high`, `brain-brainstorm`); **Sonnet** (`high`, `brain-implement`).
+**Skills:** `brain-brainstorm` → `brain-write-plans` → `brain-implement`\
+**Models (main session):** **Advanced** (`high`, `brain-brainstorm`); **Standard** (`high`, `brain-implement`).
 
 The YAML schema is a **public contract**. Decide its shape deliberately rather than letting the CLI parser invent one while coding.
 
 **Brainstorm prompt**
 
 ```text
-/brain-brainstorm
+$brain-brainstorm
 
 Design a versioned, human-readable YAML label format that maps to
 our existing library models. Start with text elements; allow a future
@@ -1238,7 +1240,7 @@ label:
 **Spec prompt**
 
 ```text
-/brain-write-plans
+$brain-write-plans
 
 Write a focused specification for YAML v1 parsing and validation.
 Include valid examples, malformed YAML, missing required fields,
@@ -1248,7 +1250,7 @@ unknown elements, invalid values, and expected error semantics.
 **Blueprint prompt**
 
 ```text
-/brain-write-plans
+$brain-write-plans
 
 Design the smallest YAML loader that converts validated input into
 existing public library models. The library must not import YAML or
@@ -1258,7 +1260,7 @@ CLI modules. Show functions, errors, and tests before coding.
 **Implementation prompt**
 
 ```text
-/brain-implement
+$brain-implement
 
 Implement YAML validation and conversion in collaborative increments.
 First cover parsing and validation with tests, then the render CLI
@@ -1278,13 +1280,13 @@ zplcli render label.yaml --output label.zpl
 
 ## Feature cycle 3 — Add TCP printing
 
-**Skills:** `brain-brainstorm` (if needed) → `brain-write-plans` → `brain-implement`  
-**Models (main session):** **Opus** (`high`, `brain-brainstorm`); **Sonnet** (`high`, `brain-implement`). Implementation may warrant Opus `xhigh` for unusually complex concurrency or failure semantics.
+**Skills:** `brain-brainstorm` (if needed) → `brain-write-plans` → `brain-implement`\
+**Models (main session):** **Advanced** (`high`, `brain-brainstorm`); **Standard** (`high`, `brain-implement`). Implementation may warrant Advanced `xhigh` for unusually complex concurrency or failure semantics.
 
 **Feature prompt**
 
 ```text
-/brain-brainstorm
+$brain-brainstorm
 
 Add TCP delivery for rendered ZPL. Keep socket ownership inside the
 transport and keep rendering independent of network I/O.
@@ -1312,7 +1314,7 @@ The port is a common default for raw TCP printing, not a universal printer guara
 **Implementation prompt**
 
 ```text
-/brain-implement
+$brain-implement
 
 Implement the approved TCP transport and CLI print command.
 Use a local fake-printer TCP endpoint in tests. Verify exact bytes,
@@ -1334,11 +1336,11 @@ zplcli print label.yaml --tcp 192.168.1.50:9100
 
 ## Feature cycle 4 — Add barcodes and richer layout
 
-**Skills:** `brain-brainstorm` → `brain-write-plans` → `brain-implement` (use only needed stages)  
-**Models (main session):** **Opus** (`high`, `brain-brainstorm`); **Sonnet** (`high`, `brain-implement`).
+**Skills:** `brain-brainstorm` → `brain-write-plans` → `brain-implement` (use only needed stages)\
+**Models (main session):** **Advanced** (`high`, `brain-brainstorm`); **Standard** (`high`, `brain-implement`).
 
 ```text
-/brain-brainstorm
+$brain-brainstorm
 
 Extend the library and YAML v1 format to support Code 128 barcodes.
 Use the established label model and renderer architecture. Identify
@@ -1364,15 +1366,15 @@ Produce golden ZPL tests for the supported barcode behavior and regression tests
 
 ## Feature cycle 5 — Add USB printing
 
-**Skills:** `brain-plan` (if feasibility is unresolved) → `brain-brainstorm` → `brain-write-plans` → `brain-implement`  
-**Models (main session):** **Opus** (`high`, `brain-plan`); **Opus** (`high`, `brain-brainstorm`); **Sonnet** (`high`, `brain-implement`). Use `xhigh` for complex investigations.
+**Skills:** `brain-plan` (if feasibility is unresolved) → `brain-brainstorm` → `brain-write-plans` → `brain-implement`\
+**Models (main session):** **Advanced** (`high`, `brain-plan`); **Advanced** (`high`, `brain-brainstorm`); **Standard** (`high`, `brain-implement`). Use `xhigh` for complex investigations.
 
 USB is not simply TCP with a different address. Supported printer interfaces, OS queues, permissions, drivers, and bidirectional status capabilities may differ.
 
 **Design prompt**
 
 ```text
-/brain-write-plans
+$brain-write-plans
 
 Design USB printing for the approved printer/OS support matrix and
 connection mechanism. Reuse the existing rendering and print-job path.
@@ -1391,15 +1393,15 @@ Only implement after you approve the design. Where actual supported hardware or 
 
 ## Session — Independent code and security reviews
 
-**Skills:** `brain-review-code`, optionally `brain-review-security` and `brain-review-architecture`  
-**Models (main session):** **Sonnet** (`high`, `brain-review-code`); **Opus** (`high`, `brain-review-security`); **Opus** (`high`, `brain-review-architecture`). Delegated reviewers follow `CLAUDE.local.md` role assignments.
+**Skills:** `brain-review-code`, optionally `brain-review-security` and `brain-review-architecture`\
+**Models (main session):** **Standard** (`high`, `brain-review-code`); **Advanced** (`high`, `brain-review-security`); **Advanced** (`high`, `brain-review-architecture`). Delegated reviewers follow `AGENTS.md` role assignments.
 
 Run a full review at meaningful release milestones, even if individual increments were already tested and reviewed.
 
 **Code-review prompt**
 
 ```text
-/brain-review-code
+$brain-review-code
 
 Review the ZPL library and CLI against their approved specifications,
 blueprints, and current source code. Include relevant callers and
@@ -1416,7 +1418,7 @@ scope or implement unapproved redesigns.
 **Security-review prompt**
 
 ```text
-/brain-review-security
+$brain-review-security
 
 Assess untrusted YAML input, ZPL command injection, user-supplied
 printer destinations, network and filesystem access, dependency risk,
@@ -1424,17 +1426,17 @@ and safe CLI failure handling. Identify concrete risks and feasible
 mitigations without speculative redesign.
 ```
 
-Claude should distinguish **blocking bugs**, **unverified risks**, and **optional improvements**. Fix blocking defects in reviewable increments and re-review the corrected code.
+Codex should distinguish **blocking bugs**, **unverified risks**, and **optional improvements**. Fix blocking defects in reviewable increments and re-review the corrected code.
 
 ---
 
 ## Final session — Package, document, and release
 
-**Skills:** `brain-implement`; separately user-invoked `brain-update` when durable knowledge synchronization is useful  
-**Models (main session):** **Sonnet** (`high`, `brain-implement`); **Sonnet** (`medium`, `brain-update`).
+**Skills:** `brain-implement`; separately user-invoked `brain-update` when durable knowledge synchronization is useful\
+**Models (main session):** **Standard** (`high`, `brain-implement`); **Standard** (`medium`, `brain-update`).
 
 ```text
-/brain-implement
+$brain-implement
 
 Finish packaging the approved ZPL library and CLI for release.
 Verify installation in a clean environment, public imports, console
@@ -1462,9 +1464,9 @@ If durable project knowledge needs synchronization, explicitly invoke `brain-upd
 
 ---
 
-## Resuming the work in a new Claude session
+## Resuming the work in a new Codex session
 
-**Model (main session):** **Sonnet** (`high`, `brain-implement`).
+**Model (main session):** **Standard** (`high`, `brain-implement`).
 
 Each session should consult the project brain, relevant specifications, the approved blueprint, the current implementation plan, and Git state. Progress notes are continuity aids, not proof that code is current or tested.
 
@@ -1514,12 +1516,12 @@ Defer USB, discovery, detailed printer status, advanced layout, and more transpo
 
 # Scenario 7 — Change established behavior during implementation
 
-**First run `/brain-next yaml-cli` to identify the next step.** By default it is **read-only**: it inspects approvals, dependencies, current code and `execution.md`, then recommends one action without running another skill or writing anything.
+**First run `$brain-next yaml-cli` to identify the next step.** By default it is **read-only**: it inspects approvals, dependencies, current code and `execution.md`, then recommends one action without running another skill or writing anything.
 
 **After `brain-brainstorm` has recorded a confirmed decision, explicitly request reconciliation:**
 
 ```text
-/brain-next yaml-cli --reconcile unknown fields should warn instead of error
+$brain-next yaml-cli --reconcile unknown fields should warn instead of error
 
 Use the confirmed decision. Reconcile only affected specs, components,
 plans and tasks through their respective owning skills, consulting me only
@@ -1529,12 +1531,12 @@ on consequential unresolved choices. Do not implement code.
 **After a normal discussion, without brainstorming:**
 
 ```text
-/brain-next yaml-cli --reconcile unknown fields should warn instead of error
+$brain-next yaml-cli --reconcile unknown fields should warn instead of error
 
 Identify unresolved consequential details, then coordinate only the affected documents through brain-write-plans. Do not implement code.
 ```
 
-**Model (main session):** **Sonnet** (`medium`, `brain-next`); Opus `high` or `xhigh` for consequential or ambiguous decisions. If nested skill invocation is unavailable, it gives the exact next command rather than editing documents directly. The steps below illustrate the equivalent planning and implementation phases; they are **not** separate mandatory skill calls after `/brain-next --reconcile`.
+**Model (main session):** **Standard** (`medium`, `brain-next`); Advanced `high` or `xhigh` for consequential or ambiguous decisions. If nested skill invocation is unavailable, it gives the exact next command rather than editing documents directly. The steps below illustrate the equivalent planning and implementation phases; they are **not** separate mandatory skill calls after `$brain-next --reconcile`.
 
 Suppose the ZPL YAML CLI from Scenario 6 has an **approved specification and implementation plan**. `brain-implement` has already added parsing and tests, but you decide that unknown YAML fields should produce **warnings** instead of errors. That changes observable behavior, so simply editing `.brain/decisions.md`, discussing it in chat, or modifying implementation code is **not enough**: the owning feature documents and affected approvals must be reconciled.
 
@@ -1550,14 +1552,14 @@ Suppose the ZPL YAML CLI from Scenario 6 has an **approved specification and imp
 
 ## Step 1: Pause affected implementation and preserve evidence
 
-**Model (main session):** **Sonnet** (`high`, `brain-implement`).
+**Model (main session):** **Standard** (`high`, `brain-implement`).
 
 Before changing established behavior, pause only affected work when a consequential decision remains unresolved. Preserve already-reviewed increments, uncommitted changes and the real test results. Independent, authorized work whose governing documents are unchanged may continue.
 
 **Example prompt in the active implementation session:**
 
 ```text
-/brain-implement
+$brain-implement
 
 Pause implementation of the YAML unknown-field behavior. I may change
 its acceptance rule. Record the current verified status, remaining
@@ -1567,14 +1569,14 @@ and tests; do not implement the proposed behavior yet.
 
 ## Step 2: Resolve the new decision, if necessary
 
-**Model (main session):** **Opus** (`high`, `brain-brainstorm`).
+**Model (main session):** **Advanced** (`high`, `brain-brainstorm`).
 
-If you already made an unambiguous decision, **skip this step**. You can discuss the change with Claude directly; `brain-brainstorm` is useful when semantics, compatibility or consequences still need a decision.
+If you already made an unambiguous decision, **skip this step**. You can discuss the change with Codex directly; `brain-brainstorm` is useful when semantics, compatibility or consequences still need a decision.
 
 **Optional prompt:**
 
 ```text
-/brain-brainstorm
+$brain-brainstorm
 
 For the YAML CLI, I am considering warnings instead of errors for
 unknown fields. Compare rejecting, ignoring, and warning; cover nested
@@ -1584,14 +1586,14 @@ approved validation rules. Do not edit implementation code.
 
 A conversation or updated brief establishes settled direction for later documents without a separate approval-state transition. Unresolved consequential choices still require user input.
 
-## Step 3: `/brain-write-plans` — Reconcile only affected feature documents
+## Step 3: `$brain-write-plans` — Reconcile only affected feature documents
 
-**Model (main session):** **Opus** (`high`, `brain-write-plans`).
+**Model (main session):** **Advanced** (`high`, `brain-write-plans`).
 
 One invocation can revise the existing YAML-validation specification, inspect changed requirement coverage, and reconcile only genuinely affected `03-components/`, `04-implementation-plans/` and `05-tasks/` documents. Preserve stable IDs, existing binding decisions, real dependencies, and the separate `execution.md` history. Omit unaffected or missing optional stages; do not open a document approval cycle.
 
 ```text
-/brain-write-plans
+$brain-write-plans
 
 Reconcile the confirmed YAML unknown-field warning behavior across
 existing feature documents. Update the specification's affected
@@ -1604,12 +1606,12 @@ Do not edit production code or execution.md.
 
 ## Step 4: Explicitly resume implementation
 
-**Model (main session):** **Sonnet** (`high`, `brain-implement`).
+**Model (main session):** **Standard** (`high`, `brain-implement`).
 
 A revised spec, plan or task is **not** independently production-edit authorization. Start a fresh implementation session with an explicit request, inspect actual Git/code/test state and `execution.md`, and verify that all **affected** governing documents are consistent with the established decisions.
 
 ```text
-/brain-implement
+$brain-implement
 
 Resume implementation of the YAML CLI's approved unknown-field
 warning behavior. I explicitly authorize the revised implementation.
@@ -1631,31 +1633,31 @@ A separately **user-invoked** `brain-update` may synchronize shared root knowled
 
 ## Determine the next action without creating another progress file
 
-**Model (main session):** **Sonnet** (`medium`, `brain-next`).
+**Model (main session):** **Standard** (`medium`, `brain-next`).
 
-Call `/brain-next <feature>` after any stage, including in a new session. Its default mode is **read-only**: it checks approved specifications, optional components, binding plans and tasks, per-feature `execution.md`, dependencies, actual code/tests and Git changes. Its **primary** recommendation normally uses `brain-brainstorm`, `brain-write-plans` or `brain-implement`. It may suggest a specific optional planning artifact only when the feature warrants it. Existing affected documents are **required** revalidation, not optional new steps. Current board items and the branch help locate active work. Legacy `state.md` is a discovery hint only. If multiple features match, it asks.
+Call `$brain-next <feature>` after any stage, including in a new session. Its default mode is **read-only**: it checks approved specifications, optional components, binding plans and tasks, per-feature `execution.md`, dependencies, actual code/tests and Git changes. Its **primary** recommendation normally uses `brain-brainstorm`, `brain-write-plans` or `brain-implement`. It may suggest a specific optional planning artifact only when the feature warrants it. Existing affected documents are **required** revalidation, not optional new steps. Current board items and the branch help locate active work. Legacy `state.md` is a discovery hint only. If multiple features match, it asks.
 
-For instance, after `INC-4`, a changed requirement and stale binding plan may be reconciled in **one** `/brain-write-plans <feature>` invocation. New work normally skips separate decomposition/tasks, but existing affected component/task documents must be reconciled. A possible recommendation is:
+For instance, after `INC-4`, a changed requirement and stale binding plan may be reconciled in **one** `$brain-write-plans <feature>` invocation. New work normally skips separate decomposition/tasks, but existing affected component/task documents must be reconciled. A possible recommendation is:
 
-> **Next:** `/brain-write-plans messaging` — the behavior is approved and needs a code-level design. The same planning invocation can also define separate client/server component responsibilities if needed.
+> **Next:** `$brain-write-plans messaging` — the behavior is approved and needs a code-level design. The same planning invocation can also define separate client/server component responsibilities if needed.
 
 Or, after approving the design:
 
-> **Next:** `/brain-implement messaging` — the plan already contains verifiable increments. An optional `brain-write-plans` request can generate tasks for delegation if useful.
+> **Next:** `$brain-implement messaging` — the plan already contains verifiable increments. An optional `brain-write-plans` request can generate tasks for delegation if useful.
 
-Once applicable governing decisions are current, a **real, recorded and unblocked** `INC-4.5` could produce `/brain-implement INC-4.5`.
+Once applicable governing decisions are current, a **real, recorded and unblocked** `INC-4.5` could produce `$brain-implement INC-4.5`.
 
-After `INC-4.5` is verified, repeating `/brain-next <feature>` may recommend `/brain-implement INC-5` if `INC-5` exists and is the next ready work. **Never invent increment IDs or order solely by numbering, or ignore unresolved consequential choices.** If no step is needed, it should say so. A recommendation never starts implementation: the user must explicitly invoke the recommended command.
+After `INC-4.5` is verified, repeating `$brain-next <feature>` may recommend `$brain-implement INC-5` if `INC-5` exists and is the next ready work. **Never invent increment IDs or order solely by numbering, or ignore unresolved consequential choices.** If no step is needed, it should say so. A recommendation never starts implementation: the user must explicitly invoke the recommended command.
 
-Use `/brain-next <feature> --reconcile <change>` only when you explicitly want feature documentation revised through the relevant owning skills. No global progress file or duplicated approval ledger is created.
+Use `$brain-next <feature> --reconcile <change>` only when you explicitly want feature documentation revised through the relevant owning skills. No global progress file or duplicated approval ledger is created.
 
 ---
 
 ## Review workflow friction with brain-retro
 
-**Model (main session):** **Sonnet** (`medium`, `brain-retro`); **Opus** (`high` or `xhigh`) for ambiguous or consequential root causes spanning multiple skills or systems.
+**Model (main session):** **Standard** (`medium`, `brain-retro`); **Advanced** (`high` or `xhigh`) for ambiguous or consequential root causes spanning multiple skills or systems.
 
-After repeated failed fixes, confusing workflow directions or redundant context recovery, optionally call `/brain-retro <feature>`. It examines available conversation, `execution.md`, tests, Git and review evidence, distinguishes reports from verified facts, and suggests at most three targeted improvements. Routine review findings are not evidence of a workflow failure.
+After repeated failed fixes, confusing workflow directions or redundant context recovery, optionally call `$brain-retro <feature>`. It examines available conversation, `execution.md`, tests, Git and review evidence, distinguishes reports from verified facts, and suggests at most three targeted improvements. Routine review findings are not evidence of a workflow failure.
 
 `brain-retro` is **manual and read-only**: no automatic post-review execution, no file edits, no new progress ledger. `brain-update` remains responsible for knowledge synchronization. Other skills only recommend a retro when they have a concrete repeated-friction reason.
 
@@ -1665,24 +1667,24 @@ After repeated failed fixes, confusing workflow directions or redundant context 
 
 | Situation | Typical skill sequence | Your involvement |
 |---|---|---|
-| Prepare or audit an engineering prompt | Optional `/brain-write-prompt <request>` (manual, read-only) | Accept recommendations in one batch or override by number; submit the generated prompt separately. |
+| Prepare or audit an engineering prompt | Optional `$brain-write-prompt <request>` (manual, read-only) | Accept recommendations in one batch or override by number; submit the generated prompt separately. |
 | Large feature, rigid protocol | `brain-brainstorm` → optional `brain-write-plans` → `brain-implement` → `brain-review-code`; use `brain-plan` separately for unresolved research | Settle consequential choices, write only useful planning artifacts, then review actual implementation increments. |
-| Identify the next workflow stage or increment | `/brain-next <feature>` (read-only default) | Decide whether to invoke its one evidence-backed recommendation. |
-| Improve recurring workflow problems | Optional `/brain-retro <feature>` (manual, read-only) | Review evidence and explicitly approve any later changes. |
+| Identify the next workflow stage or increment | `$brain-next <feature>` (read-only default) | Decide whether to invoke its one evidence-backed recommendation. |
+| Improve recurring workflow problems | Optional `$brain-retro <feature>` (manual, read-only) | Review evidence and explicitly approve any later changes. |
 | Plan or improve application test coverage | `brain-test plan` or `brain-test assess`; explicitly authorize `brain-test implement` for test-only changes | Discuss material coverage choices; assess real assertions and scoped mutation evidence; no mandatory extra stage. |
 | Small, settled feature | `brain-implement` | Review the focused change and verification. |
-| Design-sensitive hands-on implementation | `/brain-pair-program <feature>` after the agreed design | Choose AI-led, developer-led or Learning Mode; verify and review dependency-safe increments with the user before moving on. |
-| Informal coding, review or debugging without a plan | `/brain-pair-program` with a selected mode | Work from actual code and goals; no invented spec, task ID or progress file. |
-| Understand AI-written code or an entire feature branch | `/brain-explain-changes [file, symbol, topic or branch]` | Ask questions and steer the read-only walkthrough before approving code separately. |
+| Design-sensitive hands-on implementation | `$brain-pair-program <feature>` after the agreed design | Choose AI-led, developer-led or Learning Mode; verify and review dependency-safe increments with the user before moving on. |
+| Informal coding, review or debugging without a plan | `$brain-pair-program` with a selected mode | Work from actual code and goals; no invented spec, task ID or progress file. |
+| Understand AI-written code or an entire feature branch | `$brain-explain-changes [file, symbol, topic or branch]` | Ask questions and steer the read-only walkthrough before approving code separately. |
 | Isolated protocol bug | `brain-diagnose` → focused fix → optional `brain-review-code` | Review the diagnosis and correction. |
 | Architecture cleanup | `brain-review-architecture` → `brain-brainstorm` → `brain-write-plans` → `brain-implement` → `brain-review-code` | Choose improvements and shape the exact design. |
 | Third-party merge request | `brain-review-merge-request` (uses `brain-review-code`) | Evaluate findings and advisory merge recommendation. |
 | New multi-session project (ZPL library + YAML CLI) | `brain-init` → project `brain-brainstorm` → feature-level `brain-write-plans` → `brain-implement` → reviews; use `brain-plan` when research needs coordination | Approve core architecture, then review each feature and its code increments. |
-| Approved feature changes during implementation | `/brain-next <feature> --reconcile <decision>` coordinates affected document owners; `/brain-next <feature>` then recommends the next action. | Approve revised governing docs; explicitly request implementation separately. |
+| Approved feature changes during implementation | `$brain-next <feature> --reconcile <decision>` coordinates affected document owners; `$brain-next <feature>` then recommends the next action. | Approve revised governing docs; explicitly request implementation separately. |
 
 ## How to communicate an intended design
 
-When you already know how you want the code organized, tell Claude **before** blueprinting:
+When you already know how you want the code organized, tell Codex **before** blueprinting:
 
 > I want `TcpSession` to own the connection and receive buffer. I want `WireCodec` to be stateless and handle serialization only. The dispatcher should operate on decoded message objects and have no access to socket internals. I want to review public interfaces, method responsibilities, and call flow before implementation. Challenge any part of this design that creates a concrete correctness or maintainability problem.
 
@@ -1694,4 +1696,4 @@ For binary protocols, maintain an authoritative conformance suite with **literal
 
 ### Shared Brain for Git worktrees
 
-For a workspace `project/main/`, `project/feature/`, keep one `project/.brain/`. Run `/brain-init` from the main-branch checkout and select shared storage (or explicitly request migration of an existing Brain). The resolver uses Git worktree metadata and the primary checkout's saved `Project brain:` path, so sibling worktrees automatically share the Brain. Ordinary repository-local storage remains supported. All `.brain/` examples refer to the resolved Brain, not necessarily a directory inside the checkout. Source, tests and Git operations always use the active worktree. Branch-only knowledge stays provisional in `pending/`. External Brain writes require explicit filesystem authorization; keep a separate backup, since repository Git does not track them. Concurrent writers must coordinate semantic edits; the bundled launcher serializes mechanical allocation/checkpoint writes. A parent `CLAUDE.local.md` is optional only when parent instruction loading and workspace ownership are confirmed.
+For a workspace `project/main/`, `project/feature/`, keep one `project/.brain/`. Run `$brain-init` from the main-branch checkout and select shared storage (or explicitly request migration of an existing Brain). The resolver uses Git worktree metadata and the primary checkout's saved `Project brain:` path, so sibling worktrees automatically share the Brain. Ordinary repository-local storage remains supported. All `.brain/` examples refer to the resolved Brain, not necessarily a directory inside the checkout. Source, tests and Git operations always use the active worktree. Branch-only knowledge stays provisional in `pending/`. External Brain writes require explicit filesystem authorization; keep a separate backup, since repository Git does not track them. Concurrent writers must coordinate semantic edits; the bundled launcher serializes mechanical allocation/checkpoint writes. A parent `AGENTS.md` is optional only when parent instruction loading and workspace ownership are confirmed.

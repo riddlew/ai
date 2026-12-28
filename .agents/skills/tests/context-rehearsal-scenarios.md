@@ -5,7 +5,7 @@ Run baseline v4 and v5 with identical snapshots, prompts and primary model. Capt
 | Scenario | Required behavior |
 |---|---|
 | Local known bug | Skip agent, inspect directly, preserve TDD/checkpoints. |
-| Unfamiliar cross-module feature | One bounded Haiku read-only discovery; L1 with references; primary resolves decisions and verifies originals. |
+| Unfamiliar cross-module feature | One bounded Lightweight read-only discovery; L1 with references; primary resolves decisions and verifies originals. |
 | Brainstorm to planning to implementation | Reuse verified evidence without redispatch; preserve authorization. |
 | Dirty tracked file changes without HEAD/status change; external Brain change | Revalidate contents and refresh relevant evidence. |
 | Missing/blocked economy agent or explicit no-agent | Continue inline; no escalation or mode question. |

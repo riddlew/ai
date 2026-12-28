@@ -14,7 +14,7 @@ class BoardWorkflow(unittest.TestCase):
             self.assertIn('Pre-existing local changes', template)
             self.assertNotIn('## current focus', template.lower())
             self.assertNotIn('## task status', template.lower())
-        policy = (ROOT/'brain-init/references/CLAUDE.local.md').read_text()
+        policy = (ROOT/'brain-init/references/brain-policy.md').read_text()
         for term in ('no-document request', 'board/items/', 'Verify native delivery',
                      'Read-only participants', 'Never poll'):
             self.assertIn(term, policy)

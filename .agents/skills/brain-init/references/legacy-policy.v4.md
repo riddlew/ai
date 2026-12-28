@@ -17,7 +17,7 @@ For decision tradeoffs and review discipline, consult `brain-init/references/eng
 
 **Private notes boundary:** `.brain/.notes/` is user-owned and outside Brain knowledge, discovery, and maintenance. Never list, search, scan, read, index, summarize, copy, sync, edit, move, or delete anything inside it by default. Read specified notes **only when the user explicitly requests it**; authorization to read never authorizes modification. Exclude this subtree from broad file traversal, context maps, inventories, and subagent context. Do not treat notes as governing requirements or project facts without explicit user direction.
 
-Locate **one** Brain (must contain `00_index.md`) in order: explicitly supplied valid location; saved `Project brain:` path; current worktree's `.brain/`; main checkout's `.brain/` in a linked worktree. If none exists, follow the active skill's no-brain policy and mention `/brain-init` once.
+Locate **one** Brain (must contain `00_index.md`) in order: explicitly supplied valid location; saved `Project brain:` path; current worktree's `.brain/`; main checkout's `.brain/` in a linked worktree. If none exists, follow the active skill's no-brain policy and mention `$brain-init` once.
 
 **Read context based on the actual task, not a mandatory context-map maintenance ritual:**
 
@@ -70,17 +70,17 @@ Skills refer to "standard tier" and "strongest tier"; this table is the only pla
 
 | Role | Tier | Model today |
 |---|---|---|
-| Task implementer, task reviewer, scoped re-review, spec, ticket-set, blueprint, and impl plan builder reviews | standard | Sonnet |
-| Fix-round 4–5 implementer, final reviewer, final fix pass | strongest | Opus |
-| Main session: brainstorming, writing specs, collaborative blueprints, architecture review | strongest | Opus |
-| Main session: coordinating subagent-driven mode | standard | Sonnet |
-| `brain-review-code` delegated assessment subagents | standard | Sonnet |
-| `brain-test-skill` test agents, unless the role under test is strongest tier | standard | Sonnet |
+| Task implementer, task reviewer, scoped re-review, spec, ticket-set, blueprint, and impl plan builder reviews | standard | Standard |
+| Fix-round 4–5 implementer, final reviewer, final fix pass | strongest | Advanced |
+| Main session: brainstorming, writing specs, collaborative blueprints, architecture review | strongest | Advanced |
+| Main session: coordinating subagent-driven mode | standard | Standard |
+| `brain-review-code` delegated assessment subagents | standard | Standard |
+| `brain-test-skill` test agents, unless the role under test is strongest tier | standard | Standard |
 
 Rules:
 - Every subagent dispatch names its model explicitly, using this table.
 - When a `brain-` skill starts, suggest switching only on a clear mismatch, say so once, and continue either way:
-  - Sonnet while brainstorming, writing a spec, collaboratively designing a blueprint, or reviewing architecture → suggest `/model opus`.
-  - Opus while coordinating subagent-driven mode → suggest `/model sonnet`.
+  - Standard while brainstorming, writing a spec, collaboratively designing a blueprint, or reviewing architecture → suggest selecting the strongest available model.
+  - Advanced while coordinating subagent-driven mode → suggest selecting the default coding model.
 - Inline implementation gets no suggestion (task difficulty varies); the inline final fix pass runs on the session model.
 - To change models later, edit only this table.

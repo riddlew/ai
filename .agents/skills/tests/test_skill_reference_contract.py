@@ -4,11 +4,31 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = tuple(sorted(ROOT.glob("brain-*/SKILL.md")))
-SKILL_REF = re.compile(r"\$\{CLAUDE_SKILL_DIR\}/((?:\.\./)*[\w./-]+\.(?:md|py|sh|js|cjs|html))")
+SKILLS = tuple(sorted(ROOT.glob("*/SKILL.md")))
+SKILL_REF = re.compile(r"\$\{SKILL_DIR\}/((?:\.\./)*[\w./-]+\.(?:md|py|sh|js|cjs|html))")
 
 
 class SkillReferenceContract(unittest.TestCase):
+    def test_codex_packaging(self):
+        self.assertEqual(24, len(SKILLS))
+        manual = {"brain-next", "brain-compact", "brain-retro", "brain-distill-content",
+                  "brain-review-merge-request", "brain-update", "brain-write-prompt", "write-human"}
+        for path in SKILLS:
+            name = path.parent.name
+            with self.subTest(skill=name):
+                header, body = path.read_text().split("\n---\n", 1)
+                self.assertIn(f"name: {name}\n", header)
+                self.assertIn("description: ", header)
+                self.assertFalse(set(re.findall(r"^([a-z-]+):", header, re.M)) -
+                                 {"name", "description", "license"})
+                config = (path.parent / "agents/openai.yaml").read_text()
+                self.assertIn(f"default_prompt: Use ${name} ", config)
+                self.assertIn("short_description: ", config)
+                self.assertEqual(name in manual, "allow_implicit_invocation: false" in config)
+                self.assertEqual(name in manual, "Use only on explicit user request." in body)
+                self.assertNotIn("$ARGUMENTS", body)
+                self.assertNotIn(".claude/", body)
+
     def test_init_policy_replacement_contract(self):
         skill = (ROOT / "brain-init/SKILL.md").read_text()
         details = (ROOT / "brain-init/references/init-details.md").read_text()

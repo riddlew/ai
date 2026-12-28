@@ -45,7 +45,7 @@ class DeterministicCliContract(unittest.TestCase):
                        "--at", "2026-01-01", "--revision", "a"*40, *common)
                 ignored = subprocess.run(["git", "-C", str(repo),
                                           "check-ignore", "-q",
-                                          "CLAUDE.local.md"], check=False)
+                                          "AGENTS.md"], check=False)
                 self.assertEqual(ignored.returncode, 0,
                                  "untracked personal policy must be excluded even when Brain is tracked")
                 first = snapshot(repo)
@@ -195,7 +195,7 @@ class DeterministicCliContract(unittest.TestCase):
                        "--brain", repo / ".brain", "--tracking", "ignored",
                        "--revision", "a"*40, "--at", "2026-01-01",
                        "--apply", "--authorized-root", repo)
-                for relative in (".brain/", "CLAUDE.local.md"):
+                for relative in (".brain/", "AGENTS.md"):
                     outcome = subprocess.run(["git", "-C", str(repo),
                                               "check-ignore", "-q", relative],
                                              check=False)
@@ -204,6 +204,8 @@ class DeterministicCliContract(unittest.TestCase):
                     ["git", "-C", str(repo), "rev-parse",
                      "--path-format=absolute", "--git-common-dir"],
                     text=True).strip()) / "info/exclude"
+                nested = subprocess.run(["git", "-C", str(repo), "check-ignore", "-q", "src/AGENTS.md"])
+                self.assertEqual(nested.returncode, 1)
                 initial = exclude.read_text()
                 invoke(runtime, "init", "--repo", repo,
                        "--brain", repo / ".brain", "--tracking", "ignored",
@@ -218,13 +220,15 @@ class DeterministicCliContract(unittest.TestCase):
                 repo = Path(temp)
                 subprocess.run(["git", "init", "-q", str(repo)], check=True)
                 brain = repo / ".brain"
-                policy = repo / "CLAUDE.local.md"
+                policy = repo / "AGENTS.md"
                 policy.write_text("# Local project instructions\nKeep this custom rule.\n")
                 args = ("init", "--brain", brain, "--repo", repo,
                         "--tracking", "tracked", "--at", "2026-01-01",
                         "--revision", "a"*40, "--save-location",
                         "--apply", "--authorized-root", repo)
                 invoke(runtime, *args)
+                ignored = subprocess.run(["git", "-C", str(repo), "check-ignore", "-q", "AGENTS.md"])
+                self.assertEqual(ignored.returncode, 1, "do not hide existing project instructions")
                 current = policy.read_text()
                 expected = "Project brain: " + str(brain.resolve())
                 self.assertEqual(current.count(expected), 1)
@@ -525,7 +529,7 @@ class DeterministicCliContract(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertFalse((linked / ".brain").exists(),
                                  "unauthorized Git exclude must not leave a partial Brain")
-                self.assertFalse((linked / "CLAUDE.local.md").exists(),
+                self.assertFalse((linked / "AGENTS.md").exists(),
                                  "preflight must run before installing a policy")
 
 

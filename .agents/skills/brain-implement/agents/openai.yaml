@@ -1,0 +1,4 @@
+interface:
+  display_name: Brain Implement
+  short_description: Implement and verify an authorized change
+  default_prompt: Use $brain-implement to implement and verify an authorized change.

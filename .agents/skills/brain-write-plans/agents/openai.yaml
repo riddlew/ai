@@ -1,0 +1,4 @@
+interface:
+  display_name: Brain Write Plans
+  short_description: Turn decisions into scoped implementation plans
+  default_prompt: Use $brain-write-plans to turn decisions into scoped implementation plans.

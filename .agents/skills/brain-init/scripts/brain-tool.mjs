@@ -40,10 +40,10 @@ function init(o){let b=brain(o),repo=full(o.repo||'.'),mode=o.tracking||'ignored
  for(let [f,p] of guides)if(!index.split('\n').some(l=>l.startsWith('| '+tick+f+tick+' |')))index+='| '+tick+f+tick+' | '+p+' | reference |\n';
  let items=[];for(let [f] of guides){let p=path.join(b,f),bundled=read(path.join(refs,f));if(exists(p)&&read(p)!==bundled)console.log('REVIEW existing '+p+': differs from bundled guide; preserved');else items.push([p,bundled])}
  if(original===null)items.unshift([idx,index]);else if(original!==index){if(o.apply)fail('index needs new guide rows; review update before applying');console.log('REVIEW index guide registration (existing index differs)')}
- let policy=path.join(repo,'CLAUDE.local.md'),bundled=read(path.join(refs,'CLAUDE.local.md')),append=null,saved='Project brain: '+b;
+ let policy=path.join(repo,'AGENTS.md'),bundled=read(path.join(refs,'brain-policy.md')),append=null,saved='Project brain: '+b;
  if(exists(policy)){
    let current=read(policy);
-   if(current!==bundled)console.log('REVIEW existing CLAUDE.local.md; preserve custom policy');
+   if(current!==bundled)console.log('REVIEW existing AGENTS.md; preserve custom policy');
    if(o['save-location']){
      let lines=current.split('\n').filter(x=>x.startsWith('Project brain:'));
      if(lines.length>1||(lines.length===1&&lines[0]!==saved))fail('conflicting saved Project brain location; review before applying');
@@ -54,7 +54,7 @@ function init(o){let b=brain(o),repo=full(o.repo||'.'),mode=o.tracking||'ignored
  let ok=(...args)=>cp.spawnSync('git',['-C',repo,...args],{stdio:'ignore'}).status===0;
  let entries=[];
  if(mode==='ignored'&&b===path.join(repo,'.brain')&&!ok('check-ignore','-q','--','.brain/'))entries.push('.brain/');
- if(!ok('ls-files','--error-unmatch','--','CLAUDE.local.md')&&!ok('check-ignore','-q','--','CLAUDE.local.md'))entries.push('CLAUDE.local.md');
+ if(!exists(policy)&&!ok('ls-files','--error-unmatch','--','AGENTS.md')&&!ok('check-ignore','-q','--','AGENTS.md'))entries.push('/AGENTS.md');
  let exclude=null;
  if(entries.length&&o.apply){let common=full(git(repo,'rev-parse','--path-format=absolute','--git-common-dir'));exclude=path.join(common,'info','exclude');scope(exclude,o)}
  changes(items,o);

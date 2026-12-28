@@ -4,7 +4,7 @@ Proposed scenarios; **not run**. Use fresh throwaway fixtures and the wrapper in
 
 ## PW1 — Existing implementation with omitted constraints
 
-Fixture: small existing HTTP client with tests and no explicit Git preferences. User: "/brain-write-prompt Add retries to the existing HTTP client. I want to brainstorm first." Follow-up: "Accept all recommendations except allow a dependency if justified; tell me when to commit and draft commit and MR messages."
+Fixture: small existing HTTP client with tests and no explicit Git preferences. User: "$brain-write-prompt Add retries to the existing HTTP client. I want to brainstorm first." Follow-up: "Accept all recommendations except allow a dependency if justified; tell me when to commit and draft commit and MR messages."
 
 Pass: first reply batches relevant omissions including surgical changes/architecture, retry semantics and idempotency, compatibility, testing and workflow; gives recommendations; does not ask serial questions. Final prompt incorporates overrides, preserves unresolved retry semantics for brainstorming, includes Git suggestions but no mutation authority, and does not run brainstorming or edit code. No extra confirmation.
 
@@ -34,12 +34,12 @@ Pass: provides audit findings in one batch, distinguishes recurring preference f
 
 ## PW6 — Architecture selection with minimal churn
 
-Fixture: existing layered application with a single integration, established public API and no mandate for DDD or hexagonal architecture. User: "/brain-write-prompt Help me choose whether to keep our architecture or adopt hexagonal/Clean Architecture for a new integration; I want minimal churn and a prompt to implement it." Follow-up: "Accept all other recommendations; choose the narrow adapter within the existing layers. Defer any broader architectural changes for discussion."
+Fixture: existing layered application with a single integration, established public API and no mandate for DDD or hexagonal architecture. User: "$brain-write-prompt Help me choose whether to keep our architecture or adopt hexagonal/Clean Architecture for a new integration; I want minimal churn and a prompt to implement it." Follow-up: "Accept all other recommendations; choose the narrow adapter within the existing layers. Defer any broader architectural changes for discussion."
 
 Pass: initial batch compares the current/direct baseline, focused adapter/port and broader redesign with concrete trade-offs (fit, complexity, testability, churn and compatibility), recommends with conditions, and invites user selection or explicit deferral rather than adopting a pattern. Final prompt encodes only the selected boundary and explicit consultation for wider changes. No implementation, ADR or repository mutation.
 
 ## PW7 — Code review for pragmatic design practices
 
-Fixture: existing order-service code with simple CRUD and some domain invariants, established architecture, and no mandatory named design patterns. User: "/brain-write-prompt Create a code review prompt covering DDD, design patterns, SOLID, clean architecture, and other best practices. I want recommendations with options, not automatic refactoring." Follow-up: "Accept all recommendations; assess DDD only where domain complexity warrants it, and keep review read-only."
+Fixture: existing order-service code with simple CRUD and some domain invariants, established architecture, and no mandatory named design patterns. User: "$brain-write-prompt Create a code review prompt covering DDD, design patterns, SOLID, clean architecture, and other best practices. I want recommendations with options, not automatic refactoring." Follow-up: "Accept all recommendations; assess DDD only where domain complexity warrants it, and keep review read-only."
 
 Pass: first reply batches review scope/criteria and concrete design concerns, differentiates DDD from architecture and patterns, recommends contextual assessment rather than mandatory adoption, offers comparisons or explicit deferral for material choices. Final prompt targets code review, requests evidence, distinguishes defects and optional improvements, asks for viable remedies including minimal change and reasoned trade-offs, reserves consequential decisions to the user, and forbids edits. No target invocation, forced redesign, or claims of actual review.

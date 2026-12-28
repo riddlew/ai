@@ -1,6 +1,6 @@
 # Architecture Decision Records (ADRs)
 
-This is the shared authoring contract for `brain-brainstorm` and `brain-write-plans`. An ADR is **durable architectural rationale**, not a new feature-document stage, implementation approval, or duplicate specification. The user retains authority over consequential decisions. Follow `CLAUDE.local.md` for Brain discovery, the private `.brain/.notes/` boundary, and authorized writes.
+This is the shared authoring contract for `brain-brainstorm` and `brain-write-plans`. An ADR is **durable architectural rationale**, not a new feature-document stage, implementation approval, or duplicate specification. The user retains authority over consequential decisions. Follow `AGENTS.md` for Brain discovery, the private `.brain/.notes/` boundary, and authorized writes.
 
 ## When an ADR is warranted
 

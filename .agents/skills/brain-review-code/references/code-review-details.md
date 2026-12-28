@@ -5,13 +5,13 @@ Open only for the conditional modes identified in the current primary skill. Thi
 
 # Code Review
 
-For a local inventory from the verified merge base to HEAD, use `sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-tool" git --repo "$REPO_ROOT" --since "$BASE_SHA"`. Discard partial output on failure. Inspect actual diffs separately.
+For a local inventory from the verified merge base to HEAD, use `sh "${SKILL_DIR}/../brain-init/scripts/brain-tool" git --repo "$REPO_ROOT" --since "$BASE_SHA"`. Discard partial output on failure. Inspect actual diffs separately.
 
-**Project context (current rule):** Follow `CLAUDE.local.md` §Project brain loading; read governing core decisions, feature evidence and related technical/source material. Search by behavior and source paths; when coverage is uncertain, broaden. Existing mandatory root/context-map instructions are superseded.
+**Project context (current rule):** Follow `AGENTS.md` §Project brain loading; read governing core decisions, feature evidence and related technical/source material. Search by behavior and source paths; when coverage is uncertain, broaden. Existing mandatory root/context-map instructions are superseded.
 
-Review a bounded change set in three assessments: **Correctness**, **Requirement fit**, and **Repository fit**. Follow `CLAUDE.local.md` for decision authority; a finding may recommend a change but does not authorize a redesign. **Read-only with respect to the reviewed code and existing project documentation:** do not edit, stage, commit, push, or apply fixes. A new durable review report is permitted only when explicitly requested or required by the invoking workflow (§7). If targeted tests create temporary artifacts, ensure they do not overwrite existing work and disclose any residual changes.
+Review a bounded change set in three assessments: **Correctness**, **Requirement fit**, and **Repository fit**. Follow `AGENTS.md` for decision authority; a finding may recommend a change but does not authorize a redesign. **Read-only with respect to the reviewed code and existing project documentation:** do not edit, stage, commit, push, or apply fixes. A new durable review report is permitted only when explicitly requested or required by the invoking workflow (§7). If targeted tests create temporary artifacts, ensure they do not overwrite existing work and disclose any residual changes.
 
-Format every finding as defined in `${CLAUDE_SKILL_DIR}/references/findings.md`.
+Format every finding as defined in `${SKILL_DIR}/references/findings.md`.
 
 ## 1. Resolve the comparison
 
@@ -115,7 +115,7 @@ Inspect only risks touched by the change. Place supported findings in the existi
 
 - **Correctness:** Trace changes to access checks and sensitive data through storage, logging, retention and external calls. Use `brain-review-security` for changed trust boundaries, privacy exposure or authorization risks that need deeper analysis. Check realistic performance and resource effects such as repeated queries, unbounded queues, blocking calls and leaked handles. Cite measurements or a concrete workload and complexity argument.
 - **Requirement fit:** Compare public behavior, defaults, migrations and configuration with user-facing documentation and established contracts. Identify stale instructions with concrete consequences. Distinguish a documentation mismatch from an unresolved requirement.
-- **Repository fit:** Inspect dependency changes for compatibility, transitive impact, new privileges and maintenance costs. Use focused `brain-review-architecture` when changed ownership, invariants or dependency direction need deeper tracing. Apply DDD, SOLID and design patterns through **Design tradeoffs and operating constraints** in `${CLAUDE_SKILL_DIR}/../brain-init/references/engineering-details.md`. Require evidence of a real cost or rule violation before recommending a change.
+- **Repository fit:** Inspect dependency changes for compatibility, transitive impact, new privileges and maintenance costs. Use focused `brain-review-architecture` when changed ownership, invariants or dependency direction need deeper tracing. Apply DDD, SOLID and design patterns through **Design tradeoffs and operating constraints** in `${SKILL_DIR}/../brain-init/references/engineering-details.md`. Require evidence of a real cost or rule violation before recommending a change.
 
 ### Re-review
 
@@ -123,7 +123,7 @@ For a follow-up, recover the prior findings and reviewed revision or working-tre
 
 For each prior finding, cite current evidence and classify it as **resolved**, **partially resolved**, **unresolved** or **no longer applicable**. When evidence is insufficient, mark it **unverifiable** and name the missing check. Separate remaining issues from new findings. Verify the fix against the current code even if the review thread is closed.
 
-Apply **Evidence after changes** in `${CLAUDE_SKILL_DIR}/../brain-test/references/testing-details.md`. Identify invalidated results, affected criteria, and any required or recommended independent retest. Report verification limits separately from the finding's status. Re-review grants no permission to edit, dispatch, approve or merge.
+Apply **Evidence after changes** in `${SKILL_DIR}/../brain-test/references/testing-details.md`. Identify invalidated results, affected criteria, and any required or recommended independent retest. Report verification limits separately from the finding's status. Re-review grants no permission to edit, dispatch, approve or merge.
 
 ## 5. Consolidate and validate
 
@@ -169,4 +169,4 @@ Do not derive an overall pass/fail verdict. If a correction requires a consequen
 
 ## 7. Optional durable report
 
-Deliver findings in the conversation by default. When the user requests a saved review or the invoking workflow explicitly needs a durable record, follow `${CLAUDE_SKILL_DIR}/references/report-storage.md` and write `.brain/reviews/code/<NN>-<short-slug>/review.md`. Include the base and reviewed revision, change-set scope, three assessments and coverage table, verification limits, and findings. Do not edit reviewed code or previous review reports. The new report is the only review-owned file written unless supporting artifacts were explicitly requested; do not invoke `brain-update` automatically. Report the saved path, or explain why it could not be saved.
+Deliver findings in the conversation by default. When the user requests a saved review or the invoking workflow explicitly needs a durable record, follow `${SKILL_DIR}/references/report-storage.md` and write `.brain/reviews/code/<NN>-<short-slug>/review.md`. Include the base and reviewed revision, change-set scope, three assessments and coverage table, verification limits, and findings. Do not edit reviewed code or previous review reports. The new report is the only review-owned file written unless supporting artifacts were explicitly requested; do not invoke `brain-update` automatically. Report the saved path, or explain why it could not be saved.

@@ -30,7 +30,7 @@ class DocumentedCommands(unittest.TestCase):
         source = (folder / ref).read_text()
         commands = re.findall(r'`(sh "[^`]+/brain-tool" [^`]+)`', source)
         command, = [cmd for cmd in commands if match in cmd]
-        inputs = dict(self.values, CLAUDE_SKILL_DIR=folder, **values)
+        inputs = dict(self.values, SKILL_DIR=folder, **values)
         # Expand quoted values as single arguments. Never execute arbitrary Markdown as shell.
         argv = [Template(arg).substitute(inputs) for arg in shlex.split(command)]
         self.assertEqual(["sh", str(ROOT / "brain-init/scripts/brain-tool")],

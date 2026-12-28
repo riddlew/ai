@@ -1,6 +1,6 @@
 """Static contracts for Brain code-review checkpoints and independent mode axes.
 
-These tests guard instruction regressions; they do not assert live Claude behavior.
+These tests guard instruction regressions; they do not assert live Codex behavior.
 """
 import unittest
 from pathlib import Path
@@ -16,7 +16,7 @@ class CollaborationReviewContract(unittest.TestCase):
     def test_implement_defines_all_three_collaboration_modes(self):
         primary = read("brain-implement/SKILL.md")
         details = read("brain-implement/references/implement-details.md")
-        policy = read("brain-init/references/CLAUDE.local.md")
+        policy = read("brain-init/references/brain-policy.md")
         for text in (primary, details):
             with self.subTest(file=text[:40]):
                 self.assertIn("Collaborative (default)", text)
@@ -62,7 +62,7 @@ class CollaborationReviewContract(unittest.TestCase):
         pair = read("brain-pair-program/SKILL.md")
         details = read("brain-pair-program/references/pair-program-details.md")
         learning = read("brain-pair-program/references/learning-mode.md")
-        policy = read("brain-init/references/CLAUDE.local.md")
+        policy = read("brain-init/references/brain-policy.md")
         for term in ("AI-led", "developer-led", "Learning Mode"):
             self.assertIn(term, pair)
         self.assertIn("**Wait** if unspecified", pair)
@@ -84,9 +84,9 @@ class CollaborationReviewContract(unittest.TestCase):
     def test_manual_sync_reserves_full_consistency_for_audit(self):
         update = read("brain-update/SKILL.md")
         detail = read("brain-update/references/update-details.md")
-        policy = read("brain-init/references/CLAUDE.local.md")
-        self.assertIn("disable-model-invocation: true", update)
-        self.assertIn("/brain-update audit", update)
+        policy = read("brain-init/references/brain-policy.md")
+        self.assertIn("Use only on explicit user request.", update)
+        self.assertIn("$brain-update audit", update)
         self.assertIn("Read every maintained knowledge root", detail)
         self.assertIn("selective by default", policy)
         self.assertIn("no other Brain skill invokes this automatically", update)

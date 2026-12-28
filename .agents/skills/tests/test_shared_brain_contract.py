@@ -96,7 +96,7 @@ class SharedBrainContract(unittest.TestCase):
         self.assertEqual(1, self.resolve(self.feature).returncode)
         self.assert_resolved(self.resolve(self.feature, "--brain", self.brain),
                              self.brain, self.feature)
-        (self.primary / "CLAUDE.local.md").write_text("Project brain: /missing-brain\n")
+        (self.primary / "AGENTS.md").write_text("Project brain: /missing-brain\n")
         self.assertEqual(1, self.resolve(self.feature).returncode)
 
     def test_external_init_and_primary_saved_path(self):
@@ -104,7 +104,7 @@ class SharedBrainContract(unittest.TestCase):
             with self.subTest(runtime=runtime):
                 external = Path(self.tmp.name).resolve() / ("external-" + runtime)
                 external.mkdir()
-                policy = self.primary / "CLAUDE.local.md"
+                policy = self.primary / "AGENTS.md"
                 if policy.exists():
                     policy.unlink()
                 args = ("init", "--repo", self.primary, "--brain", external,

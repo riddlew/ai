@@ -63,8 +63,8 @@ if [ -n "$explicit" ]; then
   chosen=$(physical "$explicit")
 else
   [ -z "$saved" ] || setting "$saved"
-  read_policy "$repo/CLAUDE.local.md"
-  [ "$repo" = "$primary" ] || read_policy "$primary/CLAUDE.local.md"
+  read_policy "$repo/AGENTS.md"
+  [ "$repo" = "$primary" ] || read_policy "$primary/AGENTS.md"
   # Only infer a parent Brain for a proven sibling layout, or an explicit
   # shared-layout request. Never adopt an arbitrary ancestor's Brain.
   sibling=$(printf '%s\n' "$worktrees" | while IFS= read -r line; do

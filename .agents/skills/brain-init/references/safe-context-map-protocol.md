@@ -4,15 +4,15 @@ This reference describes the optional scope-map workflow, **not a mandatory load
 
 # Safe selective Brain context loading
 
-The objective is to **avoid repeatedly sending unrelated Brain documents into Claude's context** while preserving applicable constraints and verified technical details. This is a conservative retrieval plan, not a replacement for inspecting source code, tests, external authoritative sources, or project instructions.
+The objective is to **avoid repeatedly sending unrelated Brain documents into Codex's context** while preserving applicable constraints and verified technical details. This is a conservative retrieval plan, not a replacement for inspecting source code, tests, external authoritative sources, or project instructions.
 
 ## Runtime and selection
 
 The bundled launcher is in the installed brain-init skill's scripts/brain-context. Run it with sh. It prefers Python 3.10+, falls back to Node.js 18+, then POSIX shell/awk/Git; no pip/npm dependencies.
 
-First locate the **single** project Brain according to CLAUDE.local.md. Determine the actual Git branch, relevant numbered feature names or unique stubs, and **all known candidate source paths** before planning. A guessed or narrowed path list is not coverage. Claude must expand paths after inspecting owners, callers, tests, configuration and related modules.
+First locate the **single** project Brain according to AGENTS.md. Determine the actual Git branch, relevant numbered feature names or unique stubs, and **all known candidate source paths** before planning. A guessed or narrowed path list is not coverage. Codex must expand paths after inspecting owners, callers, tests, configuration and related modules.
 
-    sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-context" plan \
+    sh "${SKILL_DIR}/../brain-init/scripts/brain-context" plan \
       --brain /absolute/path/to/.brain \
       --branch feature/payment-retry \
       --feature 001-payment-retry \
@@ -39,7 +39,7 @@ All task-relevant repository guidance, existing code owners, callers, tests, ext
 
 The Brain root may contain a reviewed **context-map.tsv** (UTF-8, tabs). It is a deterministic inventory, not semantic search. Generate a safe all-global starting point:
 
-    sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-context" map \
+    sh "${SKILL_DIR}/../brain-init/scripts/brain-context" map \
       --brain /absolute/path/to/.brain
 
 Example fields, with literal tab separators:

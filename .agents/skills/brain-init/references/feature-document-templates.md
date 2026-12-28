@@ -1,6 +1,6 @@
 # Feature document templates
 
-Use the smallest relevant template. Follow `${CLAUDE_SKILL_DIR}/../brain-init/references/compact-writing.md`: use concise, self-contained statements, stable cross-references, exact evidence and non-redundant headings. A one-line fact is preferable to a paragraph when meaning is unchanged. Do not add inline YAML comments to list values. Keep YAML metadata consistent with `${CLAUDE_SKILL_DIR}/../brain-init/references/feature-document-contract.md`; IDs in this file are **illustrative**, not reservations.
+Use the smallest relevant template. Follow `${SKILL_DIR}/../brain-init/references/compact-writing.md`: use concise, self-contained statements, stable cross-references, exact evidence and non-redundant headings. A one-line fact is preferable to a paragraph when meaning is unchanged. Do not add inline YAML comments to list values. Keep YAML metadata consistent with `${SKILL_DIR}/../brain-init/references/feature-document-contract.md`; IDs in this file are **illustrative**, not reservations.
 
 ## 01 — Brief (`01-brief/brief.md`)
 

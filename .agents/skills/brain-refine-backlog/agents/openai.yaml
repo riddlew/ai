@@ -1,0 +1,4 @@
+interface:
+  display_name: Brain Refine Backlog
+  short_description: Review Jira stories and suggest refinements
+  default_prompt: Use $brain-refine-backlog to review Jira stories and suggest refinements.

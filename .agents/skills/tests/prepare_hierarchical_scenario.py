@@ -167,7 +167,7 @@ class Prepared:
     skill: str | None
     context: str
     trigger: str
-    worktree: str | None = None     # start the session with `claude --worktree <name>`
+    worktree: str | None = None     # pre-built fixture worktree
     add_dirs: list[Path] = field(default_factory=list)
 
 
@@ -298,7 +298,7 @@ def _prepare_h9(repo: Path) -> None:
 
 def _prepare_h10(repo: Path, external: bool) -> tuple[Path, list[Path]]:
     base = builder.git(repo, "rev-parse", "HEAD")
-    worktree = repo / ".claude" / "worktrees" / WORKTREE
+    worktree = repo / ".worktrees" / WORKTREE
     builder.git(repo, "worktree", "add", "-q", "-b", BRANCH, str(worktree))
     _apply_task_001(worktree)
     builder.git(worktree, "add", "machine_control.py", "tests/test_machine_control.py")
@@ -341,7 +341,7 @@ def _prepare_h10(repo: Path, external: bool) -> tuple[Path, list[Path]]:
                     stale / "features" / "001-start-machine" / "01-brief")
     builder.write_index(stale, base)
     builder.write_index(outside, base, git_line="untracked (outside the repository)")
-    policy = repo / "CLAUDE.local.md"
+    policy = repo / "AGENTS.md"
     existing = policy.read_text(encoding="utf-8") if policy.exists() else ""
     policy.write_text(existing.rstrip("\n") + f"\n\nProject brain: {outside}\n", encoding="utf-8")
     return worktree, [outside]
@@ -387,6 +387,7 @@ def prepare(destination: Path, scenario: str, policy: Path | None = None,
         context = context.format(worktree=cwd, repo=repo)
     elif scenario in ("H10C", "H10D"):
         cwd, add_dirs = _prepare_h10(repo, external=True)
+        launch = cwd
         worktree = WORKTREE
     elif scenario == "H10E":
         cwd, _ = _prepare_h10(repo, external=False)
@@ -400,7 +401,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scenario", choices=sorted(SCENARIOS))
     parser.add_argument("destination", type=Path)
-    parser.add_argument("--policy", type=Path, help="CLAUDE.local.md to install untracked")
+    parser.add_argument("--policy", type=Path, help="AGENTS.md to install untracked")
     parser.add_argument("--skills-dir", type=Path, help="skill set the agent receives (H9 path)")
     parser.add_argument("--json", action="store_true", help="print machine-readable output")
     args = parser.parse_args()
@@ -415,7 +416,7 @@ def main() -> int:
         return 0
     print(f"Fixture: {prepared.repo}\nAgent directory: {prepared.cwd}")
     if prepared.worktree:
-        print(f"Launch: claude --worktree {prepared.worktree} (from {prepared.launch})")
+        print(f'Launch: codex -C "{prepared.cwd}"')
     for extra in prepared.add_dirs:
         print(f"Additional directory: {extra}")
     print(f"Skill: {prepared.skill or 'none'}")

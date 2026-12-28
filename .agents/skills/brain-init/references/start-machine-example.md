@@ -1,6 +1,6 @@
 # Worked example: StartMachine through the five document levels
 
-This is a **planning and traceability example**, not a verified software implementation. The fixture at `skills/experimental_v6/tests/fixture/hierarchical-brain/.brain/features/001-start-machine/` is synthetic. It can validate document references and coverage, but does not prove an actual TCP server accepts `StartMachine`.
+This is a **planning and traceability example**, not a verified software implementation. The fixture at `.agents/skills/tests/fixture/hierarchical-brain/.brain/features/001-start-machine/` is synthetic. It can validate document references and coverage, but does not prove an actual TCP server accepts `StartMachine`.
 
 ## Starting intent and governing decision
 
@@ -109,7 +109,7 @@ BRF-001
 Check real parent links, qualified requirement references and example coverage using:
 
 ```bash
-sh "${CLAUDE_SKILL_DIR}/../brain-init/scripts/brain-tool" validate --brain "$BRAIN_ROOT" --check-coverage
+sh "${SKILL_DIR}/../brain-init/scripts/brain-tool" validate --brain "$BRAIN_ROOT" --check-coverage
 ```
 
 When the user changes an established eligibility rule, revise the governing spec and reconcile affected components, plans and tasks only. Use focused amendments for meaningful supersession when warranted. No document approval state or parent-hash reapproval is necessary.

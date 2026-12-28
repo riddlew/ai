@@ -1,0 +1,4 @@
+interface:
+  display_name: Brain Plan
+  short_description: Organize multi-session planning work
+  default_prompt: Use $brain-plan to organize multi-session planning work.

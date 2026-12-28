@@ -24,12 +24,12 @@ Supported voice identifiers:
 Accept explicit choices in natural language or invocation parameters such as:
 
 ```text
-/write-human voice=swe mode=flexible
-/write-human voice=swe+educator mode=flexible
-/write-human voice=educator+swe mode=preserve
-/write-human voice=legal+technical-writer mode=preserve
-/write-human voice=swe+custom:"direct and conversational" mode=preserve
-/write-human voice=custom:"direct and conversational"+swe mode=preserve
+$write-human voice=swe mode=flexible
+$write-human voice=swe+educator mode=flexible
+$write-human voice=educator+swe mode=preserve
+$write-human voice=legal+technical-writer mode=preserve
+$write-human voice=swe+custom:"direct and conversational" mode=preserve
+$write-human voice=custom:"direct and conversational"+swe mode=preserve
 ```
 
 Interpret the voice value as an **ordered pair** only when a `+` separates top-level voice identifiers. A `+` within a quoted custom description belongs to that description. Custom descriptions containing spaces or `+` must be quoted or otherwise unambiguously delimited. Normalize `software-engineer` to `swe` before checking duplicates. Natural-language requests count only when they explicitly specify the requested voice(s) and mode.

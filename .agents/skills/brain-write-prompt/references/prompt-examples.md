@@ -20,7 +20,7 @@ Reply: "Accept all except #4; a new dependency can be considered if justified."
 Copy-ready result:
 
 ```text
-/brain-brainstorm
+$brain-brainstorm
 
 Explore how to add configurable retries to the existing HTTP client.
 Inspect the current implementation and callers first. Prefer surgical
@@ -78,7 +78,7 @@ Input: "Help me write a prompt to review our order service. I want to know wheth
 Illustrative decision in the same clarification batch: compare (A) reviewing against existing architecture and concrete problems only, (B) adding context-sensitive DDD, OO/functional and pattern-fit analysis without requiring adoption, or (C) evaluating larger architecture changes for a separate future decision. Recommend B because it exposes domain modeling and maintainability opportunities without mandating churn. Explain that DDD and hexagonal architecture address different concerns. Ask the user to choose; if the user chooses B:
 
 ```text
-/brain-review-code
+$brain-review-code
 
 Review the order service against actual requirements, existing architecture,
 public contracts, correctness, test coverage and maintainability. Assess

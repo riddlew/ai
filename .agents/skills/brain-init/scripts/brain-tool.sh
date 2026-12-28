@@ -168,7 +168,7 @@ init)
       printf 'REVIEW existing %s: differs from bundled guide; preserved\n' "$target"
     fi
   done
-  policy=$REPO/CLAUDE.local.md
+  policy=$REPO/AGENTS.md
   if [ "$SAVELOCATION" = 1 ]; then
     location="Project brain: $BRAIN"
     if [ -f "$policy" ]; then
@@ -185,10 +185,10 @@ init)
      ! git -C "$REPO" check-ignore -q -- .brain/ >/dev/null 2>&1; then
     exclude_entries=".brain/"
   fi
-  if ! git -C "$REPO" ls-files --error-unmatch -- CLAUDE.local.md >/dev/null 2>&1 &&
-     ! git -C "$REPO" check-ignore -q -- CLAUDE.local.md >/dev/null 2>&1; then
+  if [ ! -e "$policy" ] && ! git -C "$REPO" ls-files --error-unmatch -- AGENTS.md >/dev/null 2>&1 &&
+     ! git -C "$REPO" check-ignore -q -- AGENTS.md >/dev/null 2>&1; then
     exclude_entries="${exclude_entries}${exclude_entries:+
-}CLAUDE.local.md"
+}/AGENTS.md"
   fi
   # Check Git admin authorization before creating or installing any Brain files.
   if [ "$APPLY" = 1 ] && [ -n "$exclude_entries" ]; then
@@ -216,13 +216,13 @@ init)
   done
   if [ ! -e "$policy" ]; then
     if [ "$SAVELOCATION" = 1 ]; then
-      cp "$REFS/CLAUDE.local.md" "$tmp/policy"
+      cp "$REFS/brain-policy.md" "$tmp/policy"
       printf '\n%s\n' "$location" >> "$tmp/policy"
       put "$policy" "$tmp/policy"
-    else put "$policy" "$REFS/CLAUDE.local.md";fi
+    else put "$policy" "$REFS/brain-policy.md";fi
   else
-    if ! cmp -s "$policy" "$REFS/CLAUDE.local.md"; then
-      echo 'REVIEW existing CLAUDE.local.md; preserve custom policy'
+    if ! cmp -s "$policy" "$REFS/brain-policy.md"; then
+      echo 'REVIEW existing AGENTS.md; preserve custom policy'
     fi
     if [ "$SAVELOCATION" = 1 ] && [ "$matches" -eq 0 ]; then
       if [ "$APPLY" = 1 ]; then
@@ -275,7 +275,7 @@ doc)
     *) die "unknown kind: $KIND";;
   esac
   [ "$KIND" != brief ] || [ -z "$PARENTS" ] || die 'brief cannot have parents'
-  
+
   tmp=$(mktemp -d);trap 'rm -rf "$tmp"' 0 HUP INT TERM
   area=$BRAIN/features/$FEATURE
   : > "$tmp/ids"

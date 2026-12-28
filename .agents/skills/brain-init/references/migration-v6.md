@@ -6,7 +6,7 @@ Use this procedure only on explicit request. The first pass is read-only. Keep v
 
 1. Resolve the Brain once with `brain-tool resolve` and confirm every participating checkout sees it. Check ignored, tracked or external storage, primary checkout policy, other installed policies and any standalone Orca project root. Treat an invalid path or competing Brain as a blocker. Never enter `.notes/`, follow symlinks or copy entire directories.
 2. Inventory only managed paths and references. For every proposed change list source, destination, checksum, reason, dependent links, affected writer and unresolved conflicts. Include existing decision files, active tasks, unresolved questions, baseline changes and pending reviews. Check current Git evidence. Never infer a committed state from task names, historical status, branch names or a checkbox.
-3. Preview each policy with `python3 <brain-init>/scripts/reconcile_policy.py --policy <checkout>/CLAUDE.local.md`. Preserve saved locations and local additions. Interleaved customization needs manual review. Preview any replacements of the two installed guides separately.
+3. Preview each policy with `python3 <brain-init>/scripts/reconcile_policy.py --policy <checkout>/AGENTS.md`. Preserve saved locations and local additions. Interleaved customization needs manual review. Preview any replacements of the two installed guides separately.
 4. Produce a disposition for each material legacy fact. Keep original paths by default when links or ownership are uncertain. Never edit a producer's document for migration. Propose the smallest link repairs to the owner. Resolve competing definitions before moving anything.
 
 | Legacy data | Disposition |

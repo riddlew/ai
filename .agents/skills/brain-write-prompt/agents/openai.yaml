@@ -1,0 +1,6 @@
+interface:
+  display_name: Brain Write Prompt
+  short_description: Draft or refine an engineering prompt
+  default_prompt: Use $brain-write-prompt to draft or refine an engineering prompt.
+policy:
+  allow_implicit_invocation: false

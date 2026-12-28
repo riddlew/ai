@@ -11,14 +11,14 @@ def read(path):
 
 class ContextRehearsalContract(unittest.TestCase):
     def test_automatic_policy_and_fallback(self):
-        policy = read("brain-init/references/CLAUDE.local.md")
+        policy = read("brain-init/references/brain-policy.md")
         procedure = read("brain-init/references/context-rehearsal.md")
-        for phrase in ("**Reuse**", "**Skip**", "**Rehearse**", "Haiku",
+        for phrase in ("**Reuse**", "**Skip**", "**Rehearse**", "Lightweight",
                        "fall back inline", "No user question or new command",
                        "Explicit no-agent/inline-only instructions"):
             self.assertIn(phrase, procedure)
         self.assertIn("sole exception to explicit subagent opt-in", policy)
-        self.assertIn("| Automatic read-only context rehearsal | economy | Haiku |", policy)
+        self.assertIn("| Automatic read-only context rehearsal | economy | Lightweight |", policy)
 
     def test_worker_boundaries(self):
         procedure = read("brain-init/references/context-rehearsal.md")
@@ -41,7 +41,7 @@ class ContextRehearsalContract(unittest.TestCase):
         for name in ("brain-test", "brain-review-code", "brain-pair-program"):
             self.assertIn("automatic read-only context rehearsal", read(name + "/SKILL.md").lower())
         update = read("brain-update/SKILL.md")
-        self.assertIn("/brain-update audit", update)
+        self.assertIn("$brain-update audit", update)
         self.assertIn("dispatch subagents", update)
         self.assertIn("original sources", read("brain-init/references/safe-context-loading.md").lower())
 

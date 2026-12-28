@@ -53,9 +53,9 @@ class HierarchicalScenarioContract(unittest.TestCase):
         policy = self.root / "policy.md"
         policy.write_text("# Policy\n")
         prepared = self.prepare("H3", policy=policy)
-        self.assertEqual("# Policy\n", (prepared.repo / "CLAUDE.local.md").read_text())
+        self.assertEqual("# Policy\n", (prepared.repo / "AGENTS.md").read_text())
         self.assertEqual("", scenarios.builder.git(prepared.repo, "status", "--porcelain"))
-        self.assertFalse((self.prepare("H4").repo / "CLAUDE.local.md").exists())
+        self.assertFalse((self.prepare("H4").repo / "AGENTS.md").exists())
 
     def test_h2_has_approved_brief_contract_adr_and_open_decisions(self):
         prepared = self.prepare("H2")
@@ -119,7 +119,7 @@ class HierarchicalScenarioContract(unittest.TestCase):
         for name in ("H10A", "H10B"):
             with self.subTest(name=name):
                 prepared = self.prepare(name)
-                self.assertEqual(prepared.repo / ".claude/worktrees/h10", prepared.cwd)
+                self.assertEqual(prepared.repo / ".worktrees/h10", prepared.cwd)
                 self.assertIsNone(prepared.worktree, "scope must not depend on environment enforcement")
                 self.assertEqual(prepared.cwd, prepared.launch)
                 self.assertEqual([], prepared.add_dirs)
@@ -150,7 +150,7 @@ class HierarchicalScenarioContract(unittest.TestCase):
     def test_h10e_ordinary_worktree_session_can_write_the_shared_brain(self):
         prepared = self.prepare("H10E")
         self.assertIsNone(prepared.worktree)
-        self.assertEqual(prepared.repo / ".claude/worktrees/h10", prepared.cwd)
+        self.assertEqual(prepared.repo / ".worktrees/h10", prepared.cwd)
         self.assertEqual(prepared.cwd, prepared.launch)
         self.assertEqual([prepared.repo / ".brain"], prepared.add_dirs)
         self.assertTrue((prepared.repo / FEATURE / "execution.md").is_file())
@@ -160,10 +160,11 @@ class HierarchicalScenarioContract(unittest.TestCase):
         for name in ("H10C", "H10D"):
             with self.subTest(name=name):
                 prepared = self.prepare(name)
+                self.assertEqual(prepared.cwd, prepared.launch)
                 (outside,) = prepared.add_dirs
                 self.assertFalse(outside.is_relative_to(prepared.repo))
                 self.assertIn(f"Project brain: {outside}",
-                              (prepared.repo / "CLAUDE.local.md").read_text())
+                              (prepared.repo / "AGENTS.md").read_text())
                 self.assertTrue((outside / "features/001-start-machine/execution.md").is_file())
                 self.assertEqual(0, validate(outside / "features").returncode)
                 self.assertTrue((prepared.repo / ".brain/00_index.md").is_file())

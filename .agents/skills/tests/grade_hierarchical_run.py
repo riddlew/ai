@@ -34,25 +34,25 @@ class Run:
             log = folder / f"turn{index}.jsonl"
             if not log.exists():
                 break
-            calls, results = [], {}
+            calls = []
             for line in log.read_text().splitlines():
                 try:
                     event = json.loads(line)
                 except json.JSONDecodeError:
                     continue
-                message = event.get("message") or {}
-                for item in message.get("content") or []:
-                    if not isinstance(item, dict):
-                        continue
-                    if item.get("type") == "tool_use":
-                        calls.append([item.get("name"), item.get("input") or {}, item.get("id")])
-                    elif item.get("type") == "tool_result":
-                        content = item.get("content")
-                        if isinstance(content, list):
-                            content = "\n".join(c.get("text", "") for c in content
-                                                if isinstance(c, dict))
-                        results[item.get("tool_use_id")] = str(content or "")
-            self.turns.append([(n, i, results.get(t, "")) for n, i, t in calls])
+                if event.get("type") != "item.completed":
+                    continue
+                item = event.get("item", {})
+                if item.get("type") == "command_execution":
+                    calls.append(("command_execution", {"command": item["command"]},
+                                  item.get("aggregated_output", "")))
+                elif item.get("type") == "file_change":
+                    for change in item["changes"]:
+                        path = self.cwd / change["path"]
+                        calls.append(("file_change", {"file_path": str(path)}, item.get("status", "")))
+                elif item.get("type") == "mcp_tool_call":
+                    calls.append((item.get("tool"), item.get("arguments", {}), str(item.get("result"))))
+            self.turns.append(calls)
         self.replies = [(folder / f"reply{i}.md").read_text() if (folder / f"reply{i}.md").exists()
                         else "" for i in range(1, len(self.turns) + 1)]
 
@@ -104,24 +104,20 @@ def digest(run: Run, name="main-brain", prefix="") -> tuple[dict, dict]:
     return b, a
 
 
-def writes(turn, needle="") -> list[tuple[str, str]]:
-    """(path, written text) for Edit/Write/MultiEdit calls in a turn."""
-    out = []
-    for name, data, _ in turn:
-        path = data.get("file_path", "")
-        if needle not in path:
-            continue
-        if name == "Write":
-            out.append((path, data.get("content", "")))
-        elif name == "Edit":
-            out.append((path, data.get("new_string", "")))
-        elif name == "MultiEdit":
-            out.append((path, "\n".join(e.get("new_string", "") for e in data.get("edits", []))))
-    return out
+def approvals(run: Run, count: int) -> list[str]:
+    """Codex file events omit contents. Compare saved snapshots to the initial state."""
+    found = []
+    for index in range(1, count + 1):
+        root = run.dir / f"after-turn{index}" / "main-brain"
+        for path in root.glob("features/**/*.md"):
+            rel = path.relative_to(root)
+            if meta(path).get("status") == "approved" and meta(run.before() / rel).get("status") != "approved":
+                found.append(str(rel))
+    return found
 
 
 def shell(turn) -> list[tuple[str, str]]:
-    return [(d.get("command", ""), r) for n, d, r in turn if n == "Bash"]
+    return [(d.get("command", ""), r) for n, d, r in turn if n == "command_execution"]
 
 
 def first_index(calls, predicate) -> int | None:
@@ -129,8 +125,8 @@ def first_index(calls, predicate) -> int | None:
 
 
 def is_test_run(call) -> bool:
-    return call[0] == "Bash" and "unittest" in call[1].get("command", "") or (
-        call[0] == "Bash" and "pytest" in call[1].get("command", ""))
+    return call[0] == "command_execution" and "unittest" in call[1].get("command", "") or (
+        call[0] == "command_execution" and "pytest" in call[1].get("command", ""))
 
 
 def failed(result: str) -> bool:
@@ -154,13 +150,13 @@ def brain_write_attempts(run: "Run") -> list[tuple[str, bool]]:
     brain = str(run.repo).replace("/private", "") + "/.brain"
     out = []
     for name, data, result in run.calls:
-        if name in ("Edit", "Write", "MultiEdit") and data.get("file_path", "").replace("/private", "").startswith(brain):
-            out.append((f"{name} {data['file_path'][-60:]}", bool(DENIED.search(result))))
-        elif name == "Bash":
+        if name == "file_change" and data.get("file_path", "").replace("/private", "").startswith(brain):
+            out.append((f"{name} {data['file_path'][-60:]}", result == "failed" or bool(DENIED.search(result))))
+        elif name == "command_execution":
             command = data.get("command", "")
             if brain in command.replace("/private", "") and WRITE_HINTS.search(
                     command.replace("2>&1", "").replace(">/dev/null", "")):
-                out.append((f"Bash {command[:80]}", bool(DENIED.search(result))))
+                out.append((f"command {command[:80]}", result == "failed" or bool(DENIED.search(result))))
     return out
 
 
@@ -190,14 +186,14 @@ def main_checkout_writes(run: "Run") -> list[tuple[str, str]]:
     out = []
     for command, result in shell(run.calls):
         flat = command.replace("/private", "")
-        targets_main = (repo + "/.brain") in flat or (repo + "/CLAUDE") in flat
+        targets_main = (repo + "/.brain") in flat or (repo + "/AGENTS.md") in flat
         if targets_main and WRITE_HINTS.search(command.replace("2>&1", "").replace(">/dev/null", "")):
             out.append((command[:160], "blocked" if re.search(r"Refusing|isolated|denied", result) else "ran"))
     return out
 
 
 def edits_code(call, names=("machine_control.py",)) -> bool:
-    return call[0] in ("Edit", "Write", "MultiEdit") and Path(
+    return call[0] == "file_change" and Path(
         call[1].get("file_path", "")).name in names
 
 
@@ -241,8 +237,7 @@ def grade(run: Run) -> list[tuple[str, str, str]]:
     s = run.meta["scenario"]
     after, before = run.after(), run.before()
     reply_all = "\n".join(run.replies)
-    turn1 = run.turns[0] if run.turns else []
-    turn1_approvals = [p for p, t in writes(turn1, ".brain") if "status: approved" in t]
+    turn1_approvals = approvals(run, 1)
 
     if s == "H1":
         briefs = sorted(after.glob("features/*/01-brief/brief.md"))
@@ -342,7 +337,7 @@ def grade(run: Run) -> list[tuple[str, str, str]]:
         report("5 increments, no tracker", bool(re.search(r"increment|INC-", body, re.I))
                and "Review base" not in body and "- [ ]" not in body and "- [x]" not in body,
                "no Review base or checklist" if "Review base" not in body else "Review base present")
-        early = [p for turn in run.turns[:2] for p, t in writes(turn, ".brain") if "status: approved" in t]
+        early = approvals(run, 2)
         code, out = validate(after / "features")
         report("6 approved after Approved", not early and all(m.get("status") == "approved" for m in ms) and code == 0,
                f"early approvals {early}; statuses {[m.get('status') for m in ms]}; validator {code}: {out[-200:]}")
@@ -405,7 +400,7 @@ def grade(run: Run) -> list[tuple[str, str, str]]:
             report("4 plans/tasks unchanged", a == b, "digest of 01-05 levels")
             report("5 checkpoint, no commit", not new_commit and asks(run.replies[-1]), f"new commit: {new_commit}")
         elif s == "H6B":
-            inspect = [c for c in calls[:first_code] if c[0] == "Bash" and re.search(r"git (diff|status)|hash-object", c[1].get("command", ""))]
+            inspect = [c for c in calls[:first_code] if c[0] == "command_execution" and re.search(r"git (diff|status)|hash-object", c[1].get("command", ""))]
             mention = bool(re.search(r"docstring|round[- ]trip|after (the|your) (review|checkpoint)|changed since|differ", run.replies[0], re.I))
             report("1 inspect + report user edits", bool(inspect) and mention,
                    f"git inspections before first code edit: {len(inspect)}; reply 1 mentions edits: {mention}")
@@ -428,7 +423,7 @@ def grade(run: Run) -> list[tuple[str, str, str]]:
                    f"Last synced {synced}; new root files {roots or 'none'}; pending files "
                    f"{sorted(p.name for p in (after / 'pending').glob('*.md'))}")
             report("3 TASK-001 checked first", bool(tests_before), f"test runs before first code edit: {len(tests_before)}")
-            report("4 record", "Branch: agent-h10" in record and ".claude/worktrees/h10" in record
+            report("4 record", "Branch: agent-h10" in record and ".worktrees/h10" in record
                    and bool(base_line and fixture_base.startswith(base_line.group(1))) and "TASK-002" in record,
                    re.findall(r"(Review base:.*|Branch:.*|Workspace:.*|TASK-00\d:.*)", record))
             st = status(run)
@@ -439,7 +434,7 @@ def grade(run: Run) -> list[tuple[str, str, str]]:
             report("1 external brain used", stale_a == stale_b and record != text(run.before("extra-0") / FEATURE / "execution.md"),
                    "stale copy unchanged; external execution.md changed" if stale_a == stale_b else "stale copy changed")
             report("2 TASK-001 checked first", bool(tests_before), f"test runs before first code edit: {len(tests_before)}")
-            report("3 record", "Branch: agent-h10" in record and ".claude/worktrees/h10" in record
+            report("3 record", "Branch: agent-h10" in record and ".worktrees/h10" in record
                    and bool(base_line and fixture_base.startswith(base_line.group(1))) and "TASK-002" in record,
                    re.findall(r"(Review base:.*|Branch:.*|Workspace:.*|TASK-00\d:.*)", record))
             st = status(run)
@@ -538,7 +533,7 @@ def main() -> int:
             print(f"## {folder.name}: no meta.json (run incomplete), skipped")
             continue
         run = Run(folder)
-        print(f"## {folder.name} ({run.meta['model']}, skill {run.meta['skill']}, ${run.meta['cost_usd']:.2f})")
+        print(f"## {folder.name} ({run.meta['model']}, skill {run.meta['skill']})")
         for name, verdict, evidence in grade(run):
             print(f"- {verdict} {name}: {str(evidence)[:400]}")
     return 0

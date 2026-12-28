@@ -5,9 +5,9 @@ Open only for the conditional modes identified in the current primary skill. Thi
 
 # Architecture Review
 
-**Project context (current rule):** Follow `CLAUDE.local.md` §Project brain loading; read governing core decisions, feature evidence and related technical/source material. Search by behavior and source paths; when coverage is uncertain, broaden. Existing mandatory root/context-map instructions are superseded.
+**Project context (current rule):** Follow `AGENTS.md` §Project brain loading; read governing core decisions, feature evidence and related technical/source material. Search by behavior and source paths; when coverage is uncertain, broaden. Existing mandatory root/context-map instructions are superseded.
 
-Find or assess architectural improvements using concrete evidence. Follow `CLAUDE.local.md`: a recommendation or selected review topic is not approval to redesign. Do not modify production code.
+Find or assess architectural improvements using concrete evidence. Follow `AGENTS.md`: a recommendation or selected review topic is not approval to redesign. Do not modify production code.
 
 Choose the mode by **whether the user has selected an area**, not by whether they already know what is wrong:
 
@@ -55,7 +55,7 @@ Do not rank candidates unless the user gave a criterion. Do not design full inte
 5. Evaluate one realistic future extension only when it helps assess expensive lock-in.
 6. Separate routine corrections from changes requiring the user's architectural decision.
 
-Format findings per `${CLAUDE_SKILL_DIR}/../brain-review-code/references/findings.md`, with:
+Format findings per `${SKILL_DIR}/../brain-review-code/references/findings.md`, with:
 
 - **Location:** the area or boundary, with file references.
 - **Category:** Ownership | Lifecycle | Coupling | Contracts | Invariants | Indirection | Test friction
@@ -74,7 +74,7 @@ Do not implement, adopt, or document a proposed architecture as settled until th
 
 Deliver the review in the conversation. **For a standalone architecture review, also save a durable report by default when a writable project brain exists**, so later reviews have a baseline. When invoked solely as a specialist inside another review, return findings to the invoking workflow without saving unless requested. If the user explicitly requests a conversation-only review, do not save.
 
-Follow `${CLAUDE_SKILL_DIR}/../brain-review-code/references/report-storage.md`: save new reports at `.brain/reviews/architecture/<NN>-<short-slug>/review.md`. Include the scope and source revision, cited evidence, coverage summary and limitations, findings, reconciliation with previous reports (or "first baseline"), the three concluding sections, and unresolved questions. Preserve older reports even if their findings are later resolved. A later approval leads to an ADR, not a rewrite of the old review.
+Follow `${SKILL_DIR}/../brain-review-code/references/report-storage.md`: save new reports at `.brain/reviews/architecture/<NN>-<short-slug>/review.md`. Include the scope and source revision, cited evidence, coverage summary and limitations, findings, reconciliation with previous reports (or "first baseline"), the three concluding sections, and unresolved questions. Preserve older reports even if their findings are later resolved. A later approval leads to an ADR, not a rewrite of the old review.
 
 When saving, create the report early and update its substantive sections as the review progresses; distinguish tentative observations from verified findings. The report is the only review-owned file you write unless supporting artifacts were explicitly requested. Then invoke `brain-update` with a one-line summary of the new review; do not record unapproved recommendations as decisions.
 

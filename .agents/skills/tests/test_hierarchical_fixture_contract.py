@@ -27,7 +27,7 @@ class HierarchicalFixtureContract(unittest.TestCase):
         self.assertTrue((self.destination / ".brain" / "00_index.md").is_file())
         self.assertTrue((self.destination / ".brain" / builder.ADR_PATH).is_file())
         self.assertFalse((self.destination / ".brain" / "features").exists())
-        self.assertFalse((self.destination / "CLAUDE.local.md").exists())
+        self.assertFalse((self.destination / "AGENTS.md").exists())
 
     def test_baseline_revision_is_reproducible(self):
         other = Path(self.tmp.name) / "other"

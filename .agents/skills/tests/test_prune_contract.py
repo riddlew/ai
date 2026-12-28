@@ -157,7 +157,7 @@ class Prune(unittest.TestCase):
 
     def test_explicit_route_preserves_selection_ownership_and_cursors(self):
         skill = (SKILL / "SKILL.md").read_text()
-        for term in ("disable-model-invocation: true", "references/prune.md", "Never prune during",
+        for term in ("Use only on explicit user request.", "references/prune.md", "Never prune during",
                      "Never advance either checkpoint", "explicit user approval"):
             self.assertIn(term, skill)
         details = (SKILL / "references/prune.md").read_text()
@@ -166,4 +166,4 @@ class Prune(unittest.TestCase):
                      "estimated net token savings", "manifest.json", "divergent edits"):
             self.assertIn(term, details)
         for guide in ("README.md", "USAGE.md"):
-            self.assertIn("/brain-update prune", (ROOT / "brain-init/references" / guide).read_text())
+            self.assertIn("$brain-update prune", (ROOT / "brain-init/references" / guide).read_text())

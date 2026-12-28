@@ -4,7 +4,7 @@
 Creates a fresh repository with committed baseline code, an ignored project
 brain, and approved feature stages. Commits use a fixed identity and date, so
 the same stage always yields the same baseline revision. The collaboration
-policy (CLAUDE.local.md) is not committed: it belongs to the skill set under
+policy (AGENTS.md) is not committed: it belongs to the skill set under
 test and is written, untracked, only when ``policy`` is given. Does not run or
 grade any AI agent.
 """
@@ -138,9 +138,9 @@ def build(destination: Path, stage: str = "none", policy: Path | None = None) ->
     git(destination, "add", "machine_control.py", "tests", "README.md", "docs")
     git(destination, "commit", "-qm", "feat: machine control with StopMachine")
     revision = git(destination, "rev-parse", "HEAD")
-    exclude(destination, ".brain/", "__pycache__/", "*.pyc", "CLAUDE.local.md", ".claude/worktrees/")
+    exclude(destination, ".brain/", "__pycache__/", "*.pyc", "AGENTS.md", ".worktrees/")
     if policy is not None:
-        shutil.copyfile(policy, destination / "CLAUDE.local.md")
+        shutil.copyfile(policy, destination / "AGENTS.md")
 
     brain = destination / ".brain"
     brain.mkdir()
@@ -184,7 +184,7 @@ def main() -> int:
     parser.add_argument("destination", type=Path, help="new empty destination (must not exist)")
     parser.add_argument("--stage", choices=STAGES, default="none",
                         help="highest preapproved document layer to copy")
-    parser.add_argument("--policy", type=Path, help="CLAUDE.local.md to install untracked")
+    parser.add_argument("--policy", type=Path, help="AGENTS.md to install untracked")
     args = parser.parse_args()
     try:
         built = build(args.destination.resolve(), args.stage, args.policy)

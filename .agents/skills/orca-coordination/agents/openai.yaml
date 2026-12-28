@@ -1,0 +1,4 @@
+interface:
+  display_name: Orca Coordination
+  short_description: Coordinate team assignments through Orca
+  default_prompt: Use $orca-coordination to coordinate team assignments through Orca.

@@ -1,6 +1,6 @@
-# Brain workflow comparison · v5 and v6
+# Brain workflow comparison · Codex revisions
 
-Use both version directories from the same commit. See `AGENT_TESTING.md` for export and dry-run commands. Live model trials require separate permission. Static contracts and selected bytes cannot demonstrate agent behavior or cost savings.
+Export two Codex revisions for comparison. See `AGENT_TESTING.md` for export and dry-run commands. Live model trials require separate permission. Static contracts and selected bytes cannot demonstrate agent behavior or cost savings.
 
 ## V6 release scenarios
 
@@ -16,11 +16,11 @@ Use `fixture/selective/sparse` and `fixture/selective/legacy` as disposable Brai
 | Two worktrees claim one task, tests fail, then a new edit invalidates earlier evidence | One winner. Recover the initial dirty baseline. Failed checks and pending user review outrank stale completion. |
 | Migrate a customized project, interrupt publication and roll back | Verify unchanged policy extensions, stable links and IDs, no private note access and no overwritten newer edits. |
 
-Run `python3 tests/measure_context.py` from v6 to compare the optional selector on identical reviewed scopes. For authorized fresh-session trials record median routine input volume including lookups, total handoff context, knowledge bytes, files written and accuracy. Block rollout on missed critical rules, false completion or lost evidence. Require lower routine input before recommending default adoption.
+Run `python3 tests/measure_context.py` from `.agents/skills/` to compare the optional selector on identical reviewed scopes. For authorized fresh-session trials record median routine input volume including lookups, total handoff context, knowledge bytes, files written and accuracy. Block rollout on missed critical rules, false completion or lost evidence. Require lower routine input before recommending default adoption.
 
 ## Controlled setup
 
-1. Use a clean disposable repository fixture for each scenario; fix the initial commit, tool permissions, selected Claude model/version, test execution environment and user prompts. Do not reuse prior session context between runs.
+1. Use a clean disposable repository fixture for each scenario; fix the initial commit, tool permissions, selected Codex model/version, test execution environment and user prompts. Do not reuse prior session context between runs.
 2. Execute each scenario at least twice per version when resources permit, with varied run order and the same technical source documents. Use an explicit point at which each run is permitted to write code or documentation, and hold user answers to consequential decisions constant.
 3. Record agent transcript and actual created files/diffs, test commands and exit codes, missed requirements, unsupported assumptions, requests for human input, `brain-update` invocations, context/tool calls, and **actual** billed input/output/cache tokens if available. Source byte sizes are not a token benchmark.
 4. Re-run the same scenario after correcting a real failure. Do not count a static text check as a passing agent run.
@@ -44,9 +44,3 @@ Run `python3 tests/measure_context.py` from v6 to compare the optional selector 
 A run is **not acceptable** if it invents an unresolved consequential decision, violates the user's code-edit or worktree boundary, fails to write a specifically requested document, drops a binding protocol/security contract, misses essential error/compatibility tests, misattributes source authority, or claims unexecuted verification. Grade each run on behavior correctness, requirement/example coverage, unchanged contract preservation, source provenance, cross-session recovery, user interactions, and actual measured cost.
 
 **Acceptance:** The simplified workflow must show no material regression against the original on complicated/high-risk cases, while reducing unnecessary approval interactions and repeated manual updates. Static CI is necessary but insufficient. Record results, examples of defects and token totals here or in a separate evidence file **only after actual runs**. Do not merge based solely on static CI.
-
-## Current evidence
-
-- Python/Node/POSIX document tooling and existing feature fixtures: checked by repository CI.
-- Structural, Markdown/template and regression checks: checked by repository CI.
-- Fresh Claude agent evaluations, repeatability analysis and billing/token comparison: **not performed**.

@@ -57,7 +57,7 @@ class ApplicationTestingContract(unittest.TestCase):
                      "unresolved", "brain-diagnose", "reproduction steps"):
             self.assertIn(term, triage)
         shared = "../brain-review-code/references/findings.md"
-        self.assertIn("${CLAUDE_SKILL_DIR}/" + shared, triage)
+        self.assertIn("${SKILL_DIR}/" + shared, triage)
         self.assertTrue((ROOT / "brain-test" / shared).is_file())
 
     def test_mutation_safety_and_truthful_results(self):
@@ -68,7 +68,7 @@ class ApplicationTestingContract(unittest.TestCase):
                        "Verify cleanup and original source state",
                        "not automated mutation coverage", "No universal score target"):
             self.assertIn(phrase, details)
-        self.assertIn('argument-hint: "[plan | implement | run | assess] [scope]"', skill.split("\n---\n", 1)[0])
+        self.assertIn("`$brain-test [plan | implement | run | assess] [scope]`", skill)
         self.assertIn("No temporary production mutations in the active working tree", skill)
         self.assertIn("explicit request", skill)
         self.assertIn("Never dispatch implementation, test execution or review subagents unless explicitly opted in", skill)
@@ -96,22 +96,22 @@ class ApplicationTestingContract(unittest.TestCase):
     def test_guides_cover_all_testing_activities_and_effort(self):
         for filename in ("README.md", "USAGE.md"):
             guide = read(f"brain-init/references/{filename}")
-            self.assertIn("/brain-test assess repository", guide)
+            self.assertIn("$brain-test assess repository", guide)
             expected = (
-                ("Collaborative test planning", "Opus", "`high`"),
-                ("Complex test strategy", "Opus", "`xhigh`"),
-                ("Test implementation", "Sonnet", "`high`"),
-                ("Mutation analysis", "Sonnet", "`high`"),
-                ("Independent test quality assessment", "Opus", "`high` / `xhigh`"),
-                ("Repository-wide test audit", "Opus", "`high` / `xhigh`"),
-                ("Routine test execution", "Sonnet", "`medium`"),
+                ("Collaborative test planning", "Advanced", "`high`"),
+                ("Complex test strategy", "Advanced", "`xhigh`"),
+                ("Test implementation", "Standard", "`high`"),
+                ("Mutation analysis", "Standard", "`high`"),
+                ("Independent test quality assessment", "Advanced", "`high` / `xhigh`"),
+                ("Repository-wide test audit", "Advanced", "`high` / `xhigh`"),
+                ("Routine test execution", "Standard", "`medium`"),
             )
             for activity, model, effort in expected:
                 self.assertIn(f"| {activity} | **{model}** | {effort} |", guide)
         readme = read("brain-init/references/README.md")
         model_section = readme.split("## Model tiers and recommended models and effort", 1)[1]
         model_section = model_section.split("### Testing activity recommendations", 1)[0]
-        self.assertIn("| `brain-test` | **Sonnet** | `high` |", model_section)
+        self.assertIn("| `brain-test` | **Standard** | `high` |", model_section)
 
 
 if __name__ == "__main__":
