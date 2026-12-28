@@ -11,6 +11,18 @@ Copy the skill directories together into the matching project directory or the s
 
 Codex reads project instructions from `AGENTS.md`. Review the proposed policy changes before installing in an existing project. Both providers can use the same project Brain. If a shared Brain already contains customized guides, initialization preserves them.
 
+## Optional Codex instructions
+
+Copy each template you want to its destination, dropping only `.global` or `.example`. Adapt the sample project and preferences. If a destination already exists, merge the relevant sections to preserve your instructions and any Brain policy.
+
+| Scope | Template | Destination |
+|---|---|---|
+| Personal defaults | [AGENTS.global.md](.agents/AGENTS.global.md) | `~/.codex/AGENTS.md` (or `$CODEX_HOME/AGENTS.md`) |
+| Shared project instructions | [AGENTS.example.md](.agents/AGENTS.example.md) | `AGENTS.md` at the checkout root |
+| Personal project preferences | [AGENTS.override.example.md](.agents/AGENTS.override.example.md) | `AGENTS.override.md` at the checkout root |
+
+[Codex loads one file per directory](https://developers.openai.com/codex/guides/agents-md/). A nonempty override takes precedence, so the personal template tells Codex to read the shared file explicitly. Keep the override private by adding `/AGENTS.override.md` to Git’s `info/exclude` before creating it. Start a new session after installation.
+
 ## Local verification
 
 Run these commands inside the provider’s skills directory with Python 3.11+, Node.js 22, Git and a POSIX shell.
