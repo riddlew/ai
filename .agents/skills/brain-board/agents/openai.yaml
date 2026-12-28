@@ -1,0 +1,4 @@
+interface:
+  display_name: Brain Board
+  short_description: Manage shared work items and handoffs
+  default_prompt: Use $brain-board to manage shared work items and handoffs.

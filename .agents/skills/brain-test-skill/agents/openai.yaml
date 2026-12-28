@@ -1,0 +1,4 @@
+interface:
+  display_name: Brain Test Skill
+  short_description: Evaluate skill behavior in isolated scenarios
+  default_prompt: Use $brain-test-skill to evaluate skill behavior in isolated scenarios.

@@ -1,0 +1,4 @@
+interface:
+  display_name: Brain Explain Changes
+  short_description: Walk through code, changes and interactions
+  default_prompt: Use $brain-explain-changes to walk through code, changes and interactions.

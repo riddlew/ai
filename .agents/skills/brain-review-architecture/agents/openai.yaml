@@ -1,0 +1,4 @@
+interface:
+  display_name: Brain Review Architecture
+  short_description: Assess boundaries and architectural tradeoffs
+  default_prompt: Use $brain-review-architecture to assess boundaries and architectural tradeoffs.

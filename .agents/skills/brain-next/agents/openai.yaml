@@ -1,0 +1,6 @@
+interface:
+  display_name: Brain Next
+  short_description: Recommend the next step from project evidence
+  default_prompt: Use $brain-next to recommend the next step from project evidence.
+policy:
+  allow_implicit_invocation: false

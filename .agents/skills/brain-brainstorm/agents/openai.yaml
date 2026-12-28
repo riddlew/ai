@@ -1,0 +1,4 @@
+interface:
+  display_name: Brain Brainstorm
+  short_description: Resolve open design and product decisions
+  default_prompt: Use $brain-brainstorm to resolve open design and product decisions.

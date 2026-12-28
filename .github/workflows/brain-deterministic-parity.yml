@@ -1,17 +1,15 @@
 name: Brain deterministic tool parity
 on:
   push:
-    branches: [main, feature/simplify-brain-skills]
+    branches: [main]
     paths:
-      - "skills/experimental_v4/**"
-      - "skills/experimental_v5/**"
-      - "skills/experimental_v6/**"
+      - ".claude/skills/**"
+      - ".agents/skills/**"
       - ".github/workflows/brain-deterministic-parity.yml"
   pull_request:
     paths:
-      - "skills/experimental_v4/**"
-      - "skills/experimental_v5/**"
-      - "skills/experimental_v6/**"
+      - ".claude/skills/**"
+      - ".agents/skills/**"
       - ".github/workflows/brain-deterministic-parity.yml"
   workflow_dispatch:
 permissions:
@@ -22,8 +20,11 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest]
-        version: [experimental_v4, experimental_v5, experimental_v6]
+        provider: [".agents", ".claude"]
     runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: ${{ matrix.provider }}/skills
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -33,21 +34,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Compile Python
-        run: python -m compileall -q skills/${{ matrix.version }}/brain-init/scripts skills/${{ matrix.version }}/tests
-      - name: Existing static contracts
-        run: python -m unittest discover -s skills/${{ matrix.version }}/tests -p 'test_*_contract.py' -v
-      - name: Validate existing feature fixture
-        run: python skills/${{ matrix.version }}/brain-init/scripts/validate_feature_docs.py skills/${{ matrix.version }}/tests/fixture/hierarchical-brain/.brain/features --check-coverage
-      - name: Check Orca compatibility
-        if: matrix.version != 'experimental_v4'
-        run: python -m unittest discover -s skills/${{ matrix.version }}/orca-coordination/tests -v
-      - name: Check shared board
-        if: matrix.version == 'experimental_v6'
-        run: python -m unittest discover -s skills/experimental_v6/brain-board/tests -v
-      - name: Compare v5 and v6 context selection
-        if: matrix.version == 'experimental_v6'
+      - name: Test Python, Node and shell tooling
+        run: |
+          python -m unittest discover -s tests -p 'test_deterministic_tool_contract.py' -v
+          python -m unittest discover -s tests -p 'test_documented_commands_contract.py' -v
+          python -m unittest discover -s tests -p 'test_shared_brain_contract.py' -v
+      - name: Check Codex context selection on each runtime
+        if: matrix.provider == '.agents'
         run: |
           for runtime in python node sh; do
-            BRAIN_RUNTIME="$runtime" python skills/experimental_v6/tests/measure_context.py
+            BRAIN_RUNTIME="$runtime" python tests/measure_context.py
           done

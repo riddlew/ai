@@ -1,0 +1,4 @@
+interface:
+  display_name: Brain Init
+  short_description: Set up or reconnect a project Brain
+  default_prompt: Use $brain-init to set up or reconnect a project Brain.

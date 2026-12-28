@@ -1,0 +1,4 @@
+interface:
+  display_name: Brain Diagnose
+  short_description: Investigate failures and verify authorized fixes
+  default_prompt: Use $brain-diagnose to investigate failures and verify authorized fixes.

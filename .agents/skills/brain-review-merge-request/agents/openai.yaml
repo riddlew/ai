@@ -1,0 +1,6 @@
+interface:
+  display_name: Brain Review Merge Request
+  short_description: Review a PR or MR against acceptance criteria
+  default_prompt: Use $brain-review-merge-request to review a PR or MR against acceptance criteria.
+policy:
+  allow_implicit_invocation: false

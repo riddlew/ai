@@ -1,0 +1,4 @@
+interface:
+  display_name: Brain Test
+  short_description: Plan, implement, run or assess application tests
+  default_prompt: Use $brain-test to plan, implement, run or assess application tests.

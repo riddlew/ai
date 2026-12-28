@@ -1,0 +1,6 @@
+interface:
+  display_name: Brain Compact
+  short_description: Preview and approve shorter Brain documents
+  default_prompt: Use $brain-compact to preview and approve shorter Brain documents.
+policy:
+  allow_implicit_invocation: false
