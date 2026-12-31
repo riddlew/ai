@@ -1,4 +1,4 @@
-# Detailed workflow — brain-explain-changes
+# Detailed workflow — brain-explain
 
 These are **situational safeguards**, not separate modes or a required sequence. The primary skill follows the user's intent and preferred depth. Always follow `AGENTS.md` for context loading, the explicit inline/subagent choice, and the private `.brain/.notes/` boundary.
 
@@ -29,11 +29,11 @@ The comparison rule also applies to broad requests about a change set, but **don
 - **Understanding:** Define unfamiliar syntax/framework concepts succinctly and expand with a small code excerpt or realistic example if useful. Explain tradeoffs when they illuminate the approach; don't quietly turn the teaching session into a refactoring review.
 - **Adaptation:** Prefer logically coherent chunks over a line-by-line lecture. Respond to specific questions immediately, allow digressions, then continue from the place the user chooses. Never quiz or require the user to demonstrate comprehension unless they request it.
 
-Give concrete source references (`path:line` when known). Distinguish the existing behavior from new behavior and explain the test's observable coverage without claiming tests were executed. If serious concerns become apparent, mention them neutrally when relevant; a requested assessment belongs to `brain-review-code`.
+Give concrete source references (`path:line` when known). Distinguish the existing behavior from new behavior and explain the test's observable coverage without claiming tests were executed. If the disconnect handler schedules a retry despite a requirement to stop, cite both sources and suggest `$brain-diagnose` to investigate the discrepancy. Reading the handler alone does not establish that a reconnect occurred. Expected error handling needs no handoff.
 
 ## During implementation review
 
-A user may invoke `$brain-explain-changes` while paused at a `brain-implement` or `brain-pair-program` increment. Explain the **actual current diff** and related code, with relevant approved design and `execution.md` as read-only context. Answer as many questions as necessary; **do not mark the increment approved**, edit `execution.md`, initiate the next increment, modify code or trigger a review. Direct approval/revision decisions back to the paused implementing skill. A request to understand code is **not** authorization to approve or change it.
+A user may invoke `$brain-explain` while paused at a `brain-implement` or `brain-pair-program` increment. Explain the **actual current diff** and related code, with relevant approved design and `execution.md` as read-only context. Answer as many questions as necessary; **do not mark the increment approved**, edit `execution.md`, initiate the next increment, modify code or trigger a review. Direct approval/revision decisions back to the paused implementing skill. A request to understand code is **not** authorization to approve or change it.
 
 ## Boundaries
 

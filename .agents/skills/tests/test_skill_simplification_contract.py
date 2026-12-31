@@ -87,7 +87,7 @@ class SimplificationContract(unittest.TestCase):
 
     def test_selected_workflow_skills_allow_automatic_invocation_without_waiving_approval(self):
         automatically_invocable = {
-            "brain-write-plans", "brain-explain-changes", "brain-pair-program", "brain-implement", "brain-test",
+            "brain-write-plans", "brain-explain", "brain-pair-program", "brain-implement", "brain-test",
         }
         manual = {"brain-next", "brain-compact", "brain-retro",
                   "brain-distill-content", "brain-review-merge-request",
@@ -191,7 +191,7 @@ class SimplificationContract(unittest.TestCase):
         readme = (ROOT / "brain-init/references/README.md").read_text(encoding="utf-8")
         self.assertIn("remove the retired `brain-write-spec/`", readme)
         for name in (
-            "brain-write-plans", "brain-explain-changes", "brain-implement",
+            "brain-write-plans", "brain-explain", "brain-implement",
         ):
             self.assertNotIn("`" + name + "` **(manual)**", readme)
 
@@ -342,7 +342,7 @@ class SimplificationContract(unittest.TestCase):
             "brain-review-security": "security-review-details.md",
             "brain-review-merge-request": "mr-review-details.md",
             "brain-diagnose": "diagnose-details.md",
-            "brain-explain-changes": "explain-details.md",
+            "brain-explain": "explain-details.md",
             "brain-distill-content": "distill-details.md",
             "brain-refine-backlog": "refine-details.md",
             "brain-test": "testing-details.md",

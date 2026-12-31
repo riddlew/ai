@@ -310,17 +310,20 @@ implementation plan. Review my approach and help me debug as I code.
 
 Codex inspects the service, repository, callers, tests and relevant architectural conventions without demanding a plan or generating tasks. In Learning Mode, you propose and implement while Codex mentors and reviews real code. In developer-led mode, Codex can propose code for you to write. AI-led mode writes code **only after explicit implementation authorization**, never just because you requested suggestions. Review-only questions are answered directly without a fabricated implementation sequence. Existing governing approvals are still respected; consequential design-sensitive implementation may need an approved plan before editing.
 
-## Understand changes after implementation
+## Understand existing code or changes
 
-**Model (main session):** **Standard** (`medium`, `brain-explain-changes`).
+**Model (main session):** **Standard** (`medium`, `brain-explain`).
 
-Use `$brain-explain-changes` to understand unfamiliar code at **whatever scope you choose**: a method, a new file's purpose, interactions between files, implementation choices, or a complete feature branch. With no target it starts from working-tree changes (or the latest commit if clean). For example:
+Use `$brain-explain` to trace existing behavior even when nothing has changed. With no target, it starts from working-tree changes or the latest commit if the tree is clean.
 
-- `$brain-explain-changes OrderCancellationService` — explain what the service does, why it exists, how its methods work and how its callers use it.
-- `$brain-explain-changes How does the new order exception handler interact with the controller?` — follow the actual cross-file flow.
-- `$brain-explain-changes branch feature/order-cancellation` — identify the intended target and its merge base, map the **final cumulative diff** (not individual commits), group changed files by responsibility and walk through each meaningful area interactively.
+- `$brain-explain How does reconnection work?` — trace the events that schedule or cancel retries.
+- `$brain-explain OrderCancellationService` — explain what the service does, why it exists, how its methods work and how its callers use it.
+- `$brain-explain How does the new order exception handler interact with the controller?` — follow the actual cross-file flow.
+- `$brain-explain branch feature/order-cancellation` — identify the intended target and its merge base, map the **final cumulative diff** (not individual commits), group changed files by responsibility and walk through each meaningful area interactively.
 
 Codex starts with a short mental model, then explains what, how and why using the actual code, applicable approved design decisions, concrete inputs and relevant tests. Recorded intent is distinguished from inferred rationale. It pauses for your questions; **no quizzes**, forced line-by-line lesson or fixed set of stages. It is read-only and **not** `brain-review-code`. You can use it while `brain-implement` or `brain-pair-program` waits for your review; the existing checkpoint stays pending until you explicitly approve it in the implementation workflow.
+
+If the code schedules a retry after an explicit disconnect despite a requirement to stop, the walkthrough flags the discrepancy and suggests `$brain-diagnose Why does the client retry after disconnect?` You decide whether to investigate. Diagnosis alone does not authorize a fix.
 
 ---
 
@@ -1683,7 +1686,7 @@ After repeated failed fixes, confusing workflow directions or redundant context 
 | Small, settled feature | `brain-implement` | Review the focused change and verification. |
 | Design-sensitive hands-on implementation | `$brain-pair-program <feature>` after the agreed design | Choose AI-led, developer-led or Learning Mode; verify and review dependency-safe increments with the user before moving on. |
 | Informal coding, review or debugging without a plan | `$brain-pair-program` with a selected mode | Work from actual code and goals; no invented spec, task ID or progress file. |
-| Understand AI-written code or an entire feature branch | `$brain-explain-changes [file, symbol, topic or branch]` | Ask questions and steer the read-only walkthrough before approving code separately. |
+| Understand existing code or an entire feature branch | `$brain-explain [file, symbol, topic or branch]` | Ask questions and steer the read-only walkthrough before approving code separately. |
 | Isolated protocol bug | `brain-diagnose` → focused fix → optional `brain-review-code` | Review the diagnosis and correction. |
 | Architecture cleanup | `brain-review-architecture` → `brain-brainstorm` → `brain-write-plans` → `brain-implement` → `brain-review-code` | Choose improvements and shape the exact design. |
 | Third-party merge request | `brain-review-merge-request` (uses `brain-review-code`) | Evaluate findings and advisory merge recommendation. |
