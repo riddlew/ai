@@ -11,6 +11,8 @@ Copy the skill directories together into the matching project directory or the s
 
 Codex reads project instructions from `AGENTS.md`. Review the proposed policy changes before installing in an existing project. Both providers can use the same project Brain. If a shared Brain already contains customized guides, initialization preserves them.
 
+Use `$brain-explain` in Codex or `/brain-explain` in Claude Code to understand existing code or changes. If you copy skills over an older installation, remove the old `brain-explain-changes` directory to avoid installing both versions.
+
 ## Optional Codex instructions
 
 Copy each template you want to its destination, dropping only `.global` or `.example`. Adapt the sample project and preferences. If a destination already exists, merge the relevant sections to preserve your instructions and any Brain policy.
