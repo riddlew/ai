@@ -1,6 +1,6 @@
 # Brain skills
 
-Claude Code and Codex each have 23 skills and an optional Orca coordination adapter. Each provider has its own instructions, scripts, references, fixtures and tests. No build step is required.
+Claude Code and Codex each have 24 skills and an optional Orca coordination adapter. Each provider has its own instructions, scripts, references, fixtures and tests. No build step is required.
 
 | Provider | Install from | First use | Guides |
 |---|---|---|---|
@@ -12,6 +12,8 @@ Copy the skill directories together into the matching project directory or the s
 Codex reads project instructions from `AGENTS.md`. Review the proposed policy changes before installing in an existing project. Both providers can use the same project Brain. If a shared Brain already contains customized guides, initialization preserves them.
 
 Use `$brain-explain` in Codex or `/brain-explain` in Claude Code to understand existing code or changes. If you copy skills over an older installation, remove the old `brain-explain-changes` directory to avoid installing both versions.
+
+Use `$commit-msg` in Codex or `/commit-msg` in Claude Code to draft a message from staged changes. Both show the message and ask for confirmation before committing.
 
 ## Optional Codex instructions
 
