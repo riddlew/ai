@@ -4,9 +4,9 @@ In Codex, type `$` to select an installed skill and supply its arguments in the 
 
 ## Codex instruction templates
 
-For personal defaults, copy `.agents/AGENTS.global.md` to `~/.codex/AGENTS.md` (or `$CODEX_HOME/AGENTS.md`). For shared project guidance, copy `.agents/AGENTS.example.md` to the checkout root as `AGENTS.md`. Customize the examples before use. Merge with existing files to preserve instructions, the Brain policy and any saved `Project brain:` location.
+For personal defaults, copy `.codex/AGENTS.global.md` to `~/.codex/AGENTS.md` (or `$CODEX_HOME/AGENTS.md`). For shared project guidance, copy `.codex/AGENTS.example.md` to the checkout root as `AGENTS.md`. Customize the examples before use. Merge with existing files to preserve instructions, the Brain policy and any saved `Project brain:` location.
 
-For private preferences in one checkout, add `/AGENTS.override.md` to the file shown by `git rev-parse --git-path info/exclude` and copy `.agents/AGENTS.override.example.md` to that checkout’s root as `AGENTS.override.md`. Check that the destination is untracked first. Each worktree needs its own copy if you want those preferences there.
+For private preferences in one checkout, add `/AGENTS.override.md` to the file shown by `git rev-parse --git-path info/exclude` and copy `.codex/AGENTS.override.example.md` to that checkout’s root as `AGENTS.override.md`. Check that the destination is untracked first. Each worktree needs its own copy if you want those preferences there.
 
 Codex automatically loads only the override when both files exist in the same directory. The template asks Codex to read the shared file explicitly. Keep that instruction when customizing. `$brain-init` maintains the policy and saved location in `AGENTS.md` and leaves the override alone. Start a fresh session after changes.
 

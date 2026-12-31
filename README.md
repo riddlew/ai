@@ -15,13 +15,13 @@ Use `$brain-explain` in Codex or `/brain-explain` in Claude Code to understand e
 
 ## Optional Codex instructions
 
-Copy each template you want to its destination, dropping only `.global` or `.example`. Adapt the sample project and preferences. If a destination already exists, merge the relevant sections to preserve your instructions and any Brain policy.
+Copy each template you want from `.codex/` to its destination, dropping only `.global` or `.example`. Adapt the sample project and preferences. If a destination already exists, merge the relevant sections to preserve your instructions and any Brain policy.
 
 | Scope | Template | Destination |
 |---|---|---|
-| Personal defaults | [AGENTS.global.md](.agents/AGENTS.global.md) | `~/.codex/AGENTS.md` (or `$CODEX_HOME/AGENTS.md`) |
-| Shared project instructions | [AGENTS.example.md](.agents/AGENTS.example.md) | `AGENTS.md` at the checkout root |
-| Personal project preferences | [AGENTS.override.example.md](.agents/AGENTS.override.example.md) | `AGENTS.override.md` at the checkout root |
+| Personal defaults | [AGENTS.global.md](.codex/AGENTS.global.md) | `~/.codex/AGENTS.md` (or `$CODEX_HOME/AGENTS.md`) |
+| Shared project instructions | [AGENTS.example.md](.codex/AGENTS.example.md) | `AGENTS.md` at the checkout root |
+| Personal project preferences | [AGENTS.override.example.md](.codex/AGENTS.override.example.md) | `AGENTS.override.md` at the checkout root |
 
 [Codex loads one file per directory](https://developers.openai.com/codex/guides/agents-md/). A nonempty override takes precedence, so the personal template tells Codex to read the shared file explicitly. Keep the override private by adding `/AGENTS.override.md` to Git’s `info/exclude` before creating it. Start a new session after installation.
 
