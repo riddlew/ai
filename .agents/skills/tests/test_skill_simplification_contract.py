@@ -114,23 +114,47 @@ class SimplificationContract(unittest.TestCase):
         writing = (ROOT / "write-human/SKILL.md").read_text(encoding="utf-8")
         self.assertIn("without inserting commentary into it", writing)
 
-    def test_model_tier_readme_covers_every_skill_once(self):
-        readme = (ROOT / "brain-init/references/README.md").read_text(encoding="utf-8")
+    def model_rows(self, readme):
         heading = "## Model tiers and recommended models and effort\n"
         self.assertEqual(1, readme.count(heading))
-        section = readme.split(heading, 1)[1].split("\n## ", 1)[0]
-        entries = re.findall(r"^\| `([^`]+)` \| \*\*(Standard|Advanced)\*\* \| `(medium|high|xhigh)` \|", section, re.M)
-        names = [name for name, _, _ in entries]
-        self.assertIn(f"**{len(SKILLS)} Codex skills**", readme)
-        self.assertEqual(len(SKILLS), len(names))
-        self.assertEqual(len(names), len(set(names)), "Each skill must appear exactly once")
-        self.assertEqual({skill.parent.name for skill in SKILLS}, set(names))
+        section = readme.split(heading, 1)[1]
+        return re.findall(
+            r"^\| `\$([a-z][a-z0-9-]+)` \| \*\*(Standard|Advanced)\*\* \| `(medium|high|xhigh)` \| .+ \|$",
+            section.split("\n### ", 1)[0], re.M)
+
+    def test_readme_covers_every_installed_skill(self):
+        guides = ROOT / "brain-init/references"
+        readme = (guides / "README.md").read_text(encoding="utf-8")
+        names = [skill.parent.name for skill in SKILLS]
+        self.assertIn(f"**{len(names)} Codex skills**", readme)
+        rows = self.model_rows(readme)
+        self.assertCountEqual([name for name, _, _ in rows], names)
+        self.assertIn(("commit-msg", "Standard", "medium"), rows)
+
+        catalog = readme.split("## Skills\n", 1)[1].split("\n## ", 1)[0]
+        self.assertCountEqual(re.findall(r"^\| `([a-z][a-z0-9-]+)`", catalog, re.M), names)
+
+    def test_usage_examples_cover_skills_and_subcommands(self):
+        usage = (ROOT / "brain-init/references/USAGE.md").read_text(encoding="utf-8")
+        names = {skill.parent.name for skill in SKILLS}
+        examples = usage.split("## Command examples\n", 1)[1].split("\n## ", 1)[0]
+        commands = re.findall(r"^\| `\$([^`]+)` \| .+ \|$", examples, re.M)
+        self.assertEqual({cmd.split()[0] for cmd in commands}, names)
+        self.assertTrue(any(cmd.startswith("brain-next ") and "--reconcile" in cmd for cmd in commands))
+        self.assertTrue(any(cmd.startswith("brain-compact ") and "--preview-only" in cmd for cmd in commands))
+        for skill, actions in {
+            "brain-init": ("migrate-v6",),
+            "brain-board": ("create", "show", "update", "rebuild"),
+            "brain-test": ("plan", "implement", "run", "assess"),
+            "brain-update": ("ingest", "verify", "audit", "prune"),
+        }.items():
+            for action in actions:
+                with self.subTest(skill=skill, action=action):
+                    self.assertTrue(any(cmd.split()[:2] == [skill, action] for cmd in commands))
 
     def test_usage_step_models_match_readme_tiers(self):
         readme = (ROOT / "brain-init/references/README.md").read_text(encoding="utf-8")
-        section = readme.split("## Model tiers and recommended models and effort\n", 1)[1].split("\n## ", 1)[0]
-        tiers = {name: (model, effort) for name, model, effort in re.findall(
-            r"^\| `([^`]+)` \| \*\*(Standard|Advanced)\*\* \| `(medium|high|xhigh)` \|", section, re.M)}
+        tiers = {name: (model, effort) for name, model, effort in self.model_rows(readme)}
         usage = (ROOT / "brain-init/references/USAGE.md").read_text(encoding="utf-8")
         steps = re.findall(r"(?m)^## Step \d+:.*$", usage)
         self.assertEqual(26, len(steps), "Documented steps must remain model-annotated")
@@ -291,7 +315,7 @@ class SimplificationContract(unittest.TestCase):
             self.assertIn("optional", caller.lower())
             self.assertIn("never", caller.lower())
         self.assertNotIn("brain-retro", update)
-        self.assertIn("| `brain-retro` | **Standard**", readme)
+        self.assertIn("| `$brain-retro` | **Standard**", readme)
         self.assertIn("`brain-retro` **(manual)**", readme)
         self.assertIn("## Review workflow friction with brain-retro", usage)
         self.assertIn("**Advanced**", usage)

@@ -10,6 +10,73 @@ For private preferences in one checkout, add `/AGENTS.override.md` to the file s
 
 Codex automatically loads only the override when both files exist in the same directory. The template asks Codex to read the shared file explicitly. Keep that instruction when customizing. `$brain-init` maintains the policy and saved location in `AGENTS.md` and leaves the override alone. Start a fresh session after changes.
 
+## Command examples
+
+Pick the row that matches your task. Replace the example paths, IDs and feature names with your own. See the [README model table](README.md#model-tiers-and-recommended-models-and-effort) for the recommended model and effort for each command.
+
+### Plan and build
+
+| Example | When to use it |
+|---|---|
+| `$brain-write-prompt Help me specify retry limits and tests` | Turn a rough idea into a prompt you can review before using it. |
+| `$brain-refine-backlog NET-42 NET-43` | Find missing acceptance criteria and dependencies before refinement. Jira stays unchanged. |
+| `$brain-brainstorm Should manual disconnect cancel pending retries?` | Compare user-visible behavior and settle the decision before coding. |
+| `$brain-plan Coordinate research on retry budgets and server limits across sessions` | Track unresolved decisions that depend on one another. |
+| `$brain-write-plans Write an implementation plan for the agreed retry policy` | Give another session a concrete plan based on settled decisions. |
+| `$brain-next reconnect` | Find the next step from the current evidence without starting it. |
+| `$brain-next reconnect --reconcile Manual disconnect now cancels retries` | After confirming the change, coordinate updates through the owners of affected documents. Request implementation separately. |
+| `$brain-implement Implement the reconnect brief in small increments` | Authorize scoped code changes and review each increment. |
+| `$brain-pair-program Learning Mode. Guide me through writing the retry loop.` | Write the code yourself with feedback as you go. |
+
+### Understand, test and review
+
+| Example | When to use it |
+|---|---|
+| `$brain-explain How does the client schedule retries?` | Trace an existing execution path even with a clean working tree. |
+| `$brain-diagnose Why does the client retry after disconnect? Diagnosis only.` | Investigate an observed failure without authorizing a repair. |
+| `$brain-test plan reconnect` | Agree on scenarios, including cancellation while a timer is pending. |
+| `$brain-test implement Add a regression test for disconnect during backoff` | Authorize test and fixture edits only. |
+| `$brain-test run Run the local reconnect unit tests` | Execute that suite and report observed results. |
+| `$brain-test assess reconnect` | Check whether the assertions would catch a retry after disconnect. |
+| `$brain-test-skill Test whether brain-explain leaves review checkpoints open. Use fresh Standard subagents.` | This example explicitly opts into fresh agents for a behavior test. Without that permission, only a static review is available. |
+| `$brain-review-code Compare feature/reconnect with main` | Check the cumulative diff for regressions and requirement gaps. |
+| `$brain-review-architecture Review ownership of retry timers across sessions` | Evaluate lifecycle boundaries and coupling. |
+| `$brain-review-security Review access checks on the session reset endpoint` | Check who can reset a session and where authorization is enforced. |
+| `$brain-review-merge-request Review PR #42 against the attached NET-42 criteria` | Get an advisory recommendation without posting a review. |
+| `$brain-retro reconnect --focus repeated test failures` | Identify evidence-backed improvements to the workflow without editing it. |
+
+### Write and commit
+
+| Example | When to use it |
+|---|---|
+| `$brain-distill-content docs/retry-rfc.md` | Remove repetition while preserving limits, exceptions and open questions. The source stays unchanged. |
+| `$write-human voice=swe mode=preserve docs/release-notes.md` | Rewrite in an engineering voice while keeping the structure and meaning. Use `mode=flexible` to allow reorganization. |
+| `$commit-msg Emphasize why disconnect cancels retries` | Preview a message for staged changes. Edit or confirm it before committing. |
+
+### Maintain project knowledge
+
+| Example | When to use it |
+|---|---|
+| `$brain-init` | Set up a Brain or locate the one shared by your worktrees. |
+| `$brain-init migrate-v6` | Preview a v5 migration. Review the inventory and proposed changes before authorizing the cutover. |
+| `$brain-update` | After a merge, check which durable project facts need updating. |
+| `$brain-update ingest docs/controller.pdf` | Capture requirements, exceptions and citations from a source document. |
+| `$brain-update verify heartbeat` | Compare the topic with the original requirements and current code. |
+| `$brain-update audit` | Check all maintained knowledge, including indirect effects of changes. |
+| `$brain-update prune` | On main, preview redundant or obsolete knowledge. Edits require approval of the exact changes and a verified backup. |
+| `$brain-compact reconnect --preview-only` | Preview shorter wording that retains all material information. |
+
+### Coordinate authorized work
+
+Board edits preview first. Use the version returned by `show` for an update. Assigning work grants no permission to implement or delegate it.
+
+| Example | When to use it |
+|---|---|
+| `$brain-board create retry --title "Review retry limits" --owner reviewer --stage review --next "Check timeout tests"` | Track a review assignment. |
+| `$brain-board show retry` | Check the owner, version and latest events before resuming. |
+| `$brain-board update retry --version 2 --note "Timeout tests reviewed"` | Record a verified result if the current version is 2. |
+| `$brain-board rebuild` | Regenerate the overview from the saved items. |
+
 ## V6 examples
 
 **Solo session.** Change a preferences label directly. Run appropriate checks. Skip the board and knowledge update. For a protocol change use `$brain-update ingest docs/controller.pdf` to capture applicable ICD fields and exceptions, then `$brain-update verify temperature` to check the current decoder against the original. `$brain-update` selects durable impacts. Request `$brain-update audit` to check all maintained knowledge, including indirect drift. Standard at medium effort suits routine checks. Use Advanced at high effort for ambiguous source conflicts.
@@ -1685,6 +1752,8 @@ After repeated failed fixes, confusing workflow directions or redundant context 
 ---
 
 # Quick workflow reference
+
+For individual commands and subcommands, see [Command examples](#command-examples).
 
 | Situation | Typical skill sequence | Your involvement |
 |---|---|---|

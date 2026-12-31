@@ -111,7 +111,7 @@ class ApplicationTestingContract(unittest.TestCase):
         readme = read("brain-init/references/README.md")
         model_section = readme.split("## Model tiers and recommended models and effort", 1)[1]
         model_section = model_section.split("### Testing activity recommendations", 1)[0]
-        self.assertIn("| `brain-test` | **Standard** | `high` |", model_section)
+        self.assertIn("| `$brain-test` | **Standard** | `high` |", model_section)
 
 
 if __name__ == "__main__":
