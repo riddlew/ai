@@ -10,7 +10,7 @@ SKILL_REF = re.compile(r"\$\{SKILL_DIR\}/((?:\.\./)*[\w./-]+\.(?:md|py|sh|js|cjs
 
 class SkillReferenceContract(unittest.TestCase):
     def test_codex_packaging(self):
-        self.assertEqual(24, len(SKILLS))
+        self.assertEqual(25, len(SKILLS))  # Includes the Orca adapter.
         manual = {"brain-next", "brain-compact", "brain-retro", "brain-distill-content",
                   "brain-review-merge-request", "brain-update", "brain-write-prompt", "write-human"}
         for path in SKILLS:
@@ -28,6 +28,18 @@ class SkillReferenceContract(unittest.TestCase):
                 self.assertEqual(name in manual, "Use only on explicit user request." in body)
                 self.assertNotIn("$ARGUMENTS", body)
                 self.assertNotIn(".claude/", body)
+
+    def test_commit_msg_uses_staged_changes_and_waits_for_confirmation(self):
+        skill = (ROOT / "commit-msg/SKILL.md").read_text()
+        for phrase in ("git branch --show-current", "git log -n 3", "git diff --cached",
+                       "no staged changes", "Never stage", "50 characters", "72 characters",
+                       "[AI-ASSISTED]\nAI Tool: Codex", "wait for explicit confirmation",
+                       "If the staged changes differ", "ask again"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, skill)
+        self.assertNotIn("AI Tool: Claude Code", skill)
+        self.assertNotIn("!`git", skill)
+        self.assertLess(skill.index("wait for explicit confirmation"), skill.index("git commit -F -"))
 
     def test_codex_instruction_templates(self):
         templates = ROOT.parent.parent / ".codex"

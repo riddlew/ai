@@ -327,6 +327,16 @@ If the code schedules a retry after an explicit disconnect despite a requirement
 
 ---
 
+## Draft a commit message
+
+**Model (main session):** **Standard** (`medium`, `commit-msg`).
+
+Stage the changes you want included, then run `$commit-msg` or add wording instructions, for example `$commit-msg Emphasize why disconnect cancels retries`. This standalone skill works without a Brain.
+
+Codex uses the staged diff and recent commit style to draft a subject, wrapped bullets and the `[AI-ASSISTED]` footer with `AI Tool: Codex`. You can request edits or approve the displayed message. Codex leaves unstaged changes alone and asks again if the staged contents change.
+
+---
+
 # Shared client/server example project (Scenarios 1–5)
 
 Assume a repository contains two applications:
@@ -1686,6 +1696,7 @@ After repeated failed fixes, confusing workflow directions or redundant context 
 | Small, settled feature | `brain-implement` | Review the focused change and verification. |
 | Design-sensitive hands-on implementation | `$brain-pair-program <feature>` after the agreed design | Choose AI-led, developer-led or Learning Mode; verify and review dependency-safe increments with the user before moving on. |
 | Informal coding, review or debugging without a plan | `$brain-pair-program` with a selected mode | Work from actual code and goals; no invented spec, task ID or progress file. |
+| Draft a message for staged changes | `$commit-msg [optional extra instructions]` | Review or edit the message before confirming the commit. |
 | Understand existing code or an entire feature branch | `$brain-explain [file, symbol, topic or branch]` | Ask questions and steer the read-only walkthrough before approving code separately. |
 | Isolated protocol bug | `brain-diagnose` → focused fix → optional `brain-review-code` | Review the diagnosis and correction. |
 | Architecture cleanup | `brain-review-architecture` → `brain-brainstorm` → `brain-write-plans` → `brain-implement` → `brain-review-code` | Choose improvements and shape the exact design. |

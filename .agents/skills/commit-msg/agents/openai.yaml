@@ -1,0 +1,4 @@
+interface:
+  display_name: Commit Message
+  short_description: Draft a message for staged changes and ask before committing
+  default_prompt: Use $commit-msg to draft a message for my staged changes and show it for approval.

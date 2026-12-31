@@ -7,13 +7,13 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = sorted([*ROOT.glob("brain-*/SKILL.md"), ROOT / "write-human/SKILL.md"])
+SKILLS = sorted(p for p in ROOT.glob("*/SKILL.md") if p.parent.name != "orca-coordination")
 POLICY = ROOT / "brain-init/references/brain-policy.md"
 
 
 class SimplificationContract(unittest.TestCase):
     def test_every_entrypoint_has_a_valid_purpose_and_on_demand_details(self):
-        self.assertEqual(23, len(SKILLS))
+        self.assertEqual(24, len(SKILLS))
         for skill in SKILLS:
             with self.subTest(skill=skill.parent.name):
                 content = skill.read_text(encoding="utf-8")
@@ -88,6 +88,7 @@ class SimplificationContract(unittest.TestCase):
     def test_selected_workflow_skills_allow_automatic_invocation_without_waiving_approval(self):
         automatically_invocable = {
             "brain-write-plans", "brain-explain", "brain-pair-program", "brain-implement", "brain-test",
+            "commit-msg",
         }
         manual = {"brain-next", "brain-compact", "brain-retro",
                   "brain-distill-content", "brain-review-merge-request",
@@ -347,6 +348,7 @@ class SimplificationContract(unittest.TestCase):
             "brain-refine-backlog": "refine-details.md",
             "brain-test": "testing-details.md",
             "brain-test-skill": "skill-testing-details.md",
+            "commit-msg": "commit-details.md",
             "write-human": "human-writing-details.md",
         }
         for skill, name in pairs.items():

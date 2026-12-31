@@ -1,6 +1,6 @@
 # Codex Skills
 
-A set of **23 Codex skills** plus one optional compatibility entry point (`orca-coordination`). Brain v6 keeps project constraints discoverable, preserves original sources and supports shared work across sessions.
+A set of **24 Codex skills** plus one optional compatibility entry point (`orca-coordination`). Brain v6 keeps project constraints discoverable, preserves original sources and supports shared work across sessions.
 
 The skills are **tools to use when needed**, not a mandatory pipeline. Small changes should stay small; complex or multi-session work can use more structure.
 
@@ -57,6 +57,8 @@ project/
         ├── brain-test/                  # SKILL.md + references/testing-details.md
         ├── brain-test-skill/            # SKILL.md + references/scenario-format.md
         ├── brain-update/                # SKILL.md + references/ + scripts/
+        ├── commit-msg/                  # standalone Git commit messages
+        └── write-human/
 ```
 
 The bundled `brain-policy.md` provides the Brain section of the checkout’s `AGENTS.md`. When upgrading an older Brain installation, `$brain-init` **replaces obsolete Brain-managed policy sections as a unit** with the new bundled policy while retaining the saved Brain location and unrelated project instructions. It previews ambiguous customizations for user approval rather than overwriting them silently; the deterministic CLI alone does not migrate an existing customized policy. `$brain-init` installs it from `brain-init/references/brain-policy.md` and preserves project-specific instructions when merging into an existing file; it asks before resolving conflicting instructions. Only newly created local policies are excluded through `/AGENTS.md` in Git’s `info/exclude`. Existing files keep their tracking state. The resolver checks `Project brain:` in the current and primary checkouts. Codex loads instructions per checkout and `AGENTS.override.md` takes precedence in the same directory. Keep `brain-init/references/brain-policy.md` in sync when changing the policy. Keep `brain-init/references/USAGE.md` and `brain-init/references/README.md` in sync with the distribution guides when updating their content.
@@ -164,6 +166,7 @@ Use the available Codex model picker or configuration. **Standard** means the co
 | `brain-review-security` | **Advanced** | `high` | **Standard** only for a narrowly scoped, well-understood check with explicit threat assumptions; retain Advanced for consequential trust-boundary, authentication, authorization, or cryptographic decisions. |
 | `brain-test` | **Standard** | `high` | Advanced `high` for collaborative coverage planning; Advanced `xhigh` for complex strategy/high-risk independent assessment; Standard `medium` for routine runs. See activity guidance below. |
 | `brain-test-skill` | **Standard** | `high` | **Advanced** when designing subtle adversarial scenarios or interpreting ambiguous, high-impact behavior failures. Test agents should still run at the tier of the role being tested, as defined in the policy. |
+| `commit-msg` | **Standard** | `medium` | Use the current session for routine staged diffs. Ask for context if the reason for a change is unclear. |
 | `write-human` | **Standard** | `medium` | **Advanced** for lengthy, high-stakes, or technically dense prose where preserving nuanced qualifications and exact meaning requires careful cross-reference checks. Neither tier may invent or alter facts. |
 
 ### Testing activity recommendations
@@ -192,6 +195,7 @@ These are main-session starting points, not automatic switches or subagent assig
 | Skill | Purpose | Use when | Typical output |
 |---|---|---|---|
 | `brain-init` | Installs or merges `AGENTS.md`, copies the bundled `USAGE.md` and `README.md` guides, then creates the project brain when needed. For an existing brain, installs any missing guides and saves a supplied brain path without rebuilding project knowledge. | A project has no brain yet, its brain lives elsewhere, or its workflow guides need installing. | `AGENTS.md`, `.brain/` root knowledge and reference guides, or a `Project brain:` line. |
+| `commit-msg` | Drafts a message in the repository’s style from the staged diff. | You want to review a message before committing. | A draft with Codex attribution. Commits only after confirmation. |
 | `brain-board` | Maintains linked assignments and handoffs. | Shared work has been authorized. | `board/items/` and generated `board/board.md`. |
 | `brain-update` | Selects durable constraints and checks drift on demand. It builds section maps, ADR indexes and topic-based knowledge with exact source references. | You explicitly request synchronization, source ingestion or a cleanup preview with `$brain-update prune`. Other skills never call this automatically. | Updated root knowledge, ADR index entries, `.brain/sources/`, and `.brain/knowledge/` (no ADR body editing). |
 | `brain-brainstorm` | Resolves open requirements and design decisions through a visible decision table, lens-guided options, and dependency-ordered questions. Every behavior you could observe is your decision. It resolves consequential choices before concluding, and lists each change as current → new with the reason, plus what stays unchanged and any assumptions for you to confirm. For a decision you would look at, such as a page layout or a diagram, it offers a browser tab with mockups. | Behavior, constraints, or architectural direction is unclear. | A confirmed direction and saved brief by default, with its actual numbered feature and next command; no automatic update. |

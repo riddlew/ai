@@ -1,6 +1,6 @@
 # Claude Code Skills
 
-A set of **23 Claude Code skills** plus one optional compatibility entry point (`orca-coordination`). Brain v6 keeps project constraints discoverable, preserves original sources and supports shared work across sessions.
+The distribution includes **23 Claude Code skills** covered by the model guide below, the standalone `/commit-msg` skill (Haiku) and one optional compatibility entry point (`orca-coordination`). Brain v6 keeps project constraints discoverable, preserves original sources and supports shared work across sessions.
 
 The skills are **tools to use when needed**, not a mandatory pipeline. Small changes should stay small; complex or multi-session work can use more structure.
 
