@@ -89,7 +89,7 @@ class PromptWritingContract(unittest.TestCase):
     def test_guides_and_optional_target_routing(self):
         readme = (ROOT / "brain-init/references/README.md").read_text()
         usage = (ROOT / "brain-init/references/USAGE.md").read_text()
-        self.assertIn("| `brain-write-prompt` | **Standard** | `high` |".replace("\\", ""), readme)
+        self.assertIn("| `$brain-write-prompt` | **Standard** | `high` |".replace("\\", ""), readme)
         self.assertIn("`brain-write-prompt` **(manual)**".replace("\\", ""), readme)
         self.assertIn("**Standard** (`high`, `brain-write-prompt`)".replace("\\", ""), usage)
         for name in ("brain-brainstorm", "brain-write-plans", "brain-test", "brain-implement"):
