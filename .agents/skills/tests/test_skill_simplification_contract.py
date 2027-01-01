@@ -340,6 +340,15 @@ class SimplificationContract(unittest.TestCase):
                      "full method", "debug collaboratively", "do not invent criticism"):
             self.assertIn(term, learning)
 
+    def test_pair_program_learning_mode_teaches_without_spoilers(self):
+        pair = ROOT / "brain-pair-program"
+        skill = (pair / "SKILL.md").read_text().lower()
+        learning = (pair / "references/learning-mode.md").read_text().lower()
+        self.assertIn("proactively flag possible knowledge gaps", skill)
+        for term in ("without waiting for a question", "concept", "terminology",
+                     "design pattern", "if naming it would reveal the solution"):
+            self.assertIn(term, learning)
+
     def test_pair_program_supports_informal_sessions_without_documents(self):
         skill = (ROOT / "brain-pair-program/SKILL.md").read_text().lower()
         detail = (ROOT / "brain-pair-program/references/pair-program-details.md").read_text().lower()

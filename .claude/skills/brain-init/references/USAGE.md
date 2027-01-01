@@ -351,6 +351,8 @@ Choose **Learning Mode** when you want to practice solving the next approved inc
 
 - **Claude:** "Next, implement order-cancellation eligibility using the existing repository and approved business rules. What approach would you try?"
 - **You:** "I'd put eligibility in the status enum." Claude examines actual code and approved design, explains where this works and when cancellation needs order-level state, and recommends a grounded approach rather than just agreeing.
+- **You:** "If the cancellation request times out, it failed, so I'll retry it."
+- **Claude:** "A timeout means the caller stopped waiting. The order might already be cancelled. An operation is *idempotent* if repeating it has the same intended effect as doing it once. If cancellation triggers a refund, what could happen on the second request?"
 - **You:** Implement the code. If stuck, request a hint, snippet, full solution or help with repetitive boilerplate; Claude provides the requested assistance **without changing modes or editing files**.
 - **You:** "My concurrency test fails." Claude initially suggests how to investigate competing writes, versions and transactions; if you request the direct cause or fix, it answers directly.
 - **Claude:** Reviews the actual diff, distinguishes confirmed defects from potential risks, meaningful design concerns and optional style improvements, and helps choose tests. After an important concept, it may briefly invite you to explain a tradeoff, but never forces a quiz.
